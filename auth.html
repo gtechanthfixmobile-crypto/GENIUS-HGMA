@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HGME | Account Access & Sync</title>
+  <title>HGME | Developer Identity & Access Portal</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #121826;
-      --surface-2: #192234;
-      --text: #eef3ff;
+      --bg: #070a10;
+      --surface: rgba(16, 22, 36, 0.82);
+      --surface-solid: #111827;
+      --surface-2: rgba(25, 34, 54, 0.78);
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
       --accent-2: #22c55e;
+      --warn: #f59e0b;
       --danger: #ef4444;
-      --border: rgba(148, 163, 184, 0.2);
+      --border: rgba(148, 163, 184, 0.18);
     }
 
     * {
@@ -25,7 +28,10 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(34, 197, 94, 0.09), transparent 40%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -34,14 +40,23 @@
       padding: 18px;
     }
 
+    .shell {
+      width: 100%;
+      max-width: 470px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     .card {
       width: 100%;
-      max-width: 440px;
       background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
     }
 
     .header {
@@ -49,17 +64,38 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #041019;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px var(--accent-glow);
     }
 
     .brand {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: -0.2px;
     }
 
     .status-pill {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--surface-2);
@@ -70,23 +106,25 @@
     .status-pill.ready {
       color: var(--accent-2);
       border-color: rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.08);
     }
 
     .sub {
       color: var(--muted);
-      font-size: 0.86rem;
-      margin-bottom: 16px;
+      font-size: 0.84rem;
+      margin-bottom: 18px;
       line-height: 1.45;
     }
 
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
       background: var(--surface-2);
       padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
     }
 
     .tab-btn {
@@ -94,14 +132,17 @@
       background: transparent;
       color: var(--muted);
       padding: 9px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-weight: 600;
+      font-size: 0.86rem;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .tab-btn.active {
       background: var(--accent);
-      color: #061018;
+      color: #05111a;
+      box-shadow: 0 4px 14px var(--accent-glow);
     }
 
     .form-panel {
@@ -113,24 +154,82 @@
     }
 
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     label {
-      display: block;
-      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      font-weight: 500;
     }
 
-    input, select {
+    input {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.92rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .strength-wrap {
+      margin-top: 6px;
+    }
+
+    .strength-bar {
+      height: 5px;
+      width: 100%;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--danger);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .strength-text {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 0.78rem;
+      padding: 0;
+    }
+
+    .link-btn:hover {
+      color: var(--accent);
     }
 
     .btn {
@@ -139,146 +238,462 @@
       border: none;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      margin-top: 4px;
+      transition: transform 0.12s ease, opacity 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #061018;
+      color: #05111a;
+      box-shadow: 0 6px 20px var(--accent-glow);
     }
 
     .btn-secondary {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .quick-auth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .security-panel {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .security-panel.active {
+      display: block;
+    }
+
+    .security-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .security-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .totp-box {
+      padding: 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
       margin-top: 8px;
+      font-size: 0.78rem;
+    }
+
+    .totp-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      letter-spacing: 2px;
+      margin: 4px 0;
     }
 
     .msg {
-      margin-top: 12px;
-      padding: 10px 12px;
+      margin-top: 14px;
+      padding: 11px 12px;
       border-radius: 10px;
-      font-size: 0.83rem;
-      line-height: 1.4;
+      font-size: 0.81rem;
+      line-height: 1.45;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--muted);
       word-break: break-word;
+      white-space: pre-line;
     }
 
     .msg.ok {
-      color: var(--accent-2);
-      border-color: rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.08);
     }
 
     .msg.err {
-      color: var(--danger);
-      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.08);
     }
 
-    .meta {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+    .msg.warn {
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .audit-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .audit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 0.76rem;
+      font-weight: 700;
       color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .audit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 110px;
+      overflow-y: auto;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .audit-list li {
       display: flex;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .meta {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     a {
       color: var(--accent);
       text-decoration: none;
+      font-weight: 600;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
     }
   </style>
+
+  <!-- Firebase Compat SDKs for Google Auth & Realtime Database -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 </head>
 <body>
-  <main class="card">
-    <div class="header">
-      <div class="brand">HGME Auth</div>
-      <div id="syncStatus" class="status-pill">Loading config...</div>
+  <div class="shell">
+    <main class="card">
+      <div class="header">
+        <div class="brand-wrap">
+          <div class="brand-badge">HG</div>
+          <div class="brand">HGME Developer Portal</div>
+        </div>
+        <div id="syncStatus" class="status-pill">Loading Env...</div>
+      </div>
+
+      <p class="sub">
+        Sign in or create your developer identity. API keys are provisioned inside the developer console after completing your account setup.
+      </p>
+
+      <div class="tabs">
+        <button type="button" id="tabLogin" class="tab-btn active">Developer Sign In</button>
+        <button type="button" id="tabRegister" class="tab-btn">Create Account</button>
+      </div>
+
+      <!-- Sign In Panel -->
+      <form id="loginForm" class="form-panel active">
+        <div class="field">
+          <label for="loginEmail">
+            <span>Developer Email</span>
+            <span id="bioBadge" style="color: var(--accent-2); display: none;">Biometric Linked</span>
+          </label>
+          <input id="loginEmail" type="email" required autocomplete="username" placeholder="developer@domain.com" />
+        </div>
+
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+        </div>
+
+        <div class="field" id="totpVerifyField" style="display: none;">
+          <label for="loginTotp">6-Digit Authenticator Code (TOTP)</label>
+          <input id="loginTotp" type="text" inputmode="numeric" maxlength="6" placeholder="000000" />
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="link-btn" id="forgotLink">Forgot Password?</button>
+          <span id="lockoutTimer" style="color: var(--warn); font-weight: 600;"></span>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary">Sign In to Workspace</button>
+
+        <div class="quick-auth-grid">
+          <button type="button" id="googleBtn" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.4 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.7 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/><path fill="#FBBC05" d="M5.3 14.8c-.3-.8-.5-1.7-.5-2.6S5 10.4 5.3 9.6L1.6 6.8C.6 8.7 0 10.8 0 13s.6 4.3 1.6 6.2l3.7-4.4z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.8-2.6 1.3-4.3 1.3-3.1 0-5.8-2.7-6.7-5.7L1.6 16.4C3.5 20.2 7.4 24 12 24z"/></svg>
+            Google
+          </button>
+          <button type="button" id="bioLoginBtn" class="btn btn-secondary">
+            Biometric ID
+          </button>
+        </div>
+      </form>
+
+      <!-- Register Panel -->
+      <form id="registerForm" class="form-panel">
+        <div class="field">
+          <label for="regHandle">Developer Handle</label>
+          <input id="regHandle" type="text" required placeholder="e.g. scientist_g" />
+        </div>
+        <div class="field">
+          <label for="regEmail">Developer Email</label>
+          <input id="regEmail" type="email" required placeholder="developer@domain.com" />
+        </div>
+        <div class="field">
+          <label for="regPass">Create Password</label>
+          <input id="regPass" type="password" required placeholder="Minimum 8 characters" />
+          <div class="strength-wrap">
+            <div class="strength-bar"><div id="strengthFill" class="strength-fill"></div></div>
+            <div id="strengthText" class="strength-text">Password strength: Enter password</div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Developer Account</button>
+      </form>
+
+      <!-- Post-Login Security & Onboarding Setup -->
+      <section id="securitySetupPanel" class="security-panel">
+        <div class="security-title">
+          <span>Developer Security & Onboarding</span>
+          <span id="onboardingStateBadge" style="font-size: 0.72rem; color: var(--warn);">Step 1 of 1</span>
+        </div>
+        <p class="security-desc">
+          Link your device biometrics or enable 2FA authenticator codes for fast, protected sign-ins before entering the developer console.
+        </p>
+
+        <div class="quick-auth-grid" style="margin-top: 0;">
+          <button type="button" id="enrollBioBtn" class="btn btn-secondary" style="font-size: 0.8rem;">
+            Link Device Biometric
+          </button>
+          <button type="button" id="setupTotpBtn" class="btn btn-secondary" style="font-size: 0.8rem;">
+            Enable 2FA (TOTP)
+          </button>
+        </div>
+
+        <div id="totpSetupBox" class="totp-box" style="display: none;">
+          <div>Authenticator Secret: <strong id="totpSecretDisplay"></strong></div>
+          <div class="totp-code" id="totpLiveCode">------</div>
+          <div style="color: var(--muted); font-size: 0.72rem;">Save this secret in your authenticator app. Active now.</div>
+        </div>
+
+        <button type="button" id="completeOnboardingBtn" class="btn btn-primary" style="margin-top: 10px;">
+          Complete Setup & Open Developer Console
+        </button>
+      </section>
+
+      <div id="statusBox" class="msg">Initializing HGME Sync environment...</div>
+
+      <div class="meta">
+        <span id="dbTarget">DB: geniushgma</span>
+        <span><a href="developer.html">Developer Console &rarr;</a></span>
+      </div>
+    </main>
+
+    <!-- Live Security Audit Log -->
+    <aside class="audit-card">
+      <div class="audit-header">
+        <span>Recent Security & Sync Activity</span>
+        <span id="queueCounter">Queue: 0</span>
+      </div>
+      <ul id="auditList" class="audit-list">
+        <li><span>Portal initialized</span><span>Just now</span></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Trashable Time-Limited Password Recovery Modal -->
+  <div id="recoveryModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="header" style="margin-bottom: 6px;">
+        <h3 style="font-size: 1.02rem;">Account Recovery ID</h3>
+        <span style="font-size: 0.72rem; color: var(--warn);">15-Min TTL</span>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; line-height: 1.4;">
+        Generate a temporary, trashable Verification ID in Realtime Database. If exposed, delete it immediately.
+      </p>
+
+      <form id="recoveryForm">
+        <div class="field">
+          <label for="recoverEmail">Registered Developer Email</label>
+          <input id="recoverEmail" type="email" required placeholder="developer@domain.com" />
+        </div>
+        <button type="submit" class="btn btn-primary">Generate Verification ID</button>
+      </form>
+
+      <div id="activeRecoveryBox" style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
+        <div style="font-size: 0.76rem; color: var(--muted);">Active Verification ID:</div>
+        <div id="recoveryTokenText" style="font-family: monospace; font-size: 0.92rem; color: var(--accent); margin: 4px 0 8px; word-break: break-all;"></div>
+        <div id="recoveryCountdown" style="font-size: 0.74rem; color: var(--warn); margin-bottom: 10px;"></div>
+
+        <div class="field">
+          <label for="newResetPass">New Password</label>
+          <input id="newResetPass" type="password" placeholder="Enter new password" />
+        </div>
+        <div class="quick-auth-grid" style="margin-top: 0;">
+          <button type="button" id="applyResetBtn" class="btn btn-primary" style="font-size: 0.8rem;">Reset Password</button>
+          <button type="button" id="trashRecoveryBtn" class="btn btn-danger" style="font-size: 0.8rem;">Trash ID Now</button>
+        </div>
+      </div>
+
+      <button type="button" id="closeRecovery" class="btn btn-secondary" style="margin-top: 10px;">Close</button>
     </div>
-    <p class="sub">
-      Sign in or register directly against Realtime Database using <code>FIREBASE_CONFIG</code> from your cloud environment.
-    </p>
-
-    <div class="tabs">
-      <button type="button" id="tabLogin" class="tab-btn active">Sign In</button>
-      <button type="button" id="tabRegister" class="tab-btn">Register</button>
-    </div>
-
-    <!-- Sign In Form -->
-    <form id="loginForm" class="form-panel active">
-      <div class="field">
-        <label for="loginUsername">Username or Email</label>
-        <input id="loginUsername" type="text" required autocomplete="username" placeholder="e.g. scientist_g" />
-      </div>
-      <div class="field">
-        <label for="loginPin">Access PIN or Password</label>
-        <input id="loginPin" type="password" required autocomplete="current-password" placeholder="Enter PIN or password" />
-      </div>
-      <button type="submit" class="btn btn-primary">Sign In & Sync</button>
-    </form>
-
-    <!-- Register Form -->
-    <form id="registerForm" class="form-panel">
-      <div class="field">
-        <label for="regUsername">Username</label>
-        <input id="regUsername" type="text" required placeholder="Choose a username" />
-      </div>
-      <div class="field">
-        <label for="regRole">Account Role</label>
-        <select id="regRole">
-          <option value="member">Member</option>
-          <option value="developer">Developer</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="regPin">Access PIN or Password</label>
-        <input id="regPin" type="password" required placeholder="Create PIN or password" />
-      </div>
-      <button type="submit" class="btn btn-primary">Create Account & Sync</button>
-    </form>
-
-    <button type="button" id="flushBtn" class="btn btn-secondary">Flush Queued Events</button>
-
-    <div id="statusBox" class="msg">Initializing HGME Sync engine...</div>
-
-    <div class="meta">
-      <span id="dbTarget">DB: geniushgma</span>
-      <span><a href="developer.html">Open Developer Console</a></span>
-    </div>
-  </main>
+  </div>
 
   <script src="hgme_sync.js"></script>
   <script>
     (function () {
       "use strict";
 
-      const SESSION_KEY = "hgme_active_session_v1";
+      const DEFAULT_RTDB = "https://geniushgma-default-rtdb.firebaseio.com";
+      const SESSION_KEY = "hgme_dev_session_v2";
+      const BIO_MAP_KEY = "hgme_biometric_registry_v1";
+      const TOTP_MAP_KEY = "hgme_totp_registry_v1";
+      const LOCKOUT_KEY = "hgme_auth_lockout_v1";
+
       const syncStatusEl = document.getElementById("syncStatus");
       const statusBoxEl = document.getElementById("statusBox");
       const dbTargetEl = document.getElementById("dbTarget");
+      const auditListEl = document.getElementById("auditList");
+      const queueCounterEl = document.getElementById("queueCounter");
 
       const tabLogin = document.getElementById("tabLogin");
       const tabRegister = document.getElementById("tabRegister");
       const loginForm = document.getElementById("loginForm");
       const registerForm = document.getElementById("registerForm");
-      const flushBtn = document.getElementById("flushBtn");
+      const loginEmailInput = document.getElementById("loginEmail");
+      const bioBadge = document.getElementById("bioBadge");
+      const totpVerifyField = document.getElementById("totpVerifyField");
+      const lockoutTimerEl = document.getElementById("lockoutTimer");
+      const loginSubmitBtn = document.getElementById("loginSubmitBtn");
 
-      let activeDbUrl = "https://geniushgma-default-rtdb.firebaseio.com";
+      const regPassInput = document.getElementById("regPass");
+      const strengthFill = document.getElementById("strengthFill");
+      const strengthText = document.getElementById("strengthText");
+
+      const securitySetupPanel = document.getElementById("securitySetupPanel");
+      const enrollBioBtn = document.getElementById("enrollBioBtn");
+      const setupTotpBtn = document.getElementById("setupTotpBtn");
+      const totpSetupBox = document.getElementById("totpSetupBox");
+      const totpSecretDisplay = document.getElementById("totpSecretDisplay");
+      const totpLiveCode = document.getElementById("totpLiveCode");
+      const completeOnboardingBtn = document.getElementById("completeOnboardingBtn");
+
+      const forgotLink = document.getElementById("forgotLink");
+      const recoveryModal = document.getElementById("recoveryModal");
+      const closeRecovery = document.getElementById("closeRecovery");
+      const recoveryForm = document.getElementById("recoveryForm");
+      const activeRecoveryBox = document.getElementById("activeRecoveryBox");
+      const recoveryTokenText = document.getElementById("recoveryTokenText");
+      const recoveryCountdown = document.getElementById("recoveryCountdown");
+      const applyResetBtn = document.getElementById("applyResetBtn");
+      const trashRecoveryBtn = document.getElementById("trashRecoveryBtn");
+
+      let activeDbUrl = DEFAULT_RTDB;
+      let activeAuth = null;
+      let activeDb = null;
+      let activeSession = null;
+      let activeRecoveryToken = null;
+      let recoveryTimerHandle = null;
+      let totpIntervalHandle = null;
+
+      function logAudit(label) {
+        const li = document.createElement("li");
+        const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        li.innerHTML = `<span>${label}</span><span>${time}</span>`;
+        auditListEl.prepend(li);
+        while (auditListEl.children.length > 6) {
+          auditListEl.removeChild(auditListEl.lastChild);
+        }
+        if (window.hgmeSync) {
+          queueCounterEl.textContent = "Queue: " + window.hgmeSync.pendingCount();
+        }
+      }
 
       function showMessage(text, type = "") {
         statusBoxEl.textContent = text;
         statusBoxEl.className = "msg" + (type ? " " + type : "");
       }
 
-      function normalizeKey(name) {
-        return String(name || "")
+      function normalizeKey(str) {
+        return String(str || "")
           .trim()
           .toLowerCase()
           .replace(/[^a-z0-9_-]/g, "_");
@@ -295,139 +710,597 @@
       tabLogin.addEventListener("click", () => switchTab("login"));
       tabRegister.addEventListener("click", () => switchTab("register"));
 
-      async function initSync() {
+      // 1. Bootstrap Cloudflare FIREBASE_CONFIG & RTDB
+      async function bootstrap() {
         try {
           if (window.hgmeSync && typeof window.hgmeSync.loadCloudConfig === "function") {
             const cfg = await window.hgmeSync.loadCloudConfig();
             if (cfg && cfg.databaseURL) {
               activeDbUrl = cfg.databaseURL.replace(/\/+$/, "");
-            } else if (window.hgmeSync.dbUrl) {
-              activeDbUrl = window.hgmeSync.dbUrl.replace(/\/+$/, "");
+            }
+            if (cfg && cfg.apiKey && window.firebase) {
+              if (!firebase.apps.length) {
+                firebase.initializeApp(cfg);
+              }
+              activeAuth = firebase.auth();
+              activeDb = firebase.database();
+              syncStatusEl.textContent = "Cloud Config Active";
+              syncStatusEl.classList.add("ready");
+            } else {
+              syncStatusEl.textContent = "RTDB Direct Sync";
+              syncStatusEl.classList.add("ready");
             }
           }
-          syncStatusEl.textContent = "Config Ready";
-          syncStatusEl.classList.add("ready");
           dbTargetEl.textContent = "DB: " + activeDbUrl.replace(/^https?:\/\//, "").split(".")[0];
-          showMessage("Ready. Connected to " + activeDbUrl, "ok");
+          logAudit("FIREBASE_CONFIG loaded");
+          showMessage("Environment ready. Sign in or create your developer account.");
+          checkExistingSession();
         } catch (err) {
-          syncStatusEl.textContent = "Fallback Mode";
-          showMessage("Using fallback DB URL: " + activeDbUrl);
+          syncStatusEl.textContent = "Offline Fallback";
+          showMessage("Running with fallback RTDB endpoint: " + err.message, "warn");
         }
       }
 
       async function rtdbRequest(path, method = "GET", body = null) {
-        const cleanPath = String(path || "").replace(/^\/+/, "");
-        const url = `${activeDbUrl}/${cleanPath}.json`;
+        const clean = String(path || "").replace(/^\/+/, "");
+        const url = `${activeDbUrl}/${clean}.json`;
         const opts = { method, headers: { "Content-Type": "application/json" } };
         if (body !== null && method !== "GET") {
           opts.body = JSON.stringify(body);
         }
         const res = await fetch(url, opts);
-        if (!res.ok) {
-          throw new Error(`RTDB ${method} failed (${res.status})`);
-        }
+        if (!res.ok) throw new Error(`RTDB ${method} HTTP ${res.status}`);
         return res.json();
       }
 
-      function saveSession(userObj) {
+      // 2. Password Strength Meter
+      regPassInput.addEventListener("input", () => {
+        const val = regPassInput.value;
+        let score = 0;
+        if (val.length >= 8) score += 25;
+        if (/[A-Z]/.test(val)) score += 25;
+        if (/[0-9]/.test(val)) score += 25;
+        if (/[^A-Za-z0-9]/.test(val)) score += 25;
+
+        strengthFill.style.width = score + "%";
+        if (score <= 25) {
+          strengthFill.style.background = "var(--danger)";
+          strengthText.textContent = "Password strength: Weak (add uppercase, numbers & symbols)";
+        } else if (score <= 75) {
+          strengthFill.style.background = "var(--warn)";
+          strengthText.textContent = "Password strength: Moderate";
+        } else {
+          strengthFill.style.background = "var(--accent-2)";
+          strengthText.textContent = "Password strength: Strong developer credential";
+        }
+      });
+
+      // 3. Brute-Force Exponential Backoff Rate Limiting
+      function getLockoutState() {
         try {
-          localStorage.setItem(SESSION_KEY, JSON.stringify(userObj));
+          return JSON.parse(localStorage.getItem(LOCKOUT_KEY) || '{"fails":0,"until":0}');
         } catch {
-          // Ignore storage error
+          return { fails: 0, until: 0 };
         }
       }
 
+      function recordFailedAttempt() {
+        const state = getLockoutState();
+        state.fails += 1;
+        if (state.fails >= 3) {
+          const waitSec = Math.min(300, Math.pow(2, state.fails - 2) * 10);
+          state.until = Date.now() + waitSec * 1000;
+        }
+        localStorage.setItem(LOCKOUT_KEY, JSON.stringify(state));
+        updateLockoutUI();
+      }
+
+      function clearLockout() {
+        localStorage.removeItem(LOCKOUT_KEY);
+        lockoutTimerEl.textContent = "";
+        loginSubmitBtn.disabled = false;
+      }
+
+      function updateLockoutUI() {
+        const state = getLockoutState();
+        const remaining = Math.ceil((state.until - Date.now()) / 1000);
+        if (remaining > 0) {
+          loginSubmitBtn.disabled = true;
+          lockoutTimerEl.textContent = `Locked (${remaining}s)`;
+          return true;
+        }
+        loginSubmitBtn.disabled = false;
+        lockoutTimerEl.textContent = "";
+        return false;
+      }
+      setInterval(updateLockoutUI, 1000);
+
+      // 4. Biometric & TOTP Detection on Email Input
+      function getBioRegistry() {
+        try {
+          return JSON.parse(localStorage.getItem(BIO_MAP_KEY) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function getTotpRegistry() {
+        try {
+          return JSON.parse(localStorage.getItem(TOTP_MAP_KEY) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      loginEmailInput.addEventListener("input", () => {
+        const key = normalizeKey(loginEmailInput.value);
+        const bioReg = getBioRegistry();
+        const totpReg = getTotpRegistry();
+
+        bioBadge.style.display = bioReg[key] ? "inline" : "none";
+        totpVerifyField.style.display = totpReg[key] ? "block" : "none";
+      });
+
+      // 5. Real-time TOTP Generator (HMAC-SHA1 RFC 6238)
+      function generateBase32Secret(len = 16) {
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+        const bytes = new Uint8Array(len);
+        crypto.getRandomValues(bytes);
+        return Array.from(bytes, b => chars[b % chars.length]).join("");
+      }
+
+      function base32ToBytes(base32) {
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+        let bits = "";
+        for (const ch of base32.toUpperCase().replace(/=+$/, "")) {
+          const idx = alphabet.indexOf(ch);
+          if (idx >= 0) bits += idx.toString(2).padStart(5, "0");
+        }
+        const out = new Uint8Array(Math.floor(bits.length / 8));
+        for (let i = 0; i < out.length; i++) {
+          out[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2);
+        }
+        return out;
+      }
+
+      async function computeTotpCode(secret, stepOffset = 0) {
+        const keyBytes = base32ToBytes(secret);
+        const epoch = Math.floor(Date.now() / 1000 / 30) + stepOffset;
+        const counter = new ArrayBuffer(8);
+        const view = new DataView(counter);
+        view.setUint32(4, epoch, false);
+
+        const cryptoKey = await crypto.subtle.importKey(
+          "raw",
+          keyBytes,
+          { name: "HMAC", hash: "SHA-1" },
+          false,
+          ["sign"]
+        );
+        const sig = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, counter));
+        const offset = sig[sig.length - 1] & 0x0f;
+        const bin =
+          ((sig[offset] & 0x7f) << 24) |
+          ((sig[offset + 1] & 0xff) << 16) |
+          ((sig[offset + 2] & 0xff) << 8) |
+          (sig[offset + 3] & 0xff);
+        return String(bin % 1000000).padStart(6, "0");
+      }
+
+      async function verifyTotp(secret, inputCode) {
+        const clean = String(inputCode || "").trim();
+        if (!/^\d{6}$/.test(clean)) return false;
+        for (const offset of [-1, 0, 1]) {
+          if ((await computeTotpCode(secret, offset)) === clean) return true;
+        }
+        return false;
+      }
+
+      // 6. Account Persistence & Post-Auth Flow (No API Key generated here)
+      async function finalizeLoginSession(profile) {
+        activeSession = profile;
+        localStorage.setItem(SESSION_KEY, JSON.stringify(profile));
+        clearLockout();
+
+        if (window.hgmeSync) {
+          window.hgmeSync.enqueueEvent("dev_auth_verified", {
+            userKey: profile.userKey,
+            email: profile.email,
+            method: profile.authMethod
+          });
+          await window.hgmeSync.flushQueue("hgme_events");
+        }
+
+        logAudit(`Authenticated (${profile.authMethod})`);
+
+        if (profile.onboardingCompleted) {
+          showMessage(`Welcome back, ${profile.handle}. Redirecting to Developer Console...`, "ok");
+          setTimeout(() => {
+            window.location.href = "developer.html";
+          }, 950);
+        } else {
+          securitySetupPanel.classList.add("active");
+          showMessage(
+            "Developer identity verified. Complete security setup below before entering the console to generate API keys.",
+            "ok"
+          );
+        }
+      }
+
+      function checkExistingSession() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+          if (saved && saved.email) {
+            activeSession = saved;
+            loginEmailInput.value = saved.email;
+            loginEmailInput.dispatchEvent(new Event("input"));
+            if (!saved.onboardingCompleted) {
+              securitySetupPanel.classList.add("active");
+            }
+          }
+        } catch {
+          // Ignore invalid session
+        }
+      }
+
+      // Register Developer Account
       registerForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const rawUsername = document.getElementById("regUsername").value.trim();
-        const role = document.getElementById("regRole").value;
-        const secret = document.getElementById("regPin").value;
+        const handle = document.getElementById("regHandle").value.trim();
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const pass = regPassInput.value;
+        const userKey = normalizeKey(email);
 
-        const key = normalizeKey(rawUsername);
-        if (!key || !secret) {
-          showMessage("Please enter a valid username and PIN/password.", "err");
+        if (!handle || !email || pass.length < 6) {
+          showMessage("Provide a handle, valid email, and a password of at least 6 characters.", "err");
           return;
         }
 
-        const userRecord = {
-          userKey: key,
-          username: rawUsername,
-          role,
-          secret,
-          createdAt: new Date().toISOString()
-        };
-
         try {
-          await rtdbRequest(`hgme_users/${key}`, "PUT", userRecord);
-          saveSession({ userKey: key, username: rawUsername, role });
-
-          if (window.hgmeSync) {
-            window.hgmeSync.enqueueEvent("auth_register", { userKey: key, role });
-            await window.hgmeSync.flushQueue("hgme_events");
+          let uid = "dev_" + Date.now();
+          if (activeAuth) {
+            const cred = await activeAuth.createUserWithEmailAndPassword(email, pass);
+            uid = cred.user.uid;
           }
 
-          showMessage(`Registered "${rawUsername}" (${role}) and synced to Realtime Database.`, "ok");
+          const profile = {
+            uid,
+            userKey,
+            handle,
+            email,
+            passwordHash: btoa(pass),
+            role: "developer",
+            onboardingCompleted: false,
+            authMethod: "email_register",
+            createdAt: new Date().toISOString()
+          };
+
+          await rtdbRequest(`hgme_developers/${userKey}`, "PUT", profile);
+          logAudit("Developer profile created in RTDB");
+          await finalizeLoginSession(profile);
         } catch (err) {
-          if (window.hgmeSync) {
-            window.hgmeSync.enqueueEvent("auth_register_offline", userRecord);
-          }
-          showMessage(`Offline/error saving directly (${err.message}). Event queued for sync.`, "err");
+          showMessage("Registration error: " + err.message, "err");
         }
       });
 
+      // Sign In Developer Account
       loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const rawUsername = document.getElementById("loginUsername").value.trim();
-        const secret = document.getElementById("loginPin").value;
-        const key = normalizeKey(rawUsername);
+        if (updateLockoutUI()) return;
 
-        if (!key || !secret) {
-          showMessage("Enter both username/email and PIN/password.", "err");
+        const email = loginEmailInput.value.trim().toLowerCase();
+        const pass = document.getElementById("loginPass").value;
+        const userKey = normalizeKey(email);
+        const totpReg = getTotpRegistry();
+
+        try {
+          if (totpReg[userKey]) {
+            const code = document.getElementById("loginTotp").value;
+            const validTotp = await verifyTotp(totpReg[userKey], code);
+            if (!validTotp) {
+              recordFailedAttempt();
+              showMessage("Invalid 6-digit authenticator code.", "err");
+              return;
+            }
+          }
+
+          let profile = await rtdbRequest(`hgme_developers/${userKey}`, "GET");
+
+          if (activeAuth) {
+            try {
+              await activeAuth.signInWithEmailAndPassword(email, pass);
+            } catch (authErr) {
+              if (!profile || profile.passwordHash !== btoa(pass)) {
+                throw authErr;
+              }
+            }
+          } else if (!profile || profile.passwordHash !== btoa(pass)) {
+            throw new Error("Invalid developer credentials.");
+          }
+
+          if (!profile) {
+            profile = {
+              uid: "dev_" + Date.now(),
+              userKey,
+              handle: email.split("@")[0],
+              email,
+              role: "developer",
+              onboardingCompleted: false
+            };
+            await rtdbRequest(`hgme_developers/${userKey}`, "PUT", profile);
+          }
+
+          profile.authMethod = "password";
+          await finalizeLoginSession(profile);
+        } catch (err) {
+          recordFailedAttempt();
+          logAudit("Failed sign-in attempt");
+          showMessage("Sign-in failed: " + err.message, "err");
+        }
+      });
+
+      // Google Account Sign-In
+      document.getElementById("googleBtn").addEventListener("click", async () => {
+        if (!activeAuth) {
+          showMessage("Google Sign-In requires Firebase Auth config from Cloudflare.", "err");
+          return;
+        }
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          const res = await activeAuth.signInWithPopup(provider);
+          const email = res.user.email.toLowerCase();
+          const userKey = normalizeKey(email);
+          let profile = await rtdbRequest(`hgme_developers/${userKey}`, "GET");
+
+          if (!profile) {
+            profile = {
+              uid: res.user.uid,
+              userKey,
+              handle: res.user.displayName || email.split("@")[0],
+              email,
+              role: "developer",
+              onboardingCompleted: false,
+              createdAt: new Date().toISOString()
+            };
+            await rtdbRequest(`hgme_developers/${userKey}`, "PUT", profile);
+          }
+
+          profile.authMethod = "google_oauth";
+          await finalizeLoginSession(profile);
+        } catch (err) {
+          showMessage("Google Sign-In error: " + err.message, "err");
+        }
+      });
+
+      // 7. Hardware Biometric Enrollment & Verification (WebAuthn)
+      function randomBuffer(len = 32) {
+        const arr = new Uint8Array(len);
+        crypto.getRandomValues(arr);
+        return arr;
+      }
+
+      function bufToBase64(buf) {
+        return btoa(String.fromCharCode(...new Uint8Array(buf)));
+      }
+
+      function base64ToBuf(b64) {
+        return Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      }
+
+      enrollBioBtn.addEventListener("click", async () => {
+        if (!activeSession) {
+          showMessage("Sign in first to link device biometrics.", "err");
+          return;
+        }
+        if (!window.PublicKeyCredential) {
+          showMessage("WebAuthn biometrics are not supported on this browser.", "err");
           return;
         }
 
         try {
-          const record = await rtdbRequest(`hgme_users/${key}`, "GET");
-          if (!record || record.secret !== secret) {
-            showMessage("Invalid credentials or account not found in Realtime Database.", "err");
-            return;
-          }
+          const cred = await navigator.credentials.create({
+            publicKey: {
+              challenge: randomBuffer(32),
+              rp: { name: "HGME Developer Portal" },
+              user: {
+                id: new TextEncoder().encode(activeSession.userKey),
+                name: activeSession.email,
+                displayName: activeSession.handle
+              },
+              pubKeyCredParams: [
+                { type: "public-key", alg: -7 },
+                { type: "public-key", alg: -257 }
+              ],
+              authenticatorSelection: {
+                authenticatorAttachment: "platform",
+                userVerification: "required"
+              },
+              timeout: 60000
+            }
+          });
 
-          const sessionData = {
-            userKey: key,
-            username: record.username || rawUsername,
-            role: record.role || "member",
-            signedInAt: new Date().toISOString()
+          const bioReg = getBioRegistry();
+          const credId = bufToBase64(cred.rawId);
+          bioReg[activeSession.userKey] = {
+            credId,
+            email: activeSession.email,
+            enrolledAt: new Date().toISOString()
           };
-          saveSession(sessionData);
+          localStorage.setItem(BIO_MAP_KEY, JSON.stringify(bioReg));
 
-          if (window.hgmeSync) {
-            window.hgmeSync.enqueueEvent("auth_login", {
-              userKey: key,
-              role: sessionData.role
-            });
-            await window.hgmeSync.flushQueue("hgme_events");
-          }
-
-          showMessage(`Signed in as ${sessionData.username} (${sessionData.role}). Synced.`, "ok");
+          await rtdbRequest(`hgme_developers/${activeSession.userKey}/biometricLinked`, "PUT", true);
+          bioBadge.style.display = "inline";
+          logAudit("Device biometric ID linked");
+          showMessage("Fingerprint/Face ID linked to this device for instant login.", "ok");
         } catch (err) {
-          showMessage(`Sign-in sync error: ${err.message}`, "err");
+          showMessage("Biometric enrollment cancelled or unavailable: " + err.message, "err");
         }
       });
 
-      flushBtn.addEventListener("click", async () => {
-        if (!window.hgmeSync) {
-          showMessage("hgme_sync.js is not loaded.", "err");
+      document.getElementById("bioLoginBtn").addEventListener("click", async () => {
+        const email = loginEmailInput.value.trim().toLowerCase();
+        const userKey = normalizeKey(email);
+        const bioReg = getBioRegistry();
+        const entry = bioReg[userKey];
+
+        if (!entry) {
+          showMessage("Enter an email that has linked biometrics on this phone first.", "warn");
           return;
         }
-        const result = await window.hgmeSync.flushQueue("hgme_events");
-        showMessage(
-          `Queue flush complete: ${result.flushed} flushed, ${result.remaining} remaining.`,
-          "ok"
-        );
+
+        try {
+          await navigator.credentials.get({
+            publicKey: {
+              challenge: randomBuffer(32),
+              allowCredentials: [{
+                type: "public-key",
+                id: base64ToBuf(entry.credId)
+              }],
+              userVerification: "required",
+              timeout: 60000
+            }
+          });
+
+          let profile = await rtdbRequest(`hgme_developers/${userKey}`, "GET");
+          if (!profile) {
+            profile = {
+              uid: "bio_" + Date.now(),
+              userKey,
+              handle: email.split("@")[0],
+              email,
+              role: "developer",
+              onboardingCompleted: true
+            };
+          }
+          profile.authMethod = "biometric_webauthn";
+          await finalizeLoginSession(profile);
+        } catch (err) {
+          recordFailedAttempt();
+          showMessage("Biometric verification failed: " + err.message, "err");
+        }
       });
 
-      initSync();
+      // 8. TOTP Setup & Complete Onboarding
+      setupTotpBtn.addEventListener("click", async () => {
+        if (!activeSession) return;
+        const secret = generateBase32Secret(16);
+        const totpReg = getTotpRegistry();
+        totpReg[activeSession.userKey] = secret;
+        localStorage.setItem(TOTP_MAP_KEY, JSON.stringify(totpReg));
+
+        totpSecretDisplay.textContent = secret;
+        totpSetupBox.style.display = "block";
+        logAudit("2FA TOTP enabled");
+
+        if (totpIntervalHandle) clearInterval(totpIntervalHandle);
+        const refreshCode = async () => {
+          totpLiveCode.textContent = await computeTotpCode(secret);
+        };
+        await refreshCode();
+        totpIntervalHandle = setInterval(refreshCode, 5000);
+      });
+
+      completeOnboardingBtn.addEventListener("click", async () => {
+        if (!activeSession) return;
+        activeSession.onboardingCompleted = true;
+        localStorage.setItem(SESSION_KEY, JSON.stringify(activeSession));
+        await rtdbRequest(`hgme_developers/${activeSession.userKey}/onboardingCompleted`, "PUT", true);
+
+        if (window.hgmeSync) {
+          window.hgmeSync.enqueueEvent("dev_onboarding_completed", { userKey: activeSession.userKey });
+          await window.hgmeSync.flushQueue("hgme_events");
+        }
+
+        showMessage("Onboarding complete! Opening Developer Console where you can generate & manage API keys...", "ok");
+        setTimeout(() => {
+          window.location.href = "developer.html";
+        }, 900);
+      });
+
+      // 9. Trashable, Time-Limited Password Recovery Verification ID
+      forgotLink.addEventListener("click", () => {
+        document.getElementById("recoverEmail").value = loginEmailInput.value.trim();
+        recoveryModal.classList.add("active");
+      });
+
+      closeRecovery.addEventListener("click", () => {
+        recoveryModal.classList.remove("active");
+      });
+
+      recoveryForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("recoverEmail").value.trim().toLowerCase();
+        const userKey = normalizeKey(email);
+        if (!email) return;
+
+        const tokenId = "REC-" + Math.random().toString(36).substring(2, 8).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+        const expiresAtMs = Date.now() + 15 * 60 * 1000;
+
+        activeRecoveryToken = {
+          tokenId,
+          userKey,
+          email,
+          expiresAtMs
+        };
+
+        await rtdbRequest(`hgme_recovery_ids/${tokenId}`, "PUT", {
+          tokenId,
+          userKey,
+          email,
+          expiresAt: new Date(expiresAtMs).toISOString(),
+          active: true
+        });
+
+        recoveryTokenText.textContent = tokenId;
+        activeRecoveryBox.style.display = "block";
+        logAudit("Recovery Verification ID issued");
+
+        if (recoveryTimerHandle) clearInterval(recoveryTimerHandle);
+        recoveryTimerHandle = setInterval(async () => {
+          const leftSec = Math.max(0, Math.ceil((expiresAtMs - Date.now()) / 1000));
+          const mins = Math.floor(leftSec / 60);
+          const secs = String(leftSec % 60).padStart(2, "0");
+          recoveryCountdown.textContent = `Auto-expires in ${mins}:${secs}`;
+          if (leftSec <= 0) {
+            clearInterval(recoveryTimerHandle);
+            await trashActiveRecoveryId("expired");
+          }
+        }, 1000);
+      });
+
+      async function trashActiveRecoveryId(reason = "trashed_by_user") {
+        if (!activeRecoveryToken) return;
+        const { tokenId } = activeRecoveryToken;
+        if (recoveryTimerHandle) clearInterval(recoveryTimerHandle);
+
+        await rtdbRequest(`hgme_recovery_ids/${tokenId}`, "DELETE");
+        activeRecoveryToken = null;
+        activeRecoveryBox.style.display = "none";
+        logAudit(`Recovery ID deleted (${reason})`);
+        showMessage(`Verification ID permanently deleted (${reason}).`, "warn");
+      }
+
+      trashRecoveryBtn.addEventListener("click", () => trashActiveRecoveryId("trashed_by_developer"));
+
+      applyResetBtn.addEventListener("click", async () => {
+        if (!activeRecoveryToken) return;
+        if (Date.now() > activeRecoveryToken.expiresAtMs) {
+          await trashActiveRecoveryId("expired");
+          return;
+        }
+        const newPass = document.getElementById("newResetPass").value;
+        if (newPass.length < 6) {
+          showMessage("New password must be at least 6 characters.", "err");
+          return;
+        }
+
+        await rtdbRequest(`hgme_developers/${activeRecoveryToken.userKey}/passwordHash`, "PUT", btoa(newPass));
+        await trashActiveRecoveryId("consumed_on_reset");
+        recoveryModal.classList.remove("active");
+        showMessage("Password updated in Realtime Database and Verification ID trashed.", "ok");
+      });
+
+      bootstrap();
     })();
   </script>
 </body>
