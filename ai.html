@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Query Tester — GENIUS HGMA</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #111622;
+      --surface-2: #161c2b;
+      --border: #252e42;
+      --text: #e6edf7;
+      --muted: #93a1b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: #34415e;
+    }
+
+    .btn-primary {
+      background: #0ea5e9;
+      border-color: #0284c7;
+      color: #061018;
+    }
+
+    .btn-primary:hover {
+      background: #38bdf8;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .textarea, .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-family: var(--sans);
+    }
+
+    .textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .textarea:focus, .input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .output-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 160px;
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .history-q {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .history-a {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">GH</div>
+        <div>
+          <div class="brand-title">GENIUS HGMA</div>
+          <div class="brand-sub">AI Query &amp; Response Testing Lab</div>
+        </div>
+      </div>
+
+      <nav class="nav-actions">
+        <a class="btn" href="./index.html">Home</a>
+        <a class="btn" href="./developer.html">Developer Console</a>
+        <a class="btn" href="./auth.html">Auth</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <div class="card-label">Quick Sample Queries</div>
+      <div class="presets">
+        <button class="btn btn-sm preset-btn" type="button" data-q="Explain how a Cloudflare Worker routes requests and protects upstream keys.">Worker Routing</button>
+        <button class="btn btn-sm preset-btn" type="button" data-q="Write a short checklist for debugging a Service Worker fetch handler in Chrome.">SW Debug Checklist</button>
+        <button class="btn btn-sm preset-btn" type="button" data-q="How do parent and child quota limits work when provisioning accounts with 500 credits and 20 MB storage?">Quota Rules</button>
+      </div>
+
+      <form id="ai-test-form">
+        <div class="field">
+          <label for="ai-prompt-input">Test Query Prompt</label>
+          <textarea
+            id="ai-prompt-input"
+            class="textarea"
+            placeholder="Enter a question or prompt to test the AI response pipeline..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="ai-endpoint-input">Worker Endpoint (Optional — uses saved gateway config if available)</label>
+          <input
+            id="ai-endpoint-input"
+            class="input"
+            type="url"
+            value="https://api.geniushgma.ai/v1/brain"
+          />
+        </div>
+
+        <div class="controls-row">
+          <label class="checkbox-label">
+            <input id="speak-response-toggle" type="checkbox" />
+            Read response aloud (Speech Synthesis)
+          </label>
+
+          <div style="display: flex; gap: 8px;">
+            <button id="clear-prompt-btn" class="btn" type="button">Clear</button>
+            <button id="run-query-btn" class="btn btn-primary" type="submit">Run AI Query</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-label">AI Test Output</div>
+      <div id="ai-output-box" class="output-box">Ready. Enter a query above and click "Run AI Query" to test a response.</div>
+      <div class="meta-bar">
+        <span id="ai-status-text">Status: idle</span>
+        <span id="ai-latency-text">Latency: -- ms</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <div class="card-label" style="margin-bottom: 0;">Recent Test Queries</div>
+        <button id="clear-history-btn" class="btn btn-sm" type="button">Clear History</button>
+      </div>
+      <div id="ai-history-list" class="history-list">
+        <div class="history-a">No test runs recorded yet in this session.</div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./auth.js"></script>
+  <script type="module" src="./router.js"></script>
+
+  <script>
+    (function () {
+      const formEl = document.getElementById('ai-test-form');
+      const promptEl = document.getElementById('ai-prompt-input');
+      const endpointEl = document.getElementById('ai-endpoint-input');
+      const outputEl = document.getElementById('ai-output-box');
+      const statusEl = document.getElementById('ai-status-text');
+      const latencyEl = document.getElementById('ai-latency-text');
+      const historyEl = document.getElementById('ai-history-list');
+      const speakToggleEl = document.getElementById('speak-response-toggle');
+
+      // Load saved gateway endpoint if present
+      try {
+        const savedCfg = JSON.parse(localStorage.getItem('hgma_gateway_config') || 'null');
+        if (savedCfg && savedCfg.endpoint) {
+          endpointEl.value = savedCfg.endpoint;
+        }
+      } catch (_) {}
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          promptEl.value = btn.getAttribute('data-q') || '';
+          promptEl.focus();
+        });
+      });
+
+      document.getElementById('clear-prompt-btn').addEventListener('click', () => {
+        promptEl.value = '';
+        promptEl.focus();
+      });
+
+      document.getElementById('clear-history-btn').addEventListener('click', () => {
+        historyEl.innerHTML = '<div class="history-a">History cleared.</div>';
+      });
+
+      function speakText(text) {
+        if (!speakToggleEl.checked || !('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text.slice(0, 500));
+        window.speechSynthesis.speak(utterance);
+      }
+
+      function appendHistory(question, answer) {
+        if (historyEl.querySelector('.history-a') && !historyEl.querySelector('.history-item')) {
+          historyEl.innerHTML = '';
+        }
+        const item = document.createElement('div');
+        item.className = 'history-item';
+        item.innerHTML = `
+          <div class="history-q">Q: ${question.replace(/</g, '&lt;')}</div>
+          <div class="history-a">${answer.replace(/</g, '&lt;')}</div>
+        `;
+        historyEl.prepend(item);
+      }
+
+      function buildLocalFallbackAnswer(query) {
+        return [
+          `Test response for query: "${query}"`,
+          '',
+          'Note: No live backend response was received from the endpoint yet, so this local diagnostic response was generated.',
+          '• Verify your Cloudflare Worker route and CORS headers if calling a live endpoint.',
+          '• Confirm your session and quota settings in developer.html.'
+        ].join('\n');
+      }
+
+      formEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const query = promptEl.value.trim();
+        const endpoint = endpointEl.value.trim();
+        if (!query) return;
+
+        const startedAt = performance.now();
+        statusEl.textContent = 'Status: running query...';
+        outputEl.textContent = 'Processing query...';
+
+        let answerText = '';
+        let modeLabel = 'local-fallback';
+
+        try {
+          if (endpoint) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 5000);
+
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ prompt: query, query }),
+              signal: controller.signal
+            });
+            clearTimeout(timer);
+
+            if (res.ok) {
+              const data = await res.json().catch(() => ({}));
+              answerText =
+                data.reply ||
+                data.response ||
+                data.answer ||
+                data.text ||
+                JSON.stringify(data, null, 2);
+              modeLabel = 'worker-live';
+            } else {
+              answerText = buildLocalFallbackAnswer(query);
+            }
+          } else {
+            answerText = buildLocalFallbackAnswer(query);
+          }
+        } catch (_) {
+          answerText = buildLocalFallbackAnswer(query);
+        }
+
+        const elapsedMs = Math.round(performance.now() - startedAt);
+        outputEl.textContent = answerText;
+        statusEl.textContent = `Status: completed (${modeLabel})`;
+        latencyEl.textContent = `Latency: ${elapsedMs} ms`;
+
+        appendHistory(query, answerText);
+        speakText(answerText);
+      });
+    })();
+  </script>
+</body>
+</html>
