@@ -3,226 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Developer Command Console — GENIUS HGMA</title>
+  <title>Member & Workspace Hub</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --surface: #111622;
-      --surface-2: #161c2b;
-      --surface-3: #1c2438;
-      --border: #252e42;
-      --text: #e6edf7;
-      --muted: #93a1b8;
+      --bg: #0b1020;
+      --surface: #121930;
+      --surface-2: #192342;
+      --text: #eef3ff;
+      --muted: #9fb0d6;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
       --accent-2: #22c55e;
-      --accent-2-soft: rgba(34, 197, 94, 0.14);
-      --danger: #ef4444;
       --warn: #f59e0b;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
     }
 
     * {
       box-sizing: border-box;
     }
 
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554, var(--bg) 60%);
       color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding: 18px;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      max-width: 1140px;
+    .app {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 20px 16px 72px;
+      display: grid;
+      gap: 16px;
     }
 
-    /* Top Bar */
     .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(34, 197, 94, 0.16));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      display: grid;
-      place-items: center;
-      font-family: var(--mono);
+      gap: 10px;
       font-weight: 700;
-      font-size: 14px;
-      color: var(--accent);
+      font-size: 1.05rem;
     }
 
-    .brand-title {
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
-    }
-
-    .btn:hover {
-      background: var(--surface-2);
-      border-color: #364566;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 12px;
-    }
-
-    .btn-primary {
-      background: #0ea5e9;
-      border-color: #0284c7;
-      color: #061018;
-    }
-
-    .btn-primary:hover {
-      background: #38bdf8;
-    }
-
-    .btn-success {
-      background: #16a34a;
-      border-color: #15803d;
-      color: #05130a;
-    }
-
-    .btn-success:hover {
-      background: #22c55e;
-    }
-
-    .btn-danger-outline {
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-    }
-
-    .badge {
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--accent-2-soft);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.3);
-    }
-
-    .badge-info {
-      background: var(--accent-soft);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    /* Hero Header */
-    .console-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 22px;
-      padding: 18px;
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, rgba(22, 28, 43, 0.85), rgba(17, 22, 34, 0.95));
+      font-size: 0.85rem;
+      background: var(--surface-2);
       border: 1px solid var(--border);
     }
 
-    .console-header h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      font-weight: 700;
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-2);
     }
 
-    .console-header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      max-width: 720px;
+    .dot.locked {
+      background: var(--danger);
     }
 
-    .status-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Grids & Cards */
-    .grid-3 {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
-      margin-bottom: 20px;
     }
 
     .card {
@@ -230,690 +92,630 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-    }
-
-    .card-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .card-value {
-      font-family: var(--mono);
-      font-size: 21px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .card-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .meter-track {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      margin: 10px 0 8px;
-    }
-
-    .meter-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #0ea5e9, #22c55e);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    /* Contextual Guide Strip */
-    .guide-steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+      gap: 14px;
     }
 
-    .guide-step {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-    }
-
-    .step-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .step-title {
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .step-desc {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Video Card */
-    .video-frame-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #07090e;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .video-frame-wrap video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .video-placeholder {
-      position: absolute;
-      inset: 0;
+    h2 {
+      margin: 0;
+      font-size: 1rem;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.12), rgba(11, 14, 20, 0.96));
-    }
-
-    .video-placeholder.hidden {
-      display: none;
-    }
-
-    /* Forms */
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .input, .select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 13px;
-      font-family: var(--sans);
-    }
-
-    .input.mono {
-      font-family: var(--mono);
-    }
-
-    .input:focus, .select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .row-inline {
-      display: flex;
       gap: 8px;
-      align-items: center;
     }
 
-    .row-inline .input {
-      flex: 1;
-    }
-
-    /* Table */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    p.hint {
+      margin: 0;
       color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
 
-    .status-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--accent-2-soft);
-      color: #86efac;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
-    /* Event Bus Log */
-    .log-box {
-      background: var(--bg);
+    .stat {
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: 12px;
       padding: 12px;
-      font-family: var(--mono);
-      font-size: 12px;
-      max-height: 220px;
-      overflow-y: auto;
     }
 
-    .log-line {
-      margin-bottom: 6px;
+    .stat .label {
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .log-line:last-child {
-      margin-bottom: 0;
-    }
-
-    .log-ts {
-      color: var(--accent);
-    }
-
-    .log-tag {
-      color: #86efac;
+    .stat .value {
+      font-size: 1.05rem;
       font-weight: 700;
+      margin-top: 4px;
     }
 
-    .footer {
-      margin-top: 36px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    input, select, button {
+      font: inherit;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #041322;
+      border: none;
+    }
+
+    .btn-warn {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+    }
+
+    .row {
       display: flex;
       flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .member-list, .log-list {
+      display: grid;
+      gap: 8px;
+      max-height: 220px;
+      overflow: auto;
+    }
+
+    .member-item, .log-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    video {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 12px;
+      background: #050814;
+      border: 1px solid var(--border);
+    }
+
+    .cd-emoji {
+      width: 1.15em;
+      height: 1.15em;
+      vertical-align: -0.2em;
+      display: inline-block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
     }
   </style>
 </head>
 <body>
-  <div id="app-shell" class="container">
-    <!-- Header -->
+  <div class="app">
+    <!-- Top Status Bar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">GH</div>
-        <div>
-          <div class="brand-title">GENIUS HGMA</div>
-          <div class="brand-sub">Hive Global Mind Archive &middot; Developer Command</div>
-        </div>
+        <span data-cdn-emoji="🚀" data-fallback="🚀"></span>
+        <span>Member &amp; Workspace Hub</span>
       </div>
-
-      <nav class="nav-actions">
-        <span class="badge">Zero-Trust Edge Ready</span>
-        <span id="firebase-status-badge" class="badge badge-info">Firebase: checking...</span>
-        <a class="btn" href="./index.html">Home</a>
-        <a class="btn" href="./ai.html">AI Tester</a>
-        <button id="rotate-token-btn" class="btn btn-primary" type="button">Rotate Worker Token</button>
-        <button id="sign-out-btn" class="btn btn-danger-outline" type="button">Sign Out</button>
-      </nav>
+      <div class="row">
+        <span class="pill" id="lockPill">
+          <span class="dot" id="lockDot"></span>
+          <span id="lockLabel">Workspace Ready</span>
+        </span>
+        <span class="pill" id="sessionPill">Auto-lock: 10:00</span>
+        <span class="pill" id="pingPill">Speed: -- ms</span>
+        <button class="btn-danger" id="lockBtn" type="button">Pause Access</button>
+      </div>
     </header>
 
-    <!-- Console Hero + Contextual Onboarding -->
-    <section class="console-header">
-      <div>
-        <h1>Developer Command Console</h1>
-        <p>
-          Manage parent-child quota ceilings, sync configuration state with Firebase Realtime Database using your environment variables, configure your Cloudflare Worker gateway, and onboard new developers with a guided video walkthrough.
-        </p>
-
-        <div class="guide-steps">
-          <div class="guide-step">
-            <div class="step-num">STEP 01 &middot; ENV &amp; FIREBASE</div>
-            <div class="step-title">Connect via Config Variables</div>
-            <div class="step-desc">Reads <code>FIREBASE_CONFIG</code> from window/env/storage to connect Realtime Database without exposing raw secrets in source files.</div>
-          </div>
-          <div class="guide-step">
-            <div class="step-num">STEP 02 &middot; QUOTA GUARD</div>
-            <div class="step-title">Enforce Credit &amp; Storage Caps</div>
-            <div class="step-desc">Keeps child allocations within 500 monthly credits and 20 MB storage under the 10,000 Cr / 2,048 MB parent ceiling.</div>
-          </div>
-          <div class="guide-step">
-            <div class="step-num">STEP 03 &middot; GATEWAY &amp; VIDEO</div>
-            <div class="step-title">Route Traffic &amp; Guide Users</div>
-            <div class="step-desc">Set your worker endpoint, voice profile, and GitHub-hosted tutorial video so new users understand how the console works.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="status-stack">
-        <div id="session-user-badge">Session: verifying...</div>
-        <button id="ping-firebase-btn" class="btn btn-sm" type="button">Test Realtime DB Sync</button>
-      </div>
-    </section>
-
-    <!-- Locked Quota & Architecture Summary -->
-    <section class="grid-3">
-      <div class="card">
-        <div class="card-label">Developer Credit Pool</div>
-        <div id="credit-pool-display" class="card-value">9,500 / 10,000</div>
-        <div class="meter-track"><div id="credit-meter" class="meter-fill" style="width: 95%;"></div></div>
-        <div class="card-meta">Hard parent ceiling across child accounts (10,000 max)</div>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Developer Storage Ceiling</div>
-        <div id="storage-pool-display" class="card-value">120 MB / 2,048 MB</div>
-        <div class="meter-track"><div id="storage-meter" class="meter-fill" style="width: 6%;"></div></div>
-        <div class="card-meta">Maximum 2 GB (2,048 MB) parent storage cap</div>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Child User Quota Rule</div>
-        <div class="card-value">500 Cr / 20 MB</div>
-        <div class="meter-track"><div class="meter-fill" style="width: 100%;"></div></div>
-        <div class="card-meta">Per-user monthly credits (500) &amp; storage cap (20 MB)</div>
-      </div>
-    </section>
-
-    <!-- New User Walkthrough Video Card (GitHub Repo Video Loader) -->
-    <section class="card" style="margin-bottom: 20px;">
-      <div class="card-label">New User Walkthrough &amp; Platform Guide Video</div>
-      <p class="card-meta" style="margin-top: 0; margin-bottom: 12px;">
-        Explains how new users and developers navigate the platform, connect their workspace, and manage quotas. Paste your GitHub video URL (for example a raw/release video link from your repository) to load it directly into the player below.
-      </p>
-
-      <div class="video-frame-wrap">
-        <video id="guide-video-player" controls preload="metadata" playsinline></video>
-        <div id="guide-video-placeholder" class="video-placeholder">
-          <div style="font-weight: 700; font-size: 15px; margin-bottom: 6px;">GitHub Tutorial Video Container Ready</div>
-          <div class="card-meta" style="max-width: 440px; margin-bottom: 12px;">
-            Once you upload your tutorial video to your GitHub repository and share or paste the video URL below, the player will load and stream it here for new users.
-          </div>
-          <span class="badge badge-info">Awaiting GitHub Video URL</span>
-        </div>
-      </div>
-
-      <form id="video-url-form" class="row-inline">
-        <input
-          id="github-video-url-input"
-          class="input mono"
-          type="url"
-          placeholder="Paste GitHub video URL (e.g. https://raw.githubusercontent.com/.../walkthrough.mp4)"
-        />
-        <button class="btn btn-primary" type="submit">Load Video</button>
-      </form>
-    </section>
-
-    <!-- Gateway & Synthesis Configuration -->
-    <section class="grid-2">
-      <div class="card">
-        <div class="card-label">Zero-Trust Gateway &amp; Public Client Key</div>
-        <p class="card-meta" style="margin-top: 0; margin-bottom: 12px;">
-          Client apps call your Cloudflare Worker endpoint with a scoped public routing ID. Environment secrets remain in Cloudflare Pages / environment variables.
-        </p>
-        <div class="field">
-          <label for="public-client-key">Public Client Routing Key</label>
-          <div class="row-inline">
-            <input id="public-client-key" class="input mono" type="text" readonly value="hgma_pub_live_843bcc0221a29749" />
-            <button id="copy-key-btn" class="btn" type="button">Copy</button>
-          </div>
-        </div>
-        <div class="field" style="margin-bottom: 0;">
-          <label for="worker-endpoint-input">Cloudflare Worker Route Endpoint</label>
-          <input id="worker-endpoint-input" class="input mono" type="url" value="https://api.geniushgma.ai/v1/brain" />
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Default Synthesis Voice Profile</div>
-        <p class="card-meta" style="margin-top: 0; margin-bottom: 12px;">
-          Select the default voice persona used for voice-enabled answers across the workspace and sync changes to Firebase Realtime Database.
-        </p>
-        <div class="field">
-          <label for="voice-profile-select">Voice Profile</label>
-          <select id="voice-profile-select" class="select">
-            <option value="Adam (Deep & Authoritative)" selected>Adam (Deep &amp; Authoritative)</option>
-            <option value="Eva (Warm & Natural)">Eva (Warm &amp; Natural)</option>
-            <option value="Nova (Clear & Analytical)">Nova (Clear &amp; Analytical)</option>
-          </select>
-        </div>
-        <button id="save-gateway-btn" class="btn btn-success" type="button">Save &amp; Sync Gateway Config</button>
-      </div>
-    </section>
-
-    <!-- Provision Child User -->
-    <section class="card" style="margin-bottom: 20px;">
-      <div class="card-label">Provision Child User (Atomic Quota)</div>
-      <p class="card-meta" style="margin-top: 0; margin-bottom: 14px;">
-        Allocate up to 500 monthly credits and 20 MB storage per child profile within the 10,000 credit and 2,048 MB parent ceilings. Provisioned accounts sync to Firebase Realtime Database when connected.
-      </p>
-      <form id="provision-child-form" class="grid-3" style="margin-bottom: 0; align-items: end;">
-        <div class="field" style="margin-bottom: 0;">
-          <label for="child-handle-input">Child Username / Handle</label>
-          <input id="child-handle-input" class="input" type="text" placeholder="e.g. scholar_node_01" required />
-        </div>
-        <div class="field" style="margin-bottom: 0;">
-          <label for="child-credits-input">Monthly Credits (Max 500)</label>
-          <input id="child-credits-input" class="input mono" type="number" min="1" max="500" value="500" required />
-        </div>
-        <div class="field" style="margin-bottom: 0;">
-          <label for="child-storage-input">Storage Ceiling in MB (Max 20)</label>
-          <div class="row-inline">
-            <input id="child-storage-input" class="input mono" type="number" min="1" max="20" value="20" required />
-            <button class="btn btn-primary" type="submit">Allocate Child Quota</button>
-          </div>
-        </div>
-      </form>
-    </section>
-
-    <!-- Active Child Accounts -->
-    <section class="card" style="margin-bottom: 20px;">
-      <div class="card-label">Active Child Accounts &amp; Quotas</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Child Account</th>
-              <th>Monthly Credits</th>
-              <th>Storage Cap</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="child-accounts-tbody">
-            <tr>
-              <td class="mono">default_member_01</td>
-              <td class="mono">500 / 500</td>
-              <td class="mono">20 MB</td>
-              <td><span class="status-pill">Active</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Event Bus & Ledger Stream -->
+    <!-- Guide Video Card -->
     <section class="card">
-      <div class="card-label">Pub-Sub Bus &amp; Atomic Ledger Stream</div>
-      <div id="event-log" class="log-box">
-        <div class="log-line"><span class="log-ts">[INIT]</span> <span class="log-tag">console:loaded</span> — Developer quota guard active (10,000 Cr / 2,048 MB).</div>
+      <h2>
+        <span data-cdn-emoji="🎬" data-fallback="🎬"></span>
+        <span>Quick Walkthrough Video</span>
+      </h2>
+      <p class="hint">
+        Watch how member allowances and workspace settings work together. If GitHub blocks direct browser playback on a <code>blob</code> page link, we automatically convert to the direct media stream link.
+      </p>
+      <div class="row">
+        <input id="videoUrlInput" type="url" style="flex:1; min-width:220px;"
+          value="https://github.com/gtechanthfixmobile-crypto/GENIUS-HGMA/blob/main/assets/Screen_Recording_20261211_194456.mp4"
+          placeholder="Paste video URL here" />
+        <button class="btn-primary" id="loadVideoBtn" type="button">Play Guide</button>
       </div>
+      <video id="guideVideo" controls playsinline preload="metadata"></video>
+      <p class="hint" id="videoStatus">Ready to load walkthrough video.</p>
     </section>
 
-    <footer class="footer">
-      <div>GENIUS HGMA &middot; geniusHgma.ai &middot; Developer Console</div>
-      <div><a href="./index.html">index.html</a> &middot; <a href="./ai.html">ai.html</a> &middot; <a href="./auth.html">auth.html</a></div>
-    </footer>
+    <div class="grid">
+      <!-- Allowance Pool Card -->
+      <section class="card">
+        <h2>
+          <span data-cdn-emoji="🛡️" data-fallback="🛡️"></span>
+          <span>Shared Allowance Pool</span>
+        </h2>
+        <p class="hint">
+          Keeps member credits and storage safe within your overall plan so no single account goes over limit.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <div class="label">Total Credits Left</div>
+            <div class="value" id="creditsLeft">10,000 Cr</div>
+          </div>
+          <div class="stat">
+            <div class="label">Total Storage Left</div>
+            <div class="value" id="storageLeft">2,048 MB</div>
+          </div>
+          <div class="stat">
+            <div class="label">Per-Member Max Credits</div>
+            <div class="value">500 Cr</div>
+          </div>
+          <div class="stat">
+            <div class="label">Per-Member Max Storage</div>
+            <div class="value">20 MB</div>
+          </div>
+        </div>
+        <p class="hint">Account Contact: <strong id="maskedContact">m***r@workspace.local</strong></p>
+        <p class="hint">Snapshot Checksum: <code id="checksumBadge">checking...</code></p>
+      </section>
+
+      <!-- Add / Manage Member Allowance Card -->
+      <section class="card">
+        <h2>
+          <span data-cdn-emoji="👥" data-fallback="👥"></span>
+          <span>Assign Member Allowance</span>
+        </h2>
+        <p class="hint">
+          Set a friendly allowance for a team member or sub-account. Each member can hold up to 500 Cr and 20 MB.
+        </p>
+        <form id="memberForm" style="display:grid; gap:10px;">
+          <label>
+            Member Name
+            <input id="memberName" type="text" maxlength="40" placeholder="e.g. Tunde" required />
+          </label>
+          <div class="grid" style="grid-template-columns: 1fr 1fr; gap:10px;">
+            <label>
+              Credits (max 500)
+              <input id="memberCredits" type="number" min="0" max="500" value="100" required />
+            </label>
+            <label>
+              Storage MB (max 20)
+              <input id="memberStorage" type="number" min="0" max="20" step="1" value="5" required />
+            </label>
+          </div>
+          <label>
+            Access Status
+            <select id="memberStatus">
+              <option value="Active">Active</option>
+              <option value="Limited">Limited</option>
+              <option value="Paused">Paused</option>
+            </select>
+          </label>
+          <button class="btn-primary" type="submit">Save Member Allowance</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="grid">
+      <!-- Members List -->
+      <section class="card">
+        <h2>
+          <span data-cdn-emoji="✨" data-fallback="✨"></span>
+          <span>Members</span>
+        </h2>
+        <div class="member-list" id="memberList"></div>
+      </section>
+
+      <!-- Recent Activity & Backup -->
+      <section class="card">
+        <h2>
+          <span data-cdn-emoji="📋" data-fallback="📋"></span>
+          <span>Recent Activity &amp; Backup</span>
+        </h2>
+        <div class="row">
+          <button class="btn-warn" id="exportBtn" type="button">Download Backup</button>
+          <label class="pill" style="cursor:pointer;">
+            <span>Restore Backup</span>
+            <input id="importFile" type="file" accept="application/json" style="display:none;" />
+          </label>
+          <button id="syncFirebaseBtn" type="button">Sync Cloud</button>
+        </div>
+        <div class="log-list" id="logList"></div>
+      </section>
+    </div>
   </div>
 
-  <!-- Module Scripts -->
-  <script type="module" src="./auth.js"></script>
-  <script type="module" src="./bus.js"></script>
-  <script type="module" src="./router.js"></script>
+  <div class="toast" id="toast"></div>
 
-  <script type="module">
-    import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import { getDatabase, ref, set, get, child } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-
-    const MAX_PARENT_CREDITS = 10000;
-    const MAX_PARENT_STORAGE_MB = 2048;
-    const MAX_CHILD_CREDITS = 500;
-    const MAX_CHILD_STORAGE_MB = 20;
-
-    const eventLogEl = document.getElementById('event-log');
-    const keyInputEl = document.getElementById('public-client-key');
-    const endpointInputEl = document.getElementById('worker-endpoint-input');
-    const voiceSelectEl = document.getElementById('voice-profile-select');
-    const tbodyEl = document.getElementById('child-accounts-tbody');
-    const sessionBadgeEl = document.getElementById('session-user-badge');
-    const fbBadgeEl = document.getElementById('firebase-status-badge');
-    const videoEl = document.getElementById('guide-video-player');
-    const videoPlaceholderEl = document.getElementById('guide-video-placeholder');
-    const videoUrlInputEl = document.getElementById('github-video-url-input');
-
-    function pushLog(tag, message) {
-      const now = new Date().toLocaleTimeString([], { hour12: false });
-      const line = document.createElement('div');
-      line.className = 'log-line';
-      line.innerHTML = `<span class="log-ts">[${now}]</span> <span class="log-tag">${tag}</span> — ${message}`;
-      eventLogEl.appendChild(line);
-      eventLogEl.scrollTop = eventLogEl.scrollHeight;
+  <script>
+    // --- Online Emoji Loader (OpenMoji via jsDelivr with clean fallback) ---
+    function toCodePoints(emoji) {
+      return [...emoji].map(ch => ch.codePointAt(0).toString(16)).join('-');
     }
 
-    // Resolve Firebase config from parameter/environment variables or storage
-    function resolveFirebaseConfig() {
-      const raw =
-        window.FIREBASE_CONFIG ||
-        (typeof process !== 'undefined' && process.env && process.env.FIREBASE_CONFIG) ||
-        localStorage.getItem('FIREBASE_CONFIG') ||
-        '';
-      if (!raw) return null;
-      if (typeof raw === 'string') {
-        try {
-          return JSON.parse(raw);
-        } catch (_) {
-          return null;
-        }
-      }
-      return raw;
+    function hydrateOnlineEmojis(root = document) {
+      root.querySelectorAll('[data-cdn-emoji]').forEach(el => {
+        const raw = el.getAttribute('data-cdn-emoji') || '';
+        const fallback = el.getAttribute('data-fallback') || raw;
+        const code = toCodePoints(raw);
+        if (!code) return;
+
+        const img = document.createElement('img');
+        img.className = 'cd-emoji';
+        img.alt = fallback;
+        img.loading = 'lazy';
+        img.src = `https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/${code.toUpperCase()}.svg`;
+        img.onerror = () => {
+          img.replaceWith(document.createTextNode(fallback));
+        };
+
+        el.innerHTML = '';
+        el.appendChild(img);
+      });
     }
 
-    let db = null;
-    const firebaseConfig = resolveFirebaseConfig();
+    // --- State & Safe Limits ---
+    const LIMITS = {
+      poolCredits: 10000,
+      poolStorageMb: 2048,
+      maxMemberCredits: 500,
+      maxMemberStorageMb: 20,
+      autoLockSeconds: 600
+    };
 
-    if (firebaseConfig && firebaseConfig.apiKey) {
+    const STORAGE_KEY = 'hub_state_v1';
+    const FIREBASE_BASE_URL = ''; // Optional: set "https://<your-db>.firebaseio.com/hub" if desired
+
+    const defaultState = {
+      locked: false,
+      secondsLeft: LIMITS.autoLockSeconds,
+      contact: 'member@workspace.local',
+      members: [
+        { id: 'm-1', name: 'Amaka', credits: 250, storageMb: 10, status: 'Active' },
+        { id: 'm-2', name: 'Chidi', credits: 150, storageMb: 8, status: 'Active' }
+      ],
+      logs: [
+        { time: new Date().toLocaleTimeString(), text: 'Workspace initialized with safe member limits.' }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
       try {
-        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-        db = getDatabase(app);
-        fbBadgeEl.textContent = `Firebase: ${firebaseConfig.projectId || 'connected'}`;
-        pushLog('firebase:connected', `Initialized Realtime Database for project "${firebaseConfig.projectId || 'default'}".`);
-      } catch (err) {
-        fbBadgeEl.textContent = 'Firebase: init error';
-        pushLog('firebase:error', `Initialization failed: ${err.message}`);
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!saved) return structuredClone(defaultState);
+        return {
+          ...structuredClone(defaultState),
+          ...saved,
+          members: Array.isArray(saved.members) ? saved.members : structuredClone(defaultState.members),
+          logs: Array.isArray(saved.logs) ? saved.logs : structuredClone(defaultState.logs)
+        };
+      } catch {
+        return structuredClone(defaultState);
       }
-    } else {
-      fbBadgeEl.textContent = 'Firebase: local mode';
-      pushLog('firebase:local', 'FIREBASE_CONFIG not detected in runtime; using local persistence until env is injected.');
     }
 
-    // Session info display
-    const sessionData =
-      window.__HGMA_SESSION__ ||
-      JSON.parse(sessionStorage.getItem('hgma_session') || 'null') ||
-      JSON.parse(localStorage.getItem('hgma_session') || 'null');
-
-    if (sessionData && (sessionData.user || sessionData.email || sessionData.uid)) {
-      const identity = sessionData.email || sessionData.user || sessionData.uid;
-      sessionBadgeEl.textContent = `Session: ${identity}`;
-      pushLog('auth:verified', `Authenticated session active for ${identity}.`);
-    } else {
-      sessionBadgeEl.textContent = 'Session: guarded via router.js';
+    function maskEmail(email) {
+      const [user, domain] = String(email || 'user@site.local').split('@');
+      if (!domain) return '***';
+      return `${user.slice(0, 1)}***${user.slice(-1)}@${domain}`;
     }
 
-    // Load saved gateway & GitHub video URL if present
-    try {
-      const savedGateway = JSON.parse(localStorage.getItem('hgma_gateway_config') || 'null');
-      if (savedGateway) {
-        if (savedGateway.endpoint) endpointInputEl.value = savedGateway.endpoint;
-        if (savedGateway.voice) voiceSelectEl.value = savedGateway.voice;
-        if (savedGateway.publicKey) keyInputEl.value = savedGateway.publicKey;
+    async function computeChecksum(obj) {
+      const data = new TextEncoder().encode(JSON.stringify(obj));
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hex = [...new Uint8Array(hashBuffer)].map(b => b.toString(16).padStart(2, '0')).join('');
+      return hex.slice(0, 12);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function addLog(text) {
+      state.logs.unshift({ time: new Date().toLocaleTimeString(), text });
+      state.logs = state.logs.slice(0, 25);
+    }
+
+    async function saveState(logMessage) {
+      if (logMessage) addLog(logMessage);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const sum = await computeChecksum({ members: state.members, locked: state.locked });
+      document.getElementById('checksumBadge').textContent = `sha256:${sum}`;
+      render();
+    }
+
+    function toStreamableVideoUrl(url) {
+      const trimmed = (url || '').trim();
+      if (!trimmed) return '';
+      // Convert GitHub blob URL to raw media URL for direct playback
+      const ghBlobMatch = trimmed.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i);
+      if (ghBlobMatch) {
+        const [, owner, repo, branch, path] = ghBlobMatch;
+        return `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`;
       }
-    } catch (_) {}
-
-    function applyVideoUrl(url) {
-      const clean = (url || '').trim();
-      if (!clean) return;
-      videoEl.src = clean;
-      videoEl.load();
-      videoPlaceholderEl.classList.add('hidden');
-      localStorage.setItem('hgma_github_video_url', clean);
-      pushLog('video:loaded', `Loaded tutorial video source: ${clean}`);
+      return trimmed;
     }
 
-    const savedVideoUrl = localStorage.getItem('hgma_github_video_url');
-    if (savedVideoUrl) {
-      videoUrlInputEl.value = savedVideoUrl;
-      applyVideoUrl(savedVideoUrl);
+    function loadGuideVideo() {
+      const input = document.getElementById('videoUrlInput');
+      const video = document.getElementById('guideVideo');
+      const status = document.getElementById('videoStatus');
+      const streamUrl = toStreamableVideoUrl(input.value);
+
+      if (!streamUrl) {
+        status.textContent = 'Please enter a valid video link.';
+        return;
+      }
+
+      video.src = streamUrl;
+      video.load();
+      status.textContent = `Loaded stream: ${streamUrl}`;
     }
 
-    document.getElementById('video-url-form').addEventListener('submit', (e) => {
+    async function measureLatency() {
+      const pill = document.getElementById('pingPill');
+      const start = performance.now();
+      try {
+        await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
+        const ms = Math.max(1, Math.round(performance.now() - start));
+        pill.textContent = `Speed: ${ms} ms`;
+      } catch {
+        pill.textContent = 'Speed: offline/local';
+      }
+    }
+
+    function render() {
+      const usedCredits = state.members.reduce((sum, m) => sum + Number(m.credits || 0), 0);
+      const usedStorage = state.members.reduce((sum, m) => sum + Number(m.storageMb || 0), 0);
+
+      document.getElementById('creditsLeft').textContent = `${Math.max(0, LIMITS.poolCredits - usedCredits).toLocaleString()} Cr`;
+      document.getElementById('storageLeft').textContent = `${Math.max(0, LIMITS.poolStorageMb - usedStorage).toLocaleString()} MB`;
+      document.getElementById('maskedContact').textContent = maskEmail(state.contact);
+
+      const lockDot = document.getElementById('lockDot');
+      const lockLabel = document.getElementById('lockLabel');
+      const lockBtn = document.getElementById('lockBtn');
+
+      if (state.locked) {
+        lockDot.classList.add('locked');
+        lockLabel.textContent = 'Access Paused';
+        lockBtn.textContent = 'Resume Access';
+      } else {
+        lockDot.classList.remove('locked');
+        lockLabel.textContent = 'Workspace Ready';
+        lockBtn.textContent = 'Pause Access';
+      }
+
+      const mins = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
+      const secs = String(state.secondsLeft % 60).padStart(2, '0');
+      document.getElementById('sessionPill').textContent = `Auto-lock: ${mins}:${secs}`;
+
+      const memberList = document.getElementById('memberList');
+      memberList.innerHTML = '';
+      state.members.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'member-item';
+        div.innerHTML = `
+          <div>
+            <strong>${escapeHtml(m.name)}</strong>
+            <div class="hint">${m.credits} Cr · ${m.storageMb} MB · ${escapeHtml(m.status)}</div>
+          </div>
+          <button type="button" data-remove="${escapeHtml(m.id)}">Remove</button>
+        `;
+        memberList.appendChild(div);
+      });
+
+      const logList = document.getElementById('logList');
+      logList.innerHTML = '';
+      state.logs.forEach(entry => {
+        const div = document.createElement('div');
+        div.className = 'log-item';
+        div.innerHTML = `<span>${escapeHtml(entry.text)}</span><span class="hint">${escapeHtml(entry.time)}</span>`;
+        logList.appendChild(div);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    // --- Events ---
+    document.getElementById('memberForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      applyVideoUrl(videoUrlInputEl.value);
+      if (state.locked) {
+        showToast('Access is paused. Resume access first.');
+        return;
+      }
+
+      const name = document.getElementById('memberName').value.trim();
+      const credits = Number(document.getElementById('memberCredits').value);
+      const storageMb = Number(document.getElementById('memberStorage').value);
+      const status = document.getElementById('memberStatus').value;
+
+      if (!name) return;
+      if (credits < 0 || credits > LIMITS.maxMemberCredits) {
+        showToast(`Credits must be between 0 and ${LIMITS.maxMemberCredits}.`);
+        return;
+      }
+      if (storageMb < 0 || storageMb > LIMITS.maxMemberStorageMb) {
+        showToast(`Storage must be between 0 and ${LIMITS.maxMemberStorageMb} MB.`);
+        return;
+      }
+
+      const currentCredits = state.members.reduce((s, m) => s + Number(m.credits || 0), 0);
+      const currentStorage = state.members.reduce((s, m) => s + Number(m.storageMb || 0), 0);
+
+      if (currentCredits + credits > LIMITS.poolCredits || currentStorage + storageMb > LIMITS.poolStorageMb) {
+        showToast('That allowance would exceed your shared pool limit.');
+        return;
+      }
+
+      state.members.push({
+        id: `m-${Date.now()}`,
+        name,
+        credits,
+        storageMb,
+        status
+      });
+
+      e.target.reset();
+      document.getElementById('memberCredits').value = 100;
+      document.getElementById('memberStorage').value = 5;
+
+      await saveState(`Updated allowance for ${name} (${credits} Cr, ${storageMb} MB).`);
+      showToast('Member allowance saved.');
     });
 
-    // Test Realtime DB connection
-    document.getElementById('ping-firebase-btn').addEventListener('click', async () => {
-      if (!db) {
-        pushLog('firebase:ping', 'No live Firebase DB instance bound yet; local state is active.');
+    document.getElementById('memberList').addEventListener('click', async (e) => {
+      const id = e.target.getAttribute('data-remove');
+      if (!id || state.locked) return;
+      const target = state.members.find(m => m.id === id);
+      state.members = state.members.filter(m => m.id !== id);
+      await saveState(`Removed member ${target ? target.name : id}.`);
+      showToast('Member removed.');
+    });
+
+    document.getElementById('lockBtn').addEventListener('click', async () => {
+      state.locked = !state.locked;
+      if (!state.locked) state.secondsLeft = LIMITS.autoLockSeconds;
+      await saveState(state.locked ? 'Paused workspace access.' : 'Resumed workspace access.');
+    });
+
+    document.getElementById('loadVideoBtn').addEventListener('click', loadGuideVideo);
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'workspace-backup.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Backup downloaded.');
+    });
+
+    document.getElementById('importFile').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!Array.isArray(parsed.members)) throw new Error('Invalid backup');
+        state = {
+          ...structuredClone(defaultState),
+          ...parsed,
+          members: parsed.members.slice(0, 100)
+        };
+        await saveState('Restored workspace from backup file.');
+        showToast('Backup restored.');
+      } catch {
+        showToast('Could not read that backup file.');
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('syncFirebaseBtn').addEventListener('click', async () => {
+      if (!FIREBASE_BASE_URL) {
+        await saveState('Saved locally (add a Firebase URL to sync to cloud).');
+        showToast('Saved locally.');
         return;
       }
       try {
-        await set(ref(db, 'developer_console/heartbeat'), {
-          updatedAt: Date.now(),
-          source: 'developer.html'
+        const res = await fetch(`${FIREBASE_BASE_URL}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
         });
-        const snap = await get(child(ref(db), 'developer_console/heartbeat'));
-        pushLog('firebase:ping_ok', `Realtime Database read/write verified (ts=${snap.val()?.updatedAt}).`);
-      } catch (err) {
-        pushLog('firebase:ping_fail', `Realtime Database sync error: ${err.message}`);
+        if (!res.ok) throw new Error('Sync failed');
+        await saveState('Synced workspace state to cloud.');
+        showToast('Cloud sync complete.');
+      } catch {
+        showToast('Cloud sync failed. Kept local copy.');
       }
     });
 
-    // Rotate public client key
-    document.getElementById('rotate-token-btn').addEventListener('click', () => {
-      const chars = 'abcdef0123456789';
-      let suffix = '';
-      for (let i = 0; i < 16; i++) {
-        suffix += chars[Math.floor(Math.random() * chars.length)];
+    // Auto-lock countdown
+    setInterval(async () => {
+      if (state.locked) return;
+      state.secondsLeft = Math.max(0, state.secondsLeft - 1);
+      if (state.secondsLeft === 0) {
+        state.locked = true;
+        await saveState('Auto-locked after inactivity.');
+        showToast('Session auto-locked.');
+      } else {
+        render();
       }
-      const nextKey = `hgma_pub_live_${suffix}`;
-      keyInputEl.value = nextKey;
-      pushLog('security:rotated', `New public routing key issued: ${nextKey}`);
+    }, 1000);
+
+    // Reset inactivity timer on interaction
+    ['pointerdown', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, () => {
+        if (!state.locked) state.secondsLeft = LIMITS.autoLockSeconds;
+      }, { passive: true });
     });
 
-    // Copy routing key
-    document.getElementById('copy-key-btn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(keyInputEl.value);
-        pushLog('clipboard:copied', 'Public client routing key copied.');
-      } catch (_) {
-        keyInputEl.select();
-        document.execCommand('copy');
-        pushLog('clipboard:copied', 'Public client routing key selected/copied.');
-      }
-    });
-
-    // Save gateway & voice configuration (local + Firebase if connected)
-    document.getElementById('save-gateway-btn').addEventListener('click', async () => {
-      const payload = {
-        endpoint: endpointInputEl.value.trim(),
-        voice: voiceSelectEl.value,
-        publicKey: keyInputEl.value.trim(),
-        updatedAt: Date.now()
-      };
-      localStorage.setItem('hgma_gateway_config', JSON.stringify(payload));
-      pushLog('gateway:saved', `Endpoint set to ${payload.endpoint} | Voice: ${payload.voice}`);
-
-      if (db) {
-        try {
-          await set(ref(db, 'developer_console/gateway'), payload);
-          pushLog('firebase:synced', 'Gateway configuration written to Firebase Realtime Database.');
-        } catch (err) {
-          pushLog('firebase:sync_warn', `Saved locally; Firebase write skipped/failed: ${err.message}`);
-        }
-      }
-    });
-
-    // Provision child account within hard 500 Cr / 20 MB limits
-    document.getElementById('provision-child-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const handleInput = document.getElementById('child-handle-input');
-      const creditsInput = document.getElementById('child-credits-input');
-      const storageInput = document.getElementById('child-storage-input');
-
-      const handle = handleInput.value.trim();
-      const credits = Number(creditsInput.value);
-      const storage = Number(storageInput.value);
-
-      if (!handle) return;
-
-      if (credits < 1 || credits > MAX_CHILD_CREDITS) {
-        pushLog('quota:rejected', `Child monthly credits must be between 1 and ${MAX_CHILD_CREDITS}.`);
-        return;
-      }
-
-      if (storage < 1 || storage > MAX_CHILD_STORAGE_MB) {
-        pushLog('quota:rejected', `Child storage cap must be between 1 and ${MAX_CHILD_STORAGE_MB} MB.`);
-        return;
-      }
-
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td class="mono">${handle.replace(/</g, '&lt;')}</td>
-        <td class="mono">${credits} / ${MAX_CHILD_CREDITS}</td>
-        <td class="mono">${storage} MB</td>
-        <td><span class="status-pill">Active</span></td>
-      `;
-      tbodyEl.appendChild(tr);
-
-      pushLog(
-        'quota:provisioned',
-        `Allocated ${handle} (${credits} Cr, ${storage} MB) under ${MAX_PARENT_CREDITS} Cr / ${MAX_PARENT_STORAGE_MB} MB parent cap.`
-      );
-
-      if (db) {
-        try {
-          const safeKey = handle.replace(/[.#$/[\]]/g, '_');
-          await set(ref(db, `developer_console/child_quotas/${safeKey}`), {
-            handle,
-            credits,
-            maxCredits: MAX_CHILD_CREDITS,
-            storageMB: storage,
-            maxStorageMB: MAX_CHILD_STORAGE_MB,
-            updatedAt: Date.now()
-          });
-          pushLog('firebase:quota_synced', `Child quota for "${handle}" saved to Realtime Database.`);
-        } catch (err) {
-          pushLog('firebase:quota_warn', `Quota added locally; Firebase write error: ${err.message}`);
-        }
-      }
-
-      handleInput.value = '';
-      creditsInput.value = String(MAX_CHILD_CREDITS);
-      storageInput.value = String(MAX_CHILD_STORAGE_MB);
-    });
-
-    // Sign out action
-    document.getElementById('sign-out-btn').addEventListener('click', () => {
-      sessionStorage.removeItem('hgma_session');
-      localStorage.removeItem('hgma_session');
-      delete window.__HGMA_SESSION__;
-      pushLog('auth:signout', 'Session cleared. Redirecting to auth.html...');
-      window.location.href = './auth.html';
-    });
+    // Boot
+    hydrateOnlineEmojis();
+    loadGuideVideo();
+    measureLatency();
+    saveState();
   </script>
 </body>
 </html>
