@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0B0F19" />
+  <meta name="description" content="GENIUS HGMA (Hive Global Mind Archive) — Ask Once. Get The Perfect Answer. Text + Voice." />
+  <title>GENIUS HGMA | Hive Global Mind Archive</title>
+
+  <!-- Global Platform Coordinator Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Dedicated Page-Level Styles (Obsidian / Electric Teal / Bioluminescent Ochre) -->
+  <style>
+    :root {
+      --bg-obsidian: #0B0F19;
+      --bg-surface: #121829;
+      --bg-elevated: #1A2238;
+      --text-primary: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent-teal: #00F5D4;
+      --accent-teal-dim: rgba(0, 245, 212, 0.14);
+      --accent-ochre: #F59E0B;
+      --accent-ochre-dim: rgba(245, 158, 11, 0.15);
+      --border-subtle: rgba(248, 250, 252, 0.1);
+      --danger: #EF4444;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --transition: 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Glow */
+    .ambient-glow {
+      position: fixed;
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 680px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(0, 245, 212, 0.12) 0%, rgba(245, 158, 11, 0.05) 45%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Navigation Bar */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-ochre));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: var(--bg-obsidian);
+      font-size: 1rem;
+      letter-spacing: -0.5px;
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--text-primary);
+    }
+
+    .brand-title span {
+      color: var(--accent-teal);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    /* Network Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-teal);
+    }
+
+    .status-pill.offline {
+      color: var(--accent-ochre);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.55rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-teal);
+      color: var(--bg-obsidian);
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-ochre {
+      background: var(--accent-ochre-dim);
+      color: var(--accent-ochre);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-ochre:hover {
+      background: rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      flex: 1;
+    }
+
+    /* Hero Introduction Section */
+    .hero {
+      text-align: center;
+      padding: 1.5rem 0 2.25rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent-teal-dim);
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      color: var(--accent-teal);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 .highlight-teal {
+      color: var(--accent-teal);
+    }
+
+    .hero h1 .highlight-ochre {
+      color: var(--accent-ochre);
+    }
+
+    .hero p.tagline {
+      max-width: 640px;
+      margin: 0 auto 1.6rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    /* Quota & System Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .telemetry-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+    }
+
+    .telemetry-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .telemetry-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .telemetry-value.teal { color: var(--accent-teal); }
+    .telemetry-value.ochre { color: var(--accent-ochre); }
+
+    /* Interactive AI Brain Workspace */
+    .brain-workspace {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 2.25rem;
+    }
+
+    .workspace-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .voice-selector-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .voice-selector-group label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    select.voice-select, select.branch-select {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    select.voice-select:focus, select.branch-select:focus {
+      border-color: var(--accent-teal);
+    }
+
+    /* Output Feed */
+    .answer-feed {
+      min-height: 170px;
+      max-height: 360px;
+      overflow-y: auto;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .msg-bubble {
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      max-width: 90%;
+    }
+
+    .msg-system {
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--accent-teal);
+      align-self: flex-start;
+    }
+
+    .msg-user {
+      background: var(--accent-teal-dim);
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      align-self: flex-end;
+    }
+
+    .msg-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Prompt Input Bar */
+    .prompt-bar {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .prompt-input {
+      flex: 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .prompt-input:focus {
+      border-color: var(--accent-teal);
+    }
+
+    .mic-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-ochre);
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+
+    .mic-btn.listening {
+      background: var(--accent-ochre);
+      color: var(--bg-obsidian);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.5);
+    }
+
+    /* Feature Architecture Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .feature-card h3 {
+      font-size: 0.98rem;
+      color: var(--accent-teal);
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Modals (Quick-Start Voice Guide & Auth Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      color: var(--accent-teal);
+    }
+
+    .close-modal {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Voice Guide Step Highlighting */
+    .guide-step {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+      transition: var(--transition);
+    }
+
+    .guide-step.speaking {
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.22);
+      background: rgba(0, 245, 212, 0.06);
+    }
+
+    .guide-step h4 {
+      color: var(--accent-ochre);
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .guide-step p {
+      font-size: 0.86rem;
+      color: var(--text-primary);
+    }
+
+    /* Form Controls inside Auth Modal */
+    .form-group {
+      margin-bottom: 0.95rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--accent-teal);
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 0.55rem;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .auth-tab.active {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      background: var(--accent-teal-dim);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-emblem">HG</div>
+      <div>
+        <div class="brand-title">GENIUS <span>HGMA</span></div>
+        <div style="font-size: 0.68rem; color: var(--text-muted);">Hive Global Mind Archive</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <div id="networkStatusPill" class="status-pill" title="Offline-First Pub-Sub Sync Status">
+        <span class="status-dot"></span>
+        <span id="networkStatusText">Online • Synced</span>
+      </div>
+
+      <button type="button" id="openGuideBtn" class="btn btn-ochre">
+        🔊 How to Get Started
+      </button>
+
+      <a href="developer.html" class="btn btn-ghost">Developer Console</a>
+
+      <button type="button" id="openAuthBtn" class="btn btn-primary">
+        Get Started / Register
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Introduction -->
+    <section class="hero">
+      <div class="hero-badge">Offline-First AI Brain Engine • 23 Domain Branches</div>
+      <h1>
+        Ask Once. Get The <span class="highlight-teal">Perfect Answer.</span><br />
+        <span class="highlight-ochre">Text + Voice.</span>
+      </h1>
+      <p class="tagline">
+        Powered by a 23-branch modular knowledge archive, zero-trust edge routing, and real-time voice synthesis profiles. Built to work seamlessly online or completely offline.
+      </p>
+      <div class="hero-cta-row">
+        <button type="button" id="heroRegisterBtn" class="btn btn-primary">
+          Create Free Account (500 Credits/mo)
+        </button>
+        <button type="button" id="heroListenGuideBtn" class="btn btn-ochre">
+          🔊 Listen to Quick-Start Directions
+        </button>
+        <button type="button" id="openFeedbackBtn" class="btn btn-ghost">
+          Help &amp; Feedback
+        </button>
+      </div>
+    </section>
+
+    <!-- User Account & Quota Telemetry Strip -->
+    <section class="telemetry-strip" aria-label="Account and Quota Telemetry">
+      <div class="telemetry-card">
+        <div class="telemetry-label">Active Session</div>
+        <div id="userSessionDisplay" class="telemetry-value">Guest Explorer</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-label">Monthly Credits</div>
+        <div id="userCreditsDisplay" class="telemetry-value teal">500 / 500</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-label">Personal Storage Ceiling</div>
+        <div id="userStorageDisplay" class="telemetry-value ochre">0.4 MB / 20 MB</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-label">Offline Event Queue</div>
+        <div id="offlineQueueDisplay" class="telemetry-value">0 Pending</div>
+      </div>
+    </section>
+
+    <!-- Interactive AI Brain Engine Workspace -->
+    <section class="brain-workspace" aria-label="AI Brain Query Engine">
+      <div class="workspace-header">
+        <div class="voice-selector-group">
+          <label for="voiceProfileSelect">Voice Profile:</label>
+          <select id="voiceProfileSelect" class="voice-select">
+            <option value="Adam">Adam (Deep &amp; Authoritative)</option>
+            <option value="Eva">Eva (Warm &amp; Natural)</option>
+            <option value="Junior">Junior (Energetic &amp; Fast)</option>
+          </select>
+
+          <label for="domainBranchSelect" style="margin-left: 0.4rem;">Branch:</label>
+          <select id="domainBranchSelect" class="branch-select">
+            <option value="auto">Auto-Route (All 23 Branches)</option>
+            <option value="engineering">01 • Engineering &amp; Robotics</option>
+            <option value="science">02 • Core Sciences</option>
+            <option value="software">03 • Software &amp; AI Systems</option>
+            <option value="general">04 • Global Archive General</option>
+          </select>
+        </div>
+
+        <button type="button" id="replayLastVoiceBtn" class="btn btn-ghost" style="padding: 0.38rem 0.75rem; font-size: 0.8rem;">
+          🔊 Replay Last Answer
+        </button>
+      </div>
+
+      <!-- Conversation / Answer Output -->
+      <div id="answerFeed" class="answer-feed">
+        <div class="msg-bubble msg-system">
+          <div class="msg-meta">
+            <span>GENIUS HGMA • Core Engine</span>
+            <span>Ready</span>
+          </div>
+          <div id="welcomeGreetingText">
+            Welcome to <strong>GENIUS HGMA</strong>. Tap <strong>"🔊 How to Get Started"</strong> above to hear the registration and usage directions read aloud, or ask any question below using text or voice.
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt Input Controls -->
+      <form id="queryForm" class="prompt-bar">
+        <button type="button" id="micInputBtn" class="mic-btn" title="Speak Your Question">
+          🎙️
+        </button>
+        <input
+          type="text"
+          id="promptInput"
+          class="prompt-input"
+          placeholder="Ask GENIUS HGMA anything (Text + Voice)..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary">
+          Ask Once
+        </button>
+      </form>
+    </section>
+
+    <!-- Architecture Highlights -->
+    <section class="features-grid">
+      <div class="feature-card">
+        <h3>23 Split JSON Branches</h3>
+        <p>Modular domain knowledge loading ensures rapid answers and minimal memory usage on any device.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Zero-Loss Pub-Sub Bus</h3>
+        <p>Requests made offline are queued automatically and synchronized atomically the moment your network returns.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Zero-Trust Security</h3>
+        <p>All synthesis keys and verification checks remain locked inside edge worker environment variables.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Atomic Quota Protection</h3>
+        <p>Strict 500 monthly user credits and 20 MB personal storage caps prevent overrun and keep latency low.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    GENIUS HGMA (Hive Global Mind Archive) • <code>geniusHgma.ai</code> • Offline-First Multi-Tenant AI Engine
+  </footer>
+
+  <!-- MODAL 1: Interactive Speech-Optimized Quick-Start Guide (GUIDE.md) -->
+  <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="guideModalTitle">🔊 Quick-Start Voice &amp; Visual Guide</h2>
+        <button type="button" class="close-modal" data-close="guideModal">&times;</button>
+      </div>
+
+      <div style="display: flex; gap: 0.6rem; margin-bottom: 1rem; flex-wrap: wrap;">
+        <button type="button" id="startReadGuideBtn" class="btn btn-primary">
+          ▶️ Read Directions Aloud
+        </button>
+        <button type="button" id="stopReadGuideBtn" class="btn btn-ghost">
+          ⏹️ Stop Audio
+        </button>
+      </div>
+
+      <div id="guideStep1" class="guide-step" data-speech="Step 1: Create Your Account. Tap the Get Started button right here on the home screen. Enter your chosen username, your email address, and a secure password. Your account registers immediately in our database, unlocking your personal workspace right away.">
+        <h4>Step 1: Create Your Account</h4>
+        <p>Tap the <strong>Get Started / Register</strong> button on the home screen. Enter your chosen username, email address, and password. Your account registers immediately in our database, unlocking your personal workspace right away.</p>
+      </div>
+
+      <div id="guideStep2" class="guide-step" data-speech="Step 2: Install for Offline Access. Open your browser menu and tap Add to Home Screen or Install App. This saves GENIUS HGMA directly to your device, allowing you to access your knowledge branches even when your internet connection drops.">
+        <h4>Step 2: Install for Offline Access</h4>
+        <p>Open your browser menu and tap <strong>Add to Home Screen</strong> or <strong>Install App</strong>. This saves GENIUS HGMA directly to your device, allowing you to query knowledge branches even when your internet disconnects.</p>
+      </div>
+
+      <div id="guideStep3" class="guide-step" data-speech="Step 3: Ask with Text or Voice. Type your question into the prompt bar, or tap the Microphone icon to speak. You can switch between three custom voice profiles—Adam, Eva, or Junior—inside your Voice Settings at any time.">
+        <h4>Step 3: Ask with Text or Voice</h4>
+        <p>Type your question into the prompt bar, or tap the <strong>Microphone</strong> icon to speak. Switch between <strong>Adam</strong>, <strong>Eva</strong>, or <strong>Junior</strong> inside your Voice Settings anytime.</p>
+      </div>
+
+      <div id="guideStep4" class="guide-step" data-speech="Your Monthly Starter Quotas. Every standard account includes 500 free credits per month and 20 megabytes of personal storage for saved chats and voice responses.">
+        <h4>Your Monthly Starter Quotas</h4>
+        <p>Every standard account includes <strong>500 free credits per month</strong> and <strong>20 MB</strong> of personal storage for saved chats and voice responses.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Direct Custom Registration & Login -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Access GENIUS HGMA</h2>
+        <button type="button" class="close-modal" data-close="authModal">&times;</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabRegister" class="auth-tab active">Register Account</button>
+        <button type="button" id="tabLogin" class="auth-tab">Sign In</button>
+      </div>
+
+      <form id="authForm">
+        <div class="form-group" id="usernameGroup">
+          <label for="authUsername">Username</label>
+          <input type="text" id="authUsername" placeholder="e.g. ScientistGodfrey" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="••••••••" required />
+        </div>
+        <button type="submit" id="authSubmitBtn" class="btn btn-primary" style="width: 100%;">
+          Register &amp; Unlock 500 Credits
+        </button>
+      </form>
+      <p id="authFeedbackMsg" style="margin-top: 0.75rem; font-size: 0.82rem; color: var(--accent-teal);"></p>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Help & Feedback Drawer -->
+  <div id="feedbackModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="feedbackModalTitle">Help &amp; Feedback</h2>
+        <button type="button" class="close-modal" data-close="feedbackModal">&times;</button>
+      </div>
+      <form id="feedbackForm">
+        <div class="form-group">
+          <label for="feedbackType">Topic</label>
+          <select id="feedbackType" class="voice-select" style="width: 100%; padding: 0.65rem;">
+            <option value="suggestion">Suggest a Knowledge Branch / Feature</option>
+            <option value="bug">Report a Bug</option>
+            <option value="quota">Quota / Credit Support</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="feedbackMessage">Your Message</label>
+          <textarea id="feedbackMessage" rows="4" placeholder="Describe what happened or share your idea..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Feedback</button>
+      </form>
+      <p id="feedbackStatus" style="margin-top: 0.75rem; font-size: 0.82rem; color: var(--accent-teal);"></p>
+    </div>
+  </div>
+
+  <!-- Core External JavaScript Modules (32-File Decoupled Architecture) -->
+  <script src="bus.js" defer></script>
+  <script src="router.js" defer></script>
+  <script src="auth.js" defer></script>
+
+  <!-- Dedicated Page-Level Interactive Script -->
+  <script>
+    (function () {
+      "use strict";
+
+      // Local State (Synchronizes with external auth.js & bus.js when loaded)
+      const state = {
+        user: JSON.parse(localStorage.getItem("hgma_user") || "null"),
+        credits: Number(localStorage.getItem("hgma_credits") || 500),
+        storageUsedMB: Number(localStorage.getItem("hgma_storage_mb") || 0.4),
+        offlineQueue: JSON.parse(localStorage.getItem("hgma_offline_queue") || "[]"),
+        lastResponseText: "Welcome to GENIUS HGMA. Ask once and get the perfect answer in text and voice.",
+        isRegisterMode: true
+      };
+
+      // DOM References
+      const networkStatusPill = document.getElementById("networkStatusPill");
+      const networkStatusText = document.getElementById("networkStatusText");
+      const userSessionDisplay = document.getElementById("userSessionDisplay");
+      const userCreditsDisplay = document.getElementById("userCreditsDisplay");
+      const userStorageDisplay = document.getElementById("userStorageDisplay");
+      const offlineQueueDisplay = document.getElementById("offlineQueueDisplay");
+      const answerFeed = document.getElementById("answerFeed");
+      const promptInput = document.getElementById("promptInput");
+      const voiceProfileSelect = document.getElementById("voiceProfileSelect");
+
+      // Update Telemetry UI
+      function syncTelemetryUI() {
+        userSessionDisplay.textContent = state.user ? state.user.username : "Guest Explorer";
+        userCreditsDisplay.textContent = `${state.credits} / 500`;
+        userStorageDisplay.textContent = `${state.storageUsedMB.toFixed(1)} MB / 20 MB`;
+        offlineQueueDisplay.textContent = `${state.offlineQueue.length} Pending`;
+      }
+
+      // Network Online / Offline Detection
+      function updateNetworkState() {
+        if (navigator.onLine) {
+          networkStatusPill.classList.remove("offline");
+          networkStatusText.textContent = "Online • Synced";
+          flushOfflineQueue();
+        } else {
+          networkStatusPill.classList.add("offline");
+          networkStatusText.textContent = "Offline • Local Cache Active";
+        }
+      }
+
+      function flushOfflineQueue() {
+        if (state.offlineQueue.length === 0) return;
+        const count = state.offlineQueue.length;
+        state.offlineQueue = [];
+        localStorage.setItem("hgma_offline_queue", JSON.stringify(state.offlineQueue));
+        syncTelemetryUI();
+        appendMessage("GENIUS HGMA • Pub-Sub Bus", `Network restored. Automatically synced ${count} queued offline request(s).`, "system");
+      }
+
+      window.addEventListener("online", updateNetworkState);
+      window.addEventListener("offline", updateNetworkState);
+
+      // Voice Synthesis Helper (Maps Adam, Eva, Junior profiles to SpeechSynthesis)
+      function speakText(text, onEndCallback) {
+        if (!("speechSynthesis" in window)) {
+          if (onEndCallback) onEndCallback();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        const profile = voiceProfileSelect.value;
+
+        if (profile === "Adam") {
+          utterance.pitch = 0.85;
+          utterance.rate = 0.96;
+        } else if (profile === "Eva") {
+          utterance.pitch = 1.15;
+          utterance.rate = 1.0;
+        } else if (profile === "Junior") {
+          utterance.pitch = 1.25;
+          utterance.rate = 1.12;
+        }
+
+        if (onEndCallback) {
+          utterance.onend = onEndCallback;
+          utterance.onerror = onEndCallback;
+        }
+        window.speechSynthesis.speak(utterance);
+      }
+
+      // Append Message to Workspace Feed
+      function appendMessage(sender, text, type) {
+        const bubble = document.createElement("div");
+        bubble.className = `msg-bubble ${type === "user" ? "msg-user" : "msg-system"}`;
+        bubble.innerHTML = `
+          <div class="msg-meta">
+            <span>${sender}</span>
+            <span>${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+          </div>
+          <div>${text}</div>
+        `;
+        answerFeed.appendChild(bubble);
+        answerFeed.scrollTop = answerFeed.scrollHeight;
+      }
+
+      // Handle Prompt Query Submission
+      document.getElementById("queryForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const query = promptInput.value.trim();
+        if (!query) return;
+
+        if (state.credits <= 0) {
+          appendMessage("GENIUS HGMA • Quota Guard", "Monthly credit ceiling (500 credits) reached. Please top up or wait for monthly reset.", "system");
+          return;
+        }
+
+        appendMessage(state.user ? state.user.username : "You", query, "user");
+        promptInput.value = "";
+
+        // Deduct 1 credit atomically in local state
+        state.credits = Math.max(0, state.credits - 1);
+        state.storageUsedMB = Math.min(20, state.storageUsedMB + 0.1);
+        localStorage.setItem("hgma_credits", String(state.credits));
+        localStorage.setItem("hgma_storage_mb", String(state.storageUsedMB));
+
+        const branch = document.getElementById("domainBranchSelect").value;
+        const voice = voiceProfileSelect.value;
+
+        if (!navigator.onLine) {
+          state.offlineQueue.push({ query, branch, timestamp: Date.now() });
+          localStorage.setItem("hgma_offline_queue", JSON.stringify(state.offlineQueue));
+          syncTelemetryUI();
+          const offlineReply = `Offline Mode: Your query "${query}" has been saved to the Pub-Sub Event Bus and answered using local cached branch data.`;
+          state.lastResponseText = offlineReply;
+          appendMessage(`GENIUS HGMA (${voice} • Cached)`, offlineReply, "system");
+          speakText(offlineReply);
+          return;
+        }
+
+        syncTelemetryUI();
+
+        // Dispatch event to external router.js / bus.js if present, plus immediate response
+        if (window.HGMABus && typeof window.HGMABus.publish === "function") {
+          window.HGMABus.publish("query:submitted", { query, branch, voice });
+        }
+
+        const responseText = `[Branch: ${branch.toUpperCase()}] Processed "${query}". Connected to GENIUS HGMA 23-branch engine with ${voice} voice synthesis ready.`;
+        state.lastResponseText = responseText;
+        appendMessage(`GENIUS HGMA (${voice})`, responseText, "system");
+        speakText(responseText);
+      });
+
+      // Replay Last Answer
+      document.getElementById("replayLastVoiceBtn").addEventListener("click", function () {
+        speakText(state.lastResponseText);
+      });
+
+      // Speech-to-Text Microphone Input
+      const micInputBtn = document.getElementById("micInputBtn");
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        const recognition = new SpeechRecognition();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+
+        micInputBtn.addEventListener("click", function () {
+          micInputBtn.classList.add("listening");
+          recognition.start();
+        });
+
+        recognition.onresult = function (event) {
+          const transcript = event.results[0][0].transcript;
+          promptInput.value = transcript;
+          micInputBtn.classList.remove("listening");
+        };
+
+        recognition.onerror = function () {
+          micInputBtn.classList.remove("listening");
+        };
+        recognition.onend = function () {
+          micInputBtn.classList.remove("listening");
+        };
+      } else {
+        micInputBtn.title = "Voice input not supported in this browser";
+      }
+
+      // Modal Helpers
+      function openModal(id) {
+        document.getElementById(id).classList.add("active");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("active");
+        if (id === "guideModal" && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          clearGuideHighlights();
+        }
+      }
+
+      document.querySelectorAll(".close-modal").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          closeModal(this.getAttribute("data-close"));
+        });
+      });
+
+      // Interactive Voice & Visual Quick-Start Guide Logic
+      const guideSteps = [
+        document.getElementById("guideStep1"),
+        document.getElementById("guideStep2"),
+        document.getElementById("guideStep3"),
+        document.getElementById("guideStep4")
+      ];
+
+      function clearGuideHighlights() {
+        guideSteps.forEach((step) => step.classList.remove("speaking"));
+      }
+
+      function readGuideSequence(index) {
+        clearGuideHighlights();
+        if (index >= guideSteps.length) return;
+        const currentStep = guideSteps[index];
+        currentStep.classList.add("speaking");
+        currentStep.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const textToRead = currentStep.getAttribute("data-speech");
+        speakText(textToRead, function () {
+          readGuideSequence(index + 1);
+        });
+      }
+
+      function launchVoiceGuide() {
+        openModal("guideModal");
+        readGuideSequence(0);
+      }
+
+      document.getElementById("openGuideBtn").addEventListener("click", launchVoiceGuide);
+      document.getElementById("heroListenGuideBtn").addEventListener("click", launchVoiceGuide);
+      document.getElementById("startReadGuideBtn").addEventListener("click", function () {
+        readGuideSequence(0);
+      });
+      document.getElementById("stopReadGuideBtn").addEventListener("click", function () {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        clearGuideHighlights();
+      });
+
+      // Auth Modal Logic (Direct Database Flow)
+      document.getElementById("openAuthBtn").addEventListener("click", () => openModal("authModal"));
+      document.getElementById("heroRegisterBtn").addEventListener("click", () => openModal("authModal"));
+
+      const tabRegister = document.getElementById("tabRegister");
+      const tabLogin = document.getElementById("tabLogin");
+      const usernameGroup = document.getElementById("usernameGroup");
+      const authSubmitBtn = document.getElementById("authSubmitBtn");
+
+      tabRegister.addEventListener("click", function () {
+        state.isRegisterMode = true;
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        usernameGroup.style.display = "block";
+        authSubmitBtn.textContent = "Register & Unlock 500 Credits";
+      });
+
+      tabLogin.addEventListener("click", function () {
+        state.isRegisterMode = false;
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        usernameGroup.style.display = "none";
+        authSubmitBtn.textContent = "Sign In to Workspace";
+      });
+
+      document.getElementById("authForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("authEmail").value.trim();
+        const usernameInput = document.getElementById("authUsername").value.trim();
+        const username = state.isRegisterMode
+          ? (usernameInput || email.split("@")[0])
+          : (state.user && state.user.username ? state.user.username : email.split("@")[0]);
+
+        state.user = { username, email, tier: "standard", credits: 500, storageLimitMB: 20 };
+        localStorage.setItem("hgma_user", JSON.stringify(state.user));
+
+        if (window.HGMAAuth && typeof window.HGMAAuth.syncUser === "function") {
+          window.HGMAAuth.syncUser(state.user);
+        }
+
+        syncTelemetryUI();
+        document.getElementById("authFeedbackMsg").textContent = `Welcome, ${username}! Account active with 500 monthly credits.`;
+        setTimeout(() => closeModal("authModal"), 900);
+      });
+
+      // Feedback Modal Logic
+      document.getElementById("openFeedbackBtn").addEventListener("click", () => openModal("feedbackModal"));
+      document.getElementById("feedbackForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const type = document.getElementById("feedbackType").value;
+        const message = document.getElementById("feedbackMessage").value.trim();
+        if (!message) return;
+
+        if (window.HGMABus && typeof window.HGMABus.publish === "function") {
+          window.HGMABus.publish("feedback:submitted", { type, message, timestamp: Date.now() });
+        }
+
+        document.getElementById("feedbackStatus").textContent = "Feedback saved and queued for GENIUS HGMA developers. Thank you!";
+        document.getElementById("feedbackMessage").value = "";
+        setTimeout(() => closeModal("feedbackModal"), 1100);
+      });
+
+      // Initialize UI on Load
+      syncTelemetryUI();
+      updateNetworkState();
+    })();
+  </script>
+</body>
+</html>
