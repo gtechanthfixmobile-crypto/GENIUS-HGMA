@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign In &amp; Create Account</title>
-  <!-- Firebase Compat SDKs (App, Auth for Google Sign-In, Database for Realtime DB) -->
+  <title>Sign In &amp; Create Account · GOMUTION</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -46,10 +45,9 @@
       width: 100%;
       max-width: 520px;
       margin: 0 auto;
-      padding: 28px 20px 48px;
+      padding: 28px 20px 52px;
     }
 
-    /* Top Brand Bar */
     .brand-header {
       display: flex;
       align-items: center;
@@ -101,10 +99,13 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
+      background: var(--warn);
+    }
+
+    .dot.ready {
       background: var(--ok);
     }
 
-    /* Mode Switch Tabs */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -133,7 +134,6 @@
       color: #041220;
     }
 
-    /* Google Sign-In Button */
     .google-btn {
       width: 100%;
       display: flex;
@@ -176,7 +176,6 @@
       background: var(--line);
     }
 
-    /* Form Controls */
     form {
       display: grid;
       gap: 14px;
@@ -340,13 +339,6 @@
       border: none;
     }
 
-    .cdn-emoji {
-      width: 1.15em;
-      height: 1.15em;
-      vertical-align: -0.2em;
-      display: inline-block;
-    }
-
     .hidden {
       display: none !important;
     }
@@ -371,7 +363,7 @@
 
       <span class="status-pill" id="cloudBadge">
         <span class="dot" id="cloudDot"></span>
-        <span id="cloudText">Ready</span>
+        <span id="cloudText">Connecting...</span>
       </span>
     </header>
 
@@ -468,57 +460,115 @@
 
   <script>
     // =========================================================================
-    // 1. Firebase Configuration (Replace with your project values if needed)
+    // 1. Dynamic Cloud Environment Config Loader
+    // Fetches your Firebase JSON config from Cloudflare environment endpoints or
+    // Realtime Database without requiring hardcoded keys inside this HTML file.
     // =========================================================================
-    const FIREBASE_CONFIG = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "g-tech-anthofix.firebaseapp.com",
-      databaseURL: "https://g-tech-anthofix-default-rtdb.firebaseio.com",
-      projectId: "g-tech-anthofix",
-      storageBucket: "g-tech-anthofix.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
-    };
+    const DEFAULT_DB_URL = "https://g-tech-anthofix-default-rtdb.firebaseio.com";
+    const ENV_CANDIDATE_ENDPOINTS = [
+      "/api/firebase-config",
+      "/api/env",
+      "/firebase-config.json",
+      `${DEFAULT_DB_URL}/env_config/firebase.json`,
+      `${DEFAULT_DB_URL}/config/firebase.json`
+    ];
 
     const SESSION_KEY = "gomution_auth_session_v1";
     const LOCKOUT_KEY = "gomution_auth_lockout_v1";
+    const CACHED_CONFIG_KEY = "gomution_cached_fb_config_v1";
     const MAX_ATTEMPTS = 5;
     const LOCKOUT_MS = 30000;
 
-    let firebaseReady = false;
+    let googleAuthReady = false;
     let authService = null;
     let dbService = null;
 
-    // Initialize Firebase safely
-    try {
-      if (window.firebase && FIREBASE_CONFIG.databaseURL && !FIREBASE_CONFIG.apiKey.includes("YOUR_")) {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(FIREBASE_CONFIG);
+    function extractFirebaseConfig(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      // Handle nested JSON keys (e.g. { FIREBASE_CONFIG: {...} } or stringified JSON)
+      let candidate = raw.FIREBASE_CONFIG || raw.firebaseConfig || raw.firebase || raw;
+      if (typeof candidate === "string") {
+        try {
+          candidate = JSON.parse(candidate);
+        } catch {
+          return null;
         }
-        authService = firebase.auth();
-        dbService = firebase.database();
-        firebaseReady = true;
-      } else if (window.firebase && FIREBASE_CONFIG.databaseURL) {
-        // Initialize Realtime Database even if Google API key is still placeholder
-        if (!firebase.apps.length) {
-          firebase.initializeApp({ databaseURL: FIREBASE_CONFIG.databaseURL });
-        }
-        dbService = firebase.database();
       }
-    } catch (err) {
-      console.warn("Firebase init notice:", err);
+      if (candidate && typeof candidate === "object" && (candidate.apiKey || candidate.databaseURL)) {
+        return {
+          apiKey: candidate.apiKey || "",
+          authDomain: candidate.authDomain || "g-tech-anthofix.firebaseapp.com",
+          databaseURL: candidate.databaseURL || DEFAULT_DB_URL,
+          projectId: candidate.projectId || "g-tech-anthofix",
+          storageBucket: candidate.storageBucket || "g-tech-anthofix.appspot.com",
+          messagingSenderId: candidate.messagingSenderId || "",
+          appId: candidate.appId || ""
+        };
+      }
+      return null;
     }
 
-    // Update top connection pill
-    const cloudText = document.getElementById("cloudText");
-    const cloudDot = document.getElementById("cloudDot");
-    if (firebaseReady) {
-      cloudText.textContent = "Google & Cloud Ready";
-    } else if (dbService) {
-      cloudText.textContent = "Realtime DB Ready";
-    } else {
-      cloudText.textContent = "Local Fallback";
-      cloudDot.style.background = "#f59e0b";
+    async function loadCloudFirebaseConfig() {
+      // 1. Check if injected globally by a host script (window.__ENV__ or window.FIREBASE_CONFIG)
+      const globalCfg = extractFirebaseConfig(window.__ENV__ || window.FIREBASE_CONFIG);
+      if (globalCfg && globalCfg.apiKey) return globalCfg;
+
+      // 2. Try fetching JSON config from your cloud environment / RTDB endpoints
+      for (const endpoint of ENV_CANDIDATE_ENDPOINTS) {
+        try {
+          const res = await fetch(endpoint, { cache: "no-store" });
+          if (!res.ok) continue;
+          const json = await res.json();
+          const parsed = extractFirebaseConfig(json);
+          if (parsed && (parsed.apiKey || parsed.databaseURL)) {
+            localStorage.setItem(CACHED_CONFIG_KEY, JSON.stringify(parsed));
+            return parsed;
+          }
+        } catch {
+          // Try next endpoint
+        }
+      }
+
+      // 3. Fallback to cached config or default Realtime Database URL
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHED_CONFIG_KEY) || "null");
+        if (cached) return cached;
+      } catch {}
+
+      return { databaseURL: DEFAULT_DB_URL };
+    }
+
+    async function bootstrapFirebase() {
+      const cloudText = document.getElementById("cloudText");
+      const cloudDot = document.getElementById("cloudDot");
+
+      try {
+        const cfg = await loadCloudFirebaseConfig();
+        if (!window.firebase) throw new Error("SDK unavailable");
+
+        if (!firebase.apps.length) {
+          firebase.initializeApp(cfg);
+        }
+
+        if (cfg.databaseURL) {
+          dbService = firebase.database();
+        }
+
+        if (cfg.apiKey) {
+          authService = firebase.auth();
+          googleAuthReady = true;
+          cloudText.textContent = "Google & Cloud Ready";
+          cloudDot.classList.add("ready");
+        } else if (dbService) {
+          cloudText.textContent = "Realtime DB Ready";
+          cloudDot.classList.add("ready");
+        } else {
+          cloudText.textContent = "Local Mode";
+        }
+      } catch (err) {
+        console.warn("Firebase bootstrap notice:", err);
+        cloudText.textContent = "Offline / Local";
+      }
     }
 
     // =========================================================================
@@ -723,8 +773,8 @@
     // =========================================================================
     document.getElementById("googleAuthBtn").addEventListener("click", async () => {
       clearFeedback();
-      if (!authService) {
-        showFeedback("Add your Firebase Web API key in FIREBASE_CONFIG to enable Google Sign-In, or use the account form below.", "error");
+      if (!googleAuthReady || !authService) {
+        showFeedback("Cloud environment config did not include an auth key yet. Ensure your Cloudflare environment JSON is exposed at /api/firebase-config or sign in below.", "error");
         return;
       }
 
@@ -752,7 +802,7 @@
         showFeedback(`Welcome, ${profile.name}! Opening workspace...`, "success");
         setTimeout(() => {
           window.location.href = getRedirectTarget();
-        }, 700);
+        }, 650);
       } catch (err) {
         showFeedback(err.message || "Google sign-in could not be completed.", "error");
       }
@@ -799,7 +849,6 @@
           }
           await dbService.ref(`users/${handle}`).set(newAccount);
         } else {
-          // Local storage fallback when offline/unconfigured
           const localUsers = JSON.parse(localStorage.getItem("gomution_local_users") || "{}");
           if (localUsers[handle]) {
             throw new Error(`The username "@${handle}" already exists locally.`);
@@ -812,7 +861,7 @@
         showFeedback(`Account created for ${name}! Redirecting...`, "success");
         setTimeout(() => {
           window.location.href = getRedirectTarget();
-        }, 700);
+        }, 650);
       } catch (err) {
         showFeedback(err.message || "Could not create account.", "error");
       } finally {
@@ -855,7 +904,6 @@
           if (directSnap.exists()) {
             matchedUser = directSnap.val();
           } else {
-            // Search by email if user typed an email address
             const allSnap = await dbService.ref("users").once("value");
             const allUsers = allSnap.val() || {};
             matchedUser = Object.values(allUsers).find(
@@ -902,6 +950,9 @@
         btn.textContent = "Log In to Workspace";
       }
     });
+
+    // Boot dynamic cloud config loader
+    bootstrapFirebase();
   </script>
 </body>
 </html>
