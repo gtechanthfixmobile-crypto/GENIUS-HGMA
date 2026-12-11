@@ -47,7 +47,6 @@
       color: var(--accent-teal);
     }
 
-    /* Top Bar */
     .gh-topbar {
       position: sticky;
       top: 0;
@@ -120,7 +119,6 @@
       background-color: rgba(0, 245, 212, 0.08);
     }
 
-    /* Main Workspace Layout */
     .gh-shell {
       max-width: 1220px;
       margin: 0 auto;
@@ -131,7 +129,6 @@
       align-items: start;
     }
 
-    /* Dynamic Spotlight Strip */
     .gh-pulse {
       border-top: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
@@ -195,7 +192,6 @@
       border-color: var(--accent-teal);
     }
 
-    /* Editorial Hero */
     .gh-hero {
       padding-bottom: 1.25rem;
       border-bottom: 1px solid var(--border-hairline);
@@ -257,7 +253,6 @@
       border: 1px solid var(--border-strong);
     }
 
-    /* Filter & Search Bar */
     .gh-toolbar {
       display: flex;
       align-items: center;
@@ -306,7 +301,6 @@
       border-color: var(--accent-teal);
     }
 
-    /* Flat Stream Rows */
     .gh-feed-item {
       padding: 0.95rem 0.2rem;
       border-bottom: 1px solid var(--border-hairline);
@@ -353,7 +347,6 @@
       color: var(--fg-muted);
     }
 
-    /* Right Rail */
     .gh-rail-section {
       padding: 0.95rem 0;
       border-bottom: 1px solid var(--border-hairline);
@@ -440,9 +433,9 @@
     </a>
 
     <nav class="gh-nav" aria-label="Primary Navigation">
-      <a href="./index.html" data-route="index" class="gh-nav-link active">Overview</a>
-      <a href="./HGME.html" data-route="hgme" class="gh-nav-link">HGME Engine</a>
-      <a href="./developer.html" data-route="developer" class="gh-nav-link">Developer Console</a>
+      <a href="./index.html" class="gh-nav-link active">Overview</a>
+      <a href="./HGME.html" class="gh-nav-link">HGME Engine</a>
+      <a href="./developer.html" class="gh-nav-link">Developer Console</a>
       <a href="./HOW-TO-REGISTER/readme01.md" class="gh-nav-link">Developer Key Guide</a>
     </nav>
   </header>
@@ -468,7 +461,7 @@
         <h1>Ask Once. Get The Perfect Answer. <span>Text + Voice.</span></h1>
         <p>
           GENIUS HGMA is an offline-first knowledge and research workspace connecting structured JSON domain branches,
-          Python core/sync modules, shared browser event/routing scripts, and Cloudflare Pages + Worker edge routing.
+          Python core/sync modules, shared browser event/auth/routing scripts, and Cloudflare Pages + Worker edge routing.
         </p>
         <div class="gh-cta-row">
           <a href="./HGME.html" class="gh-btn-primary">Open HGME Engine</a>
@@ -505,7 +498,7 @@
               Structured JSON knowledge branches (Core AI Systems, Robotics &amp; Mechatronics, Electronics &amp; Circuits,
               Software Engineering, Physics &amp; Mechanics, Chemistry &amp; Materials, Biology &amp; Life Sciences,
               Mathematics &amp; Logic, Computer Science &amp; Algorithms, Computer Networks &amp; Cloud, Cybersecurity &amp;
-              Cryptography, Databases &amp; Storage) cache locally via <code>sw.js</code>.
+              Cryptography, Databases &amp; Storage) support fast offline lookup.
             </p>
           </div>
         </article>
@@ -515,12 +508,12 @@
           <div>
             <div class="gh-feed-top">
               <span class="gh-feed-title">Interface &amp; Browser Runtime Modules</span>
-              <span class="gh-feed-meta">frontend • offline-ready</span>
+              <span class="gh-feed-meta">frontend • multi-page</span>
             </div>
             <p class="gh-feed-desc">
-              <code>HGME.html</code> runs interactive text + voice research flows, <code>developer.html</code> provides
-              developer console access, and <code>auth.js</code>, <code>bus.js</code>, <code>router.js</code>, and
-              <code>style.css</code> coordinate navigation, state events, and visual styling.
+              <code>HGME.html</code> runs text + voice research flows, <code>developer.html</code> opens the developer
+              console, and <code>auth.js</code>, <code>bus.js</code>, <code>router.js</code>, and <code>style.css</code>
+              support modular state, events, and styling across pages.
             </p>
           </div>
         </article>
@@ -533,8 +526,8 @@
               <span class="gh-feed-meta">python + registration</span>
             </div>
             <p class="gh-feed-desc">
-              <code>hgme_core.py</code> and <code>hgme_sync.py</code> support JSON branch processing and synchronization,
-              while <code>HOW-TO-REGISTER/readme01.md</code> documents developer registration and API key setup.
+              <code>hgme_core.py</code> and <code>hgme_sync.py</code> handle JSON branch processing and synchronization,
+              while <code>HOW-TO-REGISTER/readme01.md</code> guides developer registration and API key setup.
             </p>
           </div>
         </article>
@@ -548,7 +541,7 @@
             </div>
             <p class="gh-feed-desc">
               Parent ceiling is locked at <strong>2 GB (2048 MB)</strong> storage and <strong>10,000</strong> credits;
-              child accounts are bounded to <strong>20 MB</strong> storage and <strong>500 Credits/month</strong>, backed by
+              child accounts are bounded to <strong>20 MB</strong> storage and <strong>500 Credits/month</strong>, paired with
               <code>workers.js</code>, <code>wrangler.toml</code>, and <code>manifest.json</code>.
             </p>
           </div>
@@ -595,16 +588,16 @@
     <span>Ask Once. Get The Perfect Answer. Text + Voice.</span>
   </footer>
 
-  <script src="./bus.js"></script>
-  <script src="./router.js"></script>
-  <script src="./auth.js"></script>
+  <script src="./bus.js" defer></script>
+  <script src="./router.js" defer></script>
+  <script src="./auth.js" defer></script>
   <script>
     (function () {
       const highlights = [
         {
           badge: "TAGLINE",
           ochre: false,
-          text: "Ask Once. Get The Perfect Answer. Text + Voice — linked to HGME.html, developer.html, and data/ branches."
+          text: "Ask Once. Get The Perfect Answer. Text + Voice — linked directly to HGME.html and developer.html."
         },
         {
           badge: "QUOTAS",
@@ -675,7 +668,6 @@
       updateClock();
       renderHighlight(0);
 
-      // Stream tab & keyword filtering
       const tabs = Array.from(document.querySelectorAll(".gh-tab"));
       const items = Array.from(document.querySelectorAll(".gh-feed-item"));
       const searchInput = document.getElementById("feed-filter-input");
@@ -709,7 +701,6 @@
         searchInput.addEventListener("input", applyFeedFilter);
       }
 
-      // Network status readout
       const netLabel = document.getElementById("net-status-label");
       function refreshNetStatus() {
         if (!netLabel) return;
