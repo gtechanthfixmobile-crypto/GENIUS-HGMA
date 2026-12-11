@@ -1,0 +1,82 @@
+GENIUS HGMA — USER GUIDE, DIRECTIONS & FEEDBACK
+========================================================================
+"Ask Once. Get The Perfect Answer. Text + Voice."
+Portal: geniusHgma.ai | Architecture: Offline-First AI Brain Engine
+========================================================================
+
+
+1. GETTING STARTED & ACCOUNT REGISTRATION
+------------------------------------------------------------------------
+Step 1: Access the Web Portal
+- Open your mobile or desktop browser and go to geniusHgma.ai (or your 
+  deployed Cloudflare Pages link).
+- Tap "Add to Home Screen" or "Install App" in your browser menu to save
+  GENIUS HGMA as a standalone offline-capable web app.
+
+Step 2: Register or Sign In
+- On the main landing page (index.html), tap "Get Started / Register".
+- Enter your Username, Email, and Password. Your account is verified and
+  saved directly to our database immediately with no external email delay.
+- Once logged in, your personal workspace and starter credits unlock.
+
+Step 3: Developer Console Access (Optional)
+- If you are building an app on top of the GENIUS HGMA API, open the 
+  Developer Console (developer.html) to generate your API key and track
+  your parent quota pool.
+
+
+2. HOW TO USE THE AI BRAIN ENGINE (TEXT + VOICE)
+------------------------------------------------------------------------
+Step 1: Ask Your Question
+- Type your question into the main prompt bar, or tap the Microphone icon
+  to speak your query aloud.
+- GENIUS HGMA automatically routes your request across 23 specialized
+  domain knowledge branches to return a fast, accurate answer.
+
+Step 2: Choose Your Voice Synthesis Profile
+- Open the Voice Settings panel to switch between three custom voices:
+  * ADAM   - Deep, clear, authoritative voice for technical answers.
+  * EVA    - Warm, expressive, natural conversational tone.
+  * JUNIOR - Energetic, youthful, fast-paced voice delivery.
+
+Step 3: Working Offline (Zero-Loss Mode)
+- If your internet disconnects, GENIUS HGMA seamlessly switches to your
+  locally cached knowledge branches so you can keep working.
+- Any new requests made while offline are safely queued in the Pub-Sub
+  Event Bus and automatically sent once your network reconnects.
+
+
+3. CREDITS & STORAGE QUOTA RULES
+------------------------------------------------------------------------
+Standard End-User Tier:
+- Monthly Credits : 500 Credits per month (deducted per AI/voice request)
+- Storage Ceiling : 20 MB max for saved chats, cached branches, and audio
+
+Developer Tier (Parent Account):
+- Credit Pool     : 10,000 Credits shared across connected child users
+- Storage Ceiling : 2 GB max total storage
+
+
+4. TROUBLESHOOTING & QUICK HELP
+------------------------------------------------------------------------
+- Message Stuck / Offline: Check the network badge at the top of your
+  screen. If offline, your message is queued safely—do not close or 
+  force-refresh the tab while it syncs.
+- Out of Credits: View your remaining balance in your profile menu. User
+  credits refresh automatically every month, or you can request a top-up
+  from your Developer parent account.
+- No Voice Audio: Check that your device media volume is turned up and
+  your browser allows audio playback for this site.
+
+
+5. SUBMITTING FEEDBACK & BUG REPORTS
+------------------------------------------------------------------------
+Have a suggestion, need a new knowledge branch, or spotted a bug?
+
+- Option A (In-App): Open the "Help & Feedback" tab in the app menu,
+  type your message, and tap Submit.
+- Option B (GitHub): Open a new Issue in the GENIUS-HGMA GitHub repo
+  and include:
+  1) Your device and browser (e.g., Android Chrome)
+  2) What you tapped or typed before the issue happened
+  3) What you expected to happen vs. what actually happened
