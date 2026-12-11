@@ -1,0 +1,58 @@
+{
+  "name": "GENIUS HGMA — Hive Global Mind Archive",
+  "short_name": "GENIUS HGMA",
+  "description": "Ask Once. Get The Perfect Answer. Text + Voice. Offline-first scalable AI Brain Engine & HGME Research Engine.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0F19",
+  "theme_color": "#0B0F19",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./assets/1797005668426.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/1797005668426.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "HGME Research Engine",
+      "short_name": "HGME Engine",
+      "description": "Open the HGME Research & Generation Engine",
+      "url": "./HGME.html",
+      "icons": [
+        {
+          "src": "./assets/1797005668426.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Developer Console",
+      "short_name": "Dev Console",
+      "description": "Manage quotas, sync, and system telemetry",
+      "url": "./developer.html",
+      "icons": [
+        {
+          "src": "./assets/1797005668426.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    }
+  ]
+}
