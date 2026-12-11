@@ -3,16 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Member &amp; Workspace Hub</title>
+  <title>Workspace &amp; Keys Hub</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
     :root {
-      --bg: #0a0f1d;
-      --surface: #11182d;
-      --surface-soft: rgba(255, 255, 255, 0.03);
-      --text: #f1f5ff;
+      --bg: #080d1a;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+                 radial-gradient(circle at 90% 20%, rgba(34, 197, 94, 0.09), transparent 40%);
+      --panel: #10182c;
+      --soft: rgba(255, 255, 255, 0.03);
+      --soft-hover: rgba(255, 255, 255, 0.06);
+      --text: #f2f6ff;
       --muted: #9eb0d8;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-ink: #041220;
       --ok: #22c55e;
       --warn: #f59e0b;
       --danger: #ef4444;
@@ -23,22 +28,27 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: linear-gradient(180deg, #101b38 0%, var(--bg) 320px);
+      background: var(--bg-grad), var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    .wrap {
-      max-width: 920px;
+    .container {
+      max-width: 940px;
       margin: 0 auto;
-      padding: 20px 18px 64px;
+      padding: 20px 18px 80px;
     }
 
-    .header {
+    /* Top Header */
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -48,19 +58,19 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .brand-group {
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .logo-icon {
-      width: 42px;
-      height: 42px;
+    .brand-icon {
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       object-fit: cover;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      background: var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: var(--panel);
     }
 
     .brand-title {
@@ -71,28 +81,32 @@
       gap: 8px;
     }
 
-    .sub {
+    .muted {
       color: var(--muted);
       font-size: 0.9rem;
     }
 
-    .status-strip {
+    .small {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .pills {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      font-size: 0.84rem;
     }
 
-    .tag {
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 11px;
       border-radius: 999px;
-      background: var(--surface-soft);
+      background: var(--soft);
       border: 1px solid var(--line);
-      color: var(--text);
+      font-size: 0.82rem;
     }
 
     .dot {
@@ -106,53 +120,100 @@
       background: var(--danger);
     }
 
-    .section {
-      padding: 24px 0;
+    /* Quick Jump Strip */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 0;
       border-bottom: 1px solid var(--line);
     }
 
-    .section:last-of-type {
+    .jump-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid transparent;
+    }
+
+    .jump-link:hover {
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    /* Flowing Sections (not heavy boxed cards) */
+    .flow-section {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .flow-section:last-child {
       border-bottom: none;
     }
 
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
     h2 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
+      margin: 0;
+      font-size: 1.08rem;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .metrics {
+    /* Usage Strip & Progress Bars */
+    .usage-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
-    .metric {
+    .usage-item {
       padding: 12px 14px;
       border-radius: 12px;
-      background: var(--surface-soft);
+      background: var(--soft);
       border: 1px solid var(--line);
     }
 
-    .metric .k {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .usage-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
     }
 
-    .metric .v {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-top: 2px;
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
     }
 
-    .form-grid {
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* Forms & Controls */
+    .grid-inputs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     label {
@@ -166,25 +227,38 @@
       font: inherit;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--panel);
       color: var(--text);
       padding: 10px 12px;
     }
 
     input:focus, select:focus {
-      outline: 1px solid var(--accent);
+      outline: none;
       border-color: var(--accent);
     }
 
     button {
       cursor: pointer;
       font-weight: 600;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    button:hover {
+      background: var(--soft-hover);
+    }
+
+    button:active {
+      transform: scale(0.99);
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #051220;
+      color: var(--accent-ink);
       border: none;
+    }
+
+    .btn-primary:hover {
+      background: #56c8fa;
     }
 
     .btn-danger {
@@ -193,16 +267,60 @@
       color: #fecaca;
     }
 
-    .btn-soft {
-      background: var(--surface-soft);
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
     }
 
-    .actions {
+    .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
       align-items: center;
+      margin-top: 14px;
+    }
+
+    /* Rows & Lists */
+    .stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .entry {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+
+    .key-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--line);
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+
+    .badge.paused {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
     }
 
     video {
@@ -211,58 +329,32 @@
       border-radius: 12px;
       background: #050812;
       border: 1px solid var(--line);
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
-    .list {
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .row-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      font-size: 0.9rem;
-    }
-
-    .badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .gate-overlay {
+    /* Auth Gate Overlay */
+    .gate {
       position: fixed;
       inset: 0;
-      background: rgba(8, 13, 26, 0.94);
+      background: rgba(7, 11, 22, 0.95);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 18px;
-      z-index: 40;
+      z-index: 50;
     }
 
-    .gate-overlay.hidden {
+    .gate.hidden {
       display: none;
     }
 
-    .gate-panel {
+    .gate-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       padding: 24px;
       border-radius: 16px;
-      background: var(--surface);
+      background: var(--panel);
       border: 1px solid var(--line);
       display: grid;
       gap: 14px;
@@ -281,7 +373,7 @@
       right: 18px;
       padding: 10px 14px;
       border-radius: 10px;
-      background: var(--surface);
+      background: var(--panel);
       border: 1px solid var(--accent);
       color: var(--text);
       font-size: 0.88rem;
@@ -297,167 +389,195 @@
   </style>
 </head>
 <body>
-  <!-- Sign In / Sign Up Gate -->
-  <div class="gate-overlay" id="authGate">
-    <div class="gate-panel">
-      <div class="brand-group">
+  <!-- Mandatory Sign-In Gate -->
+  <div class="gate" id="authGate">
+    <div class="gate-card">
+      <div class="brand">
         <img
-          class="logo-icon"
+          class="brand-icon"
           src="https://raw.githubusercontent.com/gtechanthfixmobile-crypto/GENIUS-HGMA/main/assets/1797005668426.jpg"
-          alt="Workspace Icon"
+          alt="Brand Icon"
           onerror="this.style.display='none'"
         />
         <div>
-          <div class="brand-title">Sign In or Register</div>
-          <div class="sub">Connect your account name to continue</div>
+          <div class="brand-title">Sign In Required</div>
+          <div class="small">Enter your account name to load your profile</div>
         </div>
       </div>
 
-      <form id="authForm" style="display:grid; gap:12px;">
+      <form id="quickLoginForm" style="display:grid; gap:12px;">
         <label>
           Account Name
-          <input id="authName" type="text" maxlength="50" placeholder="Enter your account name" required />
+          <input id="gateName" type="text" maxlength="50" placeholder="Your account name" required />
         </label>
         <label>
-          Account Email or Handle
-          <input id="authContact" type="text" maxlength="80" placeholder="you@example.com or @handle" required />
-        </label>
-        <label>
-          Account Pin / Access Code
-          <input id="authPin" type="password" maxlength="32" placeholder="Enter your access code" required />
+          Username or Email
+          <input id="gateHandle" type="text" maxlength="60" placeholder="e.g. scientist_godfrey" required />
         </label>
         <button class="btn-primary" type="submit">Continue to Workspace</button>
       </form>
-      <div class="sub" id="authStatus">Checking saved profile in Firebase Realtime Database...</div>
+
+      <div class="btn-row" style="margin-top:0; justify-content:space-between;">
+        <span class="small" id="gateStatus">Checking saved profile...</span>
+        <a class="jump-link" href="auth.html?next=developer.html">Full Sign In / Sign Up</a>
+      </div>
     </div>
   </div>
 
-  <div class="wrap">
-    <header class="header">
-      <div class="brand-group">
+  <div class="container">
+    <!-- Header with Icon & Account Identity -->
+    <header class="topbar">
+      <div class="brand">
         <img
-          class="logo-icon"
+          class="brand-icon"
           src="https://raw.githubusercontent.com/gtechanthfixmobile-crypto/GENIUS-HGMA/main/assets/1797005668426.jpg"
-          alt="Workspace Icon"
+          alt="Brand Icon"
           onerror="this.style.display='none'"
         />
         <div>
           <div class="brand-title">
-            <span data-cdn-emoji="⚡" data-fallback="⚡"></span>
-            <span id="welcomeTitle">Workspace</span>
+            <span data-cdn-emoji="🚀" data-fallback="🚀"></span>
+            <span id="accountDisplayName">Workspace</span>
           </div>
-          <div class="sub" id="accountSubtitle">Signed in member</div>
+          <div class="small" id="accountHandleText">Account profile ready</div>
         </div>
       </div>
 
-      <div class="status-strip">
-        <span class="tag">
-          <span class="dot" id="stateDot"></span>
-          <span id="stateText">Active</span>
+      <div class="pills">
+        <span class="pill">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusLabel">Active</span>
         </span>
-        <span class="tag" id="timerTag">Auto-lock: 10:00</span>
-        <span class="tag" id="latencyTag">Response: -- ms</span>
-        <button class="btn-danger" id="killSwitchBtn" type="button">Pause Workspace</button>
-        <button class="btn-soft" id="signOutBtn" type="button">Sign Out</button>
+        <span class="pill" id="lockCountdown">Auto-lock: 10:00</span>
+        <span class="pill" id="speedBadge">Speed: -- ms</span>
+        <button class="btn-danger btn-sm" id="pauseToggleBtn" type="button">Pause Access</button>
+        <button class="btn-sm" id="logoutBtn" type="button">Sign Out</button>
       </div>
     </header>
 
-    <!-- Walkthrough Video Section (stream wired cleanly without exposing raw URL in UI) -->
-    <section class="section">
-      <h2>
-        <span data-cdn-emoji="🎬" data-fallback="🎬"></span>
-        <span>Getting Started Guide</span>
-      </h2>
-      <div class="sub">Watch a quick walkthrough on managing member allowances and access keys.</div>
-      <video id="walkthroughPlayer" controls playsinline preload="metadata"></video>
-      <div class="actions">
-        <button class="btn-soft" id="playGuideBtn" type="button">Play / Reload Guide</button>
-        <span class="sub" id="guideMessage">Guide video ready.</span>
+    <!-- Quick Navigation -->
+    <nav class="quick-nav" aria-label="Sections">
+      <a class="jump-link" href="#guide">Guide</a>
+      <a class="jump-link" href="#keys">Access Keys</a>
+      <a class="jump-link" href="#queries">Live Queries</a>
+      <a class="jump-link" href="#allowances">Allowances</a>
+      <a class="jump-link" href="#settings">Settings &amp; Backup</a>
+    </nav>
+
+    <!-- 1. Guide Video Section (raw repository link kept hidden behind the scenes) -->
+    <section class="flow-section" id="guide">
+      <div class="section-head">
+        <h2>
+          <span data-cdn-emoji="🎬" data-fallback="🎬"></span>
+          <span>Quick Guide</span>
+        </h2>
+        <span class="small" id="videoHint">Stream ready</span>
+      </div>
+      <div class="muted">See how access keys, member limits, and live activity work together.</div>
+      <video id="guidePlayer" controls playsinline preload="metadata"></video>
+      <div class="btn-row">
+        <button class="btn-sm" id="restartGuideBtn" type="button">Play Walkthrough</button>
+        <button class="btn-sm" id="simulateQueryBtn" type="button">Send Test Request</button>
       </div>
     </section>
 
-    <!-- Shared Allowance Pool & Safeguards -->
-    <section class="section">
-      <h2>
-        <span data-cdn-emoji="🛡️" data-fallback="🛡️"></span>
-        <span>Shared Allowance &amp; Safeguards</span>
-      </h2>
-      <div class="sub">Automatic limits keep your shared credit pool and storage balanced across all members.</div>
-
-      <div class="metrics">
-        <div class="metric">
-          <div class="k">Shared Credits Available</div>
-          <div class="v" id="poolCreditsVal">10,000 Cr</div>
-        </div>
-        <div class="metric">
-          <div class="k">Shared Storage Available</div>
-          <div class="v" id="poolStorageVal">2,048 MB</div>
-        </div>
-        <div class="metric">
-          <div class="k">Single Member Cap</div>
-          <div class="v">500 Cr · 20 MB</div>
-        </div>
-        <div class="metric">
-          <div class="k">Data Seal Check</div>
-          <div class="v" id="sealVal">Verified</div>
-        </div>
+    <!-- 2. Access Key Generator -->
+    <section class="flow-section" id="keys">
+      <div class="section-head">
+        <h2>
+          <span data-cdn-emoji="🔑" data-fallback="🔑"></span>
+          <span>Create &amp; Manage Access Keys</span>
+        </h2>
+        <span class="small" id="keyCountBadge">0 keys</span>
       </div>
-    </section>
+      <div class="muted">Generate a key for an app or tool and pause or remove it anytime.</div>
 
-    <!-- API Key Request & Query Inspector -->
-    <section class="section">
-      <h2>
-        <span data-cdn-emoji="🔑" data-fallback="🔑"></span>
-        <span>Request Access Key &amp; View Activity</span>
-      </h2>
-      <div class="sub">Submit an access key request and watch live query activity recorded to your workspace.</div>
-
-      <form id="keyRequestForm" class="form-grid">
+      <form id="keyGenForm" class="grid-inputs">
         <label>
-          Request Label
-          <input id="reqPurpose" type="text" maxlength="50" placeholder="e.g. Mobile App Sync" required />
+          Key Label
+          <input id="keyLabel" type="text" maxlength="40" placeholder="e.g. Mobile App" required />
         </label>
         <label>
-          Requested Credits (max 500)
-          <input id="reqCredits" type="number" min="1" max="500" value="50" required />
+          Credit Limit (max 500)
+          <input id="keyCredits" type="number" min="1" max="500" value="100" required />
         </label>
         <label>
-          Requested Storage MB (max 20)
-          <input id="reqStorage" type="number" min="1" max="20" value="5" required />
+          Storage Limit MB (max 20)
+          <input id="keyStorage" type="number" min="1" max="20" value="5" required />
         </label>
         <label>
           &nbsp;
-          <button class="btn-primary" type="submit">Submit Key Request</button>
+          <button class="btn-primary" type="submit">Generate Key</button>
         </label>
       </form>
 
-      <div class="list" id="requestList"></div>
+      <div class="stack" id="keyList"></div>
     </section>
 
-    <!-- Member Allowances -->
-    <section class="section">
-      <h2>
-        <span data-cdn-emoji="👥" data-fallback="👥"></span>
-        <span>Member Allowances</span>
-      </h2>
-      <div class="sub">Add or update member credits, storage, and account status.</div>
+    <!-- 3. Live Query Request Viewer -->
+    <section class="flow-section" id="queries">
+      <div class="section-head">
+        <h2>
+          <span data-cdn-emoji="📡" data-fallback="📡"></span>
+          <span>Recent Query Requests</span>
+        </h2>
+        <span class="small">Press <code>/</code> to search</span>
+      </div>
+      <div class="muted">View incoming requests and filter by label, status, or time.</div>
 
-      <form id="memberForm" class="form-grid">
+      <div class="btn-row" style="margin-top:10px;">
+        <input id="searchBox" type="search" placeholder="Search keys, members, or queries..." style="flex:1; min-width:220px;" />
+        <button class="btn-sm" id="clearQueriesBtn" type="button">Clear Queries</button>
+      </div>
+
+      <div class="stack" id="queryList"></div>
+    </section>
+
+    <!-- 4. Shared Pool & Member Allowances -->
+    <section class="flow-section" id="allowances">
+      <div class="section-head">
+        <h2>
+          <span data-cdn-emoji="🛡️" data-fallback="🛡️"></span>
+          <span>Allowance Pool &amp; Members</span>
+        </h2>
+        <span class="small">Max per member: 500 Cr · 20 MB</span>
+      </div>
+      <div class="muted">Track your shared credits and storage while managing each member's allowance.</div>
+
+      <div class="usage-row">
+        <div class="usage-item">
+          <div class="usage-top">
+            <span>Credits Used</span>
+            <strong id="creditsSummary">0 / 10,000 Cr</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="creditsBar"></div></div>
+        </div>
+
+        <div class="usage-item">
+          <div class="usage-top">
+            <span>Storage Used</span>
+            <strong id="storageSummary">0 / 2,048 MB</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="storageBar"></div></div>
+        </div>
+      </div>
+
+      <form id="memberAddForm" class="grid-inputs">
         <label>
           Member Name
-          <input id="mName" type="text" maxlength="40" placeholder="Member name" required />
+          <input id="memberNameInput" type="text" maxlength="40" placeholder="e.g. Amaka" required />
         </label>
         <label>
           Credits (0 - 500)
-          <input id="mCredits" type="number" min="0" max="500" value="100" required />
+          <input id="memberCreditsInput" type="number" min="0" max="500" value="150" required />
         </label>
         <label>
           Storage MB (0 - 20)
-          <input id="mStorage" type="number" min="0" max="20" value="5" required />
+          <input id="memberStorageInput" type="number" min="0" max="20" value="8" required />
         </label>
         <label>
           Status
-          <select id="mStatus">
+          <select id="memberStatusInput">
             <option value="Active">Active</option>
             <option value="Limited">Limited</option>
             <option value="Paused">Paused</option>
@@ -465,472 +585,611 @@
         </label>
       </form>
 
-      <div class="actions">
-        <button class="btn-primary" form="memberForm" type="submit">Save Member</button>
-        <input id="queryFilter" type="search" placeholder="Filter activity or requests..." style="min-width:210px;" />
+      <div class="btn-row">
+        <button class="btn-primary" form="memberAddForm" type="submit">Add Member</button>
       </div>
 
-      <div class="list" id="memberList"></div>
+      <div class="stack" id="memberList"></div>
     </section>
 
-    <!-- Activity Log, Backup & Cloud Sync -->
-    <section class="section">
-      <h2>
-        <span data-cdn-emoji="📋" data-fallback="📋"></span>
-        <span>Activity Trail, Backup &amp; Sync</span>
-      </h2>
-      <div class="sub">Keep a safe copy of your workspace data or sync updates with Firebase Realtime Database.</div>
+    <!-- 5. Cloud Env Config, Backup & Activity Log -->
+    <section class="flow-section" id="settings">
+      <div class="section-head">
+        <h2>
+          <span data-cdn-emoji="⚙️" data-fallback="⚙️"></span>
+          <span>Cloud Settings, Backup &amp; Activity</span>
+        </h2>
+        <span class="small" id="integrityBadge">Seal: ready</span>
+      </div>
+      <div class="muted">Connect your Firebase Realtime Database path, save a backup file, or review recent actions.</div>
 
-      <div class="actions">
-        <button class="btn-primary" id="syncBtn" type="button">Sync with Firebase</button>
-        <button class="btn-soft" id="exportBtn" type="button">Export Backup</button>
-        <label class="tag" style="cursor:pointer;">
-          <span>Import Backup</span>
-          <input id="importInput" type="file" accept="application/json" style="display:none;" />
+      <div class="grid-inputs">
+        <label>
+          Realtime Database Root URL
+          <input id="dbRootInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+        </label>
+        <label>
+          Environment Node Path
+          <input id="envPathInput" type="text" placeholder="env_config" value="env_config" />
+        </label>
+        <label>
+          &nbsp;
+          <button id="loadEnvBtn" type="button">Load Cloud Settings</button>
         </label>
       </div>
 
-      <div class="list" id="activityList"></div>
+      <div class="btn-row">
+        <button class="btn-primary" id="cloudSaveBtn" type="button">Save to Cloud</button>
+        <button id="backupExportBtn" type="button">Download Backup</button>
+        <label class="pill" style="cursor:pointer;">
+          <span>Restore Backup</span>
+          <input id="backupImportInput" type="file" accept="application/json" style="display:none;" />
+        </label>
+      </div>
+
+      <div class="stack" id="activityFeed"></div>
     </section>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    // --- Configuration ---
-    const FIREBASE_DB_ROOT = ''; // Set to e.g. "https://your-project-default-rtdb.firebaseio.com"
-    const WALKTHROUGH_STREAM = 'https://raw.githubusercontent.com/gtechanthfixmobile-crypto/GENIUS-HGMA/main/assets/Screen_Recording_20261211_194456.mp4';
+    // =========================================================================
+    // Internal Configuration (Stream link stays hidden from visible UI labels)
+    // =========================================================================
+    const _MEDIA_STREAM = "https://raw.githubusercontent.com/gtechanthfixmobile-crypto/GENIUS-HGMA/main/assets/Screen_Recording_20261211_194456.mp4";
+    const SESSION_STORAGE_KEY = "gomution_auth_session_v1";
+    const WORKSPACE_STORAGE_KEY = "gomution_workspace_state_v3";
 
-    const LIMITS = {
+    const CAPS = {
       poolCredits: 10000,
       poolStorageMb: 2048,
-      maxMemberCredits: 500,
-      maxMemberStorageMb: 20,
-      autoLockSec: 600
+      memberCreditsMax: 500,
+      memberStorageMax: 20,
+      idleSeconds: 600
     };
 
-    const LOCAL_KEY = 'workspace_hub_data_v2';
-
-    const initialData = {
-      sessionUser: null,
+    const defaultWorkspace = {
       paused: false,
-      timerSec: LIMITS.autoLockSec,
-      members: [
-        { id: 'usr-1', name: 'Amaka', credits: 200, storageMb: 10, status: 'Active' },
-        { id: 'usr-2', name: 'Tunde', credits: 120, storageMb: 6, status: 'Active' }
+      idleSec: CAPS.idleSeconds,
+      dbRoot: "",
+      envPath: "env_config",
+      loadedEnv: {},
+      keys: [],
+      queries: [
+        { id: "q-1", label: "Profile Check", detail: "Fetched account profile", status: "OK", time: new Date().toLocaleTimeString() }
       ],
-      keyRequests: [],
+      members: [
+        { id: "mem-1", name: "Amaka", credits: 200, storageMb: 10, status: "Active" },
+        { id: "mem-2", name: "Tunde", credits: 120, storageMb: 6, status: "Active" }
+      ],
       activities: [
-        { at: new Date().toLocaleTimeString(), text: 'Workspace initialized with safe member caps.' }
+        { time: new Date().toLocaleTimeString(), text: "Workspace ready with automatic safety limits." }
       ]
     };
 
-    let db = loadLocal();
+    let session = readSession();
+    let ws = readWorkspace();
 
-    function loadLocal() {
+    function readSession() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(LOCAL_KEY) || 'null');
-        if (!parsed) return structuredClone(initialData);
-        return {
-          ...structuredClone(initialData),
-          ...parsed,
-          members: Array.isArray(parsed.members) ? parsed.members : structuredClone(initialData.members),
-          keyRequests: Array.isArray(parsed.keyRequests) ? parsed.keyRequests : [],
-          activities: Array.isArray(parsed.activities) ? parsed.activities : structuredClone(initialData.activities)
-        };
+        return JSON.parse(sessionStorage.getItem(SESSION_STORAGE_KEY) || localStorage.getItem(SESSION_STORAGE_KEY) || "null");
       } catch {
-        return structuredClone(initialData);
+        return null;
       }
     }
 
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove('show'), 2500);
+    function writeSession(obj) {
+      session = obj;
+      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(obj));
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(obj));
     }
 
-    function escapeText(v) {
-      return String(v ?? '').replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
+    function clearSession() {
+      session = null;
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      localStorage.removeItem(SESSION_STORAGE_KEY);
     }
 
-    function logEvent(text) {
-      db.activities.unshift({
-        at: new Date().toLocaleTimeString(),
-        actor: db.sessionUser?.name || 'Member',
-        text
-      });
-      db.activities = db.activities.slice(0, 30);
+    function readWorkspace() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(WORKSPACE_STORAGE_KEY) || "null");
+        if (!raw) return structuredClone(defaultWorkspace);
+        return {
+          ...structuredClone(defaultWorkspace),
+          ...raw,
+          keys: Array.isArray(raw.keys) ? raw.keys : [],
+          queries: Array.isArray(raw.queries) ? raw.queries : structuredClone(defaultWorkspace.queries),
+          members: Array.isArray(raw.members) ? raw.members : structuredClone(defaultWorkspace.members),
+          activities: Array.isArray(raw.activities) ? raw.activities : structuredClone(defaultWorkspace.activities)
+        };
+      } catch {
+        return structuredClone(defaultWorkspace);
+      }
     }
 
-    async function computeSeal(payload) {
-      const bytes = new TextEncoder().encode(JSON.stringify(payload));
-      const digest = await crypto.subtle.digest('SHA-256', bytes);
-      return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 10);
+    function toast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
-    async function persist(eventText = '') {
-      if (eventText) logEvent(eventText);
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(db));
-      const seal = await computeSeal({
-        user: db.sessionUser?.name || '',
-        paused: db.paused,
-        members: db.members,
-        keyRequests: db.keyRequests
-      });
-      document.getElementById('sealVal').textContent = `OK · ${seal}`;
-      renderAll();
+    function esc(text) {
+      return String(text ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
     }
 
-    // --- Online Emoji Hydration (OpenMoji via jsDelivr with fallback) ---
+    function slugify(str) {
+      return String(str || "member").toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 32) || "member";
+    }
+
+    function recordActivity(text) {
+      ws.activities.unshift({ time: new Date().toLocaleTimeString(), text });
+      ws.activities = ws.activities.slice(0, 35);
+    }
+
+    async function updateSeal() {
+      const data = new TextEncoder().encode(JSON.stringify({
+        user: session?.name || "",
+        paused: ws.paused,
+        keys: ws.keys.length,
+        members: ws.members
+      }));
+      const hash = await crypto.subtle.digest("SHA-256", data);
+      const hex = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 10);
+      document.getElementById("integrityBadge").textContent = `Seal: ${hex}`;
+    }
+
+    async function saveWorkspace(activityText = "") {
+      if (activityText) recordActivity(activityText);
+      localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(ws));
+      await updateSeal();
+      render();
+    }
+
+    // =========================================================================
+    // Online CDN Emoji Hydration (OpenMoji via jsDelivr + fallback)
+    // =========================================================================
     function hydrateEmojis() {
-      document.querySelectorAll('[data-cdn-emoji]').forEach(node => {
-        const emoji = node.getAttribute('data-cdn-emoji') || '';
-        const fallback = node.getAttribute('data-fallback') || emoji;
-        const code = [...emoji].map(ch => ch.codePointAt(0).toString(16).toUpperCase()).join('-');
+      document.querySelectorAll("[data-cdn-emoji]").forEach(el => {
+        const raw = el.getAttribute("data-cdn-emoji") || "";
+        const fallback = el.getAttribute("data-fallback") || raw;
+        const code = [...raw].map(ch => ch.codePointAt(0).toString(16).toUpperCase()).join("-");
         if (!code) return;
 
-        const img = document.createElement('img');
-        img.className = 'cdn-emoji';
+        const img = document.createElement("img");
+        img.className = "cdn-emoji";
         img.alt = fallback;
-        img.loading = 'lazy';
+        img.loading = "lazy";
         img.src = `https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/${code}.svg`;
         img.onerror = () => img.replaceWith(document.createTextNode(fallback));
-        node.innerHTML = '';
-        node.appendChild(img);
+        el.innerHTML = "";
+        el.appendChild(img);
       });
     }
 
-    // --- Firebase Realtime Database Helpers ---
-    function dbUrl(path) {
-      if (!FIREBASE_DB_ROOT) return '';
-      return `${FIREBASE_DB_ROOT.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}.json`;
+    // =========================================================================
+    // Firebase Account Lookup & Environment Config Loader
+    // =========================================================================
+    function buildFirebaseRestUrl(root, path) {
+      const cleanRoot = String(root || "").trim().replace(/\/+$/, "");
+      const cleanPath = String(path || "").trim().replace(/^\/+/, "");
+      if (!cleanRoot) return "";
+      return `${cleanRoot}/${cleanPath}.json`;
     }
 
-    function safeSlug(str) {
-      return String(str || 'user').toLowerCase().replace(/[^a-z0-9_-]/g, '_').slice(0, 32) || 'user';
-    }
+    async function syncProfileFromFirebase() {
+      if (!session || !ws.dbRoot) return;
+      const slug = slugify(session.handle || session.name);
+      const url = buildFirebaseRestUrl(ws.dbRoot, `users/${slug}`);
+      if (!url) return;
 
-    async function fetchOrCreateAccount(name, contact, pin) {
-      const slug = safeSlug(contact || name);
-      const endpoint = dbUrl(`accounts/${slug}`);
-      if (!endpoint) {
-        return { name, contact, slug, source: 'local' };
-      }
-
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error('Account lookup failed');
-      const existing = await res.json();
-
-      if (existing && existing.name) {
-        if (existing.pin && existing.pin !== pin) {
-          throw new Error('Incorrect access code for this account.');
-        }
-        return {
-          name: existing.name,
-          contact: existing.contact || contact,
-          slug,
-          source: 'firebase'
-        };
-      }
-
-      const profile = {
-        name,
-        contact,
-        pin,
-        createdAt: new Date().toISOString()
-      };
-      await fetch(endpoint, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(profile)
-      });
-      return { name, contact, slug, source: 'firebase' };
-    }
-
-    async function syncToFirebase() {
-      if (!db.sessionUser) {
-        toast('Sign in first.');
-        return;
-      }
-      if (!FIREBASE_DB_ROOT) {
-        await persist('Saved snapshot locally (add FIREBASE_DB_ROOT to sync cloud).');
-        toast('Saved locally.');
-        return;
-      }
-
-      const slug = db.sessionUser.slug || safeSlug(db.sessionUser.contact || db.sessionUser.name);
-      const payload = {
-        owner: db.sessionUser.name,
-        paused: db.paused,
-        members: db.members,
-        keyRequests: db.keyRequests,
-        activities: db.activities.slice(0, 15),
-        updatedAt: new Date().toISOString()
-      };
-
-      const res = await fetch(dbUrl(`workspaces/${slug}`), {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error('Cloud sync failed');
-      await persist('Synced workspace records to Firebase Realtime Database.');
-      toast('Synced with Firebase.');
-    }
-
-    // --- Video Stream Loader ---
-    function loadWalkthrough() {
-      const player = document.getElementById('walkthroughPlayer');
-      const msg = document.getElementById('guideMessage');
-      player.src = WALKTHROUGH_STREAM;
-      player.load();
-      msg.textContent = 'Walkthrough stream connected.';
-    }
-
-    // --- Latency Check ---
-    async function checkResponseTime() {
-      const tag = document.getElementById('latencyTag');
-      const start = performance.now();
       try {
-        await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
-        const ms = Math.max(1, Math.round(performance.now() - start));
-        tag.textContent = `Response: ${ms} ms`;
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && remote.name) {
+          writeSession({
+            ...session,
+            name: remote.name,
+            handle: remote.handle || session.handle,
+            email: remote.email || session.email
+          });
+          render();
+        }
       } catch {
-        tag.textContent = 'Response: offline';
+        // Keep local profile if offline
       }
     }
 
-    // --- Render ---
-    function renderAll() {
-      const gate = document.getElementById('authGate');
-      if (!db.sessionUser || !db.sessionUser.name) {
-        gate.classList.remove('hidden');
-      } else {
-        gate.classList.add('hidden');
-        document.getElementById('welcomeTitle').textContent = `${db.sessionUser.name}'s Workspace`;
-        document.getElementById('accountSubtitle').textContent = `Account: ${db.sessionUser.contact || db.sessionUser.name}`;
+    async function loadCloudEnvSettings() {
+      const root = document.getElementById("dbRootInput").value.trim();
+      const envPath = document.getElementById("envPathInput").value.trim() || "env_config";
+      ws.dbRoot = root;
+      ws.envPath = envPath;
+
+      const url = buildFirebaseRestUrl(root, envPath);
+      if (!url) {
+        await saveWorkspace("Saved local database settings.");
+        toast("Saved local settings.");
+        return;
       }
 
-      const usedCredits = db.members.reduce((acc, m) => acc + Number(m.credits || 0), 0);
-      const usedStorage = db.members.reduce((acc, m) => acc + Number(m.storageMb || 0), 0);
-      document.getElementById('poolCreditsVal').textContent = `${Math.max(0, LIMITS.poolCredits - usedCredits).toLocaleString()} Cr`;
-      document.getElementById('poolStorageVal').textContent = `${Math.max(0, LIMITS.poolStorageMb - usedStorage).toLocaleString()} MB`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Fetch failed");
+        const data = await res.json();
+        ws.loadedEnv = data && typeof data === "object" ? data : {};
+        await saveWorkspace(`Loaded settings from ${envPath}.`);
+        toast("Cloud settings loaded.");
+      } catch {
+        toast("Could not load cloud settings right now.");
+      }
+    }
 
-      const dot = document.getElementById('stateDot');
-      const stateText = document.getElementById('stateText');
-      const killBtn = document.getElementById('killSwitchBtn');
-      if (db.paused) {
-        dot.classList.add('paused');
-        stateText.textContent = 'Paused';
-        killBtn.textContent = 'Resume Workspace';
-      } else {
-        dot.classList.remove('paused');
-        stateText.textContent = 'Active';
-        killBtn.textContent = 'Pause Workspace';
+    async function pushWorkspaceToCloud() {
+      const root = document.getElementById("dbRootInput").value.trim() || ws.dbRoot;
+      ws.dbRoot = root;
+      if (!root) {
+        await saveWorkspace("Saved snapshot locally.");
+        toast("Saved locally.");
+        return;
       }
 
-      const mins = String(Math.floor(db.timerSec / 60)).padStart(2, '0');
-      const secs = String(db.timerSec % 60).padStart(2, '0');
-      document.getElementById('timerTag').textContent = `Auto-lock: ${mins}:${secs}`;
+      const slug = slugify(session?.handle || session?.name || "default");
+      const url = buildFirebaseRestUrl(root, `workspaces/${slug}`);
+      try {
+        const res = await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            owner: session?.name || "Member",
+            paused: ws.paused,
+            keys: ws.keys,
+            members: ws.members,
+            queries: ws.queries.slice(0, 20),
+            updatedAt: new Date().toISOString()
+          })
+        });
+        if (!res.ok) throw new Error("Sync failed");
+        await saveWorkspace("Synced workspace with Firebase Realtime Database.");
+        toast("Synced to cloud.");
+      } catch {
+        toast("Cloud sync failed. Kept local copy.");
+      }
+    }
 
-      const filter = (document.getElementById('queryFilter').value || '').trim().toLowerCase();
+    // =========================================================================
+    // Key Generator & Query Inspector
+    // =========================================================================
+    function createRandomKey() {
+      const bytes = new Uint8Array(12);
+      crypto.getRandomValues(bytes);
+      const token = [...bytes].map(b => b.toString(16).padStart(2, "0")).join("");
+      return `wsp_${token}`;
+    }
 
-      // Key Requests List
-      const reqContainer = document.getElementById('requestList');
-      reqContainer.innerHTML = '';
-      const filteredRequests = db.keyRequests.filter(r =>
-        !filter || r.purpose.toLowerCase().includes(filter) || r.status.toLowerCase().includes(filter)
-      );
-      if (!filteredRequests.length) {
-        reqContainer.innerHTML = `<div class="sub">No access key requests yet.</div>`;
+    function maskKey(k) {
+      return `${k.slice(0, 8)}••••••••${k.slice(-4)}`;
+    }
+
+    async function logQueryEvent(label, detail, status = "OK") {
+      ws.queries.unshift({
+        id: `q-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        label,
+        detail,
+        status,
+        time: new Date().toLocaleTimeString()
+      });
+      ws.queries = ws.queries.slice(0, 30);
+      await saveWorkspace();
+    }
+
+    // =========================================================================
+    // Walkthrough Video & Response Timer
+    // =========================================================================
+    function initMediaStream() {
+      const player = document.getElementById("guidePlayer");
+      player.src = _MEDIA_STREAM;
+      player.load();
+    }
+
+    async function measureSpeed() {
+      const badge = document.getElementById("speedBadge");
+      const t0 = performance.now();
+      try {
+        await fetch(window.location.href, { method: "HEAD", cache: "no-store" });
+        const ms = Math.max(1, Math.round(performance.now() - t0));
+        badge.textContent = `Speed: ${ms} ms`;
+      } catch {
+        badge.textContent = "Speed: local";
+      }
+    }
+
+    // =========================================================================
+    // Render Interface
+    // =========================================================================
+    function render() {
+      const gate = document.getElementById("authGate");
+      if (!session || !session.name) {
+        gate.classList.remove("hidden");
       } else {
-        filteredRequests.forEach(r => {
-          const item = document.createElement('div');
-          item.className = 'row-item';
-          item.innerHTML = `
+        gate.classList.add("hidden");
+        document.getElementById("accountDisplayName").textContent = `${session.name}'s Workspace`;
+        document.getElementById("accountHandleText").textContent = session.handle ? `@${session.handle}` : "Signed-in account";
+      }
+
+      const dot = document.getElementById("statusDot");
+      const label = document.getElementById("statusLabel");
+      const pauseBtn = document.getElementById("pauseToggleBtn");
+      if (ws.paused) {
+        dot.classList.add("paused");
+        label.textContent = "Paused";
+        pauseBtn.textContent = "Resume Access";
+      } else {
+        dot.classList.remove("paused");
+        label.textContent = "Active";
+        pauseBtn.textContent = "Pause Access";
+      }
+
+      const mm = String(Math.floor(ws.idleSec / 60)).padStart(2, "0");
+      const ss = String(ws.idleSec % 60).padStart(2, "0");
+      document.getElementById("lockCountdown").textContent = `Auto-lock: ${mm}:${ss}`;
+
+      // Pool & Member Bars
+      const usedCredits = ws.members.reduce((sum, m) => sum + Number(m.credits || 0), 0);
+      const usedStorage = ws.members.reduce((sum, m) => sum + Number(m.storageMb || 0), 0);
+      document.getElementById("creditsSummary").textContent = `${usedCredits.toLocaleString()} / ${CAPS.poolCredits.toLocaleString()} Cr`;
+      document.getElementById("storageSummary").textContent = `${usedStorage.toLocaleString()} / ${CAPS.poolStorageMb.toLocaleString()} MB`;
+      document.getElementById("creditsBar").style.width = `${Math.min(100, (usedCredits / CAPS.poolCredits) * 100)}%`;
+      document.getElementById("storageBar").style.width = `${Math.min(100, (usedStorage / CAPS.poolStorageMb) * 100)}%`;
+
+      document.getElementById("dbRootInput").value = ws.dbRoot || "";
+      document.getElementById("envPathInput").value = ws.envPath || "env_config";
+
+      const filter = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+
+      // Render Keys
+      document.getElementById("keyCountBadge").textContent = `${ws.keys.length} ${ws.keys.length === 1 ? "key" : "keys"}`;
+      const keyList = document.getElementById("keyList");
+      keyList.innerHTML = "";
+      const visibleKeys = ws.keys.filter(k => !filter || k.label.toLowerCase().includes(filter) || k.status.toLowerCase().includes(filter));
+      if (!visibleKeys.length) {
+        keyList.innerHTML = `<div class="small">No access keys created yet.</div>`;
+      } else {
+        visibleKeys.forEach(k => {
+          const row = document.createElement("div");
+          row.className = "entry";
+          row.innerHTML = `
             <div>
-              <strong>${escapeText(r.purpose)}</strong>
-              <div class="sub">${r.credits} Cr · ${r.storageMb} MB · Requested at ${escapeText(r.at)}</div>
+              <strong>${esc(k.label)}</strong>
+              <span class="badge ${k.status === "Paused" ? "paused" : ""}">${esc(k.status)}</span>
+              <div class="small">${k.credits} Cr · ${k.storageMb} MB · Created ${esc(k.createdAt)}</div>
+              <div style="margin-top:6px;"><code class="key-code">${esc(k.revealed ? k.token : maskKey(k.token))}</code></div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-sm" type="button" data-toggle-reveal="${esc(k.id)}">${k.revealed ? "Hide" : "Show"}</button>
+              <button class="btn-sm" type="button" data-copy-key="${esc(k.id)}">Copy</button>
+              <button class="btn-sm" type="button" data-toggle-key="${esc(k.id)}">${k.status === "Active" ? "Pause" : "Activate"}</button>
+              <button class="btn-sm btn-danger" type="button" data-del-key="${esc(k.id)}">Delete</button>
+            </div>
+          `;
+          keyList.appendChild(row);
+        });
+      }
+
+      // Render Queries
+      const queryList = document.getElementById("queryList");
+      queryList.innerHTML = "";
+      const visibleQueries = ws.queries.filter(q =>
+        !filter || q.label.toLowerCase().includes(filter) || q.detail.toLowerCase().includes(filter) || q.status.toLowerCase().includes(filter)
+      );
+      if (!visibleQueries.length) {
+        queryList.innerHTML = `<div class="small">No matching query requests.</div>`;
+      } else {
+        visibleQueries.forEach(q => {
+          const row = document.createElement("div");
+          row.className = "entry";
+          row.innerHTML = `
+            <div>
+              <strong>${esc(q.label)}</strong>
+              <div class="small">${esc(q.detail)}</div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="badge">${escapeText(r.status)}</span>
-              <button class="btn-soft" type="button" data-approve="${escapeText(r.id)}">Approve</button>
+              <span class="badge">${esc(q.status)}</span>
+              <span class="small">${esc(q.time)}</span>
             </div>
           `;
-          reqContainer.appendChild(item);
+          queryList.appendChild(row);
         });
       }
 
-      // Members List
-      const memberContainer = document.getElementById('memberList');
-      memberContainer.innerHTML = '';
-      db.members
+      // Render Members
+      const memberList = document.getElementById("memberList");
+      memberList.innerHTML = "";
+      ws.members
         .filter(m => !filter || m.name.toLowerCase().includes(filter) || m.status.toLowerCase().includes(filter))
         .forEach(m => {
-          const item = document.createElement('div');
-          item.className = 'row-item';
-          item.innerHTML = `
+          const row = document.createElement("div");
+          row.className = "entry";
+          row.innerHTML = `
             <div>
-              <strong>${escapeText(m.name)}</strong>
-              <div class="sub">${m.credits} Cr · ${m.storageMb} MB · ${escapeText(m.status)}</div>
+              <strong>${esc(m.name)}</strong>
+              <div class="small">${m.credits} Cr · ${m.storageMb} MB · ${esc(m.status)}</div>
             </div>
-            <button class="btn-soft" type="button" data-del-member="${escapeText(m.id)}">Remove</button>
+            <button class="btn-sm" type="button" data-remove-member="${esc(m.id)}">Remove</button>
           `;
-          memberContainer.appendChild(item);
+          memberList.appendChild(row);
         });
 
-      // Activity List
-      const activityContainer = document.getElementById('activityList');
-      activityContainer.innerHTML = '';
-      db.activities
+      // Render Activity Feed
+      const feed = document.getElementById("activityFeed");
+      feed.innerHTML = "";
+      ws.activities
         .filter(a => !filter || a.text.toLowerCase().includes(filter))
         .forEach(a => {
-          const item = document.createElement('div');
-          item.className = 'row-item';
-          item.innerHTML = `
-            <span>${escapeText(a.text)}</span>
-            <span class="sub">${escapeText(a.at)}</span>
+          const row = document.createElement("div");
+          row.className = "entry";
+          row.innerHTML = `
+            <span>${esc(a.text)}</span>
+            <span class="small">${esc(a.time)}</span>
           `;
-          activityContainer.appendChild(item);
+          feed.appendChild(row);
         });
     }
 
-    // --- Event Listeners ---
-    document.getElementById('authForm').addEventListener('submit', async (e) => {
+    // =========================================================================
+    // Event Listeners
+    // =========================================================================
+    document.getElementById("quickLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById('authName').value.trim();
-      const contact = document.getElementById('authContact').value.trim();
-      const pin = document.getElementById('authPin').value;
-      const statusEl = document.getElementById('authStatus');
+      const name = document.getElementById("gateName").value.trim();
+      const handle = slugify(document.getElementById("gateHandle").value);
+      if (!name || !handle) return;
 
-      if (!name || !contact || !pin) return;
-      statusEl.textContent = 'Checking account profile...';
+      writeSession({
+        name,
+        handle,
+        signedInAt: new Date().toISOString()
+      });
+      await syncProfileFromFirebase();
+      await saveWorkspace(`Signed in as ${name}.`);
+      toast(`Welcome, ${name}`);
+    });
 
-      try {
-        const profile = await fetchOrCreateAccount(name, contact, pin);
-        db.sessionUser = profile;
-        db.paused = false;
-        db.timerSec = LIMITS.autoLockSec;
-        await persist(`Signed in as ${profile.name}.`);
-        toast(`Welcome, ${profile.name}`);
-      } catch (err) {
-        statusEl.textContent = err.message || 'Unable to sign in right now.';
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      const who = session?.name || "Member";
+      clearSession();
+      await saveWorkspace(`${who} signed out.`);
+      toast("Signed out.");
+    });
+
+    document.getElementById("pauseToggleBtn").addEventListener("click", async () => {
+      if (!session) return;
+      ws.paused = !ws.paused;
+      if (!ws.paused) ws.idleSec = CAPS.idleSeconds;
+      await saveWorkspace(ws.paused ? "Paused workspace access." : "Resumed workspace access.");
+      toast(ws.paused ? "Workspace paused." : "Workspace active.");
+    });
+
+    document.getElementById("restartGuideBtn").addEventListener("click", () => {
+      const player = document.getElementById("guidePlayer");
+      player.currentTime = 0;
+      player.play().catch(() => {});
+      logQueryEvent("Guide Playback", "Started walkthrough video", "PLAYING");
+    });
+
+    document.getElementById("simulateQueryBtn").addEventListener("click", async () => {
+      if (ws.paused) {
+        toast("Workspace is paused.");
+        return;
       }
+      await logQueryEvent("Live Request", "Verified active member allowance check", "200 OK");
+      toast("Recorded sample request.");
     });
 
-    document.getElementById('signOutBtn').addEventListener('click', async () => {
-      const prevName = db.sessionUser?.name || 'Member';
-      db.sessionUser = null;
-      await persist(`${prevName} signed out.`);
-      toast('Signed out.');
-    });
-
-    document.getElementById('killSwitchBtn').addEventListener('click', async () => {
-      if (!db.sessionUser) return;
-      db.paused = !db.paused;
-      if (!db.paused) db.timerSec = LIMITS.autoLockSec;
-      await persist(db.paused ? 'Workspace paused.' : 'Workspace resumed.');
-      toast(db.paused ? 'Workspace paused.' : 'Workspace active.');
-    });
-
-    document.getElementById('playGuideBtn').addEventListener('click', () => {
-      loadWalkthrough();
-      document.getElementById('walkthroughPlayer').play().catch(() => {});
-    });
-
-    document.getElementById('keyRequestForm').addEventListener('submit', async (e) => {
+    document.getElementById("keyGenForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (db.paused) {
-        toast('Workspace is paused.');
+      if (ws.paused) {
+        toast("Resume workspace access first.");
+        return;
+      }
+      const label = document.getElementById("keyLabel").value.trim();
+      const credits = Number(document.getElementById("keyCredits").value);
+      const storageMb = Number(document.getElementById("keyStorage").value);
+
+      if (!label) return;
+      if (credits < 1 || credits > CAPS.memberCreditsMax || storageMb < 1 || storageMb > CAPS.memberStorageMax) {
+        toast(`Keep limits within ${CAPS.memberCreditsMax} Cr and ${CAPS.memberStorageMax} MB.`);
         return;
       }
 
-      const purpose = document.getElementById('reqPurpose').value.trim();
-      const credits = Number(document.getElementById('reqCredits').value);
-      const storageMb = Number(document.getElementById('reqStorage').value);
-
-      if (!purpose) return;
-      if (credits < 1 || credits > LIMITS.maxMemberCredits || storageMb < 1 || storageMb > LIMITS.maxMemberStorageMb) {
-        toast(`Keep requests within ${LIMITS.maxMemberCredits} Cr and ${LIMITS.maxMemberStorageMb} MB.`);
-        return;
-      }
-
-      db.keyRequests.unshift({
-        id: `req-${Date.now()}`,
-        purpose,
+      ws.keys.unshift({
+        id: `key-${Date.now()}`,
+        label,
+        token: createRandomKey(),
         credits,
         storageMb,
-        status: 'Pending Review',
-        at: new Date().toLocaleTimeString()
+        status: "Active",
+        revealed: false,
+        createdAt: new Date().toLocaleTimeString()
       });
 
       e.target.reset();
-      document.getElementById('reqCredits').value = 50;
-      document.getElementById('reqStorage').value = 5;
+      document.getElementById("keyCredits").value = 100;
+      document.getElementById("keyStorage").value = 5;
 
-      await persist(`Requested access key for "${purpose}" (${credits} Cr, ${storageMb} MB).`);
-      toast('Access key request submitted.');
+      await saveWorkspace(`Created access key for "${label}".`);
+      await logQueryEvent("Key Created", `Issued key for ${label} (${credits} Cr, ${storageMb} MB)`, "CREATED");
+      toast("Access key created.");
     });
 
-    document.getElementById('requestList').addEventListener('click', async (e) => {
-      const reqId = e.target.getAttribute('data-approve');
-      if (!reqId || db.paused) return;
+    document.getElementById("keyList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
 
-      const req = db.keyRequests.find(r => r.id === reqId);
-      if (!req || req.status === 'Approved') return;
+      const revealId = btn.getAttribute("data-toggle-reveal");
+      const copyId = btn.getAttribute("data-copy-key");
+      const toggleId = btn.getAttribute("data-toggle-key");
+      const delId = btn.getAttribute("data-del-key");
 
-      const usedCredits = db.members.reduce((s, m) => s + Number(m.credits || 0), 0);
-      const usedStorage = db.members.reduce((s, m) => s + Number(m.storageMb || 0), 0);
-
-      if (usedCredits + req.credits > LIMITS.poolCredits || usedStorage + req.storageMb > LIMITS.poolStorageMb) {
-        toast('Not enough shared allowance left to approve.');
-        return;
+      if (revealId) {
+        const target = ws.keys.find(k => k.id === revealId);
+        if (target) {
+          target.revealed = !target.revealed;
+          await saveWorkspace();
+        }
+      } else if (copyId) {
+        const target = ws.keys.find(k => k.id === copyId);
+        if (target && navigator.clipboard) {
+          await navigator.clipboard.writeText(target.token).catch(() => {});
+          toast("Key copied.");
+          await logQueryEvent("Key Copied", `Copied key for ${target.label}`, "COPIED");
+        }
+      } else if (toggleId && !ws.paused) {
+        const target = ws.keys.find(k => k.id === toggleId);
+        if (target) {
+          target.status = target.status === "Active" ? "Paused" : "Active";
+          await saveWorkspace(`Set key "${target.label}" to ${target.status}.`);
+        }
+      } else if (delId && !ws.paused) {
+        const target = ws.keys.find(k => k.id === delId);
+        ws.keys = ws.keys.filter(k => k.id !== delId);
+        await saveWorkspace(`Deleted key "${target?.label || delId}".`);
+        toast("Key deleted.");
       }
-
-      req.status = 'Approved';
-      db.members.push({
-        id: `usr-${Date.now()}`,
-        name: req.purpose,
-        credits: req.credits,
-        storageMb: req.storageMb,
-        status: 'Active'
-      });
-
-      await persist(`Approved key request for "${req.purpose}".`);
-      toast('Request approved.');
     });
 
-    document.getElementById('memberForm').addEventListener('submit', async (e) => {
+    document.getElementById("memberAddForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (db.paused) {
-        toast('Workspace is paused.');
+      if (ws.paused) {
+        toast("Workspace is paused.");
         return;
       }
 
-      const name = document.getElementById('mName').value.trim();
-      const credits = Number(document.getElementById('mCredits').value);
-      const storageMb = Number(document.getElementById('mStorage').value);
-      const status = document.getElementById('mStatus').value;
+      const name = document.getElementById("memberNameInput").value.trim();
+      const credits = Number(document.getElementById("memberCreditsInput").value);
+      const storageMb = Number(document.getElementById("memberStorageInput").value);
+      const status = document.getElementById("memberStatusInput").value;
 
       if (!name) return;
-      if (credits < 0 || credits > LIMITS.maxMemberCredits || storageMb < 0 || storageMb > LIMITS.maxMemberStorageMb) {
-        toast(`Member cap is ${LIMITS.maxMemberCredits} Cr and ${LIMITS.maxMemberStorageMb} MB.`);
+      if (credits < 0 || credits > CAPS.memberCreditsMax || storageMb < 0 || storageMb > CAPS.memberStorageMax) {
+        toast(`Member cap is ${CAPS.memberCreditsMax} Cr and ${CAPS.memberStorageMax} MB.`);
         return;
       }
 
-      const usedCredits = db.members.reduce((s, m) => s + Number(m.credits || 0), 0);
-      const usedStorage = db.members.reduce((s, m) => s + Number(m.storageMb || 0), 0);
-      if (usedCredits + credits > LIMITS.poolCredits || usedStorage + storageMb > LIMITS.poolStorageMb) {
-        toast('Would exceed shared pool limit.');
+      const usedCredits = ws.members.reduce((s, m) => s + Number(m.credits || 0), 0);
+      const usedStorage = ws.members.reduce((s, m) => s + Number(m.storageMb || 0), 0);
+      if (usedCredits + credits > CAPS.poolCredits || usedStorage + storageMb > CAPS.poolStorageMb) {
+        toast("Not enough shared allowance left.");
         return;
       }
 
-      db.members.push({
-        id: `usr-${Date.now()}`,
+      ws.members.push({
+        id: `mem-${Date.now()}`,
         name,
         credits,
         storageMb,
@@ -938,80 +1197,97 @@
       });
 
       e.target.reset();
-      document.getElementById('mCredits').value = 100;
-      document.getElementById('mStorage').value = 5;
+      document.getElementById("memberCreditsInput").value = 150;
+      document.getElementById("memberStorageInput").value = 8;
 
-      await persist(`Saved allowance for ${name} (${credits} Cr, ${storageMb} MB).`);
-      toast('Member allowance saved.');
+      await saveWorkspace(`Added member ${name} (${credits} Cr, ${storageMb} MB).`);
+      toast("Member saved.");
     });
 
-    document.getElementById('memberList').addEventListener('click', async (e) => {
-      const id = e.target.getAttribute('data-del-member');
-      if (!id || db.paused) return;
-      const found = db.members.find(m => m.id === id);
-      db.members = db.members.filter(m => m.id !== id);
-      await persist(`Removed member ${found ? found.name : id}.`);
-      toast('Member removed.');
+    document.getElementById("memberList").addEventListener("click", async (e) => {
+      const id = e.target.getAttribute("data-remove-member");
+      if (!id || ws.paused) return;
+      const found = ws.members.find(m => m.id === id);
+      ws.members = ws.members.filter(m => m.id !== id);
+      await saveWorkspace(`Removed member ${found?.name || id}.`);
+      toast("Member removed.");
     });
 
-    document.getElementById('queryFilter').addEventListener('input', renderAll);
-    document.getElementById('syncBtn').addEventListener('click', () => syncToFirebase().catch(() => toast('Could not sync right now.')));
+    document.getElementById("searchBox").addEventListener("input", render);
+    document.getElementById("clearQueriesBtn").addEventListener("click", async () => {
+      ws.queries = [];
+      await saveWorkspace("Cleared query request list.");
+      toast("Queries cleared.");
+    });
 
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    document.getElementById("loadEnvBtn").addEventListener("click", loadCloudEnvSettings);
+    document.getElementById("cloudSaveBtn").addEventListener("click", pushWorkspaceToCloud);
+
+    document.getElementById("backupExportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(ws, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
-      a.download = 'workspace-backup.json';
+      a.download = "workspace-backup.json";
       a.click();
       URL.revokeObjectURL(url);
-      toast('Backup downloaded.');
+      toast("Backup downloaded.");
     });
 
-    document.getElementById('importInput').addEventListener('change', async (e) => {
+    document.getElementById("backupImportInput").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        const incoming = JSON.parse(await file.text());
-        if (!Array.isArray(incoming.members)) throw new Error('Invalid file');
-        db = {
-          ...structuredClone(initialData),
-          ...incoming,
-          sessionUser: db.sessionUser,
-          members: incoming.members.slice(0, 100)
+        const parsed = JSON.parse(await file.text());
+        if (!Array.isArray(parsed.members)) throw new Error("Invalid backup");
+        ws = {
+          ...structuredClone(defaultWorkspace),
+          ...parsed,
+          members: parsed.members.slice(0, 100),
+          keys: Array.isArray(parsed.keys) ? parsed.keys.slice(0, 100) : []
         };
-        await persist('Restored workspace backup.');
-        toast('Backup restored.');
+        await saveWorkspace("Restored workspace from backup file.");
+        toast("Backup restored.");
       } catch {
-        toast('Invalid backup file.');
+        toast("Could not read backup file.");
       }
-      e.target.value = '';
+      e.target.value = "";
     });
 
-    // Auto-lock timer
-    setInterval(async () => {
-      if (!db.sessionUser || db.paused) return;
-      db.timerSec = Math.max(0, db.timerSec - 1);
-      if (db.timerSec === 0) {
-        db.paused = true;
-        await persist('Session locked automatically after inactivity.');
-        toast('Session locked.');
-      } else {
-        renderAll();
+    // Keyboard shortcuts (/ for search)
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        document.getElementById("searchBox").focus();
       }
-    }, 1000);
+      if (session && !ws.paused) ws.idleSec = CAPS.idleSeconds;
+    });
 
-    ['pointerdown', 'keydown'].forEach(ev => {
+    ["pointerdown", "touchstart"].forEach(ev => {
       window.addEventListener(ev, () => {
-        if (db.sessionUser && !db.paused) db.timerSec = LIMITS.autoLockSec;
+        if (session && !ws.paused) ws.idleSec = CAPS.idleSeconds;
       }, { passive: true });
     });
 
+    // Auto-lock countdown
+    setInterval(async () => {
+      if (!session || ws.paused) return;
+      ws.idleSec = Math.max(0, ws.idleSec - 1);
+      if (ws.idleSec === 0) {
+        ws.paused = true;
+        await saveWorkspace("Auto-locked workspace after inactivity.");
+        toast("Workspace auto-locked.");
+      } else {
+        render();
+      }
+    }, 1000);
+
     // Boot
     hydrateEmojis();
-    loadWalkthrough();
-    checkResponseTime();
-    persist();
+    initMediaStream();
+    measureSpeed();
+    syncProfileFromFirebase();
+    saveWorkspace();
   </script>
 </body>
 </html>
