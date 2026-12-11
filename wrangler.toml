@@ -1,0 +1,15 @@
+name = "genius-hgma-worker"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+
+[assets]
+directory = "./"
+binding = "ASSETS"
+
+[vars]
+ALLOWED_ORIGIN = "*"
+HGMA_RUNTIME_MODE = "edge-relay"
+PARENT_STORAGE_MB = "2048"
+PARENT_CREDIT_CEILING = "10000"
+CHILD_STORAGE_MB = "20"
+CHILD_MONTHLY_CREDITS = "500"
