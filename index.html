@@ -8,65 +8,562 @@
   <title>GENIUS HGMA — Hive Global Mind Archive</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./style.css" />
+  <style>
+    :root {
+      --bg-obsidian: #0B0F19;
+      --bg-surface: #111827;
+      --bg-elevated: #161F33;
+      --fg-primary: #F8FAFC;
+      --fg-muted: #94A3B8;
+      --fg-subtle: #64748B;
+      --accent-teal: #00F5D4;
+      --accent-ochre: #F59E0B;
+      --border-hairline: rgba(248, 250, 252, 0.12);
+      --border-strong: rgba(248, 250, 252, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--fg-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* GitHub-inspired Top Bar */
+    .gh-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(11, 15, 25, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .gh-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .gh-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+    }
+
+    .gh-brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent-teal);
+      letter-spacing: 0.02em;
+    }
+
+    .gh-brand-domain {
+      font-size: 0.78rem;
+      color: var(--fg-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .gh-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .gh-nav-link {
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 0.38rem 0.7rem;
+      border-radius: 6px;
+      color: var(--fg-primary);
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .gh-nav-link:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-hairline);
+    }
+
+    .gh-nav-link.active {
+      color: var(--accent-teal);
+      border-color: rgba(0, 245, 212, 0.35);
+      background-color: rgba(0, 245, 212, 0.08);
+    }
+
+    /* Main Workspace Layout */
+    .gh-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* Dynamic Spotlight Strip (GitHub-style rotating announcements / pulse) */
+    .gh-pulse {
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .gh-pulse-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .gh-pulse-tag {
+      color: var(--bg-obsidian);
+      background-color: var(--accent-teal);
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+    }
+
+    .gh-pulse-tag.ochre {
+      background-color: var(--accent-ochre);
+      color: var(--bg-obsidian);
+    }
+
+    .gh-pulse-text {
+      color: var(--fg-primary);
+      font-size: 0.92rem;
+      flex: 1 1 280px;
+    }
+
+    .gh-pulse-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .gh-mini-btn {
+      background: transparent;
+      color: var(--fg-muted);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .gh-mini-btn:hover,
+    .gh-mini-btn[aria-pressed="true"] {
+      color: var(--fg-primary);
+      border-color: var(--accent-teal);
+    }
+
+    /* Hero Header Band (Flat editorial typography, no bubble cards) */
+    .gh-hero {
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 1.25rem;
+    }
+
+    .gh-hero h1 {
+      font-size: clamp(1.65rem, 3.4vw, 2.45rem);
+      line-height: 1.18;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .gh-hero h1 span {
+      color: var(--accent-teal);
+    }
+
+    .gh-hero p {
+      color: var(--fg-muted);
+      font-size: 0.98rem;
+      max-width: 68ch;
+      margin-bottom: 1.1rem;
+    }
+
+    .gh-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .gh-btn-primary {
+      background-color: var(--accent-teal);
+      color: var(--bg-obsidian);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.58rem 1.05rem;
+      border-radius: 6px;
+      border: 1px solid var(--accent-teal);
+    }
+
+    .gh-btn-secondary {
+      background-color: transparent;
+      color: var(--accent-ochre);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.58rem 1.05rem;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+    }
+
+    /* Quick Jump / Filter Bar */
+    .gh-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 0.5rem;
+    }
+
+    .gh-tabs {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .gh-tab {
+      background: transparent;
+      color: var(--fg-muted);
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .gh-tab.active {
+      color: var(--fg-primary);
+      border-bottom-color: var(--accent-teal);
+    }
+
+    .gh-quick-input {
+      background-color: var(--bg-surface);
+      color: var(--fg-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 0.42rem 0.7rem;
+      font-size: 0.85rem;
+      min-width: 210px;
+    }
+
+    .gh-quick-input:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+    }
+
+    /* GitHub-style Flat Feed / Changelog Rows */
+    .gh-feed-item {
+      padding: 1rem 0.25rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .gh-feed-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-top: 0.45rem;
+      background-color: var(--accent-teal);
+    }
+
+    .gh-feed-dot.ochre {
+      background-color: var(--accent-ochre);
+    }
+
+    .gh-feed-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.25rem;
+    }
+
+    .gh-feed-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--fg-primary);
+    }
+
+    .gh-feed-meta {
+      font-size: 0.78rem;
+      color: var(--fg-subtle);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .gh-feed-desc {
+      font-size: 0.9rem;
+      color: var(--fg-muted);
+    }
+
+    /* Right Rail (Flat ruled sections, no bubble cards) */
+    .gh-rail-section {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .gh-rail-section:first-child {
+      padding-top: 0;
+    }
+
+    .gh-rail-heading {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--fg-subtle);
+      margin-bottom: 0.65rem;
+      font-weight: 700;
+    }
+
+    .gh-kv-list {
+      list-style: none;
+      font-size: 0.88rem;
+    }
+
+    .gh-kv-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed rgba(248, 250, 252, 0.07);
+      color: var(--fg-muted);
+    }
+
+    .gh-kv-list li strong {
+      color: var(--fg-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+    }
+
+    .gh-link-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+    }
+
+    .gh-link-list a {
+      color: var(--accent-teal);
+    }
+
+    .gh-link-list a:hover {
+      text-decoration: underline;
+    }
+
+    .gh-footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--fg-subtle);
+    }
+
+    @media (max-width: 860px) {
+      .gh-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-<body class="hgma-body" style="background-color:#0B0F19;color:#F8FAFC;">
-  <header class="hgma-header">
-    <div class="hgma-brand">
-      <img src="./assets/1797005668426.jpg" alt="GENIUS HGMA Logo" class="hgma-logo" />
-      <div class="hgma-brand-text">
-        <span class="hgma-title" style="color:#00F5D4;">GENIUS HGMA</span>
-        <span class="hgma-subtitle" style="color:#F59E0B;">Hive Global Mind Archive • geniusHgma.ai</span>
+<body>
+  <header class="gh-topbar">
+    <a href="./index.html" class="gh-brand">
+      <img src="./assets/1797005668426.jpg" alt="GENIUS HGMA Logo" class="gh-logo" />
+      <div>
+        <div class="gh-brand-title">GENIUS HGMA</div>
+        <div class="gh-brand-domain">geniusHgma.ai • Hive Global Mind Archive</div>
       </div>
-    </div>
-    <nav class="hgma-nav" aria-label="Primary Navigation">
-      <a href="./index.html" data-route="index" class="hgma-nav-link active">Home</a>
-      <a href="./HGME.html" data-route="hgme" class="hgma-nav-link">HGME Engine</a>
-      <a href="./developer.html" data-route="developer" class="hgma-nav-link">Developer Console</a>
+    </a>
+
+    <nav class="gh-nav" aria-label="Primary Navigation">
+      <a href="./index.html" data-route="index" class="gh-nav-link active">Overview</a>
+      <a href="./HGME.html" data-route="hgme" class="gh-nav-link">HGME Engine</a>
+      <a href="./developer.html" data-route="developer" class="gh-nav-link">Developer Console</a>
     </nav>
   </header>
 
-  <main class="hgma-main">
-    <section class="hgma-hero">
-      <div class="hgma-badge" style="border-color:#00F5D4;color:#00F5D4;">OFFLINE-FIRST AI BRAIN ENGINE</div>
-      <h1 class="hgma-hero-heading">Ask Once. Get The Perfect Answer. <span style="color:#00F5D4;">Text + Voice.</span></h1>
-      <p class="hgma-hero-lead">
-        GENIUS HGMA unites structured offline knowledge branches, real-time synchronization, voice/text interaction,
-        and zero-trust edge protection under a clean multi-page architecture.
-      </p>
-      <div class="hgma-actions">
-        <a href="./HGME.html" class="hgma-btn hgma-btn-primary" style="background-color:#00F5D4;color:#0B0F19;">Launch HGME Engine</a>
-        <a href="./developer.html" class="hgma-btn hgma-btn-secondary" style="border-color:#F59E0B;color:#F59E0B;">Open Developer Console</a>
+  <main class="gh-shell">
+    <section aria-label="Archive Stream and Overview">
+      <!-- Time-rotating spotlight strip -->
+      <div class="gh-pulse" id="hgma-pulse-bar">
+        <div class="gh-pulse-meta">
+          <span class="gh-pulse-tag" id="pulse-badge">LIVE ROTATION</span>
+          <span id="pulse-clock">00:00:00</span>
+        </div>
+        <p class="gh-pulse-text" id="pulse-message">
+          Ask Once. Get The Perfect Answer. Text + Voice — structured offline branches ready for instant lookup.
+        </p>
+        <div class="gh-pulse-controls">
+          <button type="button" class="gh-mini-btn" id="pulse-prev" aria-label="Previous highlight">Prev</button>
+          <button type="button" class="gh-mini-btn" id="pulse-next" aria-label="Next highlight">Next</button>
+          <button type="button" class="gh-mini-btn" id="pulse-toggle" aria-pressed="true">Auto</button>
+        </div>
+      </div>
+
+      <div class="gh-hero">
+        <h1>Ask Once. Get The Perfect Answer. <span>Text + Voice.</span></h1>
+        <p>
+          GENIUS HGMA is a modular, offline-first knowledge and research workspace built around structured JSON domain
+          branches, deterministic event routing, atomic quota guardrails, and zero-trust edge handling.
+        </p>
+        <div class="gh-cta-row">
+          <a href="./HGME.html" class="gh-btn-primary">Open HGME Engine</a>
+          <a href="./developer.html" class="gh-btn-secondary">Developer Console</a>
+        </div>
+      </div>
+
+      <div class="gh-toolbar">
+        <div class="gh-tabs" role="tablist" aria-label="Stream Categories">
+          <button type="button" class="gh-tab active" data-filter="all">All Updates</button>
+          <button type="button" class="gh-tab" data-filter="archive">Knowledge Branches</button>
+          <button type="button" class="gh-tab" data-filter="quotas">Quotas &amp; Sync</button>
+          <button type="button" class="gh-tab" data-filter="runtime">Runtime &amp; Voice</button>
+        </div>
+        <input
+          type="search"
+          id="feed-filter-input"
+          class="gh-quick-input"
+          placeholder="Filter stream by keyword..."
+          aria-label="Filter stream by keyword"
+        />
+      </div>
+
+      <div id="gh-stream-list">
+        <article class="gh-feed-item" data-category="archive" data-keywords="branch json offline archive dictionary hgme">
+          <span class="gh-feed-dot"></span>
+          <div>
+            <div class="gh-feed-top">
+              <span class="gh-feed-title">Offline Domain Branch Archive (<code>data/branch_*.json</code>)</span>
+              <span class="gh-feed-meta">archive • offline-first</span>
+            </div>
+            <p class="gh-feed-desc">
+              Domain dictionaries and structured topic records cache locally via Service Worker so lookups work even when
+              network access is intermittent or offline.
+            </p>
+          </div>
+        </article>
+
+        <article class="gh-feed-item" data-category="runtime" data-keywords="text voice hgme research engine query">
+          <span class="gh-feed-dot ochre"></span>
+          <div>
+            <div class="gh-feed-top">
+              <span class="gh-feed-title">Text + Voice Research Pipeline (<code>HGME.html</code>)</span>
+              <span class="gh-feed-meta">runtime • text + voice</span>
+            </div>
+            <p class="gh-feed-desc">
+              Designed to accept text prompts and voice input, match against domain knowledge branches, and coordinate
+              responses through the shared event bus.
+            </p>
+          </div>
+        </article>
+
+        <article class="gh-feed-item" data-category="quotas" data-keywords="quota parent 2gb 10000 child 20mb 500 credits atomic">
+          <span class="gh-feed-dot"></span>
+          <div>
+            <div class="gh-feed-top">
+              <span class="gh-feed-title">Parent &amp; Child Quota Enforcement</span>
+              <span class="gh-feed-meta">quotas • atomic</span>
+            </div>
+            <p class="gh-feed-desc">
+              Parent ceiling is locked at <strong>2 GB (2048 MB)</strong> storage and <strong>10,000</strong> credits;
+              child accounts are bounded to <strong>20 MB</strong> storage and <strong>500 Credits/month</strong>.
+            </p>
+          </div>
+        </article>
+
+        <article class="gh-feed-item" data-category="quotas" data-keywords="cloudflare worker zero-trust secrets bus router auth sync">
+          <span class="gh-feed-dot ochre"></span>
+          <div>
+            <div class="gh-feed-top">
+              <span class="gh-feed-title">Zero-Trust Edge &amp; Decoupled Core Modules</span>
+              <span class="gh-feed-meta">sync • edge</span>
+            </div>
+            <p class="gh-feed-desc">
+              Sensitive worker secrets remain isolated in environment variables while <code>bus.js</code>,
+              <code>router.js</code>, <code>auth.js</code>, and sync modules keep pages decoupled.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="hgma-grid" aria-label="Architecture Highlights">
-      <article class="hgma-card">
-        <h2 style="color:#00F5D4;">Offline-First Knowledge Archive</h2>
-        <p>
-          Domain branches load from local <code>data/branch_*.json</code> files and cache via Service Worker so core
-          lookups and research remain responsive even without an active connection.
-        </p>
-      </article>
+    <aside aria-label="Workspace Specifications">
+      <div class="gh-rail-section">
+        <div class="gh-rail-heading">Locked Quota Guardrails</div>
+        <ul class="gh-kv-list">
+          <li><span>Parent Storage</span><strong>2 GB (2048 MB)</strong></li>
+          <li><span>Parent Credits</span><strong>10,000 Max</strong></li>
+          <li><span>Child Storage</span><strong>20 MB Max</strong></li>
+          <li><span>Child Credits</span><strong>500 / month</strong></li>
+        </ul>
+      </div>
 
-      <article class="hgma-card">
-        <h2 style="color:#F59E0B;">Locked Quota Guardrails</h2>
-        <p>
-          Parent accounts operate within a <strong>2 GB (2048 MB)</strong> storage ceiling and <strong>10,000</strong> credit cap,
-          while child accounts stay bounded at <strong>20 MB</strong> storage and <strong>500 Credits/month</strong>.
-        </p>
-      </article>
+      <div class="gh-rail-section">
+        <div class="gh-rail-heading">Workspace Navigation</div>
+        <ul class="gh-link-list">
+          <li><a href="./index.html">index.html — Overview &amp; Stream</a></li>
+          <li><a href="./HGME.html">HGME.html — Research &amp; Generation</a></li>
+          <li><a href="./developer.html">developer.html — Console &amp; Telemetry</a></li>
+        </ul>
+      </div>
 
-      <article class="hgma-card">
-        <h2 style="color:#00F5D4;">Zero-Trust Edge &amp; Event Bus</h2>
-        <p>
-          Sensitive worker environment variables stay server-side while <code>bus.js</code>, <code>router.js</code>, and
-          <code>auth.js</code> coordinate modular state across pages.
-        </p>
-      </article>
-    </section>
+      <div class="gh-rail-section">
+        <div class="gh-rail-heading">Session State</div>
+        <ul class="gh-kv-list">
+          <li><span>Network Status</span><strong id="net-status-label">Checking...</strong></li>
+          <li><span>Active Stream View</span><strong id="active-view-label">all</strong></li>
+        </ul>
+      </div>
+    </aside>
   </main>
 
-  <footer class="hgma-footer">
+  <footer class="gh-footer">
     <span>GENIUS HGMA • geniusHgma.ai</span>
     <span>Ask Once. Get The Perfect Answer. Text + Voice.</span>
   </footer>
@@ -75,13 +572,134 @@
   <script src="./router.js"></script>
   <script src="./auth.js"></script>
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((err) => {
-          console.warn('[HGMA] ServiceWorker registration skipped:', err);
+    (function () {
+      const highlights = [
+        {
+          badge: "TAGLINE",
+          ochre: false,
+          text: "Ask Once. Get The Perfect Answer. Text + Voice — built for fast, structured answers."
+        },
+        {
+          badge: "QUOTAS",
+          ochre: true,
+          text: "Parent ceiling: 2 GB (2048 MB) & 10,000 credits • Child ceiling: 20 MB & 500 Credits/month."
+        },
+        {
+          badge: "OFFLINE",
+          ochre: false,
+          text: "Local branch JSON files and Service Worker caching keep core archive lookups resilient offline."
+        },
+        {
+          badge: "EDGE",
+          ochre: true,
+          text: "Zero-trust Cloudflare Worker environment variables protect secrets away from client bundles."
+        }
+      ];
+
+      let currentIdx = 0;
+      let autoRotate = true;
+
+      const badgeEl = document.getElementById("pulse-badge");
+      const textEl = document.getElementById("pulse-message");
+      const clockEl = document.getElementById("pulse-clock");
+      const prevBtn = document.getElementById("pulse-prev");
+      const nextBtn = document.getElementById("pulse-next");
+      const toggleBtn = document.getElementById("pulse-toggle");
+
+      function renderHighlight(index) {
+        currentIdx = (index + highlights.length) % highlights.length;
+        const item = highlights[currentIdx];
+        if (badgeEl) {
+          badgeEl.textContent = item.badge;
+          badgeEl.classList.toggle("ochre", Boolean(item.ochre));
+        }
+        if (textEl) {
+          textEl.textContent = item.text;
+        }
+      }
+
+      function updateClock() {
+        if (!clockEl) return;
+        const now = new Date();
+        clockEl.textContent = now.toLocaleTimeString([], { hour12: false });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => renderHighlight(currentIdx - 1));
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => renderHighlight(currentIdx + 1));
+      }
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          autoRotate = !autoRotate;
+          toggleBtn.setAttribute("aria-pressed", String(autoRotate));
+          toggleBtn.textContent = autoRotate ? "Auto" : "Paused";
+        });
+      }
+
+      setInterval(() => {
+        updateClock();
+        if (autoRotate) {
+          renderHighlight(currentIdx + 1);
+        }
+      }, 5000);
+
+      updateClock();
+      renderHighlight(0);
+
+      // Stream tab & keyword filtering
+      const tabs = Array.from(document.querySelectorAll(".gh-tab"));
+      const items = Array.from(document.querySelectorAll(".gh-feed-item"));
+      const searchInput = document.getElementById("feed-filter-input");
+      const activeViewLabel = document.getElementById("active-view-label");
+      let activeCategory = "all";
+
+      function applyFeedFilter() {
+        const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        items.forEach((item) => {
+          const cat = item.getAttribute("data-category") || "";
+          const kw = (item.getAttribute("data-keywords") || "") + " " + item.textContent.toLowerCase();
+          const matchesCat = activeCategory === "all" || cat === activeCategory;
+          const matchesQuery = !query || kw.includes(query);
+          item.style.display = matchesCat && matchesQuery ? "grid" : "none";
+        });
+        if (activeViewLabel) {
+          activeViewLabel.textContent = query ? `${activeCategory} ("${query}")` : activeCategory;
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          activeCategory = tab.getAttribute("data-filter") || "all";
+          applyFeedFilter();
         });
       });
-    }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applyFeedFilter);
+      }
+
+      // Online/offline indicator
+      const netLabel = document.getElementById("net-status-label");
+      function refreshNetStatus() {
+        if (!netLabel) return;
+        netLabel.textContent = navigator.onLine ? "Online" : "Offline Cache";
+      }
+      window.addEventListener("online", refreshNetStatus);
+      window.addEventListener("offline", refreshNetStatus);
+      refreshNetStatus();
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.warn("[HGMA] ServiceWorker registration skipped:", err);
+          });
+        });
+      }
+    })();
   </script>
 </body>
 </html>
