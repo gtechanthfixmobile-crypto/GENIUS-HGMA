@@ -19,7 +19,7 @@
       --accent-teal: #00F5D4;
       --accent-ochre: #F59E0B;
       --border-hairline: rgba(248, 250, 252, 0.12);
-      --border-strong: rgba(248, 250, 252, 0.2);
+      --border-strong: rgba(248, 250, 252, 0.22);
     }
 
     * {
@@ -41,19 +41,25 @@
       text-decoration: none;
     }
 
-    /* GitHub-inspired Top Bar */
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      color: var(--accent-teal);
+    }
+
+    /* Top Bar */
     .gh-topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(11, 15, 25, 0.94);
+      background-color: rgba(11, 15, 25, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-hairline);
       padding: 0.7rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
 
@@ -61,6 +67,7 @@
       display: flex;
       align-items: center;
       gap: 0.65rem;
+      min-width: 0;
     }
 
     .gh-logo {
@@ -69,17 +76,18 @@
       border-radius: 6px;
       object-fit: cover;
       border: 1px solid var(--border-strong);
+      flex-shrink: 0;
     }
 
     .gh-brand-title {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--accent-teal);
       letter-spacing: 0.02em;
     }
 
     .gh-brand-domain {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--fg-muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -92,9 +100,9 @@
     }
 
     .gh-nav-link {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
-      padding: 0.38rem 0.7rem;
+      padding: 0.36rem 0.68rem;
       border-radius: 6px;
       color: var(--fg-primary);
       border: 1px solid transparent;
@@ -116,32 +124,32 @@
     .gh-shell {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 1.5rem 1.25rem 3rem;
+      padding: 1.4rem 1.25rem 3rem;
       display: grid;
       grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
       gap: 1.75rem;
       align-items: start;
     }
 
-    /* Dynamic Spotlight Strip (GitHub-style rotating announcements / pulse) */
+    /* Dynamic Spotlight Strip */
     .gh-pulse {
       border-top: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
       background-color: var(--bg-surface);
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 1rem;
       margin-bottom: 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
 
     .gh-pulse-meta {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      font-size: 0.8rem;
+      gap: 0.55rem;
+      font-size: 0.78rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -151,7 +159,7 @@
       font-weight: 700;
       padding: 0.12rem 0.45rem;
       border-radius: 4px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
     }
 
     .gh-pulse-tag.ochre {
@@ -161,14 +169,14 @@
 
     .gh-pulse-text {
       color: var(--fg-primary);
-      font-size: 0.92rem;
-      flex: 1 1 280px;
+      font-size: 0.9rem;
+      flex: 1 1 260px;
     }
 
     .gh-pulse-controls {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
     }
 
     .gh-mini-btn {
@@ -176,8 +184,8 @@
       color: var(--fg-muted);
       border: 1px solid var(--border-hairline);
       border-radius: 6px;
-      padding: 0.25rem 0.55rem;
-      font-size: 0.78rem;
+      padding: 0.24rem 0.52rem;
+      font-size: 0.76rem;
       cursor: pointer;
     }
 
@@ -187,18 +195,18 @@
       border-color: var(--accent-teal);
     }
 
-    /* Hero Header Band (Flat editorial typography, no bubble cards) */
+    /* Editorial Hero */
     .gh-hero {
-      padding-bottom: 1.35rem;
+      padding-bottom: 1.25rem;
       border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.2rem;
     }
 
     .gh-hero h1 {
-      font-size: clamp(1.65rem, 3.4vw, 2.45rem);
+      font-size: clamp(1.6rem, 3.3vw, 2.35rem);
       line-height: 1.18;
       font-weight: 700;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
     }
 
     .gh-hero h1 span {
@@ -207,15 +215,15 @@
 
     .gh-hero p {
       color: var(--fg-muted);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       max-width: 68ch;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.05rem;
     }
 
     .gh-cta-row {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       flex-wrap: wrap;
     }
 
@@ -223,8 +231,8 @@
       background-color: var(--accent-teal);
       color: var(--bg-obsidian);
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.58rem 1.05rem;
+      font-size: 0.88rem;
+      padding: 0.55rem 1rem;
       border-radius: 6px;
       border: 1px solid var(--accent-teal);
     }
@@ -233,27 +241,37 @@
       background-color: transparent;
       color: var(--accent-ochre);
       font-weight: 600;
-      font-size: 0.9rem;
-      padding: 0.58rem 1.05rem;
+      font-size: 0.88rem;
+      padding: 0.55rem 1rem;
       border-radius: 6px;
       border: 1px solid rgba(245, 158, 11, 0.5);
     }
 
-    /* Quick Jump / Filter Bar */
+    .gh-btn-ghost {
+      background-color: transparent;
+      color: var(--fg-primary);
+      font-weight: 500;
+      font-size: 0.88rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Filter & Search Bar */
     .gh-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
-      padding-bottom: 0.85rem;
+      padding-bottom: 0.8rem;
       border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.35rem;
     }
 
     .gh-tabs {
       display: flex;
-      gap: 0.35rem;
+      gap: 0.3rem;
       flex-wrap: wrap;
     }
 
@@ -262,8 +280,8 @@
       color: var(--fg-muted);
       border: 1px solid transparent;
       border-bottom: 2px solid transparent;
-      padding: 0.4rem 0.65rem;
-      font-size: 0.85rem;
+      padding: 0.38rem 0.6rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -278,9 +296,9 @@
       color: var(--fg-primary);
       border: 1px solid var(--border-hairline);
       border-radius: 6px;
-      padding: 0.42rem 0.7rem;
-      font-size: 0.85rem;
-      min-width: 210px;
+      padding: 0.4rem 0.68rem;
+      font-size: 0.84rem;
+      min-width: 205px;
     }
 
     .gh-quick-input:focus {
@@ -288,13 +306,13 @@
       border-color: var(--accent-teal);
     }
 
-    /* GitHub-style Flat Feed / Changelog Rows */
+    /* Flat Stream Rows */
     .gh-feed-item {
-      padding: 1rem 0.25rem;
+      padding: 0.95rem 0.2rem;
       border-bottom: 1px solid var(--border-hairline);
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
     .gh-feed-dot {
@@ -313,31 +331,31 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.7rem;
       flex-wrap: wrap;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.22rem;
     }
 
     .gh-feed-title {
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--fg-primary);
     }
 
     .gh-feed-meta {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--fg-subtle);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     .gh-feed-desc {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--fg-muted);
     }
 
-    /* Right Rail (Flat ruled sections, no bubble cards) */
+    /* Right Rail */
     .gh-rail-section {
-      padding: 1rem 0;
+      padding: 0.95rem 0;
       border-bottom: 1px solid var(--border-hairline);
     }
 
@@ -346,24 +364,24 @@
     }
 
     .gh-rail-heading {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--fg-subtle);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
       font-weight: 700;
     }
 
     .gh-kv-list {
       list-style: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .gh-kv-list li {
       display: flex;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.35rem 0;
+      padding: 0.34rem 0;
       border-bottom: 1px dashed rgba(248, 250, 252, 0.07);
       color: var(--fg-muted);
     }
@@ -371,15 +389,15 @@
     .gh-kv-list li strong {
       color: var(--fg-primary);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .gh-link-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      font-size: 0.9rem;
+      gap: 0.42rem;
+      font-size: 0.88rem;
     }
 
     .gh-link-list a {
@@ -393,14 +411,14 @@
     .gh-footer {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 1.25rem;
+      padding: 1.2rem 1.25rem;
       border-top: 1px solid var(--border-hairline);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--fg-subtle);
     }
 
@@ -425,12 +443,12 @@
       <a href="./index.html" data-route="index" class="gh-nav-link active">Overview</a>
       <a href="./HGME.html" data-route="hgme" class="gh-nav-link">HGME Engine</a>
       <a href="./developer.html" data-route="developer" class="gh-nav-link">Developer Console</a>
+      <a href="./HOW-TO-REGISTER/readme01.md" class="gh-nav-link">Developer Key Guide</a>
     </nav>
   </header>
 
   <main class="gh-shell">
     <section aria-label="Archive Stream and Overview">
-      <!-- Time-rotating spotlight strip -->
       <div class="gh-pulse" id="hgma-pulse-bar">
         <div class="gh-pulse-meta">
           <span class="gh-pulse-tag" id="pulse-badge">LIVE ROTATION</span>
@@ -449,84 +467,89 @@
       <div class="gh-hero">
         <h1>Ask Once. Get The Perfect Answer. <span>Text + Voice.</span></h1>
         <p>
-          GENIUS HGMA is a modular, offline-first knowledge and research workspace built around structured JSON domain
-          branches, deterministic event routing, atomic quota guardrails, and zero-trust edge handling.
+          GENIUS HGMA is an offline-first knowledge and research workspace connecting structured JSON domain branches,
+          Python core/sync modules, shared browser event/routing scripts, and Cloudflare Pages + Worker edge routing.
         </p>
         <div class="gh-cta-row">
           <a href="./HGME.html" class="gh-btn-primary">Open HGME Engine</a>
           <a href="./developer.html" class="gh-btn-secondary">Developer Console</a>
+          <a href="./HOW-TO-REGISTER/readme01.md" class="gh-btn-ghost">Register &amp; Get API Key</a>
         </div>
       </div>
 
       <div class="gh-toolbar">
         <div class="gh-tabs" role="tablist" aria-label="Stream Categories">
-          <button type="button" class="gh-tab active" data-filter="all">All Updates</button>
-          <button type="button" class="gh-tab" data-filter="archive">Knowledge Branches</button>
-          <button type="button" class="gh-tab" data-filter="quotas">Quotas &amp; Sync</button>
-          <button type="button" class="gh-tab" data-filter="runtime">Runtime &amp; Voice</button>
+          <button type="button" class="gh-tab active" data-filter="all">All Stream</button>
+          <button type="button" class="gh-tab" data-filter="archive">Data Branches</button>
+          <button type="button" class="gh-tab" data-filter="modules">Repo Modules</button>
+          <button type="button" class="gh-tab" data-filter="quotas">Quotas &amp; Edge</button>
         </div>
         <input
           type="search"
           id="feed-filter-input"
           class="gh-quick-input"
-          placeholder="Filter stream by keyword..."
-          aria-label="Filter stream by keyword"
+          placeholder="Filter files, branches, quotas..."
+          aria-label="Filter files, branches, quotas"
         />
       </div>
 
       <div id="gh-stream-list">
-        <article class="gh-feed-item" data-category="archive" data-keywords="branch json offline archive dictionary hgme">
+        <article class="gh-feed-item" data-category="archive" data-keywords="data branch_01 branch_13 branch_14 json offline archive">
           <span class="gh-feed-dot"></span>
           <div>
             <div class="gh-feed-top">
-              <span class="gh-feed-title">Offline Domain Branch Archive (<code>data/branch_*.json</code>)</span>
-              <span class="gh-feed-meta">archive • offline-first</span>
+              <span class="gh-feed-title">Offline Knowledge Branches (<code>data/branch_01_*.json</code> – <code>branch_13_*.json</code>)</span>
+              <span class="gh-feed-meta">branches 01–13 • branch 14+ queued</span>
             </div>
             <p class="gh-feed-desc">
-              Domain dictionaries and structured topic records cache locally via Service Worker so lookups work even when
-              network access is intermittent or offline.
+              Structured JSON knowledge branches (Core AI Systems, Robotics &amp; Mechatronics, Electronics &amp; Circuits,
+              Software Engineering, Physics &amp; Mechanics, Chemistry &amp; Materials, Biology &amp; Life Sciences,
+              Mathematics &amp; Logic, Computer Science &amp; Algorithms, Computer Networks &amp; Cloud, Cybersecurity &amp;
+              Cryptography, Databases &amp; Storage) cache locally via <code>sw.js</code>.
             </p>
           </div>
         </article>
 
-        <article class="gh-feed-item" data-category="runtime" data-keywords="text voice hgme research engine query">
+        <article class="gh-feed-item" data-category="modules" data-keywords="hgme.html developer.html auth.js bus.js router.js style.css">
           <span class="gh-feed-dot ochre"></span>
           <div>
             <div class="gh-feed-top">
-              <span class="gh-feed-title">Text + Voice Research Pipeline (<code>HGME.html</code>)</span>
-              <span class="gh-feed-meta">runtime • text + voice</span>
+              <span class="gh-feed-title">Interface &amp; Browser Runtime Modules</span>
+              <span class="gh-feed-meta">frontend • offline-ready</span>
             </div>
             <p class="gh-feed-desc">
-              Designed to accept text prompts and voice input, match against domain knowledge branches, and coordinate
-              responses through the shared event bus.
+              <code>HGME.html</code> runs interactive text + voice research flows, <code>developer.html</code> provides
+              developer console access, and <code>auth.js</code>, <code>bus.js</code>, <code>router.js</code>, and
+              <code>style.css</code> coordinate navigation, state events, and visual styling.
             </p>
           </div>
         </article>
 
-        <article class="gh-feed-item" data-category="quotas" data-keywords="quota parent 2gb 10000 child 20mb 500 credits atomic">
+        <article class="gh-feed-item" data-category="modules" data-keywords="hgme_core.py hgme_sync.py how-to-register readme01.md api key">
           <span class="gh-feed-dot"></span>
           <div>
             <div class="gh-feed-top">
-              <span class="gh-feed-title">Parent &amp; Child Quota Enforcement</span>
-              <span class="gh-feed-meta">quotas • atomic</span>
+              <span class="gh-feed-title">Python Engine, Sync &amp; Developer Registration (<code>HOW-TO-REGISTER/</code>)</span>
+              <span class="gh-feed-meta">python + registration</span>
+            </div>
+            <p class="gh-feed-desc">
+              <code>hgme_core.py</code> and <code>hgme_sync.py</code> support JSON branch processing and synchronization,
+              while <code>HOW-TO-REGISTER/readme01.md</code> documents developer registration and API key setup.
+            </p>
+          </div>
+        </article>
+
+        <article class="gh-feed-item" data-category="quotas" data-keywords="quota parent 2gb 2048mb 10000 child 20mb 500 credits workers.js wrangler.toml manifest.json">
+          <span class="gh-feed-dot ochre"></span>
+          <div>
+            <div class="gh-feed-top">
+              <span class="gh-feed-title">Quota Guardrails &amp; Edge Configuration (<code>workers.js</code>, <code>wrangler.toml</code>)</span>
+              <span class="gh-feed-meta">edge • locked limits</span>
             </div>
             <p class="gh-feed-desc">
               Parent ceiling is locked at <strong>2 GB (2048 MB)</strong> storage and <strong>10,000</strong> credits;
-              child accounts are bounded to <strong>20 MB</strong> storage and <strong>500 Credits/month</strong>.
-            </p>
-          </div>
-        </article>
-
-        <article class="gh-feed-item" data-category="quotas" data-keywords="cloudflare worker zero-trust secrets bus router auth sync">
-          <span class="gh-feed-dot ochre"></span>
-          <div>
-            <div class="gh-feed-top">
-              <span class="gh-feed-title">Zero-Trust Edge &amp; Decoupled Core Modules</span>
-              <span class="gh-feed-meta">sync • edge</span>
-            </div>
-            <p class="gh-feed-desc">
-              Sensitive worker secrets remain isolated in environment variables while <code>bus.js</code>,
-              <code>router.js</code>, <code>auth.js</code>, and sync modules keep pages decoupled.
+              child accounts are bounded to <strong>20 MB</strong> storage and <strong>500 Credits/month</strong>, backed by
+              <code>workers.js</code>, <code>wrangler.toml</code>, and <code>manifest.json</code>.
             </p>
           </div>
         </article>
@@ -545,19 +568,23 @@
       </div>
 
       <div class="gh-rail-section">
-        <div class="gh-rail-heading">Workspace Navigation</div>
+        <div class="gh-rail-heading">Repository Entry Points</div>
         <ul class="gh-link-list">
           <li><a href="./index.html">index.html — Overview &amp; Stream</a></li>
           <li><a href="./HGME.html">HGME.html — Research &amp; Generation</a></li>
-          <li><a href="./developer.html">developer.html — Console &amp; Telemetry</a></li>
+          <li><a href="./developer.html">developer.html — Developer Console</a></li>
+          <li><a href="./HOW-TO-REGISTER/readme01.md">HOW-TO-REGISTER/readme01.md</a></li>
+          <li><a href="./data/">data/ — Branches 01–13 (14+ Pending)</a></li>
+          <li><a href="./assets/1797005668426.jpg">assets/1797005668426.jpg</a></li>
         </ul>
       </div>
 
       <div class="gh-rail-section">
-        <div class="gh-rail-heading">Session State</div>
+        <div class="gh-rail-heading">Live Session State</div>
         <ul class="gh-kv-list">
           <li><span>Network Status</span><strong id="net-status-label">Checking...</strong></li>
-          <li><span>Active Stream View</span><strong id="active-view-label">all</strong></li>
+          <li><span>Active Stream Filter</span><strong id="active-view-label">all</strong></li>
+          <li><span>Data Branches</span><strong>01–13 Ready</strong></li>
         </ul>
       </div>
     </aside>
@@ -577,7 +604,7 @@
         {
           badge: "TAGLINE",
           ochre: false,
-          text: "Ask Once. Get The Perfect Answer. Text + Voice — built for fast, structured answers."
+          text: "Ask Once. Get The Perfect Answer. Text + Voice — linked to HGME.html, developer.html, and data/ branches."
         },
         {
           badge: "QUOTAS",
@@ -585,14 +612,14 @@
           text: "Parent ceiling: 2 GB (2048 MB) & 10,000 credits • Child ceiling: 20 MB & 500 Credits/month."
         },
         {
-          badge: "OFFLINE",
+          badge: "ARCHIVE",
           ochre: false,
-          text: "Local branch JSON files and Service Worker caching keep core archive lookups resilient offline."
+          text: "Branches 01–13 are stored under data/ with branch_14+ ready to continue when you resume data generation."
         },
         {
-          badge: "EDGE",
+          badge: "DEV KEY",
           ochre: true,
-          text: "Zero-trust Cloudflare Worker environment variables protect secrets away from client bundles."
+          text: "Check HOW-TO-REGISTER/readme01.md and developer.html for developer registration, API key setup, and testing."
         }
       ];
 
@@ -682,7 +709,7 @@
         searchInput.addEventListener("input", applyFeedFilter);
       }
 
-      // Online/offline indicator
+      // Network status readout
       const netLabel = document.getElementById("net-status-label");
       function refreshNetStatus() {
         if (!netLabel) return;
