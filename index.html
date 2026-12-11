@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F19" />
-  <meta name="description" content="GENIUS HGMA (Hive Global Mind Archive) — Ask Once. Get The Perfect Answer. Text + Voice." />
+  <meta name="description" content="GENIUS HGMA — Ask Once. Get The Perfect Answer. Text + Voice." />
   <title>GENIUS HGMA — Hive Global Mind Archive</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./style.css" />
@@ -32,7 +32,7 @@
       background-color: var(--bg-obsidian);
       color: var(--fg-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
     }
 
@@ -41,108 +41,97 @@
       text-decoration: none;
     }
 
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88em;
-      color: var(--accent-teal);
-    }
-
-    .gh-topbar {
+    .hg-topbar {
       position: sticky;
       top: 0;
       z-index: 50;
       background-color: rgba(11, 15, 25, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-hairline);
-      padding: 0.7rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
     }
 
-    .gh-brand {
+    .hg-brand {
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      min-width: 0;
     }
 
-    .gh-logo {
-      width: 34px;
-      height: 34px;
+    .hg-logo {
+      width: 36px;
+      height: 36px;
       border-radius: 6px;
       object-fit: cover;
       border: 1px solid var(--border-strong);
-      flex-shrink: 0;
     }
 
-    .gh-brand-title {
+    .hg-brand-name {
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 1rem;
       color: var(--accent-teal);
-      letter-spacing: 0.02em;
     }
 
-    .gh-brand-domain {
+    .hg-brand-sub {
       font-size: 0.76rem;
       color: var(--fg-muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    .gh-nav {
+    .hg-nav {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
       flex-wrap: wrap;
     }
 
-    .gh-nav-link {
-      font-size: 0.85rem;
+    .hg-nav-link {
+      font-size: 0.86rem;
       font-weight: 500;
-      padding: 0.36rem 0.68rem;
+      padding: 0.4rem 0.72rem;
       border-radius: 6px;
-      color: var(--fg-primary);
       border: 1px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      color: var(--fg-primary);
     }
 
-    .gh-nav-link:hover {
+    .hg-nav-link:hover {
       background-color: var(--bg-elevated);
       border-color: var(--border-hairline);
     }
 
-    .gh-nav-link.active {
+    .hg-nav-link.active {
       color: var(--accent-teal);
       border-color: rgba(0, 245, 212, 0.35);
       background-color: rgba(0, 245, 212, 0.08);
     }
 
-    .gh-shell {
-      max-width: 1220px;
+    .hg-shell {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 1.4rem 1.25rem 3rem;
+      padding: 1.5rem 1.25rem 3rem;
       display: grid;
-      grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
-      gap: 1.75rem;
+      grid-template-columns: minmax(0, 1.8fr) minmax(265px, 1fr);
+      gap: 1.8rem;
       align-items: start;
     }
 
-    .gh-pulse {
+    .hg-ticker {
       border-top: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
       background-color: var(--bg-surface);
       padding: 0.8rem 1rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.3rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.8rem;
       flex-wrap: wrap;
     }
 
-    .gh-pulse-meta {
+    .hg-ticker-meta {
       display: flex;
       align-items: center;
       gap: 0.55rem;
@@ -150,110 +139,97 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    .gh-pulse-tag {
-      color: var(--bg-obsidian);
+    .hg-ticker-tag {
       background-color: var(--accent-teal);
+      color: var(--bg-obsidian);
       font-weight: 700;
-      padding: 0.12rem 0.45rem;
+      padding: 0.14rem 0.48rem;
       border-radius: 4px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
     }
 
-    .gh-pulse-tag.ochre {
+    .hg-ticker-tag.ochre {
       background-color: var(--accent-ochre);
       color: var(--bg-obsidian);
     }
 
-    .gh-pulse-text {
+    .hg-ticker-msg {
       color: var(--fg-primary);
-      font-size: 0.9rem;
-      flex: 1 1 260px;
+      font-size: 0.92rem;
+      flex: 1 1 250px;
     }
 
-    .gh-pulse-controls {
+    .hg-ticker-actions {
       display: flex;
-      align-items: center;
       gap: 0.35rem;
     }
 
-    .gh-mini-btn {
+    .hg-small-btn {
       background: transparent;
       color: var(--fg-muted);
       border: 1px solid var(--border-hairline);
       border-radius: 6px;
-      padding: 0.24rem 0.52rem;
+      padding: 0.25rem 0.55rem;
       font-size: 0.76rem;
       cursor: pointer;
     }
 
-    .gh-mini-btn:hover,
-    .gh-mini-btn[aria-pressed="true"] {
+    .hg-small-btn:hover,
+    .hg-small-btn[aria-pressed="true"] {
       color: var(--fg-primary);
       border-color: var(--accent-teal);
     }
 
-    .gh-hero {
-      padding-bottom: 1.25rem;
+    .hg-hero {
+      padding-bottom: 1.35rem;
       border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
     }
 
-    .gh-hero h1 {
-      font-size: clamp(1.6rem, 3.3vw, 2.35rem);
-      line-height: 1.18;
+    .hg-hero h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      line-height: 1.15;
       font-weight: 700;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.7rem;
     }
 
-    .gh-hero h1 span {
+    .hg-hero h1 span {
       color: var(--accent-teal);
     }
 
-    .gh-hero p {
+    .hg-hero p {
       color: var(--fg-muted);
-      font-size: 0.96rem;
-      max-width: 68ch;
-      margin-bottom: 1.05rem;
+      font-size: 0.98rem;
+      max-width: 65ch;
+      margin-bottom: 1.15rem;
     }
 
-    .gh-cta-row {
+    .hg-actions {
       display: flex;
-      align-items: center;
-      gap: 0.7rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
-    .gh-btn-primary {
+    .hg-btn-primary {
       background-color: var(--accent-teal);
       color: var(--bg-obsidian);
       font-weight: 700;
-      font-size: 0.88rem;
-      padding: 0.55rem 1rem;
+      font-size: 0.9rem;
+      padding: 0.62rem 1.1rem;
       border-radius: 6px;
-      border: 1px solid var(--accent-teal);
     }
 
-    .gh-btn-secondary {
+    .hg-btn-secondary {
       background-color: transparent;
       color: var(--accent-ochre);
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 0.55rem 1rem;
+      font-size: 0.9rem;
+      padding: 0.62rem 1.1rem;
       border-radius: 6px;
       border: 1px solid rgba(245, 158, 11, 0.5);
     }
 
-    .gh-btn-ghost {
-      background-color: transparent;
-      color: var(--fg-primary);
-      font-weight: 500;
-      font-size: 0.88rem;
-      padding: 0.55rem 0.95rem;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-    }
-
-    .gh-toolbar {
+    .hg-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -261,298 +237,284 @@
       flex-wrap: wrap;
       padding-bottom: 0.8rem;
       border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
-    .gh-tabs {
+    .hg-tabs {
       display: flex;
-      gap: 0.3rem;
+      gap: 0.35rem;
       flex-wrap: wrap;
     }
 
-    .gh-tab {
+    .hg-tab {
       background: transparent;
       color: var(--fg-muted);
       border: 1px solid transparent;
       border-bottom: 2px solid transparent;
-      padding: 0.38rem 0.6rem;
-      font-size: 0.84rem;
+      padding: 0.38rem 0.62rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .gh-tab.active {
+    .hg-tab.active {
       color: var(--fg-primary);
       border-bottom-color: var(--accent-teal);
     }
 
-    .gh-quick-input {
+    .hg-search {
       background-color: var(--bg-surface);
       color: var(--fg-primary);
       border: 1px solid var(--border-hairline);
       border-radius: 6px;
-      padding: 0.4rem 0.68rem;
-      font-size: 0.84rem;
-      min-width: 205px;
+      padding: 0.42rem 0.7rem;
+      font-size: 0.85rem;
+      min-width: 200px;
     }
 
-    .gh-quick-input:focus {
+    .hg-search:focus {
       outline: none;
       border-color: var(--accent-teal);
     }
 
-    .gh-feed-item {
-      padding: 0.95rem 0.2rem;
+    .hg-row {
+      padding: 1rem 0.2rem;
       border-bottom: 1px solid var(--border-hairline);
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.7rem;
+      gap: 0.75rem;
     }
 
-    .gh-feed-dot {
+    .hg-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      margin-top: 0.45rem;
+      margin-top: 0.48rem;
       background-color: var(--accent-teal);
     }
 
-    .gh-feed-dot.ochre {
+    .hg-dot.ochre {
       background-color: var(--accent-ochre);
     }
 
-    .gh-feed-top {
+    .hg-row-top {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 0.7rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 0.22rem;
+      margin-bottom: 0.24rem;
     }
 
-    .gh-feed-title {
+    .hg-row-title {
       font-weight: 600;
-      font-size: 0.96rem;
-      color: var(--fg-primary);
+      font-size: 0.98rem;
     }
 
-    .gh-feed-meta {
+    .hg-row-tag {
       font-size: 0.76rem;
       color: var(--fg-subtle);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    .gh-feed-desc {
-      font-size: 0.89rem;
+    .hg-row-desc {
+      font-size: 0.9rem;
       color: var(--fg-muted);
     }
 
-    .gh-rail-section {
-      padding: 0.95rem 0;
+    .hg-aside-block {
+      padding: 1rem 0;
       border-bottom: 1px solid var(--border-hairline);
     }
 
-    .gh-rail-section:first-child {
+    .hg-aside-block:first-child {
       padding-top: 0;
     }
 
-    .gh-rail-heading {
+    .hg-aside-title {
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--fg-subtle);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.65rem;
       font-weight: 700;
     }
 
-    .gh-kv-list {
+    .hg-list {
       list-style: none;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
-    .gh-kv-list li {
+    .hg-list li {
       display: flex;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.34rem 0;
+      padding: 0.36rem 0;
       border-bottom: 1px dashed rgba(248, 250, 252, 0.07);
       color: var(--fg-muted);
     }
 
-    .gh-kv-list li strong {
+    .hg-list li strong {
       color: var(--fg-primary);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.82rem;
     }
 
-    .gh-link-list {
+    .hg-links {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.42rem;
-      font-size: 0.88rem;
+      gap: 0.45rem;
+      font-size: 0.9rem;
     }
 
-    .gh-link-list a {
+    .hg-links a {
       color: var(--accent-teal);
     }
 
-    .gh-link-list a:hover {
+    .hg-links a:hover {
       text-decoration: underline;
     }
 
-    .gh-footer {
-      max-width: 1220px;
+    .hg-footer {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 1.2rem 1.25rem;
+      padding: 1.25rem;
       border-top: 1px solid var(--border-hairline);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--fg-subtle);
     }
 
     @media (max-width: 860px) {
-      .gh-shell {
+      .hg-shell {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <header class="gh-topbar">
-    <a href="./index.html" class="gh-brand">
-      <img src="./assets/1797005668426.jpg" alt="GENIUS HGMA Logo" class="gh-logo" />
+  <header class="hg-topbar">
+    <a href="./index.html" class="hg-brand">
+      <img src="./assets/1797005668426.jpg" alt="GENIUS HGMA Logo" class="hg-logo" />
       <div>
-        <div class="gh-brand-title">GENIUS HGMA</div>
-        <div class="gh-brand-domain">geniusHgma.ai • Hive Global Mind Archive</div>
+        <div class="hg-brand-name">GENIUS HGMA</div>
+        <div class="hg-brand-sub">Ask Once. Get The Perfect Answer. Text + Voice.</div>
       </div>
     </a>
 
-    <nav class="gh-nav" aria-label="Primary Navigation">
-      <a href="./index.html" class="gh-nav-link active">Overview</a>
-      <a href="./HGME.html" class="gh-nav-link">HGME Engine</a>
-      <a href="./developer.html" class="gh-nav-link">Developer Console</a>
-      <a href="./HOW-TO-REGISTER/readme01.md" class="gh-nav-link">Developer Key Guide</a>
+    <nav class="hg-nav" aria-label="Main Navigation">
+      <a href="./index.html" class="hg-nav-link active">Home</a>
+      <a href="./HGME.html" class="hg-nav-link" data-protected-route="./HGME.html">HGME Engine</a>
+      <a href="./developer.html" class="hg-nav-link" data-protected-route="./developer.html">Developer &amp; API</a>
     </nav>
   </header>
 
-  <main class="gh-shell">
-    <section aria-label="Archive Stream and Overview">
-      <div class="gh-pulse" id="hgma-pulse-bar">
-        <div class="gh-pulse-meta">
-          <span class="gh-pulse-tag" id="pulse-badge">LIVE ROTATION</span>
-          <span id="pulse-clock">00:00:00</span>
+  <main class="hg-shell">
+    <section aria-label="Workspace Overview">
+      <div class="hg-ticker" id="hg-ticker">
+        <div class="hg-ticker-meta">
+          <span class="hg-ticker-tag" id="ticker-badge">LIVE</span>
+          <span id="ticker-clock">00:00:00</span>
         </div>
-        <p class="gh-pulse-text" id="pulse-message">
-          Ask Once. Get The Perfect Answer. Text + Voice — structured offline branches ready for instant lookup.
+        <p class="hg-ticker-msg" id="ticker-msg">
+          Ask Once. Get The Perfect Answer. Text + Voice — create an account or sign in to unlock your workspace.
         </p>
-        <div class="gh-pulse-controls">
-          <button type="button" class="gh-mini-btn" id="pulse-prev" aria-label="Previous highlight">Prev</button>
-          <button type="button" class="gh-mini-btn" id="pulse-next" aria-label="Next highlight">Next</button>
-          <button type="button" class="gh-mini-btn" id="pulse-toggle" aria-pressed="true">Auto</button>
+        <div class="hg-ticker-actions">
+          <button type="button" class="hg-small-btn" id="ticker-prev">Prev</button>
+          <button type="button" class="hg-small-btn" id="ticker-next">Next</button>
+          <button type="button" class="hg-small-btn" id="ticker-auto" aria-pressed="true">Auto</button>
         </div>
       </div>
 
-      <div class="gh-hero">
+      <div class="hg-hero">
         <h1>Ask Once. Get The Perfect Answer. <span>Text + Voice.</span></h1>
         <p>
-          GENIUS HGMA is an offline-first knowledge and research workspace connecting structured JSON domain branches,
-          Python core/sync modules, shared browser event/auth/routing scripts, and Cloudflare Pages + Worker edge routing.
+          Start on the home page, create your account or log in, and move into your personal research workspace
+          with text and voice answers, account allocations, and developer API key testing.
         </p>
-        <div class="gh-cta-row">
-          <a href="./HGME.html" class="gh-btn-primary">Open HGME Engine</a>
-          <a href="./developer.html" class="gh-btn-secondary">Developer Console</a>
-          <a href="./HOW-TO-REGISTER/readme01.md" class="gh-btn-ghost">Register &amp; Get API Key</a>
+        <div class="hg-actions">
+          <a href="./developer.html" class="hg-btn-primary" data-protected-route="./developer.html">Create Account / Sign In</a>
+          <a href="./HGME.html" class="hg-btn-secondary" data-protected-route="./HGME.html">Open HGME Engine</a>
         </div>
       </div>
 
-      <div class="gh-toolbar">
-        <div class="gh-tabs" role="tablist" aria-label="Stream Categories">
-          <button type="button" class="gh-tab active" data-filter="all">All Stream</button>
-          <button type="button" class="gh-tab" data-filter="archive">Data Branches</button>
-          <button type="button" class="gh-tab" data-filter="modules">Repo Modules</button>
-          <button type="button" class="gh-tab" data-filter="quotas">Quotas &amp; Edge</button>
+      <div class="hg-toolbar">
+        <div class="hg-tabs" role="tablist" aria-label="Highlights Filter">
+          <button type="button" class="hg-tab active" data-filter="all">All</button>
+          <button type="button" class="hg-tab" data-filter="experience">Text + Voice</button>
+          <button type="button" class="hg-tab" data-filter="account">Account &amp; Keys</button>
+          <button type="button" class="hg-tab" data-filter="access">Access &amp; Limits</button>
         </div>
         <input
           type="search"
-          id="feed-filter-input"
-          class="gh-quick-input"
-          placeholder="Filter files, branches, quotas..."
-          aria-label="Filter files, branches, quotas"
+          id="hg-filter-input"
+          class="hg-search"
+          placeholder="Search features..."
+          aria-label="Search features"
         />
       </div>
 
-      <div id="gh-stream-list">
-        <article class="gh-feed-item" data-category="archive" data-keywords="data branch_01 branch_13 branch_14 json offline archive">
-          <span class="gh-feed-dot"></span>
+      <div id="hg-highlights">
+        <article class="hg-row" data-category="experience" data-keywords="text voice answer fast clear">
+          <span class="hg-dot"></span>
           <div>
-            <div class="gh-feed-top">
-              <span class="gh-feed-title">Offline Knowledge Branches (<code>data/branch_01_*.json</code> – <code>branch_13_*.json</code>)</span>
-              <span class="gh-feed-meta">branches 01–13 • branch 14+ queued</span>
+            <div class="hg-row-top">
+              <span class="hg-row-title">Direct Answers by Text or Voice</span>
+              <span class="hg-row-tag">text + voice</span>
             </div>
-            <p class="gh-feed-desc">
-              Structured JSON knowledge branches (Core AI Systems, Robotics &amp; Mechatronics, Electronics &amp; Circuits,
-              Software Engineering, Physics &amp; Mechanics, Chemistry &amp; Materials, Biology &amp; Life Sciences,
-              Mathematics &amp; Logic, Computer Science &amp; Algorithms, Computer Networks &amp; Cloud, Cybersecurity &amp;
-              Cryptography, Databases &amp; Storage) support fast offline lookup.
+            <p class="hg-row-desc">
+              Ask in plain text or speak by voice to get clear, direct answers without searching across dozens of tabs.
             </p>
           </div>
         </article>
 
-        <article class="gh-feed-item" data-category="modules" data-keywords="hgme.html developer.html auth.js bus.js router.js style.css">
-          <span class="gh-feed-dot ochre"></span>
+        <article class="hg-row" data-category="account" data-keywords="account login sign in developer api key">
+          <span class="hg-dot ochre"></span>
           <div>
-            <div class="gh-feed-top">
-              <span class="gh-feed-title">Interface &amp; Browser Runtime Modules</span>
-              <span class="gh-feed-meta">frontend • multi-page</span>
+            <div class="hg-row-top">
+              <span class="hg-row-title">Account Sign-In &amp; API Key Testing</span>
+              <span class="hg-row-tag">account required</span>
             </div>
-            <p class="gh-feed-desc">
-              <code>HGME.html</code> runs text + voice research flows, <code>developer.html</code> opens the developer
-              console, and <code>auth.js</code>, <code>bus.js</code>, <code>router.js</code>, and <code>style.css</code>
-              support modular state, events, and styling across pages.
+            <p class="hg-row-desc">
+              Sign up or log in first so your account session is verified before generating, storing, or testing an API key.
             </p>
           </div>
         </article>
 
-        <article class="gh-feed-item" data-category="modules" data-keywords="hgme_core.py hgme_sync.py how-to-register readme01.md api key">
-          <span class="gh-feed-dot"></span>
+        <article class="hg-row" data-category="access" data-keywords="storage credits quota parent child limits">
+          <span class="hg-dot"></span>
           <div>
-            <div class="gh-feed-top">
-              <span class="gh-feed-title">Python Engine, Sync &amp; Developer Registration (<code>HOW-TO-REGISTER/</code>)</span>
-              <span class="gh-feed-meta">python + registration</span>
+            <div class="hg-row-top">
+              <span class="hg-row-title">Parent &amp; Child Account Allocations</span>
+              <span class="hg-row-tag">quotas</span>
             </div>
-            <p class="gh-feed-desc">
-              <code>hgme_core.py</code> and <code>hgme_sync.py</code> handle JSON branch processing and synchronization,
-              while <code>HOW-TO-REGISTER/readme01.md</code> guides developer registration and API key setup.
-            </p>
-          </div>
-        </article>
-
-        <article class="gh-feed-item" data-category="quotas" data-keywords="quota parent 2gb 2048mb 10000 child 20mb 500 credits workers.js wrangler.toml manifest.json">
-          <span class="gh-feed-dot ochre"></span>
-          <div>
-            <div class="gh-feed-top">
-              <span class="gh-feed-title">Quota Guardrails &amp; Edge Configuration (<code>workers.js</code>, <code>wrangler.toml</code>)</span>
-              <span class="gh-feed-meta">edge • locked limits</span>
-            </div>
-            <p class="gh-feed-desc">
-              Parent ceiling is locked at <strong>2 GB (2048 MB)</strong> storage and <strong>10,000</strong> credits;
-              child accounts are bounded to <strong>20 MB</strong> storage and <strong>500 Credits/month</strong>, paired with
-              <code>workers.js</code>, <code>wrangler.toml</code>, and <code>manifest.json</code>.
+            <p class="hg-row-desc">
+              Parent accounts have a <strong>2 GB (2048 MB)</strong> storage ceiling and <strong>10,000</strong> credit ceiling;
+              child accounts have a <strong>20 MB</strong> storage ceiling and <strong>500 Credits/month</strong>.
             </p>
           </div>
         </article>
       </div>
     </section>
 
-    <aside aria-label="Workspace Specifications">
-      <div class="gh-rail-section">
-        <div class="gh-rail-heading">Locked Quota Guardrails</div>
-        <ul class="gh-kv-list">
+    <aside aria-label="Quick Links and Allocations">
+      <div class="hg-aside-block">
+        <div class="hg-aside-title">Workspace Pages</div>
+        <ul class="hg-links">
+          <li><a href="./index.html">index.html — Home &amp; Sign-In Entry</a></li>
+          <li><a href="./HGME.html" data-protected-route="./HGME.html">HGME.html — Text + Voice Workspace</a></li>
+          <li><a href="./developer.html" data-protected-route="./developer.html">developer.html — Account &amp; API Key</a></li>
+        </ul>
+      </div>
+
+      <div class="hg-aside-block">
+        <div class="hg-aside-title">Account Allocations</div>
+        <ul class="hg-list">
           <li><span>Parent Storage</span><strong>2 GB (2048 MB)</strong></li>
           <li><span>Parent Credits</span><strong>10,000 Max</strong></li>
           <li><span>Child Storage</span><strong>20 MB Max</strong></li>
@@ -560,31 +522,19 @@
         </ul>
       </div>
 
-      <div class="gh-rail-section">
-        <div class="gh-rail-heading">Repository Entry Points</div>
-        <ul class="gh-link-list">
-          <li><a href="./index.html">index.html — Overview &amp; Stream</a></li>
-          <li><a href="./HGME.html">HGME.html — Research &amp; Generation</a></li>
-          <li><a href="./developer.html">developer.html — Developer Console</a></li>
-          <li><a href="./HOW-TO-REGISTER/readme01.md">HOW-TO-REGISTER/readme01.md</a></li>
-          <li><a href="./data/">data/ — Branches 01–13 (14+ Pending)</a></li>
-          <li><a href="./assets/1797005668426.jpg">assets/1797005668426.jpg</a></li>
-        </ul>
-      </div>
-
-      <div class="gh-rail-section">
-        <div class="gh-rail-heading">Live Session State</div>
-        <ul class="gh-kv-list">
-          <li><span>Network Status</span><strong id="net-status-label">Checking...</strong></li>
-          <li><span>Active Stream Filter</span><strong id="active-view-label">all</strong></li>
-          <li><span>Data Branches</span><strong>01–13 Ready</strong></li>
+      <div class="hg-aside-block">
+        <div class="hg-aside-title">Session &amp; Connection</div>
+        <ul class="hg-list">
+          <li><span>Connection</span><strong id="hg-conn-status">Checking...</strong></li>
+          <li><span>Sign-In State</span><strong id="hg-auth-status">Guest</strong></li>
+          <li><span>Active View</span><strong id="hg-active-filter">all</strong></li>
         </ul>
       </div>
     </aside>
   </main>
 
-  <footer class="gh-footer">
-    <span>GENIUS HGMA • geniusHgma.ai</span>
+  <footer class="hg-footer">
+    <span>GENIUS HGMA</span>
     <span>Ask Once. Get The Perfect Answer. Text + Voice.</span>
   </footer>
 
@@ -593,98 +543,86 @@
   <script src="./auth.js" defer></script>
   <script>
     (function () {
-      const highlights = [
+      const messages = [
         {
-          badge: "TAGLINE",
+          badge: "VOICE + TEXT",
           ochre: false,
-          text: "Ask Once. Get The Perfect Answer. Text + Voice — linked directly to HGME.html and developer.html."
+          text: "Ask Once. Get The Perfect Answer. Text + Voice — sign in first to enter your workspace."
         },
         {
-          badge: "QUOTAS",
+          badge: "ACCOUNT GATE",
           ochre: true,
+          text: "Create an account or log in before accessing protected pages or generating and testing an API key."
+        },
+        {
+          badge: "ALLOCATIONS",
+          ochre: false,
           text: "Parent ceiling: 2 GB (2048 MB) & 10,000 credits • Child ceiling: 20 MB & 500 Credits/month."
-        },
-        {
-          badge: "ARCHIVE",
-          ochre: false,
-          text: "Branches 01–13 are stored under data/ with branch_14+ ready to continue when you resume data generation."
-        },
-        {
-          badge: "DEV KEY",
-          ochre: true,
-          text: "Check HOW-TO-REGISTER/readme01.md and developer.html for developer registration, API key setup, and testing."
         }
       ];
 
-      let currentIdx = 0;
-      let autoRotate = true;
+      let idx = 0;
+      let auto = true;
 
-      const badgeEl = document.getElementById("pulse-badge");
-      const textEl = document.getElementById("pulse-message");
-      const clockEl = document.getElementById("pulse-clock");
-      const prevBtn = document.getElementById("pulse-prev");
-      const nextBtn = document.getElementById("pulse-next");
-      const toggleBtn = document.getElementById("pulse-toggle");
+      const badge = document.getElementById("ticker-badge");
+      const msg = document.getElementById("ticker-msg");
+      const clock = document.getElementById("ticker-clock");
+      const prev = document.getElementById("ticker-prev");
+      const next = document.getElementById("ticker-next");
+      const autoBtn = document.getElementById("ticker-auto");
 
-      function renderHighlight(index) {
-        currentIdx = (index + highlights.length) % highlights.length;
-        const item = highlights[currentIdx];
-        if (badgeEl) {
-          badgeEl.textContent = item.badge;
-          badgeEl.classList.toggle("ochre", Boolean(item.ochre));
+      function showMessage(i) {
+        idx = (i + messages.length) % messages.length;
+        const item = messages[idx];
+        if (badge) {
+          badge.textContent = item.badge;
+          badge.classList.toggle("ochre", Boolean(item.ochre));
         }
-        if (textEl) {
-          textEl.textContent = item.text;
+        if (msg) {
+          msg.textContent = item.text;
         }
       }
 
-      function updateClock() {
-        if (!clockEl) return;
-        const now = new Date();
-        clockEl.textContent = now.toLocaleTimeString([], { hour12: false });
+      function tickClock() {
+        if (!clock) return;
+        clock.textContent = new Date().toLocaleTimeString([], { hour12: false });
       }
 
-      if (prevBtn) {
-        prevBtn.addEventListener("click", () => renderHighlight(currentIdx - 1));
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => renderHighlight(currentIdx + 1));
-      }
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", () => {
-          autoRotate = !autoRotate;
-          toggleBtn.setAttribute("aria-pressed", String(autoRotate));
-          toggleBtn.textContent = autoRotate ? "Auto" : "Paused";
+      if (prev) prev.addEventListener("click", () => showMessage(idx - 1));
+      if (next) next.addEventListener("click", () => showMessage(idx + 1));
+      if (autoBtn) {
+        autoBtn.addEventListener("click", () => {
+          auto = !auto;
+          autoBtn.setAttribute("aria-pressed", String(auto));
+          autoBtn.textContent = auto ? "Auto" : "Paused";
         });
       }
 
       setInterval(() => {
-        updateClock();
-        if (autoRotate) {
-          renderHighlight(currentIdx + 1);
-        }
+        tickClock();
+        if (auto) showMessage(idx + 1);
       }, 5000);
 
-      updateClock();
-      renderHighlight(0);
+      tickClock();
+      showMessage(0);
 
-      const tabs = Array.from(document.querySelectorAll(".gh-tab"));
-      const items = Array.from(document.querySelectorAll(".gh-feed-item"));
-      const searchInput = document.getElementById("feed-filter-input");
-      const activeViewLabel = document.getElementById("active-view-label");
-      let activeCategory = "all";
+      const tabs = Array.from(document.querySelectorAll(".hg-tab"));
+      const rows = Array.from(document.querySelectorAll(".hg-row"));
+      const input = document.getElementById("hg-filter-input");
+      const activeLabel = document.getElementById("hg-active-filter");
+      let currentCategory = "all";
 
-      function applyFeedFilter() {
-        const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
-        items.forEach((item) => {
-          const cat = item.getAttribute("data-category") || "";
-          const kw = (item.getAttribute("data-keywords") || "") + " " + item.textContent.toLowerCase();
-          const matchesCat = activeCategory === "all" || cat === activeCategory;
-          const matchesQuery = !query || kw.includes(query);
-          item.style.display = matchesCat && matchesQuery ? "grid" : "none";
+      function filterRows() {
+        const q = (input ? input.value : "").trim().toLowerCase();
+        rows.forEach((row) => {
+          const cat = row.getAttribute("data-category") || "";
+          const kw = (row.getAttribute("data-keywords") || "") + " " + row.textContent.toLowerCase();
+          const matchCat = currentCategory === "all" || cat === currentCategory;
+          const matchQ = !q || kw.includes(q);
+          row.style.display = matchCat && matchQ ? "grid" : "none";
         });
-        if (activeViewLabel) {
-          activeViewLabel.textContent = query ? `${activeCategory} ("${query}")` : activeCategory;
+        if (activeLabel) {
+          activeLabel.textContent = q ? `${currentCategory} ("${q}")` : currentCategory;
         }
       }
 
@@ -692,29 +630,35 @@
         tab.addEventListener("click", () => {
           tabs.forEach((t) => t.classList.remove("active"));
           tab.classList.add("active");
-          activeCategory = tab.getAttribute("data-filter") || "all";
-          applyFeedFilter();
+          currentCategory = tab.getAttribute("data-filter") || "all";
+          filterRows();
         });
       });
 
-      if (searchInput) {
-        searchInput.addEventListener("input", applyFeedFilter);
-      }
+      if (input) input.addEventListener("input", filterRows);
 
-      const netLabel = document.getElementById("net-status-label");
-      function refreshNetStatus() {
-        if (!netLabel) return;
-        netLabel.textContent = navigator.onLine ? "Online" : "Offline Cache";
+      const connEl = document.getElementById("hg-conn-status");
+      function updateConn() {
+        if (!connEl) return;
+        connEl.textContent = navigator.onLine ? "Online" : "Offline";
       }
-      window.addEventListener("online", refreshNetStatus);
-      window.addEventListener("offline", refreshNetStatus);
-      refreshNetStatus();
+      window.addEventListener("online", updateConn);
+      window.addEventListener("offline", updateConn);
+      updateConn();
+
+      // Hook for auth.js / router.js session state updates
+      window.HGMA_GUARD = {
+        setAuthState: function (isSignedIn, labelText) {
+          const authEl = document.getElementById("hg-auth-status");
+          if (authEl) {
+            authEl.textContent = labelText || (isSignedIn ? "Signed In" : "Sign In Required");
+          }
+        }
+      };
 
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch((err) => {
-            console.warn("[HGMA] ServiceWorker registration skipped:", err);
-          });
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
         });
       }
     })();
