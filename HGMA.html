@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0B0F19" />
+  <meta name="description" content="GENIUS HGME (Hive Global Mind Archive Research & AI Generation Engine) — Ask Once. Get The Perfect Answer. Text + Voice." />
+  <title>GENIUS HGME | AI Research &amp; Generation Engine</title>
+
+  <!-- Global Platform Coordinator Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Dedicated HGME Research & Generation Engine Styles -->
+  <style>
+    :root {
+      --bg-obsidian: #0B0F19;
+      --bg-surface: #121829;
+      --bg-elevated: #1A2238;
+      --text-primary: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent-teal: #00F5D4;
+      --accent-teal-dim: rgba(0, 245, 212, 0.14);
+      --accent-ochre: #F59E0B;
+      --accent-ochre-dim: rgba(245, 158, 11, 0.15);
+      --border-subtle: rgba(248, 250, 252, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    .hgme-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hgme-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .hgme-hero-left h1 {
+      font-size: clamp(1.35rem, 3.5vw, 1.95rem);
+      font-weight: 800;
+    }
+
+    .hgme-hero-left h1 span {
+      color: var(--accent-teal);
+    }
+
+    .hgme-hero-left h1 em {
+      font-style: normal;
+      color: var(--accent-ochre);
+    }
+
+    .hgme-engine-grid {
+      display: grid;
+      grid-template-columns: minmax(250px, 310px) 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .hgme-engine-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hgme-sidebar,
+    .hgme-workbench {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+    }
+
+    .hgme-section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hgme-control-group {
+      margin-bottom: 0.95rem;
+    }
+
+    .hgme-control-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .branch-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .branch-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .branch-pill.active {
+      background: var(--accent-teal-dim);
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    .synthesis-stream {
+      min-height: 250px;
+      max-height: 440px;
+      overflow-y: auto;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .research-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-teal);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .research-card.user-query {
+      border-left-color: var(--accent-ochre);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .research-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .research-body {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+    }
+
+    .composer-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .composer-row {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .mic-trigger {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--accent-ochre);
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mic-trigger.recording {
+      background: var(--accent-ochre);
+      color: var(--bg-obsidian);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+    }
+
+    .quota-mini-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .quota-mini-bar strong.teal { color: var(--accent-teal); }
+    .quota-mini-bar strong.ochre { color: var(--accent-ochre); }
+  </style>
+</head>
+<body class="hgma-body">
+  <div class="hgma-ambient-glow"></div>
+
+  <!-- Global Top Navigation -->
+  <header class="hgma-topbar">
+    <a href="index.html" class="hgma-brand">
+      <img src="assets/1797005668426.jpg" alt="GENIUS HGMA Logo" class="hgma-logo-img" />[span_1](start_span)[span_1](end_span)
+      <div>
+        <div class="hgma-brand-name">GENIUS <span>HGMA</span></div>
+        <div class="hgma-brand-sub">Hive Global Mind Archive • Research Engine</div>
+      </div>
+    </a>
+
+    <div class="hgma-nav-actions">
+      <div id="hgmeNetPill" class="hgma-status-pill">
+        <span class="hgma-status-dot"></span>
+        <span id="hgmeNetText">Engine Online</span>
+      </div>
+      <a href="index.html" class="hgma-btn hgma-btn-ghost">Home</a>
+      <a href="developer.html" class="hgma-btn hgma-btn-ochre">Developer Console</a>
+    </div>
+  </header>
+
+  <main class="hgma-container">
+    <!-- Engine Header -->
+    <section class="hgme-hero">
+      <div class="hgme-hero-left">
+        <img src="assets/1797005668426.jpg" alt="GENIUS HGME Core Logo" class="hgma-logo-img" style="width: 54px; height: 54px;" />[span_2](start_span)[span_2](end_span)
+        <div>
+          <h1>GENIUS <span>HGME</span> <em>AI Research Engine</em></h1>
+          <p style="font-size: 0.86rem; color: var(--text-muted);">
+            Ask Once. Get The Perfect Answer. Text + Voice — Multi-branch research &amp; offline-ready generation.
+          </p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+        <button type="button" id="speakLastSynthesisBtn" class="hgma-btn hgma-btn-ochre">
+          🔊 Speak Last Output
+        </button>
+        <button type="button" id="clearStreamBtn" class="hgma-btn hgma-btn-ghost">
+          Clear Stream
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Research Grid -->
+    <section class="hgme-engine-grid" aria-label="HGME Research Workbench">
+      <!-- Left Parameter & Branch Selector Sidebar -->
+      <aside class="hgme-sidebar">
+        <div class="hgme-section-title">
+          <span>Engine Controls</span>
+          <span style="font-size: 0.72rem; color: var(--accent-ochre);">23 Branches</span>
+        </div>
+
+        <div class="hgme-control-group">
+          <label for="hgmeModeSelect">Research Depth Mode</label>
+          <select id="hgmeModeSelect" class="hgma-select">
+            <option value="deep-synthesis">Deep Synthesis (Structured Breakdown)</option>
+            <option value="rapid-answer">Rapid Direct Answer</option>
+            <option value="first-principles">First-Principles Derivation</option>
+            <option value="code-blueprint">Technical Architecture &amp; Code</option>
+          </select>
+        </div>
+
+        <div class="hgme-control-group">
+          <label for="hgmeVoiceSelect">Voice Synthesis Profile</label>
+          <select id="hgmeVoiceSelect" class="hgma-select">
+            <option value="Adam">Adam (Deep &amp; Authoritative)</option>
+            <option value="Eva">Eva (Warm &amp; Natural)</option>
+            <option value="Junior">Junior (Energetic &amp; Fast)</option>
+          </select>
+        </div>
+
+        <div class="hgme-control-group">
+          <label>Active Domain Branch (JSON Split)</label>
+          <div id="branchPillContainer" class="branch-pills"></div>
+        </div>
+      </aside>
+
+      <!-- Right AI Generation & Research Output Workbench -->
+      <div class="hgme-workbench">
+        <div class="hgme-section-title">
+          <span>Research &amp; Generation Stream</span>
+          <span id="activeBranchBadge" style="font-size: 0.76rem; color: var(--accent-teal);">Branch: 01 • Core AI &amp; Systems</span>
+        </div>
+
+        <div id="synthesisStream" class="synthesis-stream">
+          <div class="research-card">
+            <div class="research-meta">
+              <span>HGME CORE • INITIALIZED</span>
+              <span>Offline + Online Ready</span>
+            </div>
+            <div class="research-body">
+GENIUS HGME Research Engine is online and connected to the 23-branch JSON knowledge archive. Select any domain branch on the left, choose your research mode and voice profile (Adam, Eva, or Junior), and submit a prompt via text or voice.
+            </div>
+          </div>
+        </div>
+
+        <form id="hgmePromptForm" class="composer-area">
+          <div class="composer-row">
+            <button type="button" id="hgmeMicBtn" class="mic-trigger" title="Speak Research Prompt">🎙️</button>
+            <input
+              type="text"
+              id="hgmePromptInput"
+              class="hgma-input"
+              placeholder="Enter research topic, question, or generation prompt..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="hgma-btn hgma-btn-teal">Generate</button>
+          </div>
+
+          <div class="quota-mini-bar">
+            <span>Credits Remaining: <strong id="hgmeCreditsVal" class="teal">500 / 500</strong></span>
+            <span>Storage Used: <strong id="hgmeStorageVal" class="ochre">0.4 MB / 20 MB</strong></span>
+            <span>Offline Queue: <strong id="hgmeQueueVal">0</strong></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hgma-footer">
+    GENIUS HGMA (Hive Global Mind Archive) • <code>geniusHgma.ai</code> • HGME AI Research Engine
+  </footer>
+
+  <!-- Core External JavaScript Modules -->
+  <script src="bus.js" defer></script>
+  <script src="router.js" defer></script>
+  <script src="auth.js" defer></script>
+
+  <!-- Dedicated HGME Research Engine Script -->
+  <script>
+    (function () {
+      "use strict";
+
+      const DOMAIN_BRANCHES = [
+        "01 • Core AI & Systems",
+        "02 • Robotics & Mechatronics",
+        "03 • Electronics & Circuits",
+        "04 • Software Engineering",
+        "05 • Physics & Mechanics",
+        "06 • Chemistry & Materials",
+        "07 • Biology & Life Sciences",
+        "08 • Mathematics & Logic",
+        "09 • Cloud & Edge Workers",
+        "10 • Databases & Storage",
+        "11 • Security & Zero-Trust",
+        "12 • Voice & Audio Synthesis",
+        "13 • Computer Vision & OCR",
+        "14 • Data Structures & Algorithms",
+        "15 • Economics & Strategy",
+        "16 • Marketing & Growth",
+        "17 • Language & Linguistics",
+        "18 • History & Archive",
+        "19 • Space & Geospatial",
+        "20 • Energy & Power Systems",
+        "21 • Embedded & Microcontrollers",
+        "22 • UI/UX & Design Systems",
+        "23 • General Hive Index"
+      ];
+
+      const engineState = {
+        activeBranch: DOMAIN_BRANCHES[0],
+        credits: Number(localStorage.getItem("hgma_credits") || 500),
+        storageMB: Number(localStorage.getItem("hgma_storage_mb") || 0.4),
+        queue: JSON.parse(localStorage.getItem("hgma_offline_queue") || "[]"),
+        lastOutput: "GENIUS HGME Research Engine ready for text and voice synthesis."
+      };
+
+      const branchPillContainer = document.getElementById("branchPillContainer");
+      const activeBranchBadge = document.getElementById("activeBranchBadge");
+      const synthesisStream = document.getElementById("synthesisStream");
+      const hgmeCreditsVal = document.getElementById("hgmeCreditsVal");
+      const hgmeStorageVal = document.getElementById("hgmeStorageVal");
+      const hgmeQueueVal = document.getElementById("hgmeQueueVal");
+      const hgmeNetPill = document.getElementById("hgmeNetPill");
+      const hgmeNetText = document.getElementById("hgmeNetText");
+
+      function renderBranches() {
+        branchPillContainer.innerHTML = "";
+        DOMAIN_BRANCHES.forEach((branch, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `branch-pill ${branch === engineState.activeBranch ? "active" : ""}`;
+          btn.textContent = branch;
+          btn.addEventListener("click", function () {
+            engineState.activeBranch = branch;
+            activeBranchBadge.textContent = `Branch: ${branch}`;
+            renderBranches();
+            if (window.HGMARouter && typeof window.HGMARouter.setBranch === "function") {
+              window.HGMARouter.setBranch(idx + 1, branch);
+            }
+          });
+          branchPillContainer.appendChild(btn);
+        });
+      }
+
+      function updateQuotaBar() {
+        hgmeCreditsVal.textContent = `${engineState.credits} / 500`;
+        hgmeStorageVal.textContent = `${engineState.storageMB.toFixed(1)} MB / 20 MB`;
+        hgmeQueueVal.textContent = String(engineState.queue.length);
+      }
+
+      function updateConnectionStatus() {
+        if (navigator.onLine) {
+          hgmeNetPill.classList.remove("is-offline");
+          hgmeNetText.textContent = "Engine Online";
+        } else {
+          hgmeNetPill.classList.add("is-offline");
+          hgmeNetText.textContent = "Offline Cache Mode";
+        }
+      }
+
+      function speakSynthesis(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        const profile = document.getElementById("hgmeVoiceSelect").value;
+        if (profile === "Adam") {
+          utterance.pitch = 0.85;
+          utterance.rate = 0.96;
+        } else if (profile === "Eva") {
+          utterance.pitch = 1.15;
+          utterance.rate = 1.0;
+        } else if (profile === "Junior") {
+          utterance.pitch = 1.25;
+          utterance.rate = 1.12;
+        }
+        window.speechSynthesis.speak(utterance);
+      }
+
+      function appendResearchCard(title, metaRight, bodyText, isUser) {
+        const card = document.createElement("div");
+        card.className = `research-card ${isUser ? "user-query" : ""}`;
+        card.innerHTML = `
+          <div class="research-meta">
+            <span>${title}</span>
+            <span>${metaRight}</span>
+          </div>
+          <div class="research-body">${bodyText}</div>
+        `;
+        synthesisStream.appendChild(card);
+        synthesisStream.scrollTop = synthesisStream.scrollHeight;
+      }
+
+      document.getElementById("hgmePromptForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const inputEl = document.getElementById("hgmePromptInput");
+        const promptText = inputEl.value.trim();
+        if (!promptText) return;
+
+        if (engineState.credits <= 0) {
+          appendResearchCard(
+            "HGME QUOTA GUARD",
+            "Limit Reached",
+            "Your monthly 500-credit allowance has been reached. Check Developer Console or wait for next cycle reset.",
+            false
+          );
+          return;
+        }
+
+        const mode = document.getElementById("hgmeModeSelect").value;
+        const voice = document.getElementById("hgmeVoiceSelect").value;
+        const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+        appendResearchCard("RESEARCH QUERY", `${engineState.activeBranch} • ${timeStr}`, promptText, true);
+        inputEl.value = "";
+
+        engineState.credits = Math.max(0, engineState.credits - 1);
+        engineState.storageMB = Math.min(20, engineState.storageMB + 0.1);
+        localStorage.setItem("hgma_credits", String(engineState.credits));
+        localStorage.setItem("hgma_storage_mb", String(engineState.storageMB));
+
+        if (!navigator.onLine) {
+          engineState.queue.push({ prompt: promptText, branch: engineState.activeBranch, mode, ts: Date.now() });
+          localStorage.setItem("hgma_offline_queue", JSON.stringify(engineState.queue));
+          updateQuotaBar();
+          const offlineMsg = `[OFFLINE QUEUED & CACHED — ${engineState.activeBranch}]\nMode: ${mode}\nPrompt saved to Pub-Sub queue for cloud sync and generated from local branch index for "${promptText}".`;
+          engineState.lastOutput = offlineMsg;
+          appendResearchCard(`HGME ENGINE (${voice})`, "Queued Offline", offlineMsg, false);
+          speakSynthesis(offlineMsg);
+          return;
+        }
+
+        updateQuotaBar();
+
+        if (window.HGMABus && typeof window.HGMABus.publish === "function") {
+          window.HGMABus.publish("hgme:research_generated", {
+            prompt: promptText,
+            branch: engineState.activeBranch,
+            mode,
+            voice
+          });
+        }
+
+        const generatedAnswer =
+          `[${engineState.activeBranch} | Mode: ${mode}]\n` +
+          `Topic: "${promptText}"\n` +
+          `1. Core Synthesis: Structured research response prepared via GENIUS HGME modular branch router.\n` +
+          `2. Execution & Verification: Ready for Python/Worker pipeline dispatch and ${voice} voice playback.`;
+
+        engineState.lastOutput = generatedAnswer;
+        appendResearchCard(`HGME ENGINE (${voice})`, timeStr, generatedAnswer, false);
+        speakSynthesis(generatedAnswer);
+      });
+
+      document.getElementById("speakLastSynthesisBtn").addEventListener("click", function () {
+        speakSynthesis(engineState.lastOutput);
+      });
+
+      document.getElementById("clearStreamBtn").addEventListener("click", function () {
+        synthesisStream.innerHTML = "";
+      });
+
+      // Speech Recognition
+      const hgmeMicBtn = document.getElementById("hgmeMicBtn");
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRec) {
+        const rec = new SpeechRec();
+        rec.lang = "en-US";
+        rec.interimResults = false;
+        hgmeMicBtn.addEventListener("click", function () {
+          hgmeMicBtn.classList.add("recording");
+          rec.start();
+        });
+        rec.onresult = function (evt) {
+          document.getElementById("hgmePromptInput").value = evt.results[0][0].transcript;
+          hgmeMicBtn.classList.remove("recording");
+        };
+        rec.onerror = function () { hgmeMicBtn.classList.remove("recording"); };
+        rec.onend = function () { hgmeMicBtn.classList.remove("recording"); };
+      }
+
+      window.addEventListener("online", updateConnectionStatus);
+      window.addEventListener("offline", updateConnectionStatus);
+
+      renderBranches();
+      updateQuotaBar();
+      updateConnectionStatus();
+    })();
+  </script>
+</body>
+</html>
