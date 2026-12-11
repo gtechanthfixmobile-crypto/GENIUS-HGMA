@@ -3,201 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign Up / Sign In — GENIUS HGMA</title>
+  <title>Sign In &amp; Create Account</title>
+  <!-- Firebase Compat SDKs (App, Auth for Google Sign-In, Database for Realtime DB) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
     :root {
-      --bg: #0b0e14;
-      --surface: #111622;
-      --surface-2: #161c2b;
-      --border: #252e42;
-      --text: #e6edf7;
-      --muted: #93a1b8;
+      --bg: #080d1a;
+      --surface: #10182c;
+      --surface-soft: rgba(255, 255, 255, 0.035);
+      --text: #f1f5ff;
+      --muted: #9eb0d8;
       --accent: #38bdf8;
-      --accent-2: #22c55e;
+      --accent-glow: rgba(56, 189, 248, 0.22);
+      --ok: #22c55e;
+      --warn: #f59e0b;
       --danger: #ef4444;
-      --radius: 10px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --line: rgba(255, 255, 255, 0.11);
     }
 
     * {
       box-sizing: border-box;
     }
 
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(34, 197, 94, 0.1), transparent 45%),
+        var(--bg);
       color: var(--text);
-      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      max-width: 480px;
+    .page {
+      width: 100%;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 24px 16px 64px;
+      padding: 28px 20px 48px;
     }
 
-    .topbar {
+    /* Top Brand Bar */
+    .brand-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .brand {
+    .brand-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--accent);
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: var(--surface);
     }
 
-    .brand-title {
+    .brand-name {
+      font-size: 1.15rem;
       font-weight: 700;
-      font-size: 15px;
+      letter-spacing: 0.2px;
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
-    .btn {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--muted);
     }
 
-    .btn:hover {
-      border-color: #3a4868;
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
     }
 
-    .btn-sm {
-      width: auto;
-      padding: 7px 12px;
-      font-size: 12px;
-    }
-
-    .btn-primary {
-      background: #0ea5e9;
-      border-color: #0284c7;
-      color: #061018;
-    }
-
-    .btn-primary:hover {
-      background: #38bdf8;
-    }
-
-    .btn-google {
-      background: var(--bg);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
+    /* Mode Switch Tabs */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg);
+      gap: 8px;
+      margin: 24px 0 20px;
       padding: 4px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
     }
 
     .tab-btn {
-      padding: 8px;
+      padding: 10px 12px;
       border: none;
-      border-radius: 6px;
+      border-radius: 9px;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font: inherit;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .tab-btn.active {
-      background: var(--surface-2);
-      color: var(--text);
+      background: var(--accent);
+      color: #041220;
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .input {
+    /* Google Sign-In Button */
+    .google-btn {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: #111827;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.15s ease;
     }
 
-    .input:focus {
-      outline: none;
-      border-color: var(--accent);
+    .google-btn:hover {
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.12);
+    }
+
+    .google-btn:active {
+      transform: scale(0.99);
     }
 
     .divider {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 16px 0;
+      gap: 12px;
+      margin: 20px 0;
       color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: 0.84rem;
     }
 
     .divider::before,
@@ -205,349 +173,733 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: var(--border);
+      background: var(--line);
     }
 
-    .status-box {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      display: none;
-      border: 1px solid var(--border);
-      background: var(--bg);
+    /* Form Controls */
+    form {
+      display: grid;
+      gap: 14px;
     }
 
-    .status-box.show {
-      display: block;
-    }
-
-    .status-box.error {
-      border-color: rgba(239, 68, 68, 0.5);
-      color: #fca5a5;
-    }
-
-    .status-box.ok {
-      border-color: rgba(34, 197, 94, 0.45);
-      color: #86efac;
-    }
-
-    .meta-note {
-      margin-top: 14px;
-      font-size: 12px;
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
       color: var(--muted);
-      text-align: center;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .strength-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--danger);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .helper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #041220;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: opacity 0.15s ease, transform 0.08s ease;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .submit-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .feedback.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .feedback.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+    }
+
+    .active-session-banner {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .active-session-banner.show {
+      display: flex;
+    }
+
+    .mini-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn.primary {
+      background: var(--accent);
+      color: #041220;
+      border: none;
+    }
+
+    .cdn-emoji {
+      width: 1.15em;
+      height: 1.15em;
+      vertical-align: -0.2em;
+      display: inline-block;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">GH</div>
+  <main class="page">
+    <!-- Brand Header with Icon -->
+    <header class="brand-header">
+      <div class="brand-left">
+        <img
+          class="brand-logo"
+          src="https://raw.githubusercontent.com/gtechanthfixmobile-crypto/GENIUS-HGMA/main/assets/1797005668426.jpg"
+          alt="Brand Icon"
+          onerror="this.style.display='none'"
+        />
         <div>
-          <div class="brand-title">GENIUS HGMA</div>
-          <div class="brand-sub">Account Access &amp; Realtime Session</div>
+          <div class="brand-name">GOMUTION Portal</div>
+          <div class="brand-sub">Sign in or create your workspace account</div>
         </div>
       </div>
-      <a class="btn btn-sm" href="./index.html">Home</a>
+
+      <span class="status-pill" id="cloudBadge">
+        <span class="dot" id="cloudDot"></span>
+        <span id="cloudText">Ready</span>
+      </span>
     </header>
 
-    <div class="card">
-      <div class="tabs" role="tablist">
-        <button id="tab-signup" class="tab-btn active" type="button" role="tab" aria-selected="true">Sign Up</button>
-        <button id="tab-login" class="tab-btn" type="button" role="tab" aria-selected="false">Log In</button>
+    <!-- Existing Session Quick Resume Banner -->
+    <div class="active-session-banner" id="resumeBanner">
+      <div>
+        <strong id="resumeName">Welcome back</strong>
+        <div class="brand-sub" id="resumeHandle">Active session detected</div>
       </div>
-
-      <!-- Sign Up Form -->
-      <form id="signup-form">
-        <div class="field">
-          <label for="signup-name">Full Name or Handle</label>
-          <input id="signup-name" class="input" type="text" placeholder="e.g. scholar_node_01" required />
-        </div>
-        <div class="field">
-          <label for="signup-email">Email Address</label>
-          <input id="signup-email" class="input" type="email" placeholder="you@example.com" required />
-        </div>
-        <div class="field">
-          <label for="signup-password">Password</label>
-          <input id="signup-password" class="input" type="password" minlength="6" placeholder="At least 6 characters" required />
-        </div>
-        <button class="btn btn-primary" type="submit">Create Account</button>
-      </form>
-
-      <!-- Log In Form -->
-      <form id="login-form" style="display: none;">
-        <div class="field">
-          <label for="login-email">Email Address</label>
-          <input id="login-email" class="input" type="email" placeholder="you@example.com" required />
-        </div>
-        <div class="field">
-          <label for="login-password">Password</label>
-          <input id="login-password" class="input" type="password" placeholder="Enter your password" required />
-        </div>
-        <button class="btn btn-primary" type="submit">Sign In</button>
-      </form>
-
-      <div class="divider">or</div>
-
-      <button id="google-signin-btn" class="btn btn-google" type="button">
-        Continue with Google
-      </button>
-
-      <div id="auth-status" class="status-box" role="status" aria-live="polite"></div>
-
-      <div class="meta-note">
-        After signing in, you will be redirected to your requested page or the Developer Console.
+      <div style="display:flex; gap:8px;">
+        <button class="mini-btn primary" id="continueBtn" type="button">Open Workspace</button>
+        <button class="mini-btn" id="switchAccountBtn" type="button">Switch Account</button>
       </div>
     </div>
-  </div>
 
-  <script type="module">
-    import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult
-    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-    import {
-      getDatabase,
-      ref,
-      set,
-      get,
-      child
-    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+    <!-- Mode Switch Tabs -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" id="tabLogin" type="button">Log In</button>
+      <button class="tab-btn" id="tabSignup" type="button">Create Account</button>
+    </div>
 
-    const tabSignup = document.getElementById('tab-signup');
-    const tabLogin = document.getElementById('tab-login');
-    const signupForm = document.getElementById('signup-form');
-    const loginForm = document.getElementById('login-form');
-    const googleBtn = document.getElementById('google-signin-btn');
-    const statusBox = document.getElementById('auth-status');
+    <!-- Google Sign-In / Sign-Up Button -->
+    <button class="google-btn" id="googleAuthBtn" type="button">
+      <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      <span id="googleBtnText">Continue with Google</span>
+    </button>
 
-    function setStatus(message, type = 'ok') {
-      statusBox.textContent = message;
-      statusBox.className = `status-box show ${type}`;
+    <div class="divider">or continue with your account details</div>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <label>
+        Email or Username
+        <input id="loginId" type="text" autocomplete="username" placeholder="Enter your email or username" required />
+      </label>
+
+      <label>
+        Password or Access PIN
+        <div class="input-wrap">
+          <input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+          <button class="toggle-pass" type="button" data-target="loginPass">Show</button>
+        </div>
+      </label>
+
+      <div class="helper-row">
+        <label class="checkbox-label">
+          <input id="rememberLogin" type="checkbox" checked />
+          <span>Keep me signed in on this device</span>
+        </label>
+        <span id="attemptHint"></span>
+      </div>
+
+      <button class="submit-btn" id="loginSubmitBtn" type="submit">Log In to Workspace</button>
+    </form>
+
+    <!-- Sign-Up Form (Realtime Database Direct Registration) -->
+    <form id="signupForm" class="hidden">
+      <label>
+        Full Name / Display Name
+        <input id="signupName" type="text" maxlength="50" placeholder="e.g. Precious Godfrey" required />
+      </label>
+
+      <label>
+        Username Handle
+        <input id="signupHandle" type="text" maxlength="30" placeholder="e.g. scientist_godfrey" required />
+        <span class="brand-sub" id="handlePreview">Workspace ID: @member</span>
+      </label>
+
+      <label>
+        Email Address
+        <input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+      </label>
+
+      <label>
+        Create Password or PIN (min 6 characters)
+        <div class="input-wrap">
+          <input id="signupPass" type="password" minlength="6" autocomplete="new-password" placeholder="Create a strong password" required />
+          <button class="toggle-pass" type="button" data-target="signupPass">Show</button>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <span class="brand-sub" id="strengthText">Password strength: waiting</span>
+      </label>
+
+      <button class="submit-btn" id="signupSubmitBtn" type="submit">Create Account &amp; Enter</button>
+    </form>
+
+    <div class="feedback" id="feedbackBox"></div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. Firebase Configuration (Replace with your project values if needed)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "g-tech-anthofix.firebaseapp.com",
+      databaseURL: "https://g-tech-anthofix-default-rtdb.firebaseio.com",
+      projectId: "g-tech-anthofix",
+      storageBucket: "g-tech-anthofix.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const SESSION_KEY = "gomution_auth_session_v1";
+    const LOCKOUT_KEY = "gomution_auth_lockout_v1";
+    const MAX_ATTEMPTS = 5;
+    const LOCKOUT_MS = 30000;
+
+    let firebaseReady = false;
+    let authService = null;
+    let dbService = null;
+
+    // Initialize Firebase safely
+    try {
+      if (window.firebase && FIREBASE_CONFIG.databaseURL && !FIREBASE_CONFIG.apiKey.includes("YOUR_")) {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        authService = firebase.auth();
+        dbService = firebase.database();
+        firebaseReady = true;
+      } else if (window.firebase && FIREBASE_CONFIG.databaseURL) {
+        // Initialize Realtime Database even if Google API key is still placeholder
+        if (!firebase.apps.length) {
+          firebase.initializeApp({ databaseURL: FIREBASE_CONFIG.databaseURL });
+        }
+        dbService = firebase.database();
+      }
+    } catch (err) {
+      console.warn("Firebase init notice:", err);
     }
 
-    function encodeEmailKey(email) {
-      return btoa(email.trim().toLowerCase()).replace(/[+/=]/g, '_');
+    // Update top connection pill
+    const cloudText = document.getElementById("cloudText");
+    const cloudDot = document.getElementById("cloudDot");
+    if (firebaseReady) {
+      cloudText.textContent = "Google & Cloud Ready";
+    } else if (dbService) {
+      cloudText.textContent = "Realtime DB Ready";
+    } else {
+      cloudText.textContent = "Local Fallback";
+      cloudDot.style.background = "#f59e0b";
     }
 
-    async function hashSecret(plainText) {
-      const data = new TextEncoder().encode(plainText);
-      const digest = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(digest))
-        .map((b) => b.toString(16).padStart(2, '0'))
-        .join('');
+    // =========================================================================
+    // 2. Utility Helpers (SHA-256 Hashing, Handle Formatter, Redirects)
+    // =========================================================================
+    async function sha256(text) {
+      const data = new TextEncoder().encode(String(text));
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return [...new Uint8Array(hashBuffer)].map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    function getNextUrl() {
+    function normalizeHandle(raw) {
+      return String(raw || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_]/g, "_")
+        .replace(/_+/g, "_")
+        .replace(/^_|_$/g, "")
+        .slice(0, 28);
+    }
+
+    function showFeedback(message, type = "error") {
+      const box = document.getElementById("feedbackBox");
+      box.textContent = message;
+      box.className = `feedback ${type}`;
+    }
+
+    function clearFeedback() {
+      const box = document.getElementById("feedbackBox");
+      box.className = "feedback";
+      box.textContent = "";
+    }
+
+    function getRedirectTarget() {
       const params = new URLSearchParams(window.location.search);
-      const next = params.get('next');
-      if (next && !next.startsWith('http') && !next.startsWith('//')) {
-        return next.startsWith('./') ? next : `./${next}`;
-      }
-      return './developer.html';
+      const next = params.get("next");
+      if (next && /^[a-zA-Z0-9_./-]+$/.test(next)) return next;
+      return "developer.html";
     }
 
-    function completeSession(sessionPayload) {
-      const serialized = JSON.stringify(sessionPayload);
-      sessionStorage.setItem('hgma_session', serialized);
-      localStorage.setItem('hgma_session', serialized);
-      window.__HGMA_SESSION__ = sessionPayload;
-      setStatus(`Signed in as ${sessionPayload.email || sessionPayload.user}. Redirecting...`, 'ok');
-      setTimeout(() => {
-        window.location.href = getNextUrl();
-      }, 450);
-    }
-
-    // Tab switching
-    tabSignup.addEventListener('click', () => {
-      tabSignup.classList.add('active');
-      tabLogin.classList.remove('active');
-      signupForm.style.display = 'block';
-      loginForm.style.display = 'none';
-      statusBox.className = 'status-box';
-    });
-
-    tabLogin.addEventListener('click', () => {
-      tabLogin.classList.add('active');
-      tabSignup.classList.remove('active');
-      loginForm.style.display = 'block';
-      signupForm.style.display = 'none';
-      statusBox.className = 'status-box';
-    });
-
-    // Load Firebase config from window.FIREBASE_CONFIG, localStorage, or env
-    function resolveFirebaseConfig() {
-      const raw =
-        window.FIREBASE_CONFIG ||
-        (typeof process !== 'undefined' && process.env && process.env.FIREBASE_CONFIG) ||
-        localStorage.getItem('FIREBASE_CONFIG') ||
-        '';
-      if (!raw) return null;
-      if (typeof raw === 'string') {
-        try {
-          return JSON.parse(raw);
-        } catch (_) {
-          return null;
-        }
-      }
-      return raw;
-    }
-
-    let db = null;
-    let auth = null;
-    const firebaseConfig = resolveFirebaseConfig();
-
-    if (firebaseConfig && firebaseConfig.apiKey) {
-      const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-      db = getDatabase(app);
-      auth = getAuth(app);
-
-      // Handle Google redirect result if redirect flow was used on mobile
-      getRedirectResult(auth)
-        .then((result) => {
-          if (result && result.user) {
-            completeSession({
-              uid: result.user.uid,
-              email: result.user.email,
-              user: result.user.displayName || result.user.email,
-              provider: 'google',
-              loggedInAt: Date.now()
-            });
-          }
-        })
-        .catch(() => {});
-    }
-
-    // Standard Sign Up using Firebase Realtime Database (no email verification gating)
-    signupForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('signup-name').value.trim();
-      const email = document.getElementById('signup-email').value.trim().toLowerCase();
-      const password = document.getElementById('signup-password').value;
-
-      if (!name || !email || password.length < 6) {
-        setStatus('Please fill out all fields with a password of at least 6 characters.', 'error');
-        return;
-      }
-
-      const key = encodeEmailKey(email);
-      const passwordHash = await hashSecret(password);
-      const userRecord = {
-        user: name,
-        email,
-        passwordHash,
-        createdAt: Date.now()
+    function saveUserSession(userObj, remember = true) {
+      const payload = {
+        uid: userObj.uid,
+        name: userObj.name,
+        handle: userObj.handle,
+        email: userObj.email,
+        photoURL: userObj.photoURL || "",
+        provider: userObj.provider || "database",
+        signedInAt: new Date().toISOString()
       };
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+      if (remember) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+      }
+    }
 
+    function getSavedSession() {
       try {
-        if (db) {
-          const dbRef = ref(db);
-          const existing = await get(child(dbRef, `users/${key}`));
-          if (existing.exists()) {
-            setStatus('An account with that email already exists. Switch to Log In.', 'error');
-            return;
-          }
-          await set(ref(db, `users/${key}`), userRecord);
-        } else {
-          // Local fallback record if Realtime DB config is not injected yet
-          const localUsers = JSON.parse(localStorage.getItem('hgma_rtdb_users') || '{}');
-          if (localUsers[key]) {
-            setStatus('An account with that email already exists. Switch to Log In.', 'error');
-            return;
-          }
-          localUsers[key] = userRecord;
-          localStorage.setItem('hgma_rtdb_users', JSON.stringify(localUsers));
-        }
+        return JSON.parse(sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY) || "null");
+      } catch {
+        return null;
+      }
+    }
 
-        completeSession({
-          uid: key,
-          email,
-          user: name,
-          provider: 'realtime_db',
-          loggedInAt: Date.now()
-        });
-      } catch (err) {
-        setStatus(`Sign up failed: ${err.message || 'Unable to write to Realtime Database.'}`, 'error');
+    // =========================================================================
+    // 3. Brute-Force Protection & Lockout Timer
+    // =========================================================================
+    function getLockState() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCKOUT_KEY) || '{"fails":0,"until":0}');
+      } catch {
+        return { fails: 0, until: 0 };
+      }
+    }
+
+    function recordFailedAttempt() {
+      const state = getLockState();
+      state.fails = (state.fails || 0) + 1;
+      if (state.fails >= MAX_ATTEMPTS) {
+        state.until = Date.now() + LOCKOUT_MS;
+        state.fails = 0;
+      }
+      localStorage.setItem(LOCKOUT_KEY, JSON.stringify(state));
+      updateLockoutUI();
+    }
+
+    function resetFailedAttempts() {
+      localStorage.removeItem(LOCKOUT_KEY);
+      updateLockoutUI();
+    }
+
+    function updateLockoutUI() {
+      const state = getLockState();
+      const loginBtn = document.getElementById("loginSubmitBtn");
+      const hint = document.getElementById("attemptHint");
+      const remaining = Math.ceil((state.until - Date.now()) / 1000);
+
+      if (remaining > 0) {
+        loginBtn.disabled = true;
+        hint.textContent = `Try again in ${remaining}s`;
+      } else {
+        loginBtn.disabled = false;
+        hint.textContent = state.fails > 0 ? `${MAX_ATTEMPTS - state.fails} attempts left` : "";
+      }
+    }
+    setInterval(updateLockoutUI, 1000);
+    updateLockoutUI();
+
+    // =========================================================================
+    // 4. UI Interactions (Tabs, Password Toggle, Strength Meter, Handle Preview)
+    // =========================================================================
+    const tabLogin = document.getElementById("tabLogin");
+    const tabSignup = document.getElementById("tabSignup");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const googleBtnText = document.getElementById("googleBtnText");
+
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("active");
+      tabSignup.classList.remove("active");
+      loginForm.classList.remove("hidden");
+      signupForm.classList.add("hidden");
+      googleBtnText.textContent = "Continue with Google";
+      clearFeedback();
+    });
+
+    tabSignup.addEventListener("click", () => {
+      tabSignup.classList.add("active");
+      tabLogin.classList.remove("active");
+      signupForm.classList.remove("hidden");
+      loginForm.classList.add("hidden");
+      googleBtnText.textContent = "Sign up with Google";
+      clearFeedback();
+    });
+
+    document.querySelectorAll(".toggle-pass").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.getAttribute("data-target"));
+        if (!input) return;
+        const isPass = input.type === "password";
+        input.type = isPass ? "text" : "password";
+        btn.textContent = isPass ? "Hide" : "Show";
+      });
+    });
+
+    document.getElementById("signupHandle").addEventListener("input", (e) => {
+      const clean = normalizeHandle(e.target.value);
+      document.getElementById("handlePreview").textContent = `Workspace ID: @${clean || "member"}`;
+    });
+
+    document.getElementById("signupPass").addEventListener("input", (e) => {
+      const val = e.target.value || "";
+      let score = 0;
+      if (val.length >= 6) score += 25;
+      if (val.length >= 10) score += 25;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score += 25;
+      if (/[0-9]/.test(val) || /[^A-Za-z0-9]/.test(val)) score += 25;
+
+      const fill = document.getElementById("strengthFill");
+      const label = document.getElementById("strengthText");
+      fill.style.width = `${score}%`;
+
+      if (!val.length) {
+        label.textContent = "Password strength: waiting";
+      } else if (score <= 25) {
+        fill.style.background = "#ef4444";
+        label.textContent = "Password strength: weak";
+      } else if (score <= 75) {
+        fill.style.background = "#f59e0b";
+        label.textContent = "Password strength: good";
+      } else {
+        fill.style.background = "#22c55e";
+        label.textContent = "Password strength: strong";
       }
     });
 
-    // Standard Log In using Firebase Realtime Database
-    loginForm.addEventListener('submit', async (e) => {
+    // =========================================================================
+    // 5. Existing Session Resume Banner
+    // =========================================================================
+    const existingSession = getSavedSession();
+    if (existingSession && existingSession.name) {
+      const banner = document.getElementById("resumeBanner");
+      banner.classList.add("show");
+      document.getElementById("resumeName").textContent = `Signed in as ${existingSession.name}`;
+      document.getElementById("resumeHandle").textContent = existingSession.email || `@${existingSession.handle}`;
+
+      document.getElementById("continueBtn").addEventListener("click", () => {
+        window.location.href = getRedirectTarget();
+      });
+
+      document.getElementById("switchAccountBtn").addEventListener("click", () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(SESSION_KEY);
+        banner.classList.remove("show");
+      });
+    }
+
+    // =========================================================================
+    // 6. Google Account Sign-In / Sign-Up + Sync to Realtime Database
+    // =========================================================================
+    document.getElementById("googleAuthBtn").addEventListener("click", async () => {
+      clearFeedback();
+      if (!authService) {
+        showFeedback("Add your Firebase Web API key in FIREBASE_CONFIG to enable Google Sign-In, or use the account form below.", "error");
+        return;
+      }
+
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        const result = await authService.signInWithPopup(provider);
+        const user = result.user;
+        const handle = normalizeHandle(user.email ? user.email.split("@")[0] : user.displayName);
+
+        const profile = {
+          uid: user.uid,
+          name: user.displayName || handle,
+          handle,
+          email: user.email || "",
+          photoURL: user.photoURL || "",
+          provider: "google",
+          lastLogin: new Date().toISOString()
+        };
+
+        if (dbService) {
+          await dbService.ref(`users/${handle}`).update(profile);
+        }
+
+        saveUserSession(profile, true);
+        showFeedback(`Welcome, ${profile.name}! Opening workspace...`, "success");
+        setTimeout(() => {
+          window.location.href = getRedirectTarget();
+        }, 700);
+      } catch (err) {
+        showFeedback(err.message || "Google sign-in could not be completed.", "error");
+      }
+    });
+
+    // =========================================================================
+    // 7. Realtime Database Sign-Up Handler
+    // =========================================================================
+    signupForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById('login-email').value.trim().toLowerCase();
-      const password = document.getElementById('login-password').value;
+      clearFeedback();
 
-      if (!email || !password) {
-        setStatus('Please enter both your email and password.', 'error');
+      const name = document.getElementById("signupName").value.trim();
+      const handle = normalizeHandle(document.getElementById("signupHandle").value);
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("signupPass").value;
+
+      if (!name || !handle || !email || pass.length < 6) {
+        showFeedback("Please fill all fields and use at least 6 characters for your password.", "error");
         return;
       }
 
-      const key = encodeEmailKey(email);
-      const passwordHash = await hashSecret(password);
+      const btn = document.getElementById("signupSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
 
       try {
-        let record = null;
-        if (db) {
-          const snapshot = await get(child(ref(db), `users/${key}`));
-          if (snapshot.exists()) {
-            record = snapshot.val();
+        const passHash = await sha256(pass);
+        const newAccount = {
+          uid: `db_${handle}_${Date.now()}`,
+          name,
+          handle,
+          email,
+          passHash,
+          provider: "database",
+          createdAt: new Date().toISOString(),
+          lastLogin: new Date().toISOString()
+        };
+
+        if (dbService) {
+          const snap = await dbService.ref(`users/${handle}`).once("value");
+          if (snap.exists()) {
+            throw new Error(`The username "@${handle}" is already taken. Try another handle or log in.`);
           }
+          await dbService.ref(`users/${handle}`).set(newAccount);
         } else {
-          const localUsers = JSON.parse(localStorage.getItem('hgma_rtdb_users') || '{}');
-          record = localUsers[key] || null;
+          // Local storage fallback when offline/unconfigured
+          const localUsers = JSON.parse(localStorage.getItem("gomution_local_users") || "{}");
+          if (localUsers[handle]) {
+            throw new Error(`The username "@${handle}" already exists locally.`);
+          }
+          localUsers[handle] = newAccount;
+          localStorage.setItem("gomution_local_users", JSON.stringify(localUsers));
         }
 
-        if (!record) {
-          setStatus('No account found with this email. Please sign up first.', 'error');
-          return;
-        }
-
-        if (record.passwordHash !== passwordHash) {
-          setStatus('Incorrect password. Please try again.', 'error');
-          return;
-        }
-
-        completeSession({
-          uid: key,
-          email: record.email,
-          user: record.user || record.email,
-          provider: 'realtime_db',
-          loggedInAt: Date.now()
-        });
+        saveUserSession(newAccount, true);
+        showFeedback(`Account created for ${name}! Redirecting...`, "success");
+        setTimeout(() => {
+          window.location.href = getRedirectTarget();
+        }, 700);
       } catch (err) {
-        setStatus(`Log in failed: ${err.message || 'Unable to read from Realtime Database.'}`, 'error');
+        showFeedback(err.message || "Could not create account.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Account & Enter";
       }
     });
 
-    // Google Sign-In
-    googleBtn.addEventListener('click', async () => {
-      if (!auth) {
-        setStatus('Firebase Auth is not initialized yet. Check FIREBASE_CONFIG.', 'error');
+    // =========================================================================
+    // 8. Realtime Database Login Handler
+    // =========================================================================
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearFeedback();
+
+      const lockState = getLockState();
+      if (lockState.until > Date.now()) {
+        updateLockoutUI();
         return;
       }
 
-      const provider = new GoogleAuthProvider();
+      const identifier = document.getElementById("loginId").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPass").value;
+      const remember = document.getElementById("rememberLogin").checked;
+
+      if (!identifier || !pass) return;
+
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+
       try {
-        const result = await signInWithPopup(auth, provider);
-        completeSession({
-          uid: result.user.uid,
-          email: result.user.email,
-          user: result.user.displayName || result.user.email,
-          provider: 'google',
-          loggedInAt: Date.now()
-        });
-      } catch (err) {
-        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
-          await signInWithRedirect(auth, provider);
-          return;
+        const passHash = await sha256(pass);
+        let matchedUser = null;
+
+        if (dbService) {
+          const cleanHandle = normalizeHandle(identifier);
+          const directSnap = await dbService.ref(`users/${cleanHandle}`).once("value");
+
+          if (directSnap.exists()) {
+            matchedUser = directSnap.val();
+          } else {
+            // Search by email if user typed an email address
+            const allSnap = await dbService.ref("users").once("value");
+            const allUsers = allSnap.val() || {};
+            matchedUser = Object.values(allUsers).find(
+              u => u && (String(u.email || "").toLowerCase() === identifier || String(u.handle || "").toLowerCase() === cleanHandle)
+            );
+          }
+
+          if (!matchedUser) {
+            recordFailedAttempt();
+            throw new Error("No account found with that username or email.");
+          }
+
+          if (matchedUser.provider === "google" && !matchedUser.passHash) {
+            throw new Error("This account uses Google Sign-In. Click 'Continue with Google' above.");
+          }
+
+          if (matchedUser.passHash !== passHash) {
+            recordFailedAttempt();
+            throw new Error("Incorrect password or access PIN.");
+          }
+
+          await dbService.ref(`users/${matchedUser.handle}/lastLogin`).set(new Date().toISOString());
+        } else {
+          const localUsers = JSON.parse(localStorage.getItem("gomution_local_users") || "{}");
+          const cleanHandle = normalizeHandle(identifier);
+          matchedUser = localUsers[cleanHandle] || Object.values(localUsers).find(u => u.email === identifier);
+
+          if (!matchedUser || matchedUser.passHash !== passHash) {
+            recordFailedAttempt();
+            throw new Error("Invalid username/email or password.");
+          }
         }
-        setStatus(`Google sign-in failed: ${err.message || 'Please try again.'}`, 'error');
+
+        resetFailedAttempts();
+        saveUserSession(matchedUser, remember);
+        showFeedback(`Welcome back, ${matchedUser.name}! Opening workspace...`, "success");
+        setTimeout(() => {
+          window.location.href = getRedirectTarget();
+        }, 650);
+      } catch (err) {
+        showFeedback(err.message || "Sign-in failed.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Log In to Workspace";
       }
     });
   </script>
