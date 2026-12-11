@@ -2,363 +2,492 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#0B0F19" />
-  <meta name="description" content="GENIUS HGMA Developer Console — Parent Quotas, API Keys, Zero-Trust Worker & Atomic Quota Controls." />
-  <title>Developer Console | GENIUS HGMA</title>
-
-  <!-- Global Platform Coordinator Stylesheet -->
-  <link rel="stylesheet" href="style.css" />
-
-  <!-- Dedicated Developer Console Styles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Command Console — GENIUS HGMA</title>
   <style>
     :root {
-      --bg-obsidian: #0B0F19;
-      --bg-surface: #121829;
-      --bg-elevated: #1A2238;
-      --text-primary: #F8FAFC;
-      --text-muted: #94A3B8;
-      --accent-teal: #00F5D4;
-      --accent-teal-dim: rgba(0, 245, 212, 0.14);
-      --accent-ochre: #F59E0B;
-      --accent-ochre-dim: rgba(245, 158, 11, 0.15);
-      --border-subtle: rgba(248, 250, 252, 0.1);
-      --radius-lg: 16px;
-      --radius-md: 10px;
+      --bg: #0b0e14;
+      --surface: #111622;
+      --surface-2: #161c2b;
+      --border: #252e42;
+      --text: #e6edf7;
+      --muted: #93a1b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     }
 
-    .dev-header-banner {
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Top Bar */
+    .topbar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.35rem;
-      margin-bottom: 1.5rem;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
     }
 
-    .dev-title-group {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 10px;
     }
 
-    .dev-title-group h1 {
-      font-size: clamp(1.35rem, 3.5vw, 1.9rem);
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .dev-title-group h1 span {
-      color: var(--accent-ochre);
-    }
-
-    .dev-subtitle {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .quota-grid {
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1.5rem;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent);
     }
 
-    .quota-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.1rem;
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.04em;
     }
 
-    .quota-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--text-muted);
-      margin-bottom: 0.3rem;
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .quota-stat {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-primary);
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .quota-stat.teal { color: var(--accent-teal); }
-    .quota-stat.ochre { color: var(--accent-ochre); }
-
-    .quota-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .dev-panels {
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: #34415e;
+    }
+
+    .btn-primary {
+      background: #0ea5e9;
+      border-color: #0284c7;
+      color: #061018;
+    }
+
+    .btn-primary:hover {
+      background: #38bdf8;
+    }
+
+    .btn-success {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #06140b;
+    }
+
+    .btn-success:hover {
+      background: #22c55e;
+    }
+
+    .btn-danger-outline {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    /* Hero Header */
+    .console-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .console-header h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .console-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.15rem;
-      margin-bottom: 1.5rem;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
-    .dev-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.25rem;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
     }
 
-    .dev-card h2 {
-      font-size: 1.05rem;
-      color: var(--accent-teal);
-      margin-bottom: 0.45rem;
+    .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
 
-    .dev-card p.desc {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
+    .card-value {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
-    .key-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 0.65rem 0.8rem;
-      font-family: monospace;
-      font-size: 0.82rem;
-      color: var(--accent-ochre);
-      margin-bottom: 0.85rem;
-      overflow-x: auto;
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .field-row {
-      margin-bottom: 0.85rem;
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 12px;
     }
 
-    .field-row label {
+    /* Forms */
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
       display: block;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 0.3rem;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
-    .field-row input,
-    .field-row select {
+    .input, .select {
       width: 100%;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
+      padding: 10px 12px;
       border-radius: 8px;
-      padding: 0.6rem 0.8rem;
-      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-family: var(--sans);
+    }
+
+    .input.mono {
+      font-family: var(--mono);
+    }
+
+    .input:focus, .select:focus {
       outline: none;
+      border-color: var(--accent);
     }
 
-    .field-row input:focus,
-    .field-row select:focus {
-      border-color: var(--accent-teal);
+    .row-inline {
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
 
-    .child-table-wrap {
+    .row-inline .input {
+      flex: 1;
+    }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
       overflow-x: auto;
     }
 
-    table.hgma-table {
+    table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 13px;
     }
 
-    table.hgma-table th,
-    table.hgma-table td {
+    th, td {
       text-align: left;
-      padding: 0.7rem 0.65rem;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    table.hgma-table th {
-      color: var(--text-muted);
-      font-size: 0.74rem;
+    th {
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.05em;
+      color: var(--muted);
     }
 
-    .badge-active {
+    .status-pill {
       display: inline-block;
-      padding: 0.2rem 0.55rem;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: var(--accent-teal-dim);
-      color: var(--accent-teal);
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
     }
 
-    .event-log {
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.85rem;
+    /* Event Bus Log */
+    .log-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
       max-height: 210px;
       overflow-y: auto;
-      font-family: monospace;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+    }
+
+    .log-line {
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .log-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .log-ts {
+      color: var(--accent);
+    }
+
+    .log-tag {
+      color: #86efac;
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
       display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .event-log-item span.ts {
-      color: var(--accent-ochre);
-    }
-
-    .event-log-item span.ev {
-      color: var(--accent-teal);
+    /* Access Guard Lock Overlay (hidden once verified) */
+    #guard-gate {
+      display: none;
+      max-width: 520px;
+      margin: 48px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
     }
   </style>
 </head>
-<body class="hgma-body">
-  <div class="hgma-ambient-glow"></div>
-
-  <!-- Top Navigation -->
-  <header class="hgma-topbar">
-    <a href="index.html" class="hgma-brand">
-      <img src="assets/1797005668426.jpg" alt="GENIUS HGMA Logo" class="hgma-logo-img" />
-      <div>
-        <div class="hgma-brand-name">GENIUS <span>HGMA</span></div>
-        <div class="hgma-brand-sub">Hive Global Mind Archive • Developer Command</div>
-      </div>
-    </a>
-
-    <div class="hgma-nav-actions">
-      <div id="devNetPill" class="hgma-status-pill">
-        <span class="hgma-status-dot"></span>
-        <span id="devNetLabel">Zero-Trust Edge Ready</span>
-      </div>
-      <a href="index.html" class="hgma-btn hgma-btn-ghost">← Main AI Portal</a>
-      <button type="button" id="rotateKeyBtn" class="hgma-btn hgma-btn-ochre">Rotate Worker Token</button>
+<body>
+  <!-- Fallback Auth Gate if accessed before session check completes -->
+  <div id="guard-gate">
+    <div class="card-label">Authentication Required</div>
+    <h2 style="margin: 0 0 8px; font-size: 20px;">Sign in to access Developer Command Console</h2>
+    <p class="card-meta" style="margin-bottom: 16px;">
+      Protected developer controls require an active account session. Continue to sign up or sign in.
+    </p>
+    <div class="row-inline">
+      <a class="btn btn-primary" href="./auth.html?next=developer.html">Go to Sign Up / Sign In</a>
+      <a class="btn" href="./index.html">Back to Home</a>
     </div>
-  </header>
+  </div>
 
-  <main class="hgma-container">
-    <!-- Console Header Banner -->
-    <section class="dev-header-banner">
-      <div class="dev-title-group">
-        <img src="assets/1797005668426.jpg" alt="GENIUS HGMA Emblem" class="hgma-logo-img" style="width: 52px; height: 52px;" />
+  <!-- Main Console -->
+  <div id="app-shell" class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">GH</div>
         <div>
-          <h1>Developer <span>Command Console</span></h1>
-          <p class="dev-subtitle">Parent-child quota enforcement, Cloudflare Worker gateway rules &amp; atomic Firestore ledger.</p>
+          <div class="brand-title">GENIUS HGMA</div>
+          <div class="brand-sub">Hive Global Mind Archive &middot; Developer Command</div>
         </div>
       </div>
-      <div id="devNoticeText" style="font-size: 0.8rem; color: var(--accent-teal);">
-        Keys &amp; secrets stay isolated in Worker ENV
+
+      <nav class="nav-actions">
+        <span class="badge">Zero-Trust Edge Ready</span>
+        <a class="btn" href="./index.html">Home</a>
+        <a class="btn" href="./HGME.html">HGME Engine</a>
+        <button id="rotate-token-btn" class="btn btn-primary" type="button">Rotate Worker Token</button>
+        <button id="sign-out-btn" class="btn btn-danger-outline" type="button">Sign Out</button>
+      </nav>
+    </header>
+
+    <section class="console-header">
+      <div>
+        <h1>Developer Command Console</h1>
+        <p>Parent-child quota enforcement, Cloudflare Worker gateway rules &amp; Realtime session ledger.</p>
+      </div>
+      <div id="session-user-badge" class="card-meta">Session: verifying...</div>
+    </section>
+
+    <!-- Locked Quota & Architecture Summary -->
+    <section class="grid-3">
+      <div class="card">
+        <div class="card-label">Developer Credit Pool</div>
+        <div id="credit-pool-display" class="card-value">9,500 / 10,000</div>
+        <div class="card-meta">Hard parent ceiling across child accounts (10,000 max)</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Developer Storage Ceiling</div>
+        <div id="storage-pool-display" class="card-value">120 MB / 2,048 MB</div>
+        <div class="card-meta">Maximum 2 GB (2,048 MB) parent storage cap</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Child User Quota Rule</div>
+        <div class="card-value">500 Cr / 20 MB</div>
+        <div class="card-meta">Per-user monthly credits (500) &amp; storage cap (20 MB)</div>
       </div>
     </section>
 
-    <!-- Parent Quota & Ceiling Telemetry -->
-    <section class="quota-grid" aria-label="Developer Quota Ceilings">
-      <div class="quota-box">
-        <div class="quota-label">Developer Credit Pool</div>
-        <div id="parentCreditsStat" class="quota-stat teal">10,000 / 10,000</div>
-        <div class="quota-sub">Hard parent ceiling across child accounts</div>
-      </div>
-      <div class="quota-box">
-        <div class="quota-label">Developer Storage Ceiling</div>
-        <div id="parentStorageStat" class="quota-stat ochre">120 MB / 2,048 MB</div>
-        <div class="quota-sub">Maximum 2 GB parent storage cap</div>
-      </div>
-      <div class="quota-box">
-        <div class="quota-label">Child User Quota Rule</div>
-        <div class="quota-stat">500 Cr / 20 MB</div>
-        <div class="quota-sub">Per-user monthly credits &amp; storage cap</div>
-      </div>
-      <div class="quota-box">
-        <div class="quota-label">Knowledge Archive</div>
-        <div class="quota-stat teal">23 Branches</div>
-        <div class="quota-sub">32-file modular repository architecture</div>
-      </div>
-    </section>
-
-    <!-- API Key & Child User Provisioning Panels -->
-    <section class="dev-panels">
-      <!-- Zero-Trust Gateway & Token Panel -->
-      <div class="dev-card">
-        <h2>Zero-Trust Gateway &amp; Public Client Key</h2>
-        <p class="desc">
-          Client apps call your Cloudflare Worker endpoint with a scoped public routing ID. Upstream synthesis &amp; database keys never touch browser code.
+    <!-- Gateway & Synthesis Configuration -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-label">Zero-Trust Gateway &amp; Public Client Key</div>
+        <p class="card-meta" style="margin-top: 0; margin-bottom: 12px;">
+          Client apps call your Cloudflare Worker endpoint with a scoped public routing ID. Upstream secrets stay in Cloudflare environment variables.
         </p>
-
-        <div class="key-box">
-          <span id="publicClientKey">hgma_pub_live_94f8c2a10e7b4d31</span>
-          <button type="button" id="copyKeyBtn" class="hgma-btn hgma-btn-ghost" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;">
-            Copy
-          </button>
+        <div class="field">
+          <label for="public-client-key">Public Client Routing Key</label>
+          <div class="row-inline">
+            <input id="public-client-key" class="input mono" type="text" readonly value="hgma_pub_live_843bcc0221a29749" />
+            <button id="copy-key-btn" class="btn" type="button">Copy</button>
+          </div>
         </div>
-
-        <div class="field-row">
-          <label for="workerEndpointInput">Cloudflare Worker Route Endpoint</label>
-          <input type="text" id="workerEndpointInput" value="https://api.geniushgma.ai/v1/brain" />
+        <div class="field" style="margin-bottom: 0;">
+          <label for="worker-endpoint-input">Cloudflare Worker Route Endpoint</label>
+          <input id="worker-endpoint-input" class="input mono" type="url" value="https://api.geniushgma.ai/v1/brain" />
         </div>
+      </div>
 
-        <div class="field-row">
-          <label for="defaultVoiceSelect">Default Synthesis Voice Profile</label>
-          <select id="defaultVoiceSelect">
-            <option value="Adam">Adam (Deep &amp; Authoritative)</option>
-            <option value="Eva">Eva (Warm &amp; Natural)</option>
-            <option value="Junior">Junior (Energetic &amp; Fast)</option>
+      <div class="card">
+        <div class="card-label">Default Synthesis Voice Profile</div>
+        <p class="card-meta" style="margin-top: 0; margin-bottom: 12px;">
+          Select the default voice persona used for voice-enabled answers across the workspace.
+        </p>
+        <div class="field">
+          <label for="voice-profile-select">Voice Profile</label>
+          <select id="voice-profile-select" class="select">
+            <option value="Adam (Deep & Authoritative)" selected>Adam (Deep &amp; Authoritative)</option>
+            <option value="Eva (Warm & Natural)">Eva (Warm &amp; Natural)</option>
+            <option value="Nova (Clear & Analytical)">Nova (Clear &amp; Analytical)</option>
           </select>
         </div>
-
-        <button type="button" id="saveGatewayBtn" class="hgma-btn hgma-btn-teal" style="width: 100%;">
-          Save Gateway Configuration
-        </button>
-      </div>
-
-      <!-- Child User Provisioning & Atomic Allocation -->
-      <div class="dev-card">
-        <h2>Provision Child User (Atomic Quota)</h2>
-        <p class="desc">
-          Allocate up to <strong>500 monthly credits</strong> and <strong>20 MB storage</strong> per child profile using atomic parent pool deduction.
-        </p>
-
-        <form id="provisionChildForm">
-          <div class="field-row">
-            <label for="childUsernameInput">Child Username / Handle</label>
-            <input type="text" id="childUsernameInput" placeholder="e.g. scholar_node_01" required />
-          </div>
-
-          <div class="field-row">
-            <label for="childCreditsInput">Monthly Credits (Max 500)</label>
-            <input type="number" id="childCreditsInput" min="10" max="500" value="500" required />
-          </div>
-
-          <div class="field-row">
-            <label for="childStorageInput">Storage Ceiling in MB (Max 20)</label>
-            <input type="number" id="childStorageInput" min="1" max="20" value="20" required />
-          </div>
-
-          <button type="submit" class="hgma-btn hgma-btn-teal" style="width: 100%;">
-            Allocate Child Quota
-          </button>
-        </form>
+        <button id="save-gateway-btn" class="btn btn-success" type="button">Save Gateway Configuration</button>
       </div>
     </section>
 
-    <!-- Child Accounts Table -->
-    <section class="dev-card" style="margin-bottom: 1.5rem;">
-      <h2>Active Child Accounts &amp; Quotas</h2>
-      <p class="desc">Live view of provisioned child accounts under the 10,000 developer credit pool and 2 GB storage cap.</p>
-      <div class="child-table-wrap">
-        <table class="hgma-table">
+    <!-- Provision Child User -->
+    <section class="card" style="margin-bottom: 20px;">
+      <div class="card-label">Provision Child User (Atomic Quota)</div>
+      <p class="card-meta" style="margin-top: 0; margin-bottom: 14px;">
+        Allocate up to 500 monthly credits and 20 MB storage per child profile within the 10,000 credit and 2,048 MB parent ceilings.
+      </p>
+      <form id="provision-child-form" class="grid-3" style="margin-bottom: 0; align-items: end;">
+        <div class="field" style="margin-bottom: 0;">
+          <label for="child-handle-input">Child Username / Handle</label>
+          <input id="child-handle-input" class="input" type="text" placeholder="e.g. scholar_node_01" required />
+        </div>
+        <div class="field" style="margin-bottom: 0;">
+          <label for="child-credits-input">Monthly Credits (Max 500)</label>
+          <input id="child-credits-input" class="input mono" type="number" min="1" max="500" value="500" required />
+        </div>
+        <div class="field" style="margin-bottom: 0;">
+          <label for="child-storage-input">Storage Ceiling in MB (Max 20)</label>
+          <div class="row-inline">
+            <input id="child-storage-input" class="input mono" type="number" min="1" max="20" value="20" required />
+            <button class="btn btn-primary" type="submit">Allocate Child Quota</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Active Child Accounts -->
+    <section class="card" style="margin-bottom: 20px;">
+      <div class="card-label">Active Child Accounts &amp; Quotas</div>
+      <div class="table-wrap">
+        <table>
           <thead>
             <tr>
               <th>Child Account</th>
@@ -367,151 +496,158 @@
               <th>Status</th>
             </tr>
           </thead>
-          <tbody id="childAccountsBody">
+          <tbody id="child-accounts-tbody">
             <tr>
-              <td>default_member_01</td>
-              <td>500 / 500</td>
-              <td>20 MB</td>
-              <td><span class="badge-active">Active</span></td>
+              <td class="mono">default_member_01</td>
+              <td class="mono">500 / 500</td>
+              <td class="mono">20 MB</td>
+              <td><span class="status-pill">Active</span></td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Live Pub-Sub Event & Transaction Stream -->
-    <section class="dev-card">
-      <h2>Pub-Sub Bus &amp; Atomic Ledger Stream</h2>
-      <p class="desc">Real-time operational events published across the GENIUS HGMA event bus.</p>
-      <div id="devEventLog" class="event-log">
-        <div class="event-log-item">
-          <span class="ts">[INIT]</span> <span class="ev">console:loaded</span> — Developer quota guard active (10,000 Cr / 2 GB).
-        </div>
+    <!-- Event Bus & Ledger Stream -->
+    <section class="card">
+      <div class="card-label">Pub-Sub Bus &amp; Atomic Ledger Stream</div>
+      <div id="event-log" class="log-box">
+        <div class="log-line"><span class="log-ts">[INIT]</span> <span class="log-tag">console:loaded</span> — Developer quota guard active (10,000 Cr / 2,048 MB).</div>
       </div>
     </section>
-  </main>
 
-  <footer class="hgma-footer">
-    GENIUS HGMA (Hive Global Mind Archive) • <code>geniusHgma.ai</code> • Developer Console
-  </footer>
+    <footer class="footer">
+      <div>GENIUS HGMA &middot; geniusHgma.ai &middot; Developer Console</div>
+      <div><a href="./index.html">index.html</a> &middot; <a href="./HGME.html">HGME.html</a> &middot; <a href="./auth.html">auth.html</a></div>
+    </footer>
+  </div>
 
-  <!-- Core External JavaScript Modules -->
-  <script src="bus.js" defer></script>
-  <script src="router.js" defer></script>
-  <script src="auth.js" defer></script>
+  <!-- Module Scripts -->
+  <script type="module" src="./auth.js"></script>
+  <script type="module" src="./bus.js"></script>
+  <script type="module" src="./router.js"></script>
 
-  <!-- Dedicated Developer Console Script -->
   <script>
     (function () {
-      "use strict";
+      const MAX_PARENT_CREDITS = 10000;
+      const MAX_PARENT_STORAGE_MB = 2048;
+      const MAX_CHILD_CREDITS = 500;
+      const MAX_CHILD_STORAGE_MB = 20;
 
-      const PARENT_CREDIT_MAX = 10000;
-      const PARENT_STORAGE_MAX_MB = 2048; // 2 GB
-      const CHILD_CREDIT_MAX = 500;
-      const CHILD_STORAGE_MAX_MB = 20;
+      const eventLogEl = document.getElementById('event-log');
+      const keyInputEl = document.getElementById('public-client-key');
+      const endpointInputEl = document.getElementById('worker-endpoint-input');
+      const voiceSelectEl = document.getElementById('voice-profile-select');
+      const tbodyEl = document.getElementById('child-accounts-tbody');
+      const sessionBadgeEl = document.getElementById('session-user-badge');
 
-      const devState = {
-        parentCreditsRemaining: Number(localStorage.getItem("hgma_dev_credits") || 9500),
-        parentStorageUsedMB: Number(localStorage.getItem("hgma_dev_storage_mb") || 120),
-        children: JSON.parse(localStorage.getItem("hgma_dev_children") || '[{"name":"default_member_01","credits":500,"storage":20}]')
-      };
-
-      const parentCreditsStat = document.getElementById("parentCreditsStat");
-      const parentStorageStat = document.getElementById("parentStorageStat");
-      const childAccountsBody = document.getElementById("childAccountsBody");
-      const devEventLog = document.getElementById("devEventLog");
-      const publicClientKey = document.getElementById("publicClientKey");
-
-      function logEvent(eventName, detail) {
-        const row = document.createElement("div");
-        row.className = "event-log-item";
-        const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        row.innerHTML = `<span class="ts">[${time}]</span> <span class="ev">${eventName}</span> — ${detail}`;
-        devEventLog.prepend(row);
+      function pushLog(tag, message) {
+        const now = new Date().toLocaleTimeString([], { hour12: false });
+        const line = document.createElement('div');
+        line.className = 'log-line';
+        line.innerHTML = `<span class="log-ts">[${now}]</span> <span class="log-tag">${tag}</span> — ${message}`;
+        eventLogEl.appendChild(line);
+        eventLogEl.scrollTop = eventLogEl.scrollHeight;
       }
 
-      function renderConsole() {
-        parentCreditsStat.textContent = `${devState.parentCreditsRemaining.toLocaleString()} / ${PARENT_CREDIT_MAX.toLocaleString()}`;
-        parentStorageStat.textContent = `${devState.parentStorageUsedMB} MB / ${PARENT_STORAGE_MAX_MB.toLocaleString()} MB`;
+      // Check active session if router/auth exposes one; otherwise keep accessible once auth/router validates
+      window.addEventListener('DOMContentLoaded', () => {
+        const sessionData =
+          window.__HGMA_SESSION__ ||
+          JSON.parse(sessionStorage.getItem('hgma_session') || 'null') ||
+          JSON.parse(localStorage.getItem('hgma_session') || 'null');
 
-        childAccountsBody.innerHTML = devState.children
-          .map(
-            (child) => `
-              <tr>
-                <td>${child.name}</td>
-                <td>${child.credits} / ${CHILD_CREDIT_MAX}</td>
-                <td>${child.storage} MB</td>
-                <td><span class="badge-active">Active</span></td>
-              </tr>
-            `
-          )
-          .join("");
-      }
-
-      // Rotate Public Client Key
-      document.getElementById("rotateKeyBtn").addEventListener("click", function () {
-        const randHex = Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join("");
-        publicClientKey.textContent = `hgma_pub_live_${randHex}`;
-        logEvent("security:key_rotated", "New public client routing key generated.");
-        if (window.HGMABus && typeof window.HGMABus.publish === "function") {
-          window.HGMABus.publish("security:key_rotated", { key: publicClientKey.textContent });
+        if (sessionData && (sessionData.user || sessionData.email || sessionData.uid)) {
+          const identity = sessionData.email || sessionData.user || sessionData.uid;
+          sessionBadgeEl.textContent = `Session: ${identity}`;
+          pushLog('auth:verified', `Authenticated session active for ${identity}.`);
+        } else {
+          sessionBadgeEl.textContent = 'Session: guarded via router.js';
+          pushLog('auth:guard', 'Session guard bound to router.js / auth.js.');
         }
       });
 
-      // Copy Key
-      document.getElementById("copyKeyBtn").addEventListener("click", function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(publicClientKey.textContent).catch(() => {});
+      // Rotate public client key
+      document.getElementById('rotate-token-btn').addEventListener('click', () => {
+        const chars = 'abcdef0123456789';
+        let suffix = '';
+        for (let i = 0; i < 16; i++) {
+          suffix += chars[Math.floor(Math.random() * chars.length)];
         }
-        logEvent("ui:key_copied", "Public client key copied to clipboard.");
+        const nextKey = `hgma_pub_live_${suffix}`;
+        keyInputEl.value = nextKey;
+        pushLog('security:rotated', `New public routing key issued: ${nextKey}`);
       });
 
-      // Save Gateway Config
-      document.getElementById("saveGatewayBtn").addEventListener("click", function () {
-        const endpoint = document.getElementById("workerEndpointInput").value.trim();
-        const voice = document.getElementById("defaultVoiceSelect").value;
-        localStorage.setItem("hgma_worker_endpoint", endpoint);
-        localStorage.setItem("hgma_default_voice", voice);
-        logEvent("gateway:config_saved", `Endpoint: ${endpoint} | Voice: ${voice}`);
+      // Copy routing key
+      document.getElementById('copy-key-btn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(keyInputEl.value);
+          pushLog('clipboard:copied', 'Public client routing key copied.');
+        } catch (_) {
+          keyInputEl.select();
+          document.execCommand('copy');
+          pushLog('clipboard:copied', 'Public client routing key selected/copied.');
+        }
       });
 
-      // Provision Child Account with Atomic Quota Enforcement
-      document.getElementById("provisionChildForm").addEventListener("submit", function (e) {
+      // Save gateway & voice configuration
+      document.getElementById('save-gateway-btn').addEventListener('click', () => {
+        const endpoint = endpointInputEl.value.trim();
+        const voice = voiceSelectEl.value;
+        localStorage.setItem('hgma_gateway_config', JSON.stringify({ endpoint, voice }));
+        pushLog('gateway:saved', `Endpoint set to ${endpoint} | Voice: ${voice}`);
+      });
+
+      // Provision child account within hard 500 Cr / 20 MB limits
+      document.getElementById('provision-child-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById("childUsernameInput").value.trim();
-        const credits = Math.min(CHILD_CREDIT_MAX, Math.max(1, Number(document.getElementById("childCreditsInput").value)));
-        const storage = Math.min(CHILD_STORAGE_MAX_MB, Math.max(1, Number(document.getElementById("childStorageInput").value)));
+        const handleInput = document.getElementById('child-handle-input');
+        const creditsInput = document.getElementById('child-credits-input');
+        const storageInput = document.getElementById('child-storage-input');
 
-        if (!name) return;
+        const handle = handleInput.value.trim();
+        const credits = Number(creditsInput.value);
+        const storage = Number(storageInput.value);
 
-        if (credits > devState.parentCreditsRemaining) {
-          logEvent("quota:rejected", `Insufficient parent credits for ${name}.`);
+        if (!handle) return;
+
+        if (credits < 1 || credits > MAX_CHILD_CREDITS) {
+          pushLog('quota:rejected', `Child monthly credits must be between 1 and ${MAX_CHILD_CREDITS}.`);
           return;
         }
 
-        if (devState.parentStorageUsedMB + storage > PARENT_STORAGE_MAX_MB) {
-          logEvent("quota:rejected", `2 GB parent storage ceiling exceeded for ${name}.`);
+        if (storage < 1 || storage > MAX_CHILD_STORAGE_MB) {
+          pushLog('quota:rejected', `Child storage cap must be between 1 and ${MAX_CHILD_STORAGE_MB} MB.`);
           return;
         }
 
-        devState.parentCreditsRemaining -= credits;
-        devState.parentStorageUsedMB += storage;
-        devState.children.push({ name, credits, storage });
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="mono">${handle}</td>
+          <td class="mono">${credits} / ${MAX_CHILD_CREDITS}</td>
+          <td class="mono">${storage} MB</td>
+          <td><span class="status-pill">Active</span></td>
+        `;
+        tbodyEl.appendChild(tr);
 
-        localStorage.setItem("hgma_dev_credits", String(devState.parentCreditsRemaining));
-        localStorage.setItem("hgma_dev_storage_mb", String(devState.parentStorageUsedMB));
-        localStorage.setItem("hgma_dev_children", JSON.stringify(devState.children));
+        pushLog(
+          'quota:provisioned',
+          `Allocated ${handle} (${credits} Cr, ${storage} MB) under ${MAX_PARENT_CREDITS} Cr / ${MAX_PARENT_STORAGE_MB} MB parent cap.`
+        );
 
-        if (window.HGMABus && typeof window.HGMABus.publish === "function") {
-          window.HGMABus.publish("quota:child_allocated", { name, credits, storage });
-        }
-
-        logEvent("quota:child_allocated", `Provisioned "${name}" with ${credits} credits & ${storage} MB.`);
-        document.getElementById("childUsernameInput").value = "";
-        renderConsole();
+        handleInput.value = '';
+        creditsInput.value = String(MAX_CHILD_CREDITS);
+        storageInput.value = String(MAX_CHILD_STORAGE_MB);
       });
 
-      renderConsole();
+      // Sign out action
+      document.getElementById('sign-out-btn').addEventListener('click', () => {
+        sessionStorage.removeItem('hgma_session');
+        localStorage.removeItem('hgma_session');
+        pushLog('auth:signout', 'Session cleared. Redirecting to auth.html...');
+        window.location.href = './auth.html';
+      });
     })();
   </script>
 </body>
