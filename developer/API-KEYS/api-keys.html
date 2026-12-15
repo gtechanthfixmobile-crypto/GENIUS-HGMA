@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060a14" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.gstatic.com https://js.puter.com https://*.pages.dev data: blob:; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://js.puter.com;"
+  />
+  <title>GENIUS HGMA — API Keys &amp; AI Brain Config</title>
+  <link rel="icon" type="image/jpeg" href="../assets/1797005668426.jpg" />
+  <!-- Global Organizer Styles -->
+  <link rel="stylesheet" href="../css/global.css" />
+  <style>
+    :root {
+      --bg: #060a14;
+      --bg-glow: radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.14), transparent 45%),
+                 radial-gradient(circle at 90% 15%, rgba(245, 158, 11, 0.10), transparent 42%);
+      --panel: #0d1424;
+      --panel-2: #131d33;
+      --soft: rgba(255, 255, 255, 0.03);
+      --soft-hover: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #f1f5ff;
+      --muted: #93a4c7;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --accent-ink: #041220;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-glow), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 72px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 18px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      background: var(--panel);
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .dot.warn {
+      background: var(--warn);
+      box-shadow: 0 0 8px var(--warn);
+    }
+
+    .dot.danger {
+      background: var(--danger);
+      box-shadow: 0 0 8px var(--danger);
+    }
+
+    /* Developer Folder Navigation */
+    .dev-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--muted);
+      background: var(--soft);
+      border: 1px solid transparent;
+      transition: 0.18s ease;
+    }
+
+    .nav-chip:hover {
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .nav-chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    /* Alert Banner for Thresholds / Fallback */
+    .threshold-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .threshold-banner.show {
+      display: flex;
+    }
+
+    /* Circular Telemetry & Sparkline Row */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .metric-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg {
+      width: 68px;
+      height: 68px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 6;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 175.9;
+      stroke-dashoffset: 175.9;
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+    }
+
+    .ring-fg.amber {
+      stroke: var(--accent-2);
+    }
+
+    .ring-fg.danger {
+      stroke: var(--danger);
+    }
+
+    .ring-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .metric-info h3 {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .metric-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .metric-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .small {
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    /* Forms & Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .scope-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .check-pill input {
+      width: auto;
+      accent-color: var(--accent);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    button, .btn-link {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    button:hover, .btn-link:hover {
+      background: var(--soft-hover);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #60cdfc;
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* Key Cards & Sparkline */
+    .key-stack {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .key-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      display: grid;
+      gap: 10px;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .key-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+
+    .badge.ok {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+
+    .badge.warn {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fcd34d;
+    }
+
+    .badge.danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+    }
+
+    .code-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: #060a14;
+      border: 1px solid var(--line);
+      word-break: break-all;
+      color: #bae6fd;
+    }
+
+    /* SDK Code Exporter */
+    .sdk-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sdk-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .sdk-tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    pre.sdk-box {
+      background: #050912;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    /* Logs & Transfer */
+    .log-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img
+          id="brandLogo"
+          class="brand-logo"
+          src="../assets/1797005668426.jpg"
+          alt="GENIUS HGMA Logo"
+        />
+        <div>
+          <div class="brand-title">GENIUS HGMA — API Keys &amp; Webhook Hub</div>
+          <div class="brand-sub" id="businessHeaderMeta">Business Authority: Loading...</div>
+        </div>
+      </div>
+
+      <div class="pill-group">
+        <span class="pill">
+          <span class="dot" id="rtdbDot"></span>
+          <span id="rtdbStatusText">RTDB Sync: Ready</span>
+        </span>
+        <span class="pill" id="securitySealPill">Guard: Active</span>
+        <a class="pill" href="../auth.html">Account</a>
+      </div>
+    </header>
+
+    <!-- Developer Folder Navigation -->
+    <nav class="dev-nav" aria-label="Developer Modules">
+      <a class="nav-chip active" href="./index.html">API Keys &amp; Webhooks</a>
+      <a class="nav-chip" href="../billing-subscription/index.html">Billing &amp; Voice Store</a>
+      <a class="nav-chip" href="../project-hosting/index.html">Project Hosting</a>
+      <a class="nav-chip" href="../genius-hgma-ai-lab/index.html">Genius HGMA AI Lab</a>
+      <a class="nav-chip" href="../developer.html">Workspace Overview</a>
+    </nav>
+
+    <!-- Overage / Threshold Alert Banner -->
+    <div id="thresholdBanner" class="threshold-banner" role="alert">
+      <div>
+        <strong id="thresholdTitle">Usage Threshold Reached</strong>
+        <div class="small" id="thresholdDesc" style="color:#fef3c7;">
+          Live webhook queries have shifted to the Puter.ai fallback prompt engine until you upgrade your credits or daily storage.
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <a class="btn-link btn-amber" href="../billing-subscription/index.html">Upgrade Plan &amp; Credits</a>
+      </div>
+    </div>
+
+    <!-- Circular Telemetry & 24h Traffic -->
+    <section class="telemetry-grid" aria-label="Usage Telemetry">
+      <!-- Monthly Credits Ring (10,000 Cr) -->
+      <div class="metric-card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 64 64">
+            <circle class="ring-bg" cx="32" cy="32" r="28"></circle>
+            <circle class="ring-fg" id="creditsRing" cx="32" cy="32" r="28"></circle>
+          </svg>
+          <div class="ring-pct" id="creditsPct">0%</div>
+        </div>
+        <div class="metric-info">
+          <h3>Monthly Credits</h3>
+          <div class="metric-val" id="creditsVal">0 / 10,000 Cr</div>
+          <div class="metric-sub" id="creditsCountdown">10,000 Cr remaining</div>
+        </div>
+      </div>
+
+      <!-- Daily Storage / Bandwidth Ring (100 MB) -->
+      <div class="metric-card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 64 64">
+            <circle class="ring-bg" cx="32" cy="32" r="28"></circle>
+            <circle class="ring-fg amber" id="storageRing" cx="32" cy="32" r="28"></circle>
+          </svg>
+          <div class="ring-pct" id="storagePct">0%</div>
+        </div>
+        <div class="metric-info">
+          <h3>Daily Bandwidth Limit</h3>
+          <div class="metric-val" id="storageVal">0.0 / 100 MB</div>
+          <div class="metric-sub" id="storageCountdown">Resets in 24h</div>
+        </div>
+      </div>
+
+      <!-- AI Fetch Count & 24h Sparkline -->
+      <div class="metric-card" style="justify-content:space-between;">
+        <div class="metric-info">
+          <h3>Total AI Fetches</h3>
+          <div class="metric-val" id="fetchCountVal">0 Requests</div>
+          <div class="metric-sub" id="routingModeText">Route: Primary Webhook</div>
+        </div>
+        <svg id="sparklineSvg" width="110" height="46" viewBox="0 0 110 46" aria-label="24h Query Activity">
+          <polyline
+            id="sparklineLine"
+            fill="none"
+            stroke="#38bdf8"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            points="2,38 20,34 38,36 56,24 74,28 92,14 108,18"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- 1. Generate Webhook API Key -->
+    <section class="section" id="createKeySection">
+      <div class="section-head">
+        <h2>Create Webhook &amp; Platform API Key</h2>
+        <span class="small">Auto-generates business-bound endpoint URL</span>
+      </div>
+      <p class="muted" style="margin-bottom:14px;">
+        Issue an isolated API key for WhatsApp AI webhooks, custom websites, Telegram bots, or Discord apps with IP/domain whitelisting and per-user caps.
+      </p>
+
+      <form id="apiKeyForm" class="form-grid">
+        <div class="field">
+          <label for="keyNameInput">Key / App Label</label>
+          <input id="keyNameInput" type="text" maxlength="48" placeholder="e.g. WhatsApp Customer Bot" required />
+        </div>
+
+        <div class="field">
+          <label for="targetPlatformInput">Target Platform</label>
+          <select id="targetPlatformInput">
+            <option value="whatsapp">WhatsApp AI Webhook</option>
+            <option value="website">Custom Website / Web App</option>
+            <option value="telegram">Telegram Bot</option>
+            <option value="discord">Discord App</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="webhookUrlInput">Destination Webhook URL (Optional)</label>
+          <input id="webhookUrlInput" type="url" placeholder="https://your-domain.com/webhook/ai" />
+        </div>
+
+        <div class="field">
+          <label for="whitelistInput">Allowed Domains / IPs (Comma-separated)</label>
+          <input id="whitelistInput" type="text" placeholder="e.g. gomution.pages.dev, 102.89.1.1" />
+        </div>
+
+        <div class="field">
+          <label for="userCreditCapInput">Per-User Credit Limit (max 10,000)</label>
+          <input id="userCreditCapInput" type="number" min="50" max="10000" value="1000" required />
+        </div>
+
+        <div class="field">
+          <label for="userDailyMbCapInput">Per-User Daily MB Cap (max 100 MB)</label>
+          <input id="userDailyMbCapInput" type="number" min="1" max="100" value="25" required />
+        </div>
+
+        <div class="field full">
+          <label>Role-Based Scopes</label>
+          <div class="scope-row">
+            <label class="check-pill"><input type="checkbox" name="scope" value="whatsapp" checked /> WhatsApp AI</label>
+            <label class="check-pill"><input type="checkbox" name="scope" value="website" checked /> Website Fetch</label>
+            <label class="check-pill"><input type="checkbox" name="scope" value="voice" checked /> AI Voice Synthesis</label>
+            <label class="check-pill"><input type="checkbox" name="scope" value="social" /> Social Bridge</label>
+          </div>
+        </div>
+
+        <div class="btn-row full">
+          <button class="btn-primary" type="submit">Generate Business API Key</button>
+        </div>
+      </form>
+
+      <div class="key-stack" id="apiKeyList"></div>
+    </section>
+
+    <!-- 2. AI Brain, Voice Synthesis & Social Account Linking -->
+    <section class="section" id="aiBrainSection">
+      <div class="section-head">
+        <h2>AI Brain, Voice Config &amp; Social Bridge</h2>
+        <span class="badge ok" id="voiceAuthBadge">Voice Stamp: Ready</span>
+      </div>
+      <p class="muted" style="margin-bottom:14px;">
+        Define your business AI Brain instructions, link social channels, and attach purchased AI voices with dynamic voice switching.
+      </p>
+
+      <form id="brainConfigForm" class="form-grid">
+        <div class="field">
+          <label for="linkedKeySelect">Active API Key for Config</label>
+          <select id="linkedKeySelect"></select>
+        </div>
+
+        <div class="field">
+          <label for="voiceModeSelect">AI Voice Profile (Purchased Voices)</label>
+          <select id="voiceModeSelect">
+            <option value="voice_nova_01">Voice 1 — Nova Executive (Unlocked)</option>
+            <option value="voice_atlas_02">Voice 2 — Atlas Technical (Requires Billing Stamp)</option>
+            <option value="voice_lyra_03">Voice 3 — Lyra Conversational (Requires Billing Stamp)</option>
+            <option value="dynamic_switch">Dynamic Multi-Voice Switch (Auto-Select)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="voiceStampInput">Billing Voice Authority ID / Stamp</label>
+          <input id="voiceStampInput" type="text" placeholder="Paste stamp ID from Billing & Voice Store" />
+        </div>
+
+        <div class="field">
+          <label for="socialLinksInput">Linked Social Accounts (for AI Brain Context)</label>
+          <input id="socialLinksInput" type="text" placeholder="@genius_hgma, whatsapp:+234..., youtube.com/@..." />
+        </div>
+
+        <div class="field full">
+          <label for="businessBrainInput">Business AI Brain Description &amp; System Rules</label>
+          <textarea
+            id="businessBrainInput"
+            placeholder="Describe your business, products, tone, and how this API key should answer customer queries..."
+          ></textarea>
+        </div>
+
+        <div class="btn-row full">
+          <button class="btn-primary" type="submit">Save &amp; Sync AI Brain Config</button>
+          <a class="btn-link btn-amber" href="../billing-subscription/index.html">Purchase AI Voices / Upgrade Storage</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. Live Query Simulator, Sandbox Flag & Puter.js Fallback -->
+    <section class="section" id="sdkConfigSection">
+      <div class="section-head">
+        <h2>Firebase-Style Config SDK &amp; Sandbox Tester</h2>
+        <label class="check-pill" style="margin:0;">
+          <input id="sandboxFlagCheck" type="checkbox" checked />
+          <span>Sandbox Test Flag (0 Credit Cost)</span>
+        </label>
+      </div>
+
+      <div class="sdk-tabs" role="tablist">
+        <button class="sdk-tab active" type="button" data-sdk="json">config.json</button>
+        <button class="sdk-tab" type="button" data-sdk="js">JavaScript + Fallback</button>
+        <button class="sdk-tab" type="button" data-sdk="env">.env</button>
+        <button class="sdk-tab" type="button" data-sdk="curl">cURL Webhook</button>
+      </div>
+
+      <pre class="sdk-box" id="sdkCodePreview"></pre>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="copySdkBtn" type="button">Copy Config Snippet</button>
+        <select id="queryStrengthSelect" aria-label="Query Complexity Strength" style="width:auto;">
+          <option value="light">Light Query (5 Cr · 0.2 MB)</option>
+          <option value="standard" selected>Standard Query (25 Cr · 1.2 MB)</option>
+          <option value="heavy">Deep AI + Voice Query (120 Cr · 6.5 MB)</option>
+        </select>
+        <button id="runTestFetchBtn" type="button">Simulate AI Fetch Request</button>
+      </div>
+    </section>
+
+    <!-- 4. Project Ownership Transfer & Recent Access Telemetry -->
+    <section class="section" id="transferAndLogs">
+      <div class="section-head">
+        <h2>Transfer Project &amp; Recent Fetch Telemetry</h2>
+        <span class="small" id="logCountLabel">0 events</span>
+      </div>
+
+      <form id="transferForm" class="form-grid" style="margin-bottom:16px;">
+        <div class="field">
+          <label for="transferKeySelect">Select API Key / Project to Transfer</label>
+          <select id="transferKeySelect"></select>
+        </div>
+        <div class="field">
+          <label for="transferRecipientInput">Recipient Email or Workspace UID</label>
+          <input id="transferRecipientInput" type="text" placeholder="partner@company.com or uid_..." required />
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button class="btn-danger" type="submit">Transfer Project Ownership</button>
+        </div>
+      </form>
+
+      <div class="key-stack" id="fetchLogList"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Optional Puter.js Fallback Runtime -->
+  <script src="https://js.puter.com/v2/" defer></script>
+  <!-- Global Organizer & Network Security Router -->
+  <script src="../js/global.js" defer></script>
+  <script src="../js/router.js" defer></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      get,
+      set,
+      update
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "g-tech-anthoflock-security-web.firebaseapp.com",
+      databaseURL: RTDB_URL,
+      projectId: "g-tech-anthoflock-security-web"
+    };
+
+    const LIMITS = {
+      monthlyCredits: 10000,
+      dailyStorageMb: 100,
+      rotationGraceMs: 24 * 60 * 60 * 1000 // 24h overlap for zero-downtime key rotation
+    };
+
+    const STORAGE_KEY = "hgma_api_keys_module_v2";
+    const AUTH_SESSION_KEY = "gomution_auth_session_v1";
+
+    // Resilient Logo Loader
+    const logoEl = document.getElementById("brandLogo");
+    const logoPaths = ["../assets/1797005668426.jpg", "./assets/1797005668426.jpg", "../1797005668426.jpg"];
+    let logoIdx = 0;
+    logoEl.addEventListener("error", () => {
+      if (logoIdx < logoPaths.length) logoEl.src = logoPaths[logoIdx++];
+    });
+
+    // Safe Firebase RTDB Initialization
+    let db = null;
+    try {
+      const app = initializeApp(FIREBASE_CONFIG);
+      db = getDatabase(app);
+    } catch (e) {
+      console.warn("Running in local-first mode until Firebase keys are active:", e);
+    }
+
+    // Decoupled Lightweight Event Bus so manual edits never break sibling modules
+    const bus = {
+      events: {},
+      on(name, fn) {
+        (this.events[name] ||= []).push(fn);
+      },
+      emit(name, payload) {
+        (this.events[name] || []).forEach((fn) => {
+          try { fn(payload); } catch (err) { console.error(`Bus listener error [${name}]:`, err); }
+        });
+      }
+    };
+
+    function sanitizeText(str, maxLen = 200) {
+      return String(str ?? "")
+        .replace(/[<>]/g, "")
+        .trim()
+        .slice(0, maxLen);
+    }
+
+    function slugify(str) {
+      return String(str || "hgma-business")
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 36) || "hgma-business";
+    }
+
+    function readUserContext() {
+      try {
+        const s = JSON.parse(sessionStorage.getItem(AUTH_SESSION_KEY) || localStorage.getItem(AUTH_SESSION_KEY) || "null");
+        if (s && (s.businessName || s.name || s.uid)) {
+          return {
+            uid: sanitizeText(s.uid || s.handle || "dev_user_01", 64),
+            ownerName: sanitizeText(s.displayName || s.name || "Developer", 64),
+            businessName: sanitizeText(s.businessName || s.name || "GENIUS HGMA", 64)
+          };
+        }
+      } catch (_e) {}
+      return {
+        uid: "dev_user_01",
+        ownerName: "Scientist Godfrey",
+        businessName: "GENIUS HGMA"
+      };
+    }
+
+    const userCtx = readUserContext();
+    const businessSlug = slugify(userCtx.businessName);
+
+    function createDefaultState() {
+      const initialKey = generateRawApiKey();
+      return {
+        creditsUsed: 120,
+        dailyMbUsed: 1.4,
+        dayStamp: new Date().toISOString().slice(0, 10),
+        totalFetches: 4,
+        activeSdkTab: "json",
+        selectedKeyId: "key_default_01",
+        hourlySpikes: [2, 5, 3, 9, 6, 14, 11],
+        keys: [
+          {
+            id: "key_default_01",
+            name: "Primary Business AI Gateway",
+            platform: "whatsapp",
+            token: initialKey,
+            previousToken: null,
+            rotationExpiresAt: null,
+            revealed: false,
+            active: true,
+            webhookUrl: `https://${businessSlug}.gomution.pages.dev/api/webhook`,
+            whitelist: "gomution.pages.dev, genius-hgma.pages.dev",
+            creditCap: 10000,
+            dailyMbCap: 100,
+            creditsConsumed: 120,
+            mbConsumed: 1.4,
+            scopes: ["whatsapp", "website", "voice"],
+            brain: {
+              voiceMode: "voice_nova_01",
+              voiceStamp: "STAMP-NOVA-FREE",
+              socials: "@genius_hgma",
+              description: `${userCtx.businessName} official AI assistant for instant customer support and automation.`
+            },
+            createdAt: new Date().toLocaleDateString()
+          }
+        ],
+        logs: [
+          {
+            time: new Date().toLocaleTimeString(),
+            platform: "whatsapp",
+            strength: "standard",
+            costCr: 0,
+            mb: 0.2,
+            route: "Sandbox Verified (200 OK)"
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (!parsed || !Array.isArray(parsed.keys) || !parsed.keys.length) {
+          return createDefaultState();
+        }
+        const today = new Date().toISOString().slice(0, 10);
+        if (parsed.dayStamp !== today) {
+          parsed.dayStamp = today;
+          parsed.dailyMbUsed = 0;
+        }
+        return parsed;
+      } catch (_e) {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function generateRawApiKey() {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      const hex = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+      return `hgma_live_${hex}`;
+    }
+
+    function maskToken(token) {
+      if (!token || token.length < 14) return "hgma_live_••••••••";
+      return `${token.slice(0, 12)}••••••••••••${token.slice(-4)}`;
+    }
+
+    function buildBusinessAuthorityUrl(keyObj) {
+      const safeKeyId = encodeURIComponent(keyObj?.id || "default");
+      return `${RTDB_URL}/authority/${businessSlug}/${userCtx.uid}/${safeKeyId}.json?auth_key=${encodeURIComponent(keyObj?.token || "")}`;
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    async function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      bus.emit("state:saved", state);
+
+      if (!db) return;
+      try {
+        const sanitizedKeys = state.keys.map((k) => ({
+          id: k.id,
+          name: k.name,
+          platform: k.platform,
+          tokenMask: maskToken(k.token),
+          authorityUrl: buildBusinessAuthorityUrl(k),
+          active: k.active,
+          webhookUrl: k.webhookUrl,
+          whitelist: k.whitelist,
+          creditCap: k.creditCap,
+          dailyMbCap: k.dailyMbCap,
+          creditsConsumed: k.creditsConsumed,
+          mbConsumed: k.mbConsumed,
+          scopes: k.scopes,
+          brain: k.brain
+        }));
+
+        await update(ref(db, `gomution/developer/apiKeys/${businessSlug}/${userCtx.uid}`), {
+          businessName: userCtx.businessName,
+          ownerName: userCtx.ownerName,
+          creditsUsed: state.creditsUsed,
+          dailyMbUsed: Number(state.dailyMbUsed.toFixed(2)),
+          totalFetches: state.totalFetches,
+          keys: sanitizedKeys,
+          updatedAt: Date.now()
+        });
+
+        document.getElementById("rtdbDot").className = "dot";
+        document.getElementById("rtdbStatusText").textContent = "RTDB Sync: Live";
+      } catch (err) {
+        document.getElementById("rtdbDot").className = "dot warn";
+        document.getElementById("rtdbStatusText").textContent = "RTDB Sync: Local Cached";
+      }
+    }
+
+    function isOverageActive() {
+      return state.creditsUsed >= LIMITS.monthlyCredits || state.dailyMbUsed >= LIMITS.dailyStorageMb;
+    }
+
+    function getSelectedKey() {
+      return state.keys.find((k) => k.id === state.selectedKeyId) || state.keys[0];
+    }
+
+    function renderTelemetry() {
+      const crPct = Math.min(100, Math.round((state.creditsUsed / LIMITS.monthlyCredits) * 100));
+      const mbPct = Math.min(100, Math.round((state.dailyMbUsed / LIMITS.dailyStorageMb) * 100));
+      const circumference = 175.9;
+
+      const crRing = document.getElementById("creditsRing");
+      crRing.style.strokeDashoffset = String(circumference - (circumference * crPct) / 100);
+      crRing.classList.toggle("danger", crPct >= 100);
+      document.getElementById("creditsPct").textContent = `${crPct}%`;
+      document.getElementById("creditsVal").textContent = `${state.creditsUsed.toLocaleString()} / 10,000 Cr`;
+      document.getElementById("creditsCountdown").textContent = `${Math.max(0, LIMITS.monthlyCredits - state.creditsUsed).toLocaleString()} Cr left this month`;
+
+      const mbRing = document.getElementById("storageRing");
+      mbRing.style.strokeDashoffset = String(circumference - (circumference * mbPct) / 100);
+      mbRing.classList.toggle("danger", mbPct >= 100);
+      document.getElementById("storagePct").textContent = `${mbPct}%`;
+      document.getElementById("storageVal").textContent = `${state.dailyMbUsed.toFixed(1)} / 100 MB`;
+      document.getElementById("storageCountdown").textContent = `${Math.max(0, LIMITS.dailyStorageMb - state.dailyMbUsed).toFixed(1)} MB left today`;
+
+      document.getElementById("fetchCountVal").textContent = `${state.totalFetches.toLocaleString()} Requests`;
+
+      const overage = isOverageActive();
+      document.getElementById("thresholdBanner").classList.toggle("show", overage);
+      document.getElementById("routingModeText").textContent = overage
+        ? "Route: Puter.ai Fallback Active"
+        : "Route: Primary Webhook Active";
+
+      // Update 24h Sparkline
+      const pts = state.hourlySpikes.slice(-7);
+      const maxVal = Math.max(15, ...pts);
+      const poly = pts
+        .map((v, idx) => {
+          const x = 4 + idx * 17;
+          const y = 40 - Math.round((v / maxVal) * 32);
+          return `${x},${y}`;
+        })
+        .join(" ");
+      document.getElementById("sparklineLine").setAttribute("points", poly);
+    }
+
+    function renderKeys() {
+      const list = document.getElementById("apiKeyList");
+      const keySelect = document.getElementById("linkedKeySelect");
+      const transferSelect = document.getElementById("transferKeySelect");
+      list.innerHTML = "";
+      keySelect.innerHTML = "";
+      transferSelect.innerHTML = "";
+
+      state.keys.forEach((k) => {
+        const opt1 = document.createElement("option");
+        opt1.value = k.id;
+        opt1.textContent = `${k.name} (${k.platform.toUpperCase()})`;
+        if (k.id === state.selectedKeyId) opt1.selected = true;
+        keySelect.appendChild(opt1);
+
+        const opt2 = opt1.cloneNode(true);
+        transferSelect.appendChild(opt2);
+
+        const rotationActive = k.previousToken && k.rotationExpiresAt && Date.now() < k.rotationExpiresAt;
+        const authorityUrl = buildBusinessAuthorityUrl(k);
+
+        const card = document.createElement("article");
+        card.className = "key-card";
+        card.innerHTML = `
+          <div class="key-top">
+            <div>
+              <strong>${k.name}</strong>
+              <span class="badge">${k.platform.toUpperCase()}</span>
+              <span class="badge ${k.active ? "ok" : "danger"}">${k.active ? "Active" : "Paused"}</span>
+              ${rotationActive ? `<span class="badge warn">Zero-Downtime Overlap (24h)</span>` : ""}
+            </div>
+            <span class="small">User Limit: ${k.creditCap} Cr · ${k.dailyMbCap} MB/day</span>
+          </div>
+
+          <div class="code-line">${k.revealed ? k.token : maskToken(k.token)}</div>
+          <div class="small"><strong>Business Authority Endpoint:</strong> <span style="color:#93c5fd; word-break:break-all;">${authorityUrl}</span></div>
+          <div class="small"><strong>Scopes:</strong> ${(k.scopes || []).join(", ") || "standard"} · <strong>Whitelist:</strong> ${k.whitelist || "Any origin"}</div>
+
+          <div class="btn-row" style="margin-top:4px;">
+            <button class="btn-sm" type="button" data-action="reveal" data-id="${k.id}">${k.revealed ? "Hide Key" : "Reveal Key"}</button>
+            <button class="btn-sm" type="button" data-action="copy" data-id="${k.id}">Copy Key</button>
+            <button class="btn-sm" type="button" data-action="copy-url" data-id="${k.id}">Copy Authority URL</button>
+            <button class="btn-sm btn-amber" type="button" data-action="rotate" data-id="${k.id}">Rotate Key (Zero-Downtime)</button>
+            <button class="btn-sm" type="button" data-action="toggle" data-id="${k.id}">${k.active ? "Pause" : "Resume"}</button>
+            <button class="btn-sm btn-danger" type="button" data-action="delete" data-id="${k.id}">Revoke</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      syncBrainFormWithKey(getSelectedKey());
+    }
+
+    function syncBrainFormWithKey(k) {
+      if (!k) return;
+      document.getElementById("voiceModeSelect").value = k.brain?.voiceMode || "voice_nova_01";
+      document.getElementById("voiceStampInput").value = k.brain?.voiceStamp || "";
+      document.getElementById("socialLinksInput").value = k.brain?.socials || "";
+      document.getElementById("businessBrainInput").value = k.brain?.description || "";
+    }
+
+    function renderSdkPreview() {
+      const k = getSelectedKey();
+      const box = document.getElementById("sdkCodePreview");
+      if (!k) {
+        box.textContent = "// Create an API key above to generate your Firebase-style config.";
+        return;
+      }
+
+      const authorityUrl = buildBusinessAuthorityUrl(k);
+      const tab = state.activeSdkTab;
+
+      if (tab === "json") {
+        box.textContent = JSON.stringify(
+          {
+            businessName: userCtx.businessName,
+            projectId: businessSlug,
+            apiKey: k.token,
+            authorityDatabaseURL: authorityUrl,
+            targetPlatform: k.platform,
+            webhookEndpoint: k.webhookUrl || `${RTDB_URL}/webhooks/${businessSlug}.json`,
+            aiBrain: {
+              voiceProfile: k.brain?.voiceMode || "voice_nova_01",
+              voiceAuthorityStamp: k.brain?.voiceStamp || null,
+              socialBridge: k.brain?.socials || "",
+              systemContext: k.brain?.description || ""
+            },
+            limits: {
+              monthlyCredits: k.creditCap,
+              dailyBandwidthMB: k.dailyMbCap,
+              fallbackEngine: "puter.ai.chat"
+            }
+          },
+          null,
+          2
+        );
+      } else if (tab === "js") {
+        box.textContent = `// GENIUS HGMA SDK Config + Puter.ai Overage Fallback
+const hgmaConfig = {
+  business: "${userCtx.businessName}",
+  apiKey: "${k.token}",
+  authorityURL: "${authorityUrl}",
+  platform: "${k.platform}",
+  voice: "${k.brain?.voiceMode || "voice_nova_01"}"
+};
+
+async function queryHgmaBrain(userPrompt) {
+  const res = await fetch(hgmaConfig.authorityURL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-HGMA-Key": hgmaConfig.apiKey
+    },
+    body: JSON.stringify({ prompt: userPrompt, platform: hgmaConfig.platform })
+  });
+
+  // If monthly credits (10,000) or daily 100MB limit is exceeded, route to Puter.ai fallback
+  if (res.status === 402 || res.status === 429) {
+    if (window.puter?.ai?.chat) {
+      return await window.puter.ai.chat(userPrompt);
+    }
+  }
+  return await res.json();
+}`;
+      } else if (tab === "env") {
+        box.textContent = `HGMA_BUSINESS_NAME="${userCtx.businessName}"
+HGMA_API_KEY="${k.token}"
+HGMA_AUTHORITY_URL="${authorityUrl}"
+HGMA_TARGET_PLATFORM="${k.platform}"
+HGMA_VOICE_ID="${k.brain?.voiceMode || "voice_nova_01"}"
+HGMA_VOICE_STAMP="${k.brain?.voiceStamp || ""}"`;
+      } else {
+        box.textContent = `curl -X POST "${k.webhookUrl || authorityUrl}" \\
+  -H "Content-Type: application/json" \\
+  -H "X-HGMA-Key: ${k.token}" \\
+  -d '{"platform":"${k.platform}","business":"${businessSlug}","query":"Hello AI Brain"}'`;
+      }
+    }
+
+    function renderLogs() {
+      const container = document.getElementById("fetchLogList");
+      document.getElementById("logCountLabel").textContent = `${state.logs.length} events`;
+      container.innerHTML = "";
+      state.logs.slice(0, 12).forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "log-row";
+        row.innerHTML = `
+          <div>
+            <strong>${item.platform.toUpperCase()}</strong> · ${item.route}
+            <span class="badge">${item.strength}</span>
+          </div>
+          <div class="small">${item.costCr} Cr · ${item.mb} MB · ${item.time}</div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function renderAll() {
+      document.getElementById("businessHeaderMeta").textContent =
+        `Business: ${userCtx.businessName} · Owner: ${userCtx.ownerName} (${userCtx.uid})`;
+      renderTelemetry();
+      renderKeys();
+      renderSdkPreview();
+      renderLogs();
+    }
+
+    // Event Listeners
+    document.getElementById("apiKeyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = sanitizeText(document.getElementById("keyNameInput").value, 48);
+      const platform = document.getElementById("targetPlatformInput").value;
+      const webhookUrl = sanitizeText(document.getElementById("webhookUrlInput").value, 240);
+      const whitelist = sanitizeText(document.getElementById("whitelistInput").value, 180);
+      const creditCap = Math.min(10000, Math.max(50, Number(document.getElementById("userCreditCapInput").value) || 1000));
+      const dailyMbCap = Math.min(100, Math.max(1, Number(document.getElementById("userDailyMbCapInput").value) || 25));
+      const scopes = [...document.querySelectorAll('input[name="scope"]:checked')].map((el) => el.value);
+
+      if (!name) return;
+
+      const newKey = {
+        id: `key_${Date.now()}`,
+        name,
+        platform,
+        token: generateRawApiKey(),
+        previousToken: null,
+        rotationExpiresAt: null,
+        revealed: true,
+        active: true,
+        webhookUrl: webhookUrl || `https://${businessSlug}.gomution.pages.dev/webhook/${platform}`,
+        whitelist,
+        creditCap,
+        dailyMbCap,
+        creditsConsumed: 0,
+        mbConsumed: 0,
+        scopes: scopes.length ? scopes : [platform],
+        brain: {
+          voiceMode: "voice_nova_01",
+          voiceStamp: "",
+          socials: "",
+          description: `${userCtx.businessName} (${platform}) automated AI responder.`
+        },
+        createdAt: new Date().toLocaleDateString()
+      };
+
+      state.keys.unshift(newKey);
+      state.selectedKeyId = newKey.id;
+      e.target.reset();
+      document.getElementById("userCreditCapInput").value = 1000;
+      document.getElementById("userDailyMbCapInput").value = 25;
+
+      await persistState();
+      renderAll();
+      toast(`Generated API key for ${name}`);
+    });
+
+    document.getElementById("apiKeyList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const target = state.keys.find((k) => k.id === id);
+      if (!target) return;
+
+      if (action === "reveal") {
+        target.revealed = !target.revealed;
+        renderKeys();
+      } else if (action === "copy") {
+        await navigator.clipboard?.writeText(target.token).catch(() => {});
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy Key"), 1400);
+        toast("API key copied to clipboard.");
+      } else if (action === "copy-url") {
+        const url = buildBusinessAuthorityUrl(target);
+        await navigator.clipboard?.writeText(url).catch(() => {});
+        toast("Business Authority URL copied.");
+      } else if (action === "rotate") {
+        target.previousToken = target.token;
+        target.token = generateRawApiKey();
+        target.rotationExpiresAt = Date.now() + LIMITS.rotationGraceMs;
+        target.revealed = true;
+        await persistState();
+        renderAll();
+        toast("Key rotated with 24h zero-downtime overlap.");
+      } else if (action === "toggle") {
+        target.active = !target.active;
+        await persistState();
+        renderAll();
+        toast(target.active ? "API key activated." : "API key paused.");
+      } else if (action === "delete") {
+        if (state.keys.length === 1) {
+          toast("Keep at least one primary API key.");
+          return;
+        }
+        state.keys = state.keys.filter((k) => k.id !== id);
+        if (state.selectedKeyId === id) state.selectedKeyId = state.keys[0].id;
+        await persistState();
+        renderAll();
+        toast("API key revoked.");
+      }
+    });
+
+    document.getElementById("linkedKeySelect").addEventListener("change", (e) => {
+      state.selectedKeyId = e.target.value;
+      syncBrainFormWithKey(getSelectedKey());
+      renderSdkPreview();
+    });
+
+    document.getElementById("brainConfigForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const k = getSelectedKey();
+      if (!k) return;
+
+      const voiceMode = document.getElementById("voiceModeSelect").value;
+      const voiceStamp = sanitizeText(document.getElementById("voiceStampInput").value, 64);
+      const socials = sanitizeText(document.getElementById("socialLinksInput").value, 180);
+      const description = sanitizeText(document.getElementById("businessBrainInput").value, 800);
+
+      if (voiceMode !== "voice_nova_01" && !voiceStamp) {
+        toast("Paid/dynamic voices require a Billing Voice Authority Stamp. Redirecting to Billing...");
+        setTimeout(() => {
+          window.location.href = "../billing-subscription/index.html?item=ai-voice";
+        }, 1200);
+        return;
+      }
+
+      k.brain = { voiceMode, voiceStamp, socials, description };
+      document.getElementById("voiceAuthBadge").textContent = voiceStamp
+        ? `Voice Stamp: ${voiceStamp}`
+        : "Voice Stamp: Standard";
+
+      await persistState();
+      renderSdkPreview();
+      toast("AI Brain & Voice config synced.");
+    });
+
+    document.querySelectorAll(".sdk-tab").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        document.querySelectorAll(".sdk-tab").forEach((b) => b.classList.remove("active"));
+        tabBtn.classList.add("active");
+        state.activeSdkTab = tabBtn.dataset.sdk;
+        renderSdkPreview();
+      });
+    });
+
+    document.getElementById("copySdkBtn").addEventListener("click", async () => {
+      const code = document.getElementById("sdkCodePreview").textContent;
+      await navigator.clipboard?.writeText(code).catch(() => {});
+      toast("Config snippet copied.");
+    });
+
+    // Simulate Query Fetch with Strength Pricing, Sandbox Flag, Overage Redirect & Puter.js Fallback
+    document.getElementById("runTestFetchBtn").addEventListener("click", async () => {
+      const k = getSelectedKey();
+      if (!k || !k.active) {
+        toast("Activate an API key before testing.");
+        return;
+      }
+
+      const sandbox = document.getElementById("sandboxFlagCheck").checked;
+      const strength = document.getElementById("queryStrengthSelect").value;
+      const rates = {
+        light: { cr: 5, mb: 0.2 },
+        standard: { cr: 25, mb: 1.2 },
+        heavy: { cr: 120, mb: 6.5 }
+      };
+      const charge = sandbox ? { cr: 0, mb: 0 } : rates[strength];
+
+      state.totalFetches += 1;
+      state.hourlySpikes[state.hourlySpikes.length - 1] += 1;
+
+      if (!sandbox) {
+        state.creditsUsed = Math.min(LIMITS.monthlyCredits, state.creditsUsed + charge.cr);
+        state.dailyMbUsed = Math.min(LIMITS.dailyStorageMb, Number((state.dailyMbUsed + charge.mb).toFixed(2)));
+        k.creditsConsumed = (k.creditsConsumed || 0) + charge.cr;
+        k.mbConsumed = Number(((k.mbConsumed || 0) + charge.mb).toFixed(2));
+      }
+
+      const overage = isOverageActive();
+      const routeLabel = sandbox
+        ? "Sandbox Test Flag (Free Verification)"
+        : overage
+        ? "Threshold Exceeded -> Puter.ai Fallback Prompt"
+        : "Primary Webhook AI Brain (200 OK)";
+
+      state.logs.unshift({
+        time: new Date().toLocaleTimeString(),
+        platform: k.platform,
+        strength,
+        costCr: charge.cr,
+        mb: charge.mb,
+        route: routeLabel
+      });
+
+      await persistState();
+      renderAll();
+
+      if (overage && !sandbox) {
+        toast("Monthly credit or 100MB daily limit reached! Routing to Puter.ai fallback & opening subscription options...");
+        setTimeout(() => {
+          window.location.href = "../billing-subscription/index.html?reason=limit_exceeded";
+        }, 1800);
+      } else {
+        toast(sandbox ? "Sandbox query passed (0 credits used)." : `Query processed (${charge.cr} Cr · ${charge.mb} MB).`);
+      }
+    });
+
+    // Transfer Project Ownership
+    document.getElementById("transferForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const keyId = document.getElementById("transferKeySelect").value;
+      const recipient = sanitizeText(document.getElementById("transferRecipientInput").value, 120);
+      const target = state.keys.find((k) => k.id === keyId);
+      if (!target || !recipient) return;
+
+      if (db) {
+        try {
+          await set(ref(db, `gomution/developer/transfers/${Date.now()}`), {
+            fromUid: userCtx.uid,
+            fromBusiness: userCtx.businessName,
+            recipient,
+            keyId: target.id,
+            keyName: target.name,
+            platform: target.platform,
+            transferredAt: Date.now()
+          });
+        } catch (_e) {}
+      }
+
+      state.logs.unshift({
+        time: new Date().toLocaleTimeString(),
+        platform: target.platform,
+        strength: "transfer",
+        costCr: 0,
+        mb: 0,
+        route: `Transferred "${target.name}" -> ${recipient}`
+      });
+
+      e.target.reset();
+      await persistState();
+      renderLogs();
+      toast(`Project "${target.name}" transferred to ${recipient}.`);
+    });
+
+    // Boot
+    renderAll();
+    persistState();
+  </script>
+</body>
+</html>
