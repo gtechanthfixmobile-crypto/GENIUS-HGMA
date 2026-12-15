@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.gstatic.com https://*.pages.dev data: blob:; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.gstatic.com;"
+  />
   <title>HGME — Developer Workspace Auth</title>
+  <link rel="icon" type="image/jpeg" href="./assets/1797005668426.jpg" />
+  <link rel="stylesheet" href="./css/global.css" />
   <style>
     :root {
       --bg: #070b14;
@@ -39,12 +46,30 @@
 
     .shell {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 24px;
+      padding: 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+    }
+
+    .top-nav a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover {
+      text-decoration: underline;
     }
 
     .brand-header {
@@ -56,17 +81,17 @@
     }
 
     .brand-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
       object-fit: cover;
-      border: 1px solid var(--border);
+      border: 2px solid rgba(59, 130, 246, 0.45);
       background: var(--card-2);
       margin-bottom: 12px;
     }
 
     .brand-title {
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 700;
       letter-spacing: 0.02em;
     }
@@ -138,19 +163,31 @@
       margin-bottom: 6px;
     }
 
-    input {
+    input, select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
     }
 
-    input:focus {
+    input:focus, select:focus {
       border-color: var(--accent);
+    }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 8px;
+    }
+
+    .field-hint {
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .btn {
@@ -200,7 +237,6 @@
       color: var(--muted);
       font-size: 0.78rem;
       margin: 12px 0;
-      position: relative;
     }
 
     .status-box {
@@ -244,6 +280,8 @@
       align-items: center;
       font-size: 0.78rem;
       color: var(--muted);
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .session-card {
@@ -273,12 +311,17 @@
 </head>
 <body>
   <main class="shell">
+    <div class="top-nav">
+      <a href="./index.html">&larr; Home</a>
+      <a href="./developer.html">Developer Deck</a>
+    </div>
+
     <header class="brand-header">
       <img
         id="brandLogo"
         class="brand-logo"
-        src="https://github.com/gtechanthfixmobile-crypto/GENIUS-HGMA/blob/main/assets/1797005668426.jpg" 
-        alt="HGME Logo"
+        src="./assets/1797005668426.jpg"
+        alt="GENIUS HGMA Logo"
       />
       <h1 class="brand-title">HGME</h1>
       <p class="brand-sub">Developer Workspace Authentication</p>
@@ -319,18 +362,81 @@
     <!-- Create Account Panel -->
     <section id="panelCreate" class="panel">
       <form id="createForm" novalidate>
+        <!-- 1. Full Name -->
         <div class="field">
-          <label for="regName">Display / Account Name</label>
-          <input id="regName" type="text" placeholder="e.g. Godfrey" required />
+          <label for="regName">Full Name</label>
+          <input id="regName" type="text" placeholder="Enter your full name" required />
         </div>
+
+        <!-- 2. Region / Nationality -->
+        <div class="field">
+          <label for="regRegion">Region / Nationality</label>
+          <select id="regRegion" required>
+            <option value="" disabled selected>Select your region or nationality</option>
+            <option value="NG" data-dial="+234">Nigeria (NG)</option>
+            <option value="US" data-dial="+1">United States (US)</option>
+            <option value="GB" data-dial="+44">United Kingdom (GB)</option>
+            <option value="CA" data-dial="+1">Canada (CA)</option>
+            <option value="DE" data-dial="+49">Germany (DE)</option>
+            <option value="FR" data-dial="+33">France (FR)</option>
+            <option value="IN" data-dial="+91">India (IN)</option>
+            <option value="ZA" data-dial="+27">South Africa (ZA)</option>
+            <option value="GH" data-dial="+233">Ghana (GH)</option>
+            <option value="KE" data-dial="+254">Kenya (KE)</option>
+          </select>
+        </div>
+
         <div class="field">
           <label for="regEmail">Email Address</label>
           <input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
         </div>
+
+        <!-- 6. Password -->
         <div class="field">
-          <label for="regPassword">Create Password (min 8 chars)</label>
-          <input id="regPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Create a strong password" required />
+          <label for="regPassword">Password (min 8 characters)</label>
+          <input id="regPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Create a password" required />
         </div>
+
+        <!-- 3. Confirm Password -->
+        <div class="field">
+          <label for="regConfirmPassword">Confirm Password</label>
+          <input id="regConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Confirm your password" required />
+        </div>
+
+        <!-- 5. Business Name -->
+        <div class="field">
+          <label for="regBusinessName">Business Name</label>
+          <input id="regBusinessName" type="text" placeholder="Enter your business or studio name" required />
+        </div>
+
+        <!-- 4. Business ID (Optional) -->
+        <div class="field">
+          <label for="regBusinessId">Business ID (Optional)</label>
+          <input id="regBusinessId" type="text" placeholder="Optional business registration or ID" />
+        </div>
+
+        <!-- 8 & 9. Phone Number, Country Code & Geolocation-Detected Location/ID -->
+        <div class="field">
+          <label for="regPhone">Phone Number &amp; Country Code</label>
+          <div class="phone-row">
+            <select id="regCountryCode" aria-label="Country Phone Code">
+              <option value="+234" data-region="NG">+234 (NG)</option>
+              <option value="+1" data-region="US">+1 (US/CA)</option>
+              <option value="+44" data-region="GB">+44 (UK)</option>
+              <option value="+49" data-region="DE">+49 (DE)</option>
+              <option value="+33" data-region="FR">+33 (FR)</option>
+              <option value="+91" data-region="IN">+91 (IN)</option>
+              <option value="+27" data-region="ZA">+27 (ZA)</option>
+              <option value="+233" data-region="GH">+233 (GH)</option>
+              <option value="+254" data-region="KE">+254 (KE)</option>
+            </select>
+            <input id="regPhone" type="tel" placeholder="801 234 5678" required />
+          </div>
+          <div class="field-hint" id="geoLocationHint">
+            Geolocation permission is used to auto-detect your region code and location address for your profile.
+          </div>
+        </div>
+
         <button id="btnCreateAccount" class="btn btn-primary" type="submit" disabled>
           Create Account
         </button>
@@ -342,7 +448,9 @@
       <div class="session-row"><strong>Status:</strong> Authenticated</div>
       <div class="session-row"><strong>User:</strong> <span id="sessionUser">-</span></div>
       <div class="session-row"><strong>Email:</strong> <span id="sessionEmail">-</span></div>
-      <div class="session-row"><strong>Providers:</strong> <span id="sessionProviders">-</span></div>
+      <div class="session-row"><strong>Region:</strong> <span id="sessionRegion">-</span></div>
+      <div class="session-row"><strong>Phone:</strong> <span id="sessionPhone">-</span></div>
+      <div class="session-row"><strong>Last Timestamp:</strong> <span id="sessionTime">-</span></div>
       <button id="btnContinueWorkspace" class="btn btn-primary" type="button">
         Continue to Workspace
       </button>
@@ -355,7 +463,7 @@
 
     <footer class="footer-meta">
       <span id="authReadinessBadge">Auth: Booting</span>
-      <span id="cryptoBadge">AES-GCM: Ready</span>
+      <span id="geoBadge">Geo: Requesting...</span>
     </footer>
   </main>
 
@@ -381,35 +489,28 @@
       update
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    // =========================================================================
-    // 1. CONFIGURATION & CONSTANTS
-    // =========================================================================
-    const LOGO_URL = "https://genius-hgma.pages.dev/assets/logo.png";
+    const LOGO_CANDIDATES = [
+      "./assets/1797005668426.jpg",
+      "./1797005668426.jpg",
+      "./67.png",
+      "./167.png"
+    ];
     const WORKSPACE_REDIRECT_URL = "./workspace.html";
     const CHANNEL_NAME = "hgme_auth_sync_v1";
     const ENCRYPTED_SESSION_KEY = "hgme_enc_session_v1";
     const CRYPTO_SALT_KEY = "hgme_crypto_salt_v1";
 
-    // Replace with your live Firebase project configuration
+    // Connected to your live RTDB endpoint; replace API/project keys with your own Firebase web keys if needed
     const FIREBASE_CONFIG = {
       apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "geniushgma.firebaseapp.com",
-      databaseURL: "https://geniushgma-default-rtdb.firebaseio.com",
-      projectId: "geniushgma",
-      storageBucket: "geniushgma.appspot.com",
+      authDomain: "g-tech-anthoflock-security-web.firebaseapp.com",
+      databaseURL: "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com",
+      projectId: "g-tech-anthoflock-security-web",
+      storageBucket: "g-tech-anthoflock-security-web.appspot.com",
       messagingSenderId: "YOUR_SENDER_ID",
       appId: "YOUR_APP_ID"
     };
 
-    const app = initializeApp(FIREBASE_CONFIG);
-    const auth = getAuth(app);
-    const db = getDatabase(app);
-    const googleProvider = new GoogleAuthProvider();
-    googleProvider.setCustomParameters({ prompt: "select_account" });
-
-    // =========================================================================
-    // 2. DOM REFERENCES & STATE
-    // =========================================================================
     const el = {
       brandLogo: document.getElementById("brandLogo"),
       netBanner: document.getElementById("netBanner"),
@@ -423,21 +524,56 @@
       loginEmail: document.getElementById("loginEmail"),
       loginPassword: document.getElementById("loginPassword"),
       regName: document.getElementById("regName"),
+      regRegion: document.getElementById("regRegion"),
       regEmail: document.getElementById("regEmail"),
       regPassword: document.getElementById("regPassword"),
+      regConfirmPassword: document.getElementById("regConfirmPassword"),
+      regBusinessName: document.getElementById("regBusinessName"),
+      regBusinessId: document.getElementById("regBusinessId"),
+      regCountryCode: document.getElementById("regCountryCode"),
+      regPhone: document.getElementById("regPhone"),
+      geoLocationHint: document.getElementById("geoLocationHint"),
       btnEmailSignIn: document.getElementById("btnEmailSignIn"),
       btnGoogleSignIn: document.getElementById("btnGoogleSignIn"),
       btnCreateAccount: document.getElementById("btnCreateAccount"),
       sessionCard: document.getElementById("sessionCard"),
       sessionUser: document.getElementById("sessionUser"),
       sessionEmail: document.getElementById("sessionEmail"),
-      sessionProviders: document.getElementById("sessionProviders"),
+      sessionRegion: document.getElementById("sessionRegion"),
+      sessionPhone: document.getElementById("sessionPhone"),
+      sessionTime: document.getElementById("sessionTime"),
       btnContinueWorkspace: document.getElementById("btnContinueWorkspace"),
       btnSignOut: document.getElementById("btnSignOut"),
       statusBox: document.getElementById("statusBox"),
       authReadinessBadge: document.getElementById("authReadinessBadge"),
-      cryptoBadge: document.getElementById("cryptoBadge")
+      geoBadge: document.getElementById("geoBadge")
     };
+
+    // Resilient logo loader across folder paths
+    let logoIndex = 0;
+    function applyNextLogo() {
+      if (!el.brandLogo || logoIndex >= LOGO_CANDIDATES.length) return;
+      el.brandLogo.src = LOGO_CANDIDATES[logoIndex++];
+    }
+    el.brandLogo.addEventListener("error", applyNextLogo);
+    applyNextLogo();
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let googleProvider = null;
+    let firebaseReady = false;
+
+    try {
+      app = initializeApp(FIREBASE_CONFIG);
+      auth = getAuth(app);
+      db = getDatabase(app);
+      googleProvider = new GoogleAuthProvider();
+      googleProvider.setCustomParameters({ prompt: "select_account" });
+      firebaseReady = true;
+    } catch (initErr) {
+      console.warn("Firebase SDK init fallback mode:", initErr);
+    }
 
     const state = {
       authReady: false,
@@ -445,13 +581,16 @@
       failedAttempts: 0,
       backoffUntil: 0,
       channel: typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null,
-      cryptoKey: null
-    };
-
-    // Enforce consistent logo across the page
-    el.brandLogo.src = LOGO_URL;
-    el.brandLogo.onerror = () => {
-      el.brandLogo.alt = "HGME";
+      cryptoKey: null,
+      geoData: {
+        status: "pending",
+        lat: null,
+        lon: null,
+        accuracy: null,
+        regionCode: null,
+        locationAddress: "Pending geolocation permission",
+        timestamp: null
+      }
     };
 
     function setStatus(message, type = "info") {
@@ -464,9 +603,6 @@
       el.statusBox.textContent = message;
     }
 
-    // =========================================================================
-    // 3. LOGIC #3: STRICT BUTTON LOADING LOCK & READINESS GATE
-    // =========================================================================
     function syncActionButtons() {
       const canInteract = state.authReady && !state.isBusy && navigator.onLine;
       el.btnEmailSignIn.disabled = !canInteract;
@@ -490,15 +626,99 @@
       syncActionButtons();
     }
 
-    // =========================================================================
-    // 4. LOGIC #9: CLIENT-SIDE AES-GCM ENCRYPTION (WEB CRYPTO API)
-    // =========================================================================
+    // Sync region selector and phone country code automatically
+    el.regRegion.addEventListener("change", () => {
+      const opt = el.regRegion.selectedOptions[0];
+      const dial = opt?.dataset?.dial;
+      if (dial && el.regCountryCode) {
+        el.regCountryCode.value = dial;
+      }
+    });
+
+    function inferRegionFromCoords(lat, lon) {
+      // Rough bounding check for Nigeria, otherwise fallback to timezone/browser region
+      if (lat >= 4.0 && lat <= 14.0 && lon >= 2.6 && lon <= 14.7) {
+        return { regionCode: "NG", dial: "+234", label: "Nigeria (Geolocation)" };
+      }
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        if (tz.includes("Lagos")) return { regionCode: "NG", dial: "+234", label: "Nigeria (Timezone)" };
+        if (tz.includes("New_York") || tz.includes("Chicago") || tz.includes("Los_Angeles")) {
+          return { regionCode: "US", dial: "+1", label: "United States (Timezone)" };
+        }
+        if (tz.includes("London")) return { regionCode: "GB", dial: "+44", label: "United Kingdom (Timezone)" };
+      } catch (_e) {}
+      return { regionCode: "NG", dial: "+234", label: "Default Region" };
+    }
+
+    // Automatic Geolocation Permission & Phone Country Code Mapping (Requirements 8 & 9)
+    function captureGeolocation() {
+      if (!("geolocation" in navigator)) {
+        const fallback = inferRegionFromCoords(0, 0);
+        state.geoData = {
+          status: "unsupported",
+          lat: null,
+          lon: null,
+          accuracy: null,
+          regionCode: fallback.regionCode,
+          locationAddress: fallback.label,
+          timestamp: Date.now()
+        };
+        el.geoBadge.textContent = "Geo: Fallback";
+        el.geoLocationHint.textContent = `Geolocation unavailable — using ${fallback.label} (${fallback.dial}).`;
+        return;
+      }
+
+      el.geoBadge.textContent = "Geo: Requesting...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(6));
+          const lon = Number(pos.coords.longitude.toFixed(6));
+          const inferred = inferRegionFromCoords(lat, lon);
+
+          state.geoData = {
+            status: "granted",
+            lat,
+            lon,
+            accuracy: Math.round(pos.coords.accuracy || 0),
+            regionCode: inferred.regionCode,
+            locationAddress: `${lat}, ${lon} (${inferred.label})`,
+            timestamp: pos.timestamp || Date.now()
+          };
+
+          if (el.regRegion && !el.regRegion.value) {
+            const exists = Array.from(el.regRegion.options).some((o) => o.value === inferred.regionCode);
+            if (exists) el.regRegion.value = inferred.regionCode;
+          }
+          if (el.regCountryCode) {
+            el.regCountryCode.value = inferred.dial;
+          }
+
+          el.geoBadge.textContent = "Geo: Tracked";
+          el.geoLocationHint.textContent = `Tracked (${inferred.dial}) • Coords: ${lat}, ${lon}`;
+        },
+        (err) => {
+          const fallback = inferRegionFromCoords(0, 0);
+          state.geoData = {
+            status: "denied_or_fallback",
+            lat: null,
+            lon: null,
+            accuracy: null,
+            regionCode: fallback.regionCode,
+            locationAddress: `${fallback.label} (${err?.message || "Permission fallback"})`,
+            timestamp: Date.now()
+          };
+          el.geoBadge.textContent = "Geo: Fallback";
+          el.geoLocationHint.textContent = `Location permission not granted — fallback applied (${fallback.dial}). You can still complete sign-up.`;
+        },
+        { enableHighAccuracy: true, timeout: 7000, maximumAge: 60000 }
+      );
+    }
+
+    // AES-GCM Encryption Helper
     async function getOrCreateAesKey() {
       if (state.cryptoKey) return state.cryptoKey;
-      if (!window.crypto || !window.crypto.subtle) {
-        el.cryptoBadge.textContent = "AES-GCM: Fallback";
-        return null;
-      }
+      if (!window.crypto || !window.crypto.subtle) return null;
 
       let saltB64 = sessionStorage.getItem(CRYPTO_SALT_KEY);
       if (!saltB64) {
@@ -520,19 +740,13 @@
       );
 
       state.cryptoKey = await window.crypto.subtle.deriveKey(
-        {
-          name: "PBKDF2",
-          salt: rawSalt,
-          iterations: 100000,
-          hash: "SHA-256"
-        },
+        { name: "PBKDF2", salt: rawSalt, iterations: 100000, hash: "SHA-256" },
         keyMaterial,
         { name: "AES-GCM", length: 256 },
         false,
         ["encrypt", "decrypt"]
       );
 
-      el.cryptoBadge.textContent = "AES-GCM: Active";
       return state.cryptoKey;
     }
 
@@ -542,44 +756,16 @@
       if (!key) {
         return JSON.stringify({ fallback: true, data: btoa(unescape(encodeURIComponent(plain))) });
       }
-
       const iv = window.crypto.getRandomValues(new Uint8Array(12));
       const encoded = new TextEncoder().encode(plain);
-      const cipherBuffer = await window.crypto.subtle.encrypt(
-        { name: "AES-GCM", iv },
-        key,
-        encoded
-      );
-
+      const cipherBuffer = await window.crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
       return JSON.stringify({
         iv: btoa(String.fromCharCode(...iv)),
         ct: btoa(String.fromCharCode(...new Uint8Array(cipherBuffer)))
       });
     }
 
-    async function decryptSessionPayload(rawJson) {
-      if (!rawJson) return null;
-      const parsed = JSON.parse(rawJson);
-      if (parsed.fallback) {
-        return JSON.parse(decodeURIComponent(escape(atob(parsed.data))));
-      }
-      const key = await getOrCreateAesKey();
-      if (!key) return null;
-
-      const iv = Uint8Array.from(atob(parsed.iv), (c) => c.charCodeAt(0));
-      const ct = Uint8Array.from(atob(parsed.ct), (c) => c.charCodeAt(0));
-      const plainBuffer = await window.crypto.subtle.decrypt(
-        { name: "AES-GCM", iv },
-        key,
-        ct
-      );
-
-      return JSON.parse(new TextDecoder().decode(plainBuffer));
-    }
-
-    // =========================================================================
-    // 5. LOGIC #8: NETWORK CONNECTIVITY GUARD
-    // =========================================================================
+    // Network Guard & Retry
     function updateNetworkState() {
       const online = navigator.onLine;
       el.netBanner.classList.toggle("visible", !online);
@@ -595,9 +781,6 @@
     window.addEventListener("online", updateNetworkState);
     window.addEventListener("offline", updateNetworkState);
 
-    // =========================================================================
-    // 6. LOGIC #6: EXPONENTIAL BACKOFF & RETRY QUEUE
-    // =========================================================================
     function getBackoffRemainingMs() {
       return Math.max(0, state.backoffUntil - Date.now());
     }
@@ -635,12 +818,8 @@
             err?.code === "auth/network-request-failed" ||
             err?.code === "auth/too-many-requests" ||
             err?.message === "OFFLINE_NO_NETWORK";
-
-          if (!retriable || attempt === maxRetries) {
-            break;
-          }
-          const sleepMs = 400 * Math.pow(2, attempt);
-          await new Promise((r) => setTimeout(r, sleepMs));
+          if (!retriable || attempt === maxRetries) break;
+          await new Promise((r) => setTimeout(r, 400 * Math.pow(2, attempt)));
         }
       }
 
@@ -648,119 +827,113 @@
       throw lastErr;
     }
 
-    // =========================================================================
-    // 7. LOGIC #4: TARGETED FIREBASE AUTH ERROR TRANSLATOR
-    // =========================================================================
     function mapAuthError(err) {
       if (err?.message === "OFFLINE_NO_NETWORK") {
         return "No internet connection detected. Check your network and try again.";
       }
       if (err?.message?.startsWith("RATE_BACKOFF:")) {
-        const secs = err.message.split(":")[1];
-        return `Too many failed attempts. Please wait ${secs}s before retrying.`;
+        return `Too many attempts. Please wait ${err.message.split(":")[1]}s before retrying.`;
       }
-
       switch (err?.code) {
         case "auth/invalid-credential":
         case "auth/wrong-password":
         case "auth/user-not-found":
-          return "Invalid email or password. Double-check your credentials or create an account.";
+          return "Invalid email or password.";
         case "auth/email-already-in-use":
           return "An account with this email already exists. Switch to Sign In instead.";
         case "auth/weak-password":
-          return "Password is too weak. Use at least 8 characters.";
+          return "Password must be at least 8 characters.";
         case "auth/invalid-email":
           return "Please enter a valid email address.";
         case "auth/popup-blocked":
           return "Pop-up was blocked by your browser. Switching to redirect sign-in...";
         case "auth/popup-closed-by-user":
           return "Google sign-in window was closed before completing.";
-        case "auth/account-exists-with-different-credential":
-          return "This email is already registered with a different sign-in method.";
-        case "auth/too-many-requests":
-          return "Access temporarily throttled by Firebase due to repeated attempts.";
-        case "auth/network-request-failed":
-          return "Network error while contacting Firebase Auth.";
         default:
           return err?.message || "Authentication failed. Please try again.";
       }
     }
 
-    // =========================================================================
-    // 8. LOGIC #5: PROVIDERDATA INSPECTION & ONE-ACCOUNT-PER-EMAIL ROUTING
-    // =========================================================================
-    async function syncUserProfileAndRoute(user, preferredName = "") {
+    async function syncUserProfileAndRoute(user, extraData = {}) {
+      const nowIso = new Date().toISOString();
+      const nowMs = Date.now();
       const providers = (user.providerData || []).map((p) => p.providerId);
-      const emailKey = (user.email || "").trim().toLowerCase();
+      const emailKey = (user.email || extraData.email || "").trim().toLowerCase();
 
-      // Check if another account already registered this email under a different UID
-      if (emailKey) {
-        const emailIndexRef = ref(db, `emailRegistry/${encodeURIComponent(emailKey.replace(/\./g, ","))}`);
-        const existingSnap = await get(emailIndexRef);
-        if (existingSnap.exists() && existingSnap.val().uid !== user.uid) {
-          throw new Error(
-            "One account per email is enforced: this email is already bound to another profile."
-          );
-        }
+      let existingSnapVal = {};
+      if (firebaseReady && db && user.uid) {
+        try {
+          if (emailKey) {
+            const safeEmailKey = encodeURIComponent(emailKey.replace(/\./g, ","));
+            const emailIndexRef = ref(db, `emailRegistry/${safeEmailKey}`);
+            const emailSnap = await get(emailIndexRef);
+            if (emailSnap.exists() && emailSnap.val()?.uid && emailSnap.val().uid !== user.uid) {
+              throw new Error("One account per email is enforced: this email is bound to another profile.");
+            }
+            if (!emailSnap.exists()) {
+              await set(emailIndexRef, {
+                uid: user.uid,
+                primaryProvider: providers[0] || "password",
+                createdAt: nowMs
+              });
+            }
+          }
 
-        if (!existingSnap.exists()) {
-          await set(emailIndexRef, {
-            uid: user.uid,
-            primaryProvider: providers[0] || "password",
-            createdAt: Date.now()
-          });
+          const userRef = ref(db, `users/${user.uid}`);
+          const snap = await get(userRef);
+          if (snap.exists()) existingSnapVal = snap.val() || {};
+        } catch (dbReadErr) {
+          if (String(dbReadErr?.message || "").includes("One account per email")) {
+            throw dbReadErr;
+          }
+          console.warn("RTDB read fallback:", dbReadErr);
         }
       }
 
-      const userRef = ref(db, `users/${user.uid}`);
-      const snap = await get(userRef);
-      const isNewUser = !snap.exists();
+      const dialCode = extraData.countryCode || existingSnapVal.countryCode || el.regCountryCode?.value || "+234";
+      const rawPhone = String(extraData.phone || existingSnapVal.phoneNumber || "").trim();
+      const fullPhone = rawPhone
+        ? (rawPhone.startsWith("+") ? rawPhone : `${dialCode} ${rawPhone}`)
+        : (existingSnapVal.phone || "");
 
       const profileData = {
         uid: user.uid,
-        email: user.email || "",
+        email: user.email || extraData.email || existingSnapVal.email || "",
         displayName:
-          preferredName.trim() ||
-          user.displayName ||
-          snap.val()?.displayName ||
-          (user.email ? user.email.split("@")[0] : "Developer"),
-        providers,
-        lastSignInAt: Date.now(),
-        ...(isNewUser ? { createdAt: Date.now(), role: "developer" } : {})
+          String(extraData.name || existingSnapVal.displayName || user.displayName || "").trim() ||
+          ((user.email || "").split("@")[0] || "Developer"),
+        region: extraData.region || existingSnapVal.region || state.geoData.regionCode || "NG",
+        businessName: String(extraData.businessName || existingSnapVal.businessName || "").trim(),
+        businessId: extraData.businessId !== undefined
+          ? (extraData.businessId || null)
+          : (existingSnapVal.businessId ?? null),
+        countryCode: dialCode,
+        phoneNumber: rawPhone || existingSnapVal.phoneNumber || "",
+        phone: fullPhone,
+        geoData: state.geoData,
+        providers: providers.length ? providers : ["password"],
+        lastAuthTimestamp: nowIso,
+        lastSignInAt: nowMs,
+        updatedAt: nowMs,
+        createdAt: existingSnapVal.createdAt || nowMs
       };
 
-      if (isNewUser) {
-        await set(userRef, profileData);
-      } else {
-        await update(userRef, {
-          email: profileData.email,
-          displayName: profileData.displayName,
-          providers: profileData.providers,
-          lastSignInAt: profileData.lastSignInAt
-        });
+      if (firebaseReady && db && user.uid) {
+        try {
+          await update(ref(db, `users/${user.uid}`), profileData);
+        } catch (dbWriteErr) {
+          console.warn("RTDB write fallback:", dbWriteErr);
+        }
       }
 
-      // Store encrypted session snapshot
-      const encrypted = await encryptSessionPayload({
-        uid: user.uid,
-        email: profileData.email,
-        displayName: profileData.displayName,
-        providers,
-        isNewUser,
-        ts: Date.now()
-      });
-      sessionStorage.setItem(ENCRYPTED_SESSION_KEY, encrypted);
+      try {
+        const encrypted = await encryptSessionPayload(profileData);
+        sessionStorage.setItem(ENCRYPTED_SESSION_KEY, encrypted);
+      } catch (_e) {}
 
-      // Broadcast session update across open tabs
       state.channel?.postMessage({ type: "SESSION_ACTIVE", uid: user.uid });
-
       renderAuthenticatedUI(profileData);
-      setStatus(
-        isNewUser
-          ? `New developer profile created for ${profileData.displayName}.`
-          : `Welcome back, ${profileData.displayName}.`,
-        "success"
-      );
+      setStatus(`Authenticated as ${profileData.displayName}.`, "success");
     }
 
     function renderAuthenticatedUI(profile) {
@@ -771,7 +944,9 @@
 
       el.sessionUser.textContent = profile.displayName || "Developer";
       el.sessionEmail.textContent = profile.email || "No email";
-      el.sessionProviders.textContent = (profile.providers || []).join(", ") || "password";
+      el.sessionRegion.textContent = profile.region || "-";
+      el.sessionPhone.textContent = profile.phone || "-";
+      el.sessionTime.textContent = profile.lastAuthTimestamp || new Date().toISOString();
     }
 
     function renderSignedOutUI() {
@@ -780,9 +955,6 @@
       switchTab("signin");
     }
 
-    // =========================================================================
-    // 9. LOGIC #10: STRICT SESSION & STORAGE CLEANUP ON LOGOUT
-    // =========================================================================
     async function purgeSessionAndSignOut(broadcast = true) {
       setBusy(true);
       try {
@@ -790,7 +962,7 @@
         sessionStorage.removeItem(CRYPTO_SALT_KEY);
         state.cryptoKey = null;
 
-        if (auth.currentUser) {
+        if (firebaseReady && auth?.currentUser) {
           await signOut(auth);
         }
 
@@ -807,16 +979,13 @@
       }
     }
 
-    // =========================================================================
-    // 10. LOGIC #7: CROSS-TAB STATE SYNC (BROADCAST CHANNEL + STORAGE)
-    // =========================================================================
     if (state.channel) {
       state.channel.onmessage = async (event) => {
         if (event.data?.type === "SESSION_CLEARED") {
           sessionStorage.removeItem(ENCRYPTED_SESSION_KEY);
           renderSignedOutUI();
           setStatus("Session ended in another tab.", "info");
-        } else if (event.data?.type === "SESSION_ACTIVE" && auth.currentUser) {
+        } else if (event.data?.type === "SESSION_ACTIVE" && firebaseReady && auth?.currentUser) {
           await syncUserProfileAndRoute(auth.currentUser);
         }
       };
@@ -828,9 +997,6 @@
       }
     });
 
-    // =========================================================================
-    // 11. TAB SWITCHING & AUTH HANDLERS (WITH POPUP -> REDIRECT FALLBACK)
-    // =========================================================================
     function switchTab(mode) {
       const isSignIn = mode === "signin";
       el.tabSignIn.classList.toggle("active", isSignIn);
@@ -842,6 +1008,65 @@
 
     el.tabSignIn.addEventListener("click", () => switchTab("signin"));
     el.tabCreate.addEventListener("click", () => switchTab("create"));
+
+    el.createForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.authReady || state.isBusy) return;
+
+      const name = el.regName.value.trim();
+      const region = el.regRegion.value;
+      const email = el.regEmail.value.trim();
+      const password = el.regPassword.value;
+      const confirmPassword = el.regConfirmPassword.value;
+      const businessName = el.regBusinessName.value.trim();
+      const businessId = el.regBusinessId.value.trim() || null;
+      const countryCode = el.regCountryCode.value || "+234";
+      const phone = el.regPhone.value.trim();
+
+      if (!name || !region || !email || !password || !businessName || !phone) {
+        setStatus("Please fill out all required fields.", "error");
+        return;
+      }
+
+      if (password.length < 8) {
+        setStatus("Password must be at least 8 characters long.", "error");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        setStatus("Passwords do not match.", "error");
+        return;
+      }
+
+      setBusy(true);
+      setStatus("Creating account...", "info");
+
+      try {
+        if (!firebaseReady || !auth) {
+          throw new Error("Firebase Auth is not configured with a valid apiKey yet.");
+        }
+
+        const existingMethods = await runWithRetry(() => fetchSignInMethodsForEmail(auth, email));
+        if (Array.isArray(existingMethods) && existingMethods.length > 0) {
+          throw { code: "auth/email-already-in-use" };
+        }
+
+        const cred = await runWithRetry(() => createUserWithEmailAndPassword(auth, email, password));
+        await syncUserProfileAndRoute(cred.user, {
+          name,
+          region,
+          email,
+          businessName,
+          businessId,
+          countryCode,
+          phone
+        });
+      } catch (err) {
+        setStatus(mapAuthError(err), "error");
+      } finally {
+        setBusy(false);
+      }
+    });
 
     el.signInForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -859,45 +1084,16 @@
       setStatus("Signing in...", "info");
 
       try {
-        const cred = await runWithRetry(() =>
-          signInWithEmailAndPassword(auth, email, password)
-        );
-        await syncUserProfileAndRoute(cred.user);
-      } catch (err) {
-        setStatus(mapAuthError(err), "error");
-      } finally {
-        setBusy(false);
-      }
-    });
-
-    el.createForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!state.authReady || state.isBusy) return;
-
-      const name = el.regName.value.trim();
-      const email = el.regEmail.value.trim();
-      const password = el.regPassword.value;
-
-      if (!email || password.length < 8) {
-        setStatus("Provide a valid email and a password of at least 8 characters.", "error");
-        return;
-      }
-
-      setBusy(true);
-      setStatus("Creating account...", "info");
-
-      try {
-        const existingMethods = await runWithRetry(() =>
-          fetchSignInMethodsForEmail(auth, email)
-        );
-        if (existingMethods && existingMethods.length > 0) {
-          throw { code: "auth/email-already-in-use" };
+        if (!firebaseReady || !auth) {
+          throw new Error("Firebase Auth is not configured with a valid apiKey yet.");
         }
-
-        const cred = await runWithRetry(() =>
-          createUserWithEmailAndPassword(auth, email, password)
-        );
-        await syncUserProfileAndRoute(cred.user, name);
+        const cred = await runWithRetry(() => signInWithEmailAndPassword(auth, email, password));
+        let existing = {};
+        if (db) {
+          const snapshot = await get(ref(db, `users/${cred.user.uid}`));
+          if (snapshot.exists()) existing = snapshot.val() || {};
+        }
+        await syncUserProfileAndRoute(cred.user, existing);
       } catch (err) {
         setStatus(mapAuthError(err), "error");
       } finally {
@@ -905,15 +1101,16 @@
       }
     });
 
-    // LOGIC #2: Popup sign-in with automatic redirect fallback for mobile/pop-up blockers
     el.btnGoogleSignIn.addEventListener("click", async () => {
       if (!state.authReady || state.isBusy) return;
-
       setBusy(true);
       setStatus("Launching Google Sign-In...", "info");
 
       try {
         ensureOnline();
+        if (!firebaseReady || !auth || !googleProvider) {
+          throw new Error("Firebase Auth is not configured with a valid apiKey yet.");
+        }
         const cred = await signInWithPopup(auth, googleProvider);
         resetBackoff();
         await syncUserProfileAndRoute(cred.user);
@@ -939,12 +1136,17 @@
 
     el.btnSignOut.addEventListener("click", () => purgeSessionAndSignOut(true));
 
-    // =========================================================================
-    // 12. LOGIC #1: ASYNC AUTH READINESS WATCHER & REDIRECT RESULT HANDLER
-    // =========================================================================
     async function bootAuth() {
       updateNetworkState();
+      captureGeolocation();
       await getOrCreateAesKey();
+
+      if (!firebaseReady || !auth) {
+        state.authReady = true;
+        syncActionButtons();
+        setStatus("Add your Firebase Web apiKey/appId in FIREBASE_CONFIG to activate live sign-in.", "info");
+        return;
+      }
 
       try {
         const redirectRes = await getRedirectResult(auth);
@@ -961,7 +1163,12 @@
 
         if (user) {
           try {
-            await syncUserProfileAndRoute(user);
+            let existing = {};
+            if (db) {
+              const snapshot = await get(ref(db, `users/${user.uid}`));
+              if (snapshot.exists()) existing = snapshot.val() || {};
+            }
+            await syncUserProfileAndRoute(user, existing);
           } catch (err) {
             setStatus(mapAuthError(err), "error");
           }
