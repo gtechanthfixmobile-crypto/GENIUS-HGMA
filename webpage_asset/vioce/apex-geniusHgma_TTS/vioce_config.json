@@ -1,1 +1,73 @@
-hehsghd
+{
+  "activeVoice": "Apex",
+  "sampleRate": 22050,
+  "frameSize": 512,
+  "hopSize": 256,
+  "embeddingDim": 32,
+  "samplePath": "assets/GENIUS-HGMA-preAssest/audiobook/vioce_generator_test_sample.aac",
+  "voices": {
+    "Apex": {
+      "label": "Apex",
+      "basePitchHz": 196,
+      "pitchVariance": 0.16,
+      "speakingRate": 1.06,
+      "waveform": "sawtooth",
+      "filterType": "bandpass",
+      "cutoffHz": 1520,
+      "q": 4.2,
+      "adsr": {
+        "attack": 0.012,
+        "decay": 0.055,
+        "sustain": 0.48,
+        "release": 0.095
+      },
+      "prosody": {
+        "questionLiftHz": 26,
+        "emphasisBoost": 1.18,
+        "pauseMs": 65
+      }
+    },
+    "Genius": {
+      "label": "Genius",
+      "basePitchHz": 148,
+      "pitchVariance": 0.12,
+      "speakingRate": 1.0,
+      "waveform": "triangle",
+      "filterType": "lowpass",
+      "cutoffHz": 960,
+      "q": 2.2,
+      "adsr": {
+        "attack": 0.025,
+        "decay": 0.08,
+        "sustain": 0.55,
+        "release": 0.14
+      },
+      "prosody": {
+        "questionLiftHz": 18,
+        "emphasisBoost": 1.12,
+        "pauseMs": 80
+      }
+    },
+    "Zenith": {
+      "label": "Zenith",
+      "basePitchHz": 112,
+      "pitchVariance": 0.09,
+      "speakingRate": 0.94,
+      "waveform": "sawtooth",
+      "filterType": "lowpass",
+      "cutoffHz": 680,
+      "q": 3.1,
+      "adsr": {
+        "attack": 0.045,
+        "decay": 0.12,
+        "sustain": 0.65,
+        "release": 0.22
+      },
+      "prosody": {
+        "questionLiftHz": 14,
+        "emphasisBoost": 1.15,
+        "pauseMs": 95
+      }
+    }
+  }
+}
