@@ -145,6 +145,7 @@ export function getFirebaseKey(env, keyName = "apiKey") {
 function getExpectedSecret(env) {
   if (!env || typeof env !== "object") return "";
   const candidates = [
+    env.FIREBASE_synch_secret,
     env.FIREBASE_SYNC_SECRET,
     env.FIREBASE_Config_synch_secret
   ];
@@ -185,7 +186,7 @@ function isAuthorizedRequest(request, env) {
   const expectedSecret = getExpectedSecret(env);
   if (!expectedSecret) {
     console.warn(
-      "FIREBASE_SYNC_SECRET is not configured; allowing request during setup."
+      "FIREBASE_synch_secret is not configured; allowing request during setup."
     );
     return true;
   }
