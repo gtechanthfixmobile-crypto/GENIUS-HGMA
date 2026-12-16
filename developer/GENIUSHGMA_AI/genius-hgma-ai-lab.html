@@ -1,748 +1,1271 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Genius HGMA — Developer AI Lab</title>
-<style>
-  :root {
-    --bg: #070b14;
-    --surface: #0e1526;
-    --surface-2: #151f36;
-    --border: rgba(148, 163, 184, 0.16);
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-2: #818cf8;
-    --ok: #34d399;
-    --warn: #fbbf24;
-    --err: #f87171;
-    --radius: 12px;
-    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F19" />
+  <title>GENIUS HGMA — AI Workspace &amp; Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0B0F19;
+      --bg-surface: #111827;
+      --bg-elevated: #161F33;
+      --fg-primary: #F8FAFC;
+      --fg-muted: #94A3B8;
+      --fg-subtle: #64748B;
+      --accent-teal: #00F5D4;
+      --accent-sky: #38BDF8;
+      --accent-ochre: #F59E0B;
+      --ok: #34D399;
+      --err: #F87171;
+      --border-hairline: rgba(248, 250, 252, 0.12);
+      --border-strong: rgba(248, 250, 252, 0.22);
+      --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-  * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans);
-    min-height: 100%;
-    -webkit-tap-highlight-color: transparent;
-  }
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--fg-primary);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
 
-  .app-shell {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
+    h1, h2, h3, h4, .brand-title {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
 
-  header.top-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px 20px;
-  }
+    a { color: inherit; text-decoration: none; transition: var(--transition); }
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-  .brand-badge {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    color: #061021;
-    font-size: 16px;
-  }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
 
-  .brand h1 {
-    margin: 0;
-    font-size: 18px;
-    letter-spacing: 0.2px;
-  }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0.9rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
 
-  .brand small {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-  }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
 
-  .controls-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
+    .menu-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
 
-  select, button, input[type="text"], input[type="password"] {
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 9px 12px;
-    font-size: 13px;
-    font-family: inherit;
-    outline: none;
-  }
+    .menu-btn:hover {
+      border-color: var(--accent-teal);
+      background: var(--bg-elevated);
+    }
 
-  button {
-    cursor: pointer;
-    font-weight: 600;
-    transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
-  }
+    .menu-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--accent-teal);
+      border-radius: 2px;
+    }
 
-  button:active { transform: scale(0.98); }
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+    }
 
-  button.primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #051020;
-    border: none;
-  }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--fg-muted);
+    }
 
-  button.ghost { background: transparent; }
-  button.active-tab { border-color: var(--accent); color: var(--accent); }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
 
-  .workspace {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 16px;
-  }
+    .nav-pill {
+      padding: 0.48rem 0.95rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
 
-  @media (max-width: 860px) {
-    .workspace { grid-template-columns: 1fr; }
-  }
+    .nav-pill:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
 
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+    .avatar-chip {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-teal);
+      background: var(--bg-elevated);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
 
-  .panel-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-  }
+    .avatar-chip:hover { transform: scale(1.06); }
 
-  .chat-stream {
-    min-height: 320px;
-    max-height: 480px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-right: 4px;
-  }
+    .avatar-chip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
 
-  .msg {
-    padding: 12px 14px;
-    border-radius: 12px;
-    line-height: 1.5;
-    font-size: 14px;
-    border: 1px solid var(--border);
-  }
+    .avatar-chip span {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--accent-teal);
+    }
 
-  .msg.user {
-    background: rgba(56, 189, 248, 0.08);
-    border-color: rgba(56, 189, 248, 0.25);
-    align-self: flex-end;
-    max-width: 88%;
-  }
+    /* Slide-out Menu Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 16, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
 
-  .msg.ai {
-    background: var(--surface-2);
-    max-width: 95%;
-  }
+    .drawer-backdrop.open { opacity: 1; pointer-events: all; }
 
-  .msg-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
-    font-size: 11px;
-    color: var(--muted);
-    font-family: var(--font-mono);
-  }
+    .menu-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 310px;
+      max-width: 86vw;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-strong);
+      z-index: 100;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      transform: translateX(-102%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-  .pill {
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(148, 163, 184, 0.12);
-    color: var(--text);
-  }
+    .menu-drawer.open { transform: translateX(0); }
 
-  .pill.ok { background: rgba(52, 211, 153, 0.15); color: var(--ok); }
-  .pill.warn { background: rgba(251, 191, 36, 0.15); color: var(--warn); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
 
-  .input-container {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
+    .drawer-close {
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--fg-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
 
-  .input-box {
-    min-height: 52px;
-    max-height: 130px;
-    overflow-y: auto;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-    font-size: 14px;
-    line-height: 1.45;
-  }
+    .drawer-search {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      border-radius: 9px;
+      padding: 0.55rem 0.8rem;
+    }
 
-  .input-box:empty::before {
-    content: attr(data-placeholder);
-    color: var(--muted);
-  }
+    .drawer-search input {
+      background: transparent;
+      border: none;
+      color: var(--fg-primary);
+      font-size: 0.88rem;
+      width: 100%;
+      outline: none;
+    }
 
-  .composer-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    justify-content: space-between;
-  }
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
 
-  .vkeyboard {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px;
-    display: none;
-    flex-direction: column;
-    gap: 6px;
-  }
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--fg-primary);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+    }
 
-  .vkeyboard.open { display: flex; }
+    .drawer-item:hover, .drawer-item.active {
+      border-color: rgba(0, 245, 212, 0.45);
+      color: var(--accent-teal);
+      transform: translateX(4px);
+    }
 
-  .vk-row {
-    display: flex;
-    gap: 4px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
+    .drawer-badge {
+      font-size: 0.72rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(0, 245, 212, 0.12);
+      color: var(--accent-teal);
+    }
 
-  .vk-key {
-    min-width: 28px;
-    padding: 7px 6px;
-    border-radius: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    font-size: 12px;
-    font-family: var(--font-mono);
-    text-align: center;
-    user-select: none;
-    cursor: pointer;
-  }
+    /* Workspace Layout */
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.85rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
 
-  .vk-key.wide { flex: 1; max-width: 140px; }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+    }
 
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 10px;
-  }
+    .alert-banner {
+      display: none;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: var(--fg-primary);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.9rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
 
-  .tab-pane { display: none; flex-direction: column; gap: 14px; }
-  .tab-pane.active { display: flex; }
+    .alert-banner.show { display: flex; }
 
-  .field-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 13px;
-  }
+    .view-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
 
-  .field-group label {
-    font-size: 12px;
-    color: var(--muted);
-  }
+    .view-tab {
+      background: var(--bg-surface);
+      color: var(--fg-muted);
+      border: 1px solid var(--border-hairline);
+      border-radius: 9px;
+      padding: 0.58rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
 
-  .log-list {
-    max-height: 280px;
-    overflow-y: auto;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    background: var(--surface-2);
-    border-radius: 10px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
+    .view-tab:hover {
+      color: var(--fg-primary);
+      border-color: var(--accent-teal);
+    }
 
-  .log-entry {
-    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-    padding-bottom: 6px;
-    word-break: break-all;
-  }
-</style>
+    .view-tab.active {
+      background: rgba(0, 245, 212, 0.12);
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeSlideUp 0.36s ease-out;
+    }
+
+    .view-section.active { display: block; }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 1.45rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .card-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(0, 245, 212, 0.1);
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      color: var(--accent-teal);
+    }
+
+    .pill.ochre {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: var(--accent-ochre);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky));
+      color: #051020;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.64rem 1.15rem;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--fg-primary);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 0.54rem 0.95rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    /* Projects & Explore Cards */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .item-card {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(248, 250, 252, 0.08);
+      border-radius: 12px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .item-card:hover {
+      border-color: rgba(0, 245, 212, 0.38);
+      transform: translateY(-3px);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--fg-primary);
+    }
+
+    .item-desc {
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      line-height: 1.55;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--fg-subtle);
+      margin-top: 0.55rem;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--fg-muted);
+    }
+
+    .field input, .field textarea, .field select {
+      background: var(--bg-obsidian);
+      color: var(--fg-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 9px;
+      padding: 0.66rem 0.9rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .field input:focus, .field textarea:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+    }
+
+    /* Live Assistant Preview */
+    .chat-box {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 1rem;
+      min-height: 220px;
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .bubble {
+      padding: 0.75rem 0.95rem;
+      border-radius: 11px;
+      font-size: 0.91rem;
+      max-width: 88%;
+      line-height: 1.55;
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: rgba(0, 245, 212, 0.12);
+      border: 1px solid rgba(0, 245, 212, 0.28);
+    }
+
+    .bubble.bot {
+      align-self: flex-start;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .chat-compose {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .chat-compose input {
+      flex: 1 1 220px;
+      background: var(--bg-obsidian);
+      color: var(--fg-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 9px;
+      padding: 0.66rem 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    .chat-compose input:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+    }
+
+    /* Sidebar Rings & User Card */
+    .rings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .ring-card {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(248, 250, 252, 0.06);
+      border-radius: 12px;
+      padding: 0.95rem 0.7rem;
+      text-align: center;
+    }
+
+    .ring-svg {
+      width: 74px;
+      height: 74px;
+      transform: rotate(-90deg);
+      margin-bottom: 0.4rem;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(248, 250, 252, 0.08);
+      stroke-width: 7;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke: var(--accent-teal);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 201;
+      stroke-dashoffset: 180;
+      transition: stroke-dashoffset 0.7s ease;
+    }
+
+    .ring-fill.ochre { stroke: var(--accent-ochre); }
+
+    .ring-value {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .ring-label {
+      font-size: 0.76rem;
+      color: var(--fg-muted);
+    }
+
+    .info-list {
+      list-style: none;
+      font-size: 0.87rem;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.52rem 0;
+      border-bottom: 1px solid rgba(248, 250, 252, 0.06);
+      color: var(--fg-muted);
+    }
+
+    .info-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-list strong { color: var(--fg-primary); }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      margin-right: 6px;
+      animation: pulseDot 2s infinite;
+    }
+  </style>
 </head>
 <body>
-<div class="app-shell">
-  <header class="top-bar">
-    <div class="brand">
-      <div class="brand-badge">G</div>
+  <!-- Slide-out Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="menu-drawer" id="menuDrawer" aria-label="Workspace Navigation">
+    <div class="drawer-head">
+      <strong class="brand-title">GENIUS HGMA</strong>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close Menu">&times;</button>
+    </div>
+
+    <div class="drawer-search">
+      <span aria-hidden="true">&#128269;</span>
+      <input type="search" id="drawerSearchInput" placeholder="Search projects or templates..." aria-label="Search workspace" />
+    </div>
+
+    <nav class="drawer-links">
+      <button type="button" class="drawer-item active" data-switch-tab="projectsView">
+        <span>My Projects</span>
+        <span class="drawer-badge" id="drawerProjBadge">1</span>
+      </button>
+      <button type="button" class="drawer-item" data-switch-tab="exploreView">
+        <span>Explore Templates</span>
+        <span class="drawer-badge">Public</span>
+      </button>
+      <button type="button" class="drawer-item" data-switch-tab="createView">
+        <span>Create New Project</span>
+        <span class="drawer-badge">+ New</span>
+      </button>
+      <button type="button" class="drawer-item" data-switch-tab="assistantView">
+        <span>Test Text + Voice</span>
+        <span class="drawer-badge">Live</span>
+      </button>
+      <a href="./profile.html" class="drawer-item">
+        <span>Account &amp; Profile</span>
+        <span class="drawer-badge">Edit</span>
+      </a>
+      <a href="../index.html" class="drawer-item">
+        <span>Back to Home</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
       <div>
-        <h1>Genius HGMA — Developer Lab</h1>
-        <small>Prompt Testing, Voice Output &amp; Session Tools</small>
+        <div class="brand-title">GENIUS HGMA</div>
+        <div class="brand-sub">AI Workspace, Connected Projects &amp; Live Storage</div>
       </div>
     </div>
 
-    <div class="controls-row">
-      <label for="voiceSelect" style="font-size:12px;color:var(--muted);">Voice:</label>
-      <select id="voiceSelect" aria-label="Select Voice Profile">
-        <option value="Apex">Apex</option>
-        <option value="Genius">Genius</option>
-        <option value="Zenith">Zenith</option>
-      </select>
-      <button id="toggleVkBtn" class="ghost" type="button">On-Screen Keyboard</button>
-      <button id="clearCacheBtn" class="ghost" type="button">Clear Cache</button>
+    <div class="topbar-right">
+      <a href="./profile.html" class="nav-pill">Edit Profile</a>
+      <a href="./profile.html" class="avatar-chip" title="Open Your Profile">
+        <img id="topAvatarImg" alt="Profile picture" />
+        <span id="topAvatarInitials">GH</span>
+      </a>
     </div>
   </header>
 
-  <div class="workspace">
-    <section class="panel" aria-label="Sandbox Terminal">
-      <div class="panel-title">
-        <span>Terminal Output</span>
-        <span id="voiceLinkStatus" style="font-size:11px;color:var(--muted);">Voice: Ready</span>
+  <main class="shell">
+    <!-- Left Workspace Area -->
+    <div>
+      <!-- Storage Protection Alert -->
+      <div class="alert-banner" id="storageAlertBanner" role="alert">
+        <span>
+          <strong>Daily Storage Limit Reached:</strong> You have reached your 100 MB daily storage allowance. Free up space or wait for your daily reset.
+        </span>
+        <button type="button" class="btn-secondary" id="freeStorageBtn">Free Up 10 MB</button>
       </div>
 
-      <div id="chatStream" class="chat-stream" role="log" aria-live="polite"></div>
+      <!-- View Switcher Tabs -->
+      <div class="view-tabs" role="tablist">
+        <button type="button" class="view-tab active" data-tab="projectsView">My Projects</button>
+        <button type="button" class="view-tab" data-tab="exploreView">Explore Templates</button>
+        <button type="button" class="view-tab" data-tab="createView">Create New Project</button>
+        <button type="button" class="view-tab" data-tab="assistantView">Live Text + Voice</button>
+      </div>
 
-      <div class="input-container">
-        <div
-          id="promptEditor"
-          class="input-box"
-          contenteditable="true"
-          inputmode="none"
-          data-placeholder="Enter prompt or test command..."
-        ></div>
-
-        <div class="composer-actions">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="sendBtn" class="primary" type="button">Run</button>
-            <button id="speakLastBtn" type="button">Play Voice</button>
-            <button id="stopSpeakBtn" class="ghost" type="button">Stop Audio</button>
+      <!-- 1. My Projects View -->
+      <section class="view-section active" id="projectsView">
+        <div class="card">
+          <div class="card-header">
+            <h2>Your Connected Projects</h2>
+            <button type="button" class="btn-primary" data-jump-create>+ Create New Project</button>
           </div>
-          <span id="quotaSummary" style="font-size:12px;color:var(--muted);">Storage: Ready</span>
+          <div class="grid-cards" id="projectsGrid"></div>
         </div>
-      </div>
+      </section>
 
-      <div id="virtualKeyboard" class="vkeyboard" aria-label="Custom Virtual Keyboard"></div>
-    </section>
-
-    <aside class="panel" aria-label="Configuration and Logs">
-      <div class="tabs" role="tablist">
-        <button class="active-tab" data-tab="configTab" type="button">Settings</button>
-        <button data-tab="knowledgeTab" type="button">Notes</button>
-        <button data-tab="auditTab" type="button">Activity</button>
-      </div>
-
-      <div id="configTab" class="tab-pane active">
-        <div class="field-group">
-          <div style="display:flex;justify-content:space-between;">
-            <span>Match Threshold</span>
-            <strong id="confValue">0.62</strong>
+      <!-- 2. Explore Templates View -->
+      <section class="view-section" id="exploreView">
+        <div class="card">
+          <div class="card-header">
+            <h2>Explore Ready-Made Templates</h2>
+            <span class="pill">Copy &amp; Customize Public Templates</span>
           </div>
-          <input id="confSlider" type="range" min="0.1" max="0.95" step="0.01" value="0.62" />
+          <div class="grid-cards" id="exploreGrid"></div>
+        </div>
+      </section>
+
+      <!-- 3. Create New Project View -->
+      <section class="view-section" id="createView">
+        <div class="card">
+          <div class="card-header">
+            <h2>Create a New Project</h2>
+            <span class="pill">Automatic License Included</span>
+          </div>
+
+          <form id="createProjectForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="projNameInput">Project Name</label>
+                <input type="text" id="projNameInput" placeholder="e.g., Customer Support Assistant" required />
+              </div>
+
+              <div class="field">
+                <label for="projChannelSelect">Where Will You Connect It?</label>
+                <select id="projChannelSelect">
+                  <option value="Website Assistant">Website Assistant</option>
+                  <option value="WhatsApp Messaging">WhatsApp Messaging</option>
+                  <option value="Store & Payments Helper">Store &amp; Payments Helper</option>
+                  <option value="Custom App">Custom App</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="projVisibilitySelect">Template Sharing</label>
+                <select id="projVisibilitySelect">
+                  <option value="Public">Public (Others can copy in Explore)</option>
+                  <option value="Private">Private (Only visible to you)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="projAutoLicenseInput">Automatic Project License</label>
+                <input type="text" id="projAutoLicenseInput" readonly />
+              </div>
+
+              <div class="field full">
+                <label for="projDescInput">What Should This Project Do?</label>
+                <textarea id="projDescInput" rows="3" placeholder="Describe how this project greets visitors and answers their questions..."></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top:1.15rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+              <button type="submit" class="btn-primary">Create Project &amp; Issue License</button>
+              <button type="button" class="btn-secondary" id="regenLicenseBtn">New License Code</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. Live Text + Voice Tester -->
+      <section class="view-section" id="assistantView">
+        <div class="card">
+          <div class="card-header">
+            <h2>Live Text + Voice Preview</h2>
+            <span class="pill"><span class="live-dot"></span>Instant Sync Active</span>
+          </div>
+
+          <div class="chat-box" id="assistantChatBox" role="log" aria-live="polite">
+            <div class="bubble bot">
+              Your workspace is ready. Type a message below to test instant text and spoken responses using your connected profile.
+            </div>
+          </div>
+
+          <form class="chat-compose" id="assistantForm">
+            <input type="text" id="assistantInput" placeholder="Ask a question to test your project..." autocomplete="off" />
+            <button type="submit" class="btn-primary">Send</button>
+            <button type="button" class="btn-secondary" id="speakReplyBtn">Speak Reply</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Sidebar: Current User Cloud & Limits -->
+    <aside aria-label="Account and Storage Status">
+      <section class="card">
+        <div class="card-header">
+          <h2>Current User Cloud</h2>
+          <span class="pill">Live</span>
         </div>
 
-        <div class="field-group">
-          <label for="apiKeyInput">Session Key (Optional)</label>
-          <input id="apiKeyInput" type="password" placeholder="Enter session key..." />
+        <div class="rings-grid">
+          <div class="ring-card">
+            <svg class="ring-svg" viewBox="0 0 80 80">
+              <circle class="ring-bg" cx="40" cy="40" r="32"></circle>
+              <circle class="ring-fill" id="storageRingCircle" cx="40" cy="40" r="32"></circle>
+            </svg>
+            <div class="ring-value" id="storageRingText">4.2 / 100 MB</div>
+            <div class="ring-label">Daily Storage</div>
+          </div>
+
+          <div class="ring-card">
+            <svg class="ring-svg" viewBox="0 0 80 80">
+              <circle class="ring-bg" cx="40" cy="40" r="32"></circle>
+              <circle class="ring-fill ochre" id="creditRingCircle" cx="40" cy="40" r="32"></circle>
+            </svg>
+            <div class="ring-value" id="creditRingText">10,000</div>
+            <div class="ring-label">Monthly Credits</div>
+          </div>
         </div>
 
-        <div style="display:flex;gap:8px;">
-          <button id="saveConfigBtn" class="primary" type="button">Save Settings</button>
-        </div>
-      </div>
+        <ul class="info-list">
+          <li><span>Account Name</span><strong id="sideUserName">Creator</strong></li>
+          <li><span>Username</span><strong id="sideUsername">@creator</strong></li>
+          <li><span>Email</span><strong id="sideEmail">Not set yet</strong></li>
+          <li><span>User ID</span><strong id="sideUserId">HGMA-0001</strong></li>
+          <li><span>Business</span><strong id="sideBusiness">Personal</strong></li>
+        </ul>
 
-      <div id="knowledgeTab" class="tab-pane">
-        <div class="field-group">
-          <label for="kbKeyInput">Topic</label>
-          <input id="kbKeyInput" type="text" placeholder="e.g., build_note" />
+        <div style="margin-top:1rem;">
+          <a href="./profile.html" class="btn-secondary" style="display:block;text-align:center;">Update Profile &amp; Link</a>
         </div>
-        <div class="field-group">
-          <label for="kbValueInput">Detail</label>
-          <input id="kbValueInput" type="text" placeholder="Enter note or reminder..." />
-        </div>
-        <button id="saveKbBtn" class="primary" type="button">Save Note</button>
-      </div>
-
-      <div id="auditTab" class="tab-pane">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:12px;color:var(--muted);text-transform:uppercase;">Session Log</span>
-          <button id="clearAuditBtn" class="ghost" type="button">Clear</button>
-        </div>
-        <div id="auditList" class="log-list"></div>
-      </div>
+      </section>
     </aside>
-  </div>
-</div>
+  </main>
 
-<script>
-(() => {
-  "use strict";
+  <script>
+    (function () {
+      "use strict";
 
-  const CONFIG_KEY = "hgma_dev_lab_config_v1";
-  const KB_KEY = "hgma_dev_lab_kb_v1";
-  const LOGS_KEY = "hgma_dev_lab_logs_v1";
+      const PROFILE_KEY = "hgma_creator_profile_v1";
+      const PROJECTS_KEY = "hgma_creator_projects_v1";
+      const USAGE_KEY = "hgma_creator_usage_v1";
 
-  const VOICE_PROFILES = {
-    Apex:   { pitch: 196, type: "sawtooth", cutoff: 1520 },
-    Genius: { pitch: 148, type: "triangle", cutoff: 950 },
-    Zenith: { pitch: 112, type: "sawtooth", cutoff: 680 }
-  };
+      const defaultProfile = {
+        userId: "HGMA-" + Math.floor(100000 + Math.random() * 900000),
+        developerName: "Creator Account",
+        businessName: "Personal Workspace",
+        email: "Not set yet",
+        username: "@creator",
+        webhookUrl: "",
+        avatarDataUrl: "",
+        settings: { publicShare: true, autoLicense: true, voiceReply: true }
+      };
 
-  const state = {
-    settings: { confidence: 0.62, apiKey: "", voice: "Apex" },
-    knowledge: [
-      { key: "workspace", value: "Genius HGMA Developer Lab active." }
-    ],
-    logs: [],
-    lastOutput: "",
-    audioCtx: null,
-    activeOscs: []
-  };
+      const defaultUsage = {
+        storageUsedMb: 4.2,
+        storageMaxMb: 100,
+        creditsRemaining: 10000,
+        creditsMax: 10000
+      };
 
-  const $ = (id) => document.getElementById(id);
-
-  function loadState() {
-    try {
-      const cfg = JSON.parse(localStorage.getItem(CONFIG_KEY));
-      const kb = JSON.parse(localStorage.getItem(KB_KEY));
-      const logs = JSON.parse(localStorage.getItem(LOGS_KEY));
-      if (cfg && typeof cfg === "object") state.settings = { ...state.settings, ...cfg };
-      if (Array.isArray(kb) && kb.length) state.knowledge = kb;
-      if (Array.isArray(logs)) state.logs = logs;
-    } catch {}
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(CONFIG_KEY, JSON.stringify(state.settings));
-      localStorage.setItem(KB_KEY, JSON.stringify(state.knowledge));
-      localStorage.setItem(LOGS_KEY, JSON.stringify(state.logs));
-    } catch {}
-  }
-
-  function updateStorageStatus() {
-    try {
-      const totalBytes =
-        new Blob([localStorage.getItem(CONFIG_KEY) || ""]).size +
-        new Blob([localStorage.getItem(KB_KEY) || ""]).size +
-        new Blob([localStorage.getItem(LOGS_KEY) || ""]).size;
-      $("quotaSummary").textContent = `Saved: ${(totalBytes / 1024).toFixed(2)} KB`;
-    } catch {
-      $("quotaSummary").textContent = "Storage: Ready";
-    }
-  }
-
-  function logEvent(type, message) {
-    const entry = { ts: new Date().toLocaleTimeString(), type, message };
-    state.logs.unshift(entry);
-    if (state.logs.length > 50) state.logs.pop();
-    saveState();
-    renderLogs();
-    updateStorageStatus();
-  }
-
-  function renderLogs() {
-    const list = $("auditList");
-    if (!list) return;
-    list.innerHTML = state.logs
-      .map((l) => `<div class="log-entry">[${l.ts}] <b>${l.type}</b>: ${l.message}</div>`)
-      .join("");
-  }
-
-  function appendMessage(role, text) {
-    const stream = $("chatStream");
-    const box = document.createElement("div");
-    box.className = `msg ${role}`;
-    box.textContent = text;
-    stream.appendChild(box);
-    stream.scrollTop = stream.scrollHeight;
-  }
-
-  async function executePrompt(inputStr) {
-    const prompt = String(inputStr || "").trim();
-    if (!prompt) return;
-
-    appendMessage("user", prompt);
-    logEvent("RUN", prompt.slice(0, 32));
-
-    const match = state.knowledge.find((k) => prompt.toLowerCase().includes(k.key.toLowerCase()));
-    let response = "";
-
-    if (match) {
-      response = match.value;
-    } else if (state.settings.apiKey) {
-      response = `Processed prompt: "${prompt.slice(0, 48)}"`;
-    } else {
-      response = `No saved note matched "${prompt.slice(0, 28)}". Add a note under Notes or set a session key under Settings.`;
-    }
-
-    state.lastOutput = response;
-    appendMessage("ai", response);
-    logEvent("OUTPUT", response.slice(0, 32));
-  }
-
-  function setupAudio() {
-    if (!state.audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      state.audioCtx = new Ctx();
-    }
-    if (state.audioCtx.state === "suspended") state.audioCtx.resume();
-    return state.audioCtx;
-  }
-
-  function stopAudio() {
-    state.activeOscs.forEach((node) => {
-      try { node.stop(); node.disconnect(); } catch {}
-    });
-    state.activeOscs = [];
-    if (window.apexVoice && typeof window.apexVoice.stop === "function") {
-      try { window.apexVoice.stop(); } catch {}
-    }
-  }
-
-  function playVoice(text, voiceName) {
-    const chosenVoice = voiceName || state.settings.voice || "Apex";
-    const cleanText = String(text || "").trim();
-    if (!cleanText) return;
-
-    if (chosenVoice === "Apex" && window.apexVoice && typeof window.apexVoice.speak === "function") {
-      try {
-        window.apexVoice.speak(cleanText, { source: "developer_ai_lab" });
-        $("voiceLinkStatus").textContent = "Voice: Apex Active";
-        logEvent("VOICE", "Apex output started");
-        return;
-      } catch {}
-    }
-
-    stopAudio();
-    const profile = VOICE_PROFILES[chosenVoice] || VOICE_PROFILES.Apex;
-    const words = cleanText.split(/\s+/).filter(Boolean);
-    const count = Math.max(1, Math.min(20, words.length));
-
-    try {
-      const ctx = setupAudio();
-      for (let i = 0; i < count; i++) {
-        const start = ctx.currentTime + i * 0.15;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = profile.type;
-        osc.frequency.setValueAtTime(profile.pitch * (1 + Math.sin(i * 0.7) * 0.08), start);
-
-        gain.gain.setValueAtTime(0.01, start);
-        gain.gain.linearRampToValueAtTime(0.12, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.13);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(start);
-        osc.stop(start + 0.14);
-        state.activeOscs.push(osc);
-      }
-      $("voiceLinkStatus").textContent = `Voice: ${chosenVoice}`;
-      logEvent("VOICE", `Played ${chosenVoice}`);
-    } catch {
-      logEvent("ERROR", "Audio unavailable");
-    }
-  }
-
-  function renderKeyboard() {
-    const rows = [
-      ["q","w","e","r","t","y","u","i","o","p"],
-      ["a","s","d","f","g","h","j","k","l"],
-      ["z","x","c","v","b","n","m","?","."],
-      ["SPACE","CLEAR"]
-    ];
-    const vk = $("virtualKeyboard");
-    vk.innerHTML = "";
-    const editor = $("promptEditor");
-
-    rows.forEach((row) => {
-      const rowEl = document.createElement("div");
-      rowEl.className = "vk-row";
-      row.forEach((k) => {
-        const keyEl = document.createElement("div");
-        keyEl.className = "vk-key" + (k === "SPACE" ? " wide" : "");
-        keyEl.textContent = k;
-        keyEl.addEventListener("click", () => {
-          editor.focus();
-          const current = editor.textContent || "";
-          if (k === "SPACE") editor.textContent = current + " ";
-          else if (k === "CLEAR") editor.textContent = "";
-          else editor.textContent = current + k;
-        });
-        rowEl.appendChild(keyEl);
-      });
-      vk.appendChild(rowEl);
-    });
-  }
-
-  function initTabs() {
-    document.querySelectorAll(".tabs button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tabs button").forEach((b) => b.classList.remove("active-tab"));
-        document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.remove("active"));
-        btn.classList.add("active-tab");
-        $(btn.getAttribute("data-tab")).classList.add("active");
-      });
-    });
-  }
-
-  function connectExternalVoiceBridge() {
-    if (window.apexVoice && typeof window.apexVoice.connectTarget === "function") {
-      window.apexVoice.connectTarget({
-        receiveVoice(packet) {
-          if (!packet) return;
-          if (packet.event === "speak:start" || packet.event === "transmit") {
-            $("voiceLinkStatus").textContent = `Voice: ${packet.voice} Live`;
-          } else if (packet.event === "speak:end" || packet.event === "speak:stopped") {
-            $("voiceLinkStatus").textContent = `Voice: ${packet.voice} Idle`;
-          }
+      const defaultProjects = [
+        {
+          id: "proj-welcome",
+          name: "Main Website & Chat Assistant",
+          channel: "Website Assistant",
+          visibility: "Public",
+          license: "LIC-HGMA-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+          description: "Answers visitor questions automatically by text and voice using your saved business profile.",
+          storageMb: 4.2
         }
-      });
-    }
+      ];
 
-    window.addEventListener("apex:lab:transmit", (ev) => {
-      const incomingText = ev?.detail?.detail?.text;
-      if (incomingText) {
-        state.lastOutput = incomingText;
-        appendMessage("ai", incomingText);
-        logEvent("LINK", "Received voice text");
+      const exploreTemplates = [
+        {
+          id: "tpl-whatsapp",
+          name: "WhatsApp Customer Care Helper",
+          channel: "WhatsApp Messaging",
+          visibility: "Public",
+          author: "GENIUS HGMA Team",
+          description: "Greets customers on WhatsApp, shares business hours, and answers common questions automatically."
+        },
+        {
+          id: "tpl-store",
+          name: "Online Store & Order Guide",
+          channel: "Store & Payments Helper",
+          visibility: "Public",
+          author: "GENIUS HGMA Team",
+          description: "Helps shoppers check item availability, delivery details, and payment instructions in seconds."
+        },
+        {
+          id: "tpl-private-ops",
+          name: "Internal Team Knowledge Hub",
+          channel: "Custom App",
+          visibility: "Private",
+          author: "Private Creator",
+          description: "Private team template restricted from public cloning."
+        }
+      ];
+
+      function loadProfile() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(PROFILE_KEY));
+          return raw && typeof raw === "object" ? { ...defaultProfile, ...raw } : { ...defaultProfile };
+        } catch {
+          return { ...defaultProfile };
+        }
       }
-    });
-  }
 
-  function bindEvents() {
-    $("sendBtn").addEventListener("click", () => {
-      const editor = $("promptEditor");
-      const val = editor.textContent;
-      editor.textContent = "";
-      executePrompt(val);
-    });
+      function loadUsage() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(USAGE_KEY));
+          return raw && typeof raw === "object" ? { ...defaultUsage, ...raw } : { ...defaultUsage };
+        } catch {
+          return { ...defaultUsage };
+        }
+      }
 
-    $("speakLastBtn").addEventListener("click", () => {
-      if (state.lastOutput) playVoice(state.lastOutput, $("voiceSelect").value);
-    });
+      function loadProjects() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(PROJECTS_KEY));
+          return Array.isArray(raw) && raw.length ? raw : [...defaultProjects];
+        } catch {
+          return [...defaultProjects];
+        }
+      }
 
-    $("stopSpeakBtn").addEventListener("click", stopAudio);
+      const profile = loadProfile();
+      const usage = loadUsage();
+      let projects = loadProjects();
 
-    $("toggleVkBtn").addEventListener("click", () => {
-      $("virtualKeyboard").classList.toggle("open");
-    });
+      localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
 
-    $("clearCacheBtn").addEventListener("click", () => {
-      localStorage.removeItem(CONFIG_KEY);
-      localStorage.removeItem(KB_KEY);
-      localStorage.removeItem(LOGS_KEY);
-      state.logs = [];
-      renderLogs();
-      updateStorageStatus();
-      logEvent("SYSTEM", "Cache cleared");
-    });
+      const $ = (id) => document.getElementById(id);
 
-    $("voiceSelect").addEventListener("change", (e) => {
-      state.settings.voice = e.target.value;
-      saveState();
-      $("voiceLinkStatus").textContent = `Voice: ${state.settings.voice}`;
-      logEvent("VOICE", `Selected ${state.settings.voice}`);
-    });
+      // Drawer logic
+      const drawer = $("menuDrawer");
+      const backdrop = $("drawerBackdrop");
+      function setDrawer(open) {
+        drawer.classList.toggle("open", open);
+        backdrop.classList.toggle("open", open);
+      }
+      $("openDrawerBtn").addEventListener("click", () => setDrawer(true));
+      $("closeDrawerBtn").addEventListener("click", () => setDrawer(false));
+      backdrop.addEventListener("click", () => setDrawer(false));
 
-    $("confSlider").addEventListener("input", (e) => {
-      $("confValue").textContent = Number(e.target.value).toFixed(2);
-      state.settings.confidence = Number(e.target.value);
-    });
+      function switchView(targetId) {
+        document.querySelectorAll(".view-tab").forEach((t) => {
+          t.classList.toggle("active", t.getAttribute("data-tab") === targetId);
+        });
+        document.querySelectorAll(".drawer-item[data-switch-tab]").forEach((d) => {
+          d.classList.toggle("active", d.getAttribute("data-switch-tab") === targetId);
+        });
+        document.querySelectorAll(".view-section").forEach((s) => {
+          s.classList.toggle("active", s.id === targetId);
+        });
+        setDrawer(false);
+      }
 
-    $("saveConfigBtn").addEventListener("click", () => {
-      state.settings.apiKey = $("apiKeyInput").value;
-      state.settings.voice = $("voiceSelect").value;
-      saveState();
-      updateStorageStatus();
-      logEvent("SETTINGS", "Saved");
-    });
+      document.querySelectorAll(".view-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.getAttribute("data-tab")));
+      });
 
-    $("saveKbBtn").addEventListener("click", () => {
-      const key = $("kbKeyInput").value.trim();
-      const value = $("kbValueInput").value.trim();
-      if (!key || !value) return;
+      document.querySelectorAll(".drawer-item[data-switch-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.getAttribute("data-switch-tab")));
+      });
 
-      const idx = state.knowledge.findIndex((k) => k.key === key);
-      if (idx >= 0) state.knowledge[idx].value = value;
-      else state.knowledge.push({ key, value });
+      document.querySelectorAll("[data-jump-create]").forEach((btn) => {
+        btn.addEventListener("click", () => switchView("createView"));
+      });
 
-      saveState();
-      updateStorageStatus();
-      $("kbKeyInput").value = "";
-      $("kbValueInput").value = "";
-      logEvent("NOTES", `Saved ${key}`);
-    });
+      // Drawer search filter
+      $("drawerSearchInput").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        renderProjects(q);
+        renderExplore(q);
+      });
 
-    $("clearAuditBtn").addEventListener("click", () => {
-      state.logs = [];
-      saveState();
-      renderLogs();
-      updateStorageStatus();
-    });
-  }
+      function generateLicenseCode() {
+        return "LIC-HGMA-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Math.floor(1000 + Math.random() * 9000);
+      }
 
-  function init() {
-    loadState();
-    $("voiceSelect").value = state.settings.voice || "Apex";
-    $("confSlider").value = state.settings.confidence;
-    $("confValue").textContent = Number(state.settings.confidence).toFixed(2);
-    $("apiKeyInput").value = state.settings.apiKey || "";
-    $("voiceLinkStatus").textContent = `Voice: ${$("voiceSelect").value}`;
+      function renderUserSidebar() {
+        const name = profile.developerName || "Creator Account";
+        const initials = name.trim().split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase() || "GH";
 
-    initTabs();
-    renderKeyboard();
-    bindEvents();
-    connectExternalVoiceBridge();
-    renderLogs();
-    updateStorageStatus();
+        $("topAvatarInitials").textContent = initials;
+        if (profile.avatarDataUrl) {
+          $("topAvatarImg").src = profile.avatarDataUrl;
+          $("topAvatarImg").style.display = "block";
+          $("topAvatarInitials").style.display = "none";
+        }
 
-    appendMessage("ai", "Developer Lab ready.");
-    logEvent("SYSTEM", "Loaded");
-  }
+        $("sideUserName").textContent = name;
+        $("sideUsername").textContent = profile.username || "@creator";
+        $("sideEmail").textContent = profile.email || "Not set yet";
+        $("sideUserId").textContent = profile.userId;
+        $("sideBusiness").textContent = profile.businessName || "Personal";
 
-  init();
-})();
-</script>
+        const circumference = 201;
+        const storageRatio = Math.min(1, Math.max(0, usage.storageUsedMb / usage.storageMaxMb));
+        const creditRatio = Math.min(1, Math.max(0, usage.creditsRemaining / usage.creditsMax));
+
+        $("storageRingCircle").style.strokeDashoffset = String(circumference * (1 - storageRatio));
+        $("creditRingCircle").style.strokeDashoffset = String(circumference * (1 - creditRatio));
+        $("storageRingText").textContent = `${usage.storageUsedMb.toFixed(1)} / ${usage.storageMaxMb} MB`;
+        $("creditRingText").textContent = usage.creditsRemaining.toLocaleString();
+
+        $("storageAlertBanner").classList.toggle("show", usage.storageUsedMb >= usage.storageMaxMb);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderProjects(filterText = "") {
+        const grid = $("projectsGrid");
+        $("drawerProjBadge").textContent = String(projects.length);
+
+        const filtered = projects.filter((p) =>
+          !filterText || (p.name + " " + p.channel + " " + p.description).toLowerCase().includes(filterText)
+        );
+
+        grid.innerHTML = filtered.map((proj) => `
+          <article class="item-card">
+            <div>
+              <div class="item-top">
+                <div class="item-title">${escapeHtml(proj.name)}</div>
+                <span class="pill ${proj.visibility === "Private" ? "ochre" : ""}">${escapeHtml(proj.visibility)}</span>
+              </div>
+              <p class="item-desc">${escapeHtml(proj.description)}</p>
+              <div class="item-meta">
+                Channel: <strong>${escapeHtml(proj.channel)}</strong> &bull; License: <strong>${escapeHtml(proj.license)}</strong>
+              </div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn-secondary" data-toggle-vis="${escapeHtml(proj.id)}">
+                Set ${proj.visibility === "Public" ? "Private" : "Public"}
+              </button>
+              <button type="button" class="btn-secondary" data-copy-lic="${escapeHtml(proj.license)}">
+                Copy License
+              </button>
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll("[data-toggle-vis]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-toggle-vis");
+            const item = projects.find((p) => p.id === id);
+            if (!item) return;
+            item.visibility = item.visibility === "Public" ? "Private" : "Public";
+            localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+            renderProjects(filterText);
+          });
+        });
+
+        grid.querySelectorAll("[data-copy-lic]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const lic = btn.getAttribute("data-copy-lic");
+            try { await navigator.clipboard.writeText(lic); } catch {}
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = "Copy License"; }, 1600);
+          });
+        });
+      }
+
+      function renderExplore(filterText = "") {
+        const grid = $("exploreGrid");
+        const filtered = exploreTemplates.filter((t) =>
+          !filterText || (t.name + " " + t.channel + " " + t.description).toLowerCase().includes(filterText)
+        );
+
+        grid.innerHTML = filtered.map((tpl) => {
+          const isPublic = tpl.visibility === "Public";
+          return `
+            <article class="item-card">
+              <div>
+                <div class="item-top">
+                  <div class="item-title">${escapeHtml(tpl.name)}</div>
+                  <span class="pill ${isPublic ? "" : "ochre"}">${escapeHtml(tpl.visibility)}</span>
+                </div>
+                <p class="item-desc">${escapeHtml(tpl.description)}</p>
+                <div class="item-meta">Channel: <strong>${escapeHtml(tpl.channel)}</strong> &bull; By ${escapeHtml(tpl.author)}</div>
+              </div>
+              <div class="item-actions">
+                ${isPublic
+                  ? `<button type="button" class="btn-primary" data-clone-tpl="${escapeHtml(tpl.id)}">Copy Template</button>`
+                  : `<button type="button" class="btn-secondary" disabled>Private Template</button>`
+                }
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-clone-tpl]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (usage.storageUsedMb + 2.5 > usage.storageMaxMb) {
+              $("storageAlertBanner").classList.add("show");
+              return;
+            }
+            const tplId = btn.getAttribute("data-clone-tpl");
+            const tpl = exploreTemplates.find((t) => t.id === tplId);
+            if (!tpl) return;
+
+            projects.unshift({
+              id: "proj-" + Date.now(),
+              name: tpl.name + " (Copy)",
+              channel: tpl.channel,
+              visibility: "Public",
+              license: generateLicenseCode(),
+              description: tpl.description,
+              storageMb: 2.5
+            });
+
+            usage.storageUsedMb = Number((usage.storageUsedMb + 2.5).toFixed(1));
+            localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+            localStorage.setItem(USAGE_KEY, JSON.stringify(usage));
+
+            renderProjects();
+            renderUserSidebar();
+            switchView("projectsView");
+          });
+        });
+      }
+
+      // Create Project Form
+      $("projAutoLicenseInput").value = generateLicenseCode();
+      $("regenLicenseBtn").addEventListener("click", () => {
+        $("projAutoLicenseInput").value = generateLicenseCode();
+      });
+
+      $("createProjectForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (usage.storageUsedMb + 3.0 > usage.storageMaxMb) {
+          $("storageAlertBanner").classList.add("show");
+          return;
+        }
+
+        const name = $("projNameInput").value.trim();
+        if (!name) return;
+
+        projects.unshift({
+          id: "proj-" + Date.now(),
+          name,
+          channel: $("projChannelSelect").value,
+          visibility: $("projVisibilitySelect").value,
+          license: $("projAutoLicenseInput").value,
+          description: $("projDescInput").value.trim() || "Connected assistant ready for text and voice answers.",
+          storageMb: 3.0
+        });
+
+        usage.storageUsedMb = Number((usage.storageUsedMb + 3.0).toFixed(1));
+        localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+        localStorage.setItem(USAGE_KEY, JSON.stringify(usage));
+
+        $("projNameInput").value = "";
+        $("projDescInput").value = "";
+        $("projAutoLicenseInput").value = generateLicenseCode();
+
+        renderProjects();
+        renderUserSidebar();
+        switchView("projectsView");
+      });
+
+      // Free storage helper
+      $("freeStorageBtn").addEventListener("click", () => {
+        usage.storageUsedMb = Math.max(0, Number((usage.storageUsedMb - 10).toFixed(1)));
+        localStorage.setItem(USAGE_KEY, JSON.stringify(usage));
+        renderUserSidebar();
+      });
+
+      // Live Text + Voice Tester
+      let lastReply = "Your workspace is ready. Ask a question to test instant text and spoken responses.";
+      const chatBox = $("assistantChatBox");
+
+      function addBubble(role, text) {
+        const div = document.createElement("div");
+        div.className = `bubble ${role}`;
+        div.textContent = text;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      function speakText(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        window.speechSynthesis.speak(utter);
+      }
+
+      $("assistantForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = $("assistantInput").value.trim();
+        if (!q) return;
+
+        addBubble("user", q);
+        $("assistantInput").value = "";
+
+        if (usage.creditsRemaining > 0) {
+          usage.creditsRemaining -= 1;
+          localStorage.setItem(USAGE_KEY, JSON.stringify(usage));
+          renderUserSidebar();
+        }
+
+        const biz = profile.businessName ? ` for ${profile.businessName}` : "";
+        const reply = `Here is your instant response${biz}: "${q}" has been received and answered cleanly via your GENIUS HGMA connection.`;
+        lastReply = reply;
+
+        setTimeout(() => {
+          addBubble("bot", reply);
+          if (profile.settings && profile.settings.voiceReply) {
+            speakText(reply);
+          }
+        }, 240);
+      });
+
+      $("speakReplyBtn").addEventListener("click", () => speakText(lastReply));
+
+      renderUserSidebar();
+      renderProjects();
+      renderExplore();
+    })();
+  </script>
 </body>
 </html>
