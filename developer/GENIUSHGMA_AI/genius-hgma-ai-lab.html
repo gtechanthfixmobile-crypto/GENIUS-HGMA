@@ -1,1281 +1,953 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#060a14" />
-  <meta
-    http-equiv="Content-Security-Policy"
-    content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.gstatic.com https://*.pages.dev data: blob:; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.gstatic.com;"
-  />
-  <title>GENIUS HGMA — Billing, Subscriptions &amp; Voice Authority Store</title>
-  <link rel="icon" type="image/jpeg" href="../assets/1797005668426.jpg" />
-  <!-- Global Organizer Styles -->
-  <link rel="stylesheet" href="../css/global.css" />
-  <style>
-    :root {
-      --bg: #060a14;
-      --bg-glow: radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.14), transparent 46%),
-                 radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.14), transparent 44%);
-      --panel: #0d1424;
-      --panel-2: #131d33;
-      --soft: rgba(255, 255, 255, 0.03);
-      --soft-hover: rgba(255, 255, 255, 0.06);
-      --line: rgba(255, 255, 255, 0.1);
-      --text: #f1f5ff;
-      --muted: #93a4c7;
-      --accent: #38bdf8;
-      --accent-2: #f59e0b;
-      --accent-ink: #041220;
-      --ok: #10b981;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --radius: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      background: var(--bg-glow), var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 76px;
-    }
-
-    .container {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 20px 18px;
-    }
-
-    /* Header */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid rgba(245, 158, 11, 0.6);
-      background: var(--panel);
-    }
-
-    .brand-title {
-      font-size: 1.16rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      font-size: 0.8rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 8px var(--ok);
-    }
-
-    .dot.warn {
-      background: var(--warn);
-      box-shadow: 0 0 8px var(--warn);
-    }
-
-    .dot.danger {
-      background: var(--danger);
-      box-shadow: 0 0 8px var(--danger);
-    }
-
-    /* Developer Folder Navigation */
-    .dev-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-chip {
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      text-decoration: none;
-      color: var(--muted);
-      background: var(--soft);
-      border: 1px solid transparent;
-      transition: 0.18s ease;
-    }
-
-    .nav-chip:hover {
-      color: var(--text);
-      border-color: var(--line);
-    }
-
-    .nav-chip.active {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fde68a;
-      border-color: rgba(245, 158, 11, 0.45);
-    }
-
-    /* State Machine Phase Strip */
-    .fsm-strip {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: var(--radius);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .fsm-steps {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .fsm-step {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      color: var(--muted);
-    }
-
-    .fsm-step.current {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .fsm-step.verified {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: var(--ok);
-      color: #6ee7b7;
-    }
-
-    .fsm-step.failed {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: var(--danger);
-      color: #fca5a5;
-    }
-
-    /* Sections */
-    .section {
-      margin-top: 26px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .section-head h2 {
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .small {
-      font-size: 0.79rem;
-      color: var(--muted);
-    }
-
-    /* Tier & Voice Cards */
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .plan-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.2s ease, transform 0.18s ease;
-    }
-
-    .plan-card:hover {
-      border-color: rgba(56, 189, 248, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .plan-card.selected {
-      border-color: var(--accent-2);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
-    }
-
-    .plan-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .price-tag {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #fde68a;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-    }
-
-    .badge.ok {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-    }
-
-    .badge.amber {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-    }
-
-    .badge.danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-    }
-
-    /* Deterministic Payment Account Box */
-    .account-box {
-      background: var(--panel);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      padding: 18px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .account-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-
-    .detail-tile {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 11px 13px;
-    }
-
-    .detail-label {
-      font-size: 0.76rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .detail-val {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-top: 3px;
-      word-break: break-all;
-    }
-
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: #bae6fd;
-    }
-
-    /* Form Controls */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    input[readonly] {
-      opacity: 0.85;
-      cursor: not-allowed;
-      background: #080e1c;
-    }
-
-    textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
-
-    /* Buttons */
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-top: 12px;
-    }
-
-    button, .btn-link {
-      padding: 10px 15px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s ease, transform 0.08s ease;
-    }
-
-    button:hover:not(:disabled), .btn-link:hover {
-      background: var(--soft-hover);
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    button:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: none;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: #60cdfc;
-    }
-
-    .btn-amber {
-      background: var(--accent-2);
-      color: #160e02;
-      border: none;
-    }
-
-    .btn-amber:hover:not(:disabled) {
-      background: #fbbf24;
-    }
-
-    .btn-ok {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
-
-    /* Authority Stamps & Ledger Rows */
-    .stack {
-      display: grid;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .ledger-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      font-size: 0.85rem;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      padding: 11px 16px;
-      border-radius: 10px;
-      background: var(--panel);
-      border: 1px solid var(--accent-2);
-      color: var(--text);
-      font-size: 0.86rem;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 95;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Genius HGMA AI Lab — Hybrid RAG & Voice Sandbox</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0e1526;
+    --surface-2: #151f36;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --err: #f87171;
+    --radius: 14px;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    min-height: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  header.top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #061021;
+    font-size: 15px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    letter-spacing: 0.2px;
+  }
+
+  .brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  select, button, input[type="text"], input[type="password"] {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  button {
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  button:active { transform: scale(0.98); }
+
+  button.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #051020;
+    border: none;
+  }
+
+  button.ghost { background: transparent; }
+  button.active-tab { border-color: var(--accent); color: var(--accent); }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 860px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .chat-stream {
+    min-height: 270px;
+    max-height: 410px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 4px;
+  }
+
+  .msg {
+    padding: 10px 12px;
+    border-radius: 12px;
+    line-height: 1.48;
+    font-size: 14px;
+    border: 1px solid var(--border);
+  }
+
+  .msg.user {
+    background: rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.28);
+    align-self: flex-end;
+    max-width: 88%;
+  }
+
+  .msg.ai {
+    background: var(--surface-2);
+    max-width: 95%;
+  }
+
+  .msg-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  .pill {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--text);
+  }
+
+  .pill.ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+  .pill.warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); }
+  .pill.err { background: rgba(248, 113, 113, 0.16); color: var(--err); }
+
+  @keyframes wordBloom {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .bloom-word {
+    display: inline-block;
+    animation: wordBloom 0.16s ease forwards;
+  }
+
+  .input-box {
+    min-height: 48px;
+    max-height: 120px;
+    overflow-y: auto;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .input-box:empty::before {
+    content: attr(data-placeholder);
+    color: var(--muted);
+  }
+
+  .composer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .vkeyboard {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .vkeyboard.open { display: flex; }
+
+  .vk-row {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .vk-key {
+    min-width: 28px;
+    padding: 7px 6px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    text-align: center;
+    user-select: none;
+    cursor: pointer;
+  }
+
+  .vk-key.wide { flex: 1; max-width: 140px; }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tab-pane { display: none; flex-direction: column; gap: 10px; }
+  .tab-pane.active { display: flex; }
+
+  .slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .log-list {
+    max-height: 220px;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .log-entry {
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+    padding-bottom: 4px;
+    word-break: break-word;
+  }
+
+  .status-banner {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand">
-        <img
-          id="brandLogo"
-          class="brand-logo"
-          src="../assets/1797005668426.jpg"
-          alt="GENIUS HGMA Logo"
-        />
-        <div>
-          <div class="brand-title">GENIUS HGMA — Billing, Storage &amp; Voice Authority</div>
-          <div class="brand-sub" id="billingHeaderMeta">Workspace: Loading...</div>
-        </div>
-      </div>
-
-      <div class="pill-group">
-        <span class="pill">
-          <span class="dot" id="rtdbDot"></span>
-          <span id="rtdbStatusText">RTDB Ledger: Ready</span>
-        </span>
-        <span class="pill" id="currencyTogglePill" style="cursor:pointer;" title="Switch NGN / USD Display">
-          Currency: NGN (₦) / USD ($)
-        </span>
-        <a class="pill" href="../api-keys/index.html">Back to API Keys</a>
-      </div>
-    </header>
-
-    <!-- Developer Folder Navigation -->
-    <nav class="dev-nav" aria-label="Developer Modules">
-      <a class="nav-chip" href="../api-keys/index.html">API Keys &amp; Webhooks</a>
-      <a class="nav-chip active" href="./index.html">Billing &amp; Voice Store</a>
-      <a class="nav-chip" href="../project-hosting/index.html">Project Hosting</a>
-      <a class="nav-chip" href="../genius-hgma-ai-lab/index.html">Genius HGMA AI Lab</a>
-      <a class="nav-chip" href="../developer.html">Workspace Overview</a>
-    </nav>
-
-    <!-- Strict Transaction State Machine Bar -->
-    <section class="fsm-strip" aria-label="Payment Verification State Machine">
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-badge">G</div>
       <div>
-        <strong style="font-size:0.9rem;">Zero-Trust Transaction State:</strong>
-        <span class="small" id="txTimerText" style="margin-left:8px;">Session Ready</span>
+        <h1>Genius HGMA AI Lab</h1>
+        <small>Local-First RAG &bull; Confidence Router &bull; Parametric Voice DSP</small>
       </div>
-      <div class="fsm-steps">
-        <span class="fsm-step current" id="stepIdle">1. IDLE</span>
-        <span class="fsm-step" id="stepProcessing">2. PROCESSING (LOCKED)</span>
-        <span class="fsm-step" id="stepVerified">3. VERIFIED &amp; MINTED</span>
-        <span class="fsm-step" id="stepFailed">TIMEOUT / DISPUTE</span>
+    </div>
+
+    <div class="controls-row">
+      <label for="voiceSelect" style="font-size:12px;color:var(--muted);">Voice:</label>
+      <select id="voiceSelect" aria-label="Select synthetic voice">
+        <option value="Genius">Genius (Warm / Mid-LPF)</option>
+        <option value="Apex">Apex (Crisp / Resonant)</option>
+        <option value="Zenith">Zenith (Deep / Steep Slope)</option>
+      </select>
+      <button id="toggleVkBtn" class="ghost" type="button">Keypad</button>
+      <button id="clearCacheBtn" class="ghost" type="button">Clear Cache</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <section class="panel" aria-label="AI Lab Chat">
+      <div class="panel-title">
+        <span>Sandbox Console</span>
+        <span id="ragModeLabel" class="status-banner">RAG-FIRST</span>
       </div>
+
+      <div id="chatStream" class="chat-stream" role="log" aria-live="polite"></div>
+
+      <div
+        id="promptEditor"
+        class="input-box"
+        contenteditable="true"
+        inputmode="none"
+        data-placeholder="Ask about RAG, voice cloning, DSP nodes, or type a prompt..."
+      ></div>
+
+      <div class="composer-actions">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="sendBtn" class="primary" type="button">Run Prompt</button>
+          <button id="speakLastBtn" type="button">Speak Last</button>
+          <button id="stopSpeakBtn" class="ghost" type="button">Stop Audio</button>
+        </div>
+        <span id="quotaSummary" class="status-banner">Remembrance: 0.00 KB / 10.0 KB</span>
+      </div>
+
+      <div id="virtualKeyboard" class="vkeyboard" aria-label="Custom Virtual Keyboard"></div>
     </section>
 
-    <!-- 1. Storage, Credit Tiers & AI Voice Licenses (Genius, Apex, Zenith) -->
-    <section class="section" id="catalogSection">
-      <div class="section-head">
-        <h2>1. Select AI Voice License or Storage &amp; Credit Upgrade</h2>
-        <span class="small">Select any package below to lock your deterministic checkout invoice</span>
+    <aside class="panel" aria-label="Lab Controls and Audit">
+      <div class="tabs" role="tablist">
+        <button class="active-tab" data-tab="routerTab" type="button">Router &amp; API</button>
+        <button data-tab="learnTab" type="button">Learn Studio</button>
+        <button data-tab="voiceTab" type="button">Voice DSP</button>
+        <button data-tab="auditTab" type="button">Audit Trail</button>
       </div>
 
-      <div class="catalog-grid" id="catalogGrid"></div>
-    </section>
-
-    <!-- 2. Deterministic Firebase Payment Account & Checkout -->
-    <section class="section" id="checkoutSection">
-      <div class="section-head">
-        <h2>2. Official Firebase Payment Account &amp; Reference Lock</h2>
-        <button class="btn-sm" id="refreshAccountBtn" type="button">Fetch Latest Account from RTDB</button>
-      </div>
-      <p class="muted" style="margin-bottom:14px;">
-        Destination account fields are locked directly to your verified Firebase RTDB treasury node to eliminate misdirected transfers. Include your exact Idempotency Reference in your transfer narration.
-      </p>
-
-      <div class="account-box">
-        <div class="account-grid">
-          <div class="detail-tile">
-            <div class="detail-label">Bank / Payment Institution</div>
-            <div class="detail-val" id="destBankName">Fetching from Firebase...</div>
+      <div id="routerTab" class="tab-pane active">
+        <div class="slider-group">
+          <div style="display:flex;justify-content:space-between;">
+            <span>Confidence Threshold (Local &rarr; External)</span>
+            <strong id="confValue">0.62</strong>
           </div>
-          <div class="detail-tile">
-            <div class="detail-label">Account Number / Wallet ID</div>
-            <div class="detail-val mono" id="destAccountNumber">••••••••••</div>
-          </div>
-          <div class="detail-tile">
-            <div class="detail-label">Account Beneficiary Name</div>
-            <div class="detail-val" id="destAccountName">GENIUS HGMA TECHNOLOGIES</div>
-          </div>
-          <div class="detail-tile">
-            <div class="detail-label">Locked Amount Due</div>
-            <div class="detail-val" id="lockedAmountDisplay" style="color:#fde68a;">₦5,000 ($3.50)</div>
-          </div>
+          <input id="confSlider" type="range" min="0.1" max="0.95" step="0.01" value="0.62" />
         </div>
 
-        <form id="paymentLockForm" class="form-grid" style="margin-top:6px;">
-          <div class="field">
-            <label for="idempotencyRefInput">Idempotency Transaction Reference (Auto-Locked)</label>
-            <input id="idempotencyRefInput" class="mono" type="text" readonly />
+        <div class="slider-group">
+          <div style="display:flex;justify-content:space-between;">
+            <span>Remembrance Quota Cap (KB)</span>
+            <strong id="quotaCapValue">10.0 KB</strong>
           </div>
+          <input id="quotaSlider" type="range" min="1" max="50" step="0.5" value="10" />
+        </div>
 
-          <div class="field">
-            <label for="targetApiKeySelect">Target API Key to Bind Voice / Storage</label>
-            <select id="targetApiKeySelect"></select>
-          </div>
+        <div class="slider-group">
+          <label for="geminiKeyInput">Optional Gemini API Key (Fallback Only)</label>
+          <input id="geminiKeyInput" type="password" placeholder="AIza... (stored in memory/session)" />
+        </div>
 
-          <div class="field">
-            <label for="senderNameInput">Sender Full Name / Business Account Name</label>
-            <input id="senderNameInput" type="text" maxlength="80" placeholder="Enter exact account name used to pay" required />
-          </div>
-
-          <div class="field">
-            <label for="receiptRefInput">Bank Session ID / Receipt Reference</label>
-            <input id="receiptRefInput" type="text" maxlength="80" placeholder="e.g. OPAY-2026-9948102" required />
-          </div>
-
-          <div class="btn-row full">
-            <button class="btn-sm" id="copyAcctBtn" type="button">Copy Account Number</button>
-            <button class="btn-sm" id="copyRefBtn" type="button">Copy Reference ID</button>
-            <button class="btn-amber" id="submitPaymentBtn" type="submit">Lock &amp; Submit Payment for Verification</button>
-            <button class="btn-ok" id="adminVerifyBtn" type="button" style="display:none;">Grant Admin Approval &amp; Mint Stamp</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- 3. Unlocked Voice Authority Stamps (Syncs directly with api-keys) -->
-    <section class="section" id="stampsSection">
-      <div class="section-head">
-        <h2>3. Active Voice &amp; Storage Authority Stamps</h2>
-        <span class="small">Paste or auto-sync these stamps into your API Key Config</span>
-      </div>
-      <div class="stack" id="stampList"></div>
-    </section>
-
-    <!-- 4. Transaction History & Payment Support / Dispute Resolution -->
-    <section class="section" id="supportSection">
-      <div class="section-head">
-        <h2>4. Transaction Ledger &amp; Payment Issue Resolution</h2>
-        <span class="small" id="txCountLabel">0 transactions</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="saveConfigBtn" class="primary" type="button">Save Lab Config</button>
+          <button id="seedSamplesBtn" class="ghost" type="button">Load Sample Facts</button>
+        </div>
+        <div id="routerStatus" class="status-banner">Ready. Local knowledge evaluated before fallback.</div>
       </div>
 
-      <div class="stack" id="txLedgerList" style="margin-bottom:18px;"></div>
+      <div id="learnTab" class="tab-pane">
+        <div class="slider-group">
+          <label for="learnTopicInput">Topic / Key</label>
+          <input id="learnTopicInput" type="text" placeholder="e.g., speaker embedding" />
+        </div>
+        <div class="slider-group">
+          <label for="learnFactInput">Verified Fact / Note</label>
+          <input id="learnFactInput" type="text" placeholder="e.g., Encodes pitch, timbre, and cadence into a vector." />
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="commitLearnBtn" class="primary" type="button">Commit to Remembrance</button>
+          <button id="exportLearnBtn" class="ghost" type="button">Export JSON</button>
+        </div>
+        <div id="learnStatus" class="status-banner">Enforces quota cap &amp; deduplication.</div>
+      </div>
 
-      <form id="disputeForm" class="form-grid">
-        <div class="field">
-          <label for="disputeTxSelect">Related Transaction Reference</label>
-          <select id="disputeTxSelect"></select>
+      <div id="voiceTab" class="tab-pane">
+        <div class="status-banner">Web Audio Parametric Synthesizer (Prototype Preview)</div>
+        <div class="slider-group">
+          <label for="testPhraseInput">Test Phrase</label>
+          <input id="testPhraseInput" type="text" value="Genius HGMA AI Lab online." />
         </div>
-        <div class="field">
-          <label for="disputeCategorySelect">Payment Issue Category</label>
-          <select id="disputeCategorySelect">
-            <option value="delayed_verification">Transfer Sent — Awaiting Approval</option>
-            <option value="wrong_narration">Forgot / Mistyped Reference Narration</option>
-            <option value="stamp_sync">Voice Authority Stamp Not Linked</option>
-            <option value="overcharge">Duplicate / Overage Inquiry</option>
-          </select>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="previewVoiceBtn" class="primary" type="button">Synthesize Phrase</button>
+          <button id="sweepVoiceBtn" class="ghost" type="button">Tone Sweep</button>
         </div>
-        <div class="field full">
-          <label for="disputeNoteInput">Issue Details (Timestamps, Sender Bank, or Proof Note)</label>
-          <textarea id="disputeNoteInput" placeholder="Describe your payment issue clearly so verification can resolve it fast..." required></textarea>
+        <div id="voiceProfileReadout" class="log-list"></div>
+      </div>
+
+      <div id="auditTab" class="tab-pane">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="status-banner">Append-Only Session Log</span>
+          <button id="exportAuditBtn" class="ghost" type="button">Export Log</button>
         </div>
-        <div class="btn-row full">
-          <button class="btn-primary" type="submit">Log Priority Payment Ticket</button>
-        </div>
-      </form>
-    </section>
+        <div id="auditList" class="log-list"></div>
+      </div>
+    </aside>
   </div>
+</div>
 
-  <div class="toast" id="toast"></div>
+<script>
+(() => {
+  "use strict";
 
-  <!-- Global Organizer & Network Security Router -->
-  <script src="../js/global.js" defer></script>
-  <script src="../js/router.js" defer></script>
+  const STORAGE_KEYS = {
+    REMEMBRANCE: "hgma_lab_remembrance_v1",
+    CACHE: "hgma_lab_semantic_cache_v1",
+    AUDIT: "hgma_lab_audit_trail_v1",
+    CONFIG: "hgma_lab_config_v1"
+  };
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getDatabase,
-      ref,
-      get,
-      set,
-      update,
-      onValue
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+  const VOICE_PROFILES = {
+    Genius: { baseHz: 148, waveform: "triangle", filterType: "lowpass", cutoffHz: 950, q: 2.2, attack: 0.025, decay: 0.08, sustain: 0.55, release: 0.14 },
+    Apex:   { baseHz: 192, waveform: "sawtooth", filterType: "bandpass", cutoffHz: 1480, q: 4.5, attack: 0.012, decay: 0.05, sustain: 0.45, release: 0.09 },
+    Zenith: { baseHz: 112, waveform: "sawtooth", filterType: "lowpass", cutoffHz: 680, q: 3.1, attack: 0.045, decay: 0.12, sustain: 0.65, release: 0.22 }
+  };
 
-    const RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
-    const FIREBASE_CONFIG = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "g-tech-anthoflock-security-web.firebaseapp.com",
-      databaseURL: RTDB_URL,
-      projectId: "g-tech-anthoflock-security-web"
-    };
+  const CORE_KNOWLEDGE = [
+    { topic: "rag architecture", fact: "Local-first RAG retrieves grounded facts from memory and knowledge modules before invoking external APIs." },
+    { topic: "voice cloning pipeline", fact: "A modular voice pipeline separates config, data loading, audio preprocessing, speaker encoding, acoustic modeling, vocoding, and inference." },
+    { topic: "adsr envelope", fact: "Attack, Decay, Sustain, and Release shape amplitude over time so synthesized notes do not sound like a static drone." },
+    { topic: "zero-trust modules", fact: "Isolating modules behind explicit contracts and event buses prevents edits in one module from breaking unrelated logic." }
+  ];
 
-    const BILLING_STORE_KEY = "hgma_billing_ledger_v2";
-    const API_KEYS_STORE_KEY = "hgma_api_keys_module_v2";
-    const AUTH_SESSION_KEY = "gomution_auth_session_v1";
-    const TX_TIMEOUT_MS = 30 * 60 * 1000; // 30-minute strict payment window
+  const state = {
+    config: { confidenceThreshold: 0.62, quotaKb: 10, voice: "Genius", geminiKey: "" },
+    remembrance: [],
+    cache: {},
+    audit: [],
+    lastAiText: "",
+    audioCtx: null,
+    activeOscs: []
+  };
 
-    // Resilient Logo Loader
-    const logoEl = document.getElementById("brandLogo");
-    const logoPaths = ["../assets/1797005668426.jpg", "./assets/1797005668426.jpg", "../1797005668426.jpg"];
-    let logoIdx = 0;
-    logoEl.addEventListener("error", () => {
-      if (logoIdx < logoPaths.length) logoEl.src = logoPaths[logoIdx++];
-    });
+  const $ = (id) => document.getElementById(id);
 
-    // Firebase Initialization
-    let db = null;
+  function loadJson(key, fallback) {
     try {
-      const app = initializeApp(FIREBASE_CONFIG);
-      db = getDatabase(app);
-    } catch (e) {
-      console.warn("Firebase RTDB offline fallback active:", e);
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
     }
+  }
 
-    // Catalog of Voice Licenses (Genius, Apex, Zenith) & Storage/Credit Tiers
-    const CATALOG = [
-      {
-        id: "voice_genius_01",
-        type: "voice",
-        title: "Voice 1: GENIUS Signature",
-        badge: "Flagship Brand Voice",
-        ngn: 3500,
-        usd: 2.5,
-        grantVoiceId: "voice_genius_01",
-        grantCredits: 2500,
-        grantMb: 50,
-        desc: "Warm, articulate flagship voice built for GENIUS HGMA customer assistants and WhatsApp bots."
-      },
-      {
-        id: "voice_apex_02",
-        type: "voice",
-        title: "Voice 2: APEX Technical",
-        badge: "Developer & Support",
-        ngn: 4500,
-        usd: 3.0,
-        grantVoiceId: "voice_apex_02",
-        grantCredits: 3000,
-        grantMb: 50,
-        desc: "Crisp, high-energy technical delivery engineered for tutorials, API diagnostics, and product demos."
-      },
-      {
-        id: "voice_zenith_03",
-        type: "voice",
-        title: "Voice 3: ZENITH Executive",
-        badge: "Enterprise Authority",
-        ngn: 5500,
-        usd: 4.0,
-        grantVoiceId: "voice_zenith_03",
-        grantCredits: 4000,
-        grantMb: 75,
-        desc: "Deep, authoritative executive presence suited for enterprise portals and dynamic multi-voice switching."
-      },
-      {
-        id: "tier_pro_scale",
-        type: "storage",
-        title: "Pro Scale Storage + 25,000 Cr",
-        badge: "High-Traffic Upgrade",
-        ngn: 9000,
-        usd: 6.5,
-        grantVoiceId: "dynamic_switch",
-        grantCredits: 25000,
-        grantMb: 500,
-        desc: "Expands daily bandwidth to 500 MB/day, adds 25,000 monthly credits, and unlocks Dynamic Multi-Voice Switch."
-      }
+  function saveJson(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (err) {
+      appendAudit("STORAGE_ERROR", { key, message: err.message });
+    }
+  }
+
+  function byteSize(obj) {
+    return new Blob([JSON.stringify(obj)]).size;
+  }
+
+  function appendAudit(eventType, payload = {}) {
+    const entry = {
+      seq: state.audit.length + 1,
+      ts: new Date().toISOString(),
+      type: eventType,
+      payload
+    };
+    state.audit.push(entry);
+    saveJson(STORAGE_KEYS.AUDIT, state.audit);
+    renderAudit();
+  }
+
+  function updateQuotaLabel() {
+    const usedKb = (byteSize(state.remembrance) / 1024).toFixed(2);
+    const capKb = Number(state.config.quotaKb).toFixed(1);
+    $("quotaSummary").textContent = `Remembrance: ${usedKb} KB / ${capKb} KB`;
+    $("quotaCapValue").textContent = `${capKb} KB`;
+  }
+
+  function tokenize(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 2);
+  }
+
+  function scoreOverlap(query, docText) {
+    const qTokens = new Set(tokenize(query));
+    const dTokens = tokenize(docText);
+    if (!qTokens.size || !dTokens.length) return 0;
+    let hits = 0;
+    for (const d of dTokens) {
+      if (qTokens.has(d)) hits++;
+    }
+    return Math.min(0.99, Number((hits / Math.max(3, qTokens.size)).toFixed(2)));
+  }
+
+  function retrieveLocal(query) {
+    const corpus = [
+      ...state.remembrance.map((r) => ({ ...r, source: "Remembrance" })),
+      ...CORE_KNOWLEDGE.map((c) => ({ ...c, source: "CoreKnowledge" }))
     ];
-
-    function sanitize(str, max = 160) {
-      return String(str ?? "")
-        .replace(/[<>]/g, "")
-        .trim()
-        .slice(0, max);
+    let best = null;
+    for (const item of corpus) {
+      const combined = `${item.topic} ${item.fact}`;
+      const score = scoreOverlap(query, combined);
+      if (!best || score > best.score) {
+        best = { ...item, score };
+      }
     }
+    return best || { topic: "general", fact: "", score: 0, source: "None" };
+  }
 
-    function slugify(str) {
-      return String(str || "hgma-business")
-        .toLowerCase()
-        .replace(/[^a-z0-9-]+/g, "-")
-        .replace(/^-+|-+$/g, "")
-        .slice(0, 36) || "hgma-business";
-    }
+  function passesGuardrail(text) {
+    const clean = String(text || "").trim();
+    if (!clean) return { ok: false, reason: "EMPTY_OUTPUT" };
+    if (clean.length > 4000) return { ok: false, reason: "OUTPUT_TOO_LONG" };
+    return { ok: true, text: clean };
+  }
 
-    function readUserContext() {
-      try {
-        const s = JSON.parse(sessionStorage.getItem(AUTH_SESSION_KEY) || localStorage.getItem(AUTH_SESSION_KEY) || "null");
-        if (s && (s.businessName || s.name || s.uid)) {
-          return {
-            uid: sanitize(s.uid || s.handle || "dev_user_01", 64),
-            ownerName: sanitize(s.displayName || s.name || "Developer", 64),
-            businessName: sanitize(s.businessName || s.name || "GENIUS HGMA", 64)
-          };
-        }
-      } catch (_e) {}
+  async function queryGeminiFallback(prompt) {
+    const key = state.config.geminiKey.trim();
+    if (!key) {
       return {
-        uid: "dev_user_01",
-        ownerName: "Scientist Godfrey",
-        businessName: "GENIUS HGMA"
+        ok: false,
+        text: "Local confidence was below threshold, and no Gemini API key is configured. Add a key in Router & API or teach a local fact in Learn Studio."
       };
     }
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }]
+      })
+    });
+    if (!res.ok) {
+      throw new Error(`Gemini HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    const candidate = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    return { ok: Boolean(candidate), text: candidate || "Empty response from Gemini." };
+  }
 
-    const userCtx = readUserContext();
-    const businessSlug = slugify(userCtx.businessName);
+  function renderBloomText(container, text) {
+    container.innerHTML = "";
+    const words = String(text).split(/\s+/).filter(Boolean);
+    words.forEach((word, idx) => {
+      const span = document.createElement("span");
+      span.className = "bloom-word";
+      span.style.animationDelay = `${Math.min(idx * 18, 450)}ms`;
+      span.textContent = word + (idx < words.length - 1 ? " " : "");
+      container.appendChild(span);
+    });
+  }
 
-    function createIdempotencyRef() {
-      const bytes = new Uint8Array(4);
-      crypto.getRandomValues(bytes);
-      const hex = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
-      return `HGMA-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${hex}`;
+  function appendMessage(role, text, meta = {}) {
+    const stream = $("chatStream");
+    const box = document.createElement("div");
+    box.className = `msg ${role}`;
+
+    const bodyEl = document.createElement("div");
+    if (role === "ai") {
+      renderBloomText(bodyEl, text);
+    } else {
+      bodyEl.textContent = text;
+    }
+    box.appendChild(bodyEl);
+
+    if (role === "ai") {
+      const metaEl = document.createElement("div");
+      metaEl.className = "msg-meta";
+      const confClass = meta.confidence >= state.config.confidenceThreshold ? "ok" : "warn";
+      metaEl.innerHTML = `
+        <span class="pill ${confClass}">conf: ${Number(meta.confidence || 0).toFixed(2)}</span>
+        <span class="pill">route: ${meta.route || "LOCAL"}</span>
+        <span class="pill">voice: ${meta.voice || state.config.voice}</span>
+      `;
+      box.appendChild(metaEl);
     }
 
-    function loadBillingState() {
+    stream.appendChild(box);
+    stream.scrollTop = stream.scrollHeight;
+  }
+
+  async function handlePrompt(rawPrompt) {
+    const prompt = String(rawPrompt || "").trim();
+    if (!prompt) return;
+
+    appendMessage("user", prompt);
+    appendAudit("PROMPT_SUBMITTED", { length: prompt.length, voice: state.config.voice });
+
+    const cacheKey = `${state.config.voice}::${prompt.toLowerCase()}`;
+    if (state.cache[cacheKey]) {
+      const cached = state.cache[cacheKey];
+      state.lastAiText = cached.text;
+      appendMessage("ai", cached.text, { ...cached.meta, route: "CACHE_HIT" });
+      appendAudit("CACHE_HIT", { key: cacheKey });
+      return;
+    }
+
+    const localHit = retrieveLocal(prompt);
+    let finalAnswer = "";
+    let routeUsed = "LOCAL_RAG";
+    let confidence = localHit.score;
+
+    if (localHit.score >= state.config.confidenceThreshold && localHit.fact) {
+      finalAnswer = `[${localHit.source}: ${localHit.topic}] ${localHit.fact}`;
+    } else {
+      routeUsed = "EXTERNAL_FALLBACK";
       try {
-        const raw = JSON.parse(localStorage.getItem(BILLING_STORE_KEY) || "null");
-        if (raw && raw.fsmPhase) return raw;
-      } catch (_e) {}
-      return {
-        selectedItemId: "voice_genius_01",
-        currency: "NGN",
-        fsmPhase: "IDLE", // IDLE | PROCESSING | VERIFIED | FAILED
-        activeTx: null,
-        treasuryAccount: {
-          bankName: "OPay Business / Moniepoint MFB",
-          accountNumber: "8100000000",
-          accountName: "GENIUS HGMA TECHNOLOGIES"
-        },
-        stamps: [],
-        transactions: [],
-        tickets: []
-      };
-    }
-
-    let billing = loadBillingState();
-
-    function loadApiKeysList() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(API_KEYS_STORE_KEY) || "null");
-        if (raw && Array.isArray(raw.keys) && raw.keys.length) return raw.keys;
-      } catch (_e) {}
-      return [{ id: "key_default_01", name: "Primary Business AI Gateway", platform: "whatsapp" }];
-    }
-
-    function saveBillingState() {
-      localStorage.setItem(BILLING_STORE_KEY, JSON.stringify(billing));
-    }
-
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), 2800);
-    }
-
-    function getSelectedItem() {
-      return CATALOG.find((c) => c.id === billing.selectedItemId) || CATALOG[0];
-    }
-
-    function formatMoney(item) {
-      return billing.currency === "NGN"
-        ? `₦${item.ngn.toLocaleString()} ($${item.usd.toFixed(2)})`
-        : `$${item.usd.toFixed(2)} (₦${item.ngn.toLocaleString()})`;
-    }
-
-    // Fetch live destination bank/wallet details from Firebase RTDB
-    async function fetchFirebasePaymentAccount() {
-      if (!db) {
-        renderAccountDetails();
-        return;
-      }
-      try {
-        const snap = await get(ref(db, "gomution/billing/treasuryAccount"));
-        if (snap.exists()) {
-          const val = snap.val();
-          billing.treasuryAccount = {
-            bankName: sanitize(val.bankName || billing.treasuryAccount.bankName, 80),
-            accountNumber: sanitize(val.accountNumber || billing.treasuryAccount.accountNumber, 40),
-            accountName: sanitize(val.accountName || billing.treasuryAccount.accountName, 80)
-          };
-          saveBillingState();
-        }
-        document.getElementById("rtdbDot").className = "dot";
-        document.getElementById("rtdbStatusText").textContent = "RTDB Treasury: Verified";
-      } catch (_err) {
-        document.getElementById("rtdbDot").className = "dot warn";
-        document.getElementById("rtdbStatusText").textContent = "RTDB Treasury: Cached";
-      }
-      renderAccountDetails();
-    }
-
-    function renderAccountDetails() {
-      const acct = billing.treasuryAccount;
-      const item = getSelectedItem();
-      document.getElementById("destBankName").textContent = acct.bankName;
-      document.getElementById("destAccountNumber").textContent = acct.accountNumber;
-      document.getElementById("destAccountName").textContent = acct.accountName;
-      document.getElementById("lockedAmountDisplay").textContent = formatMoney(item);
-
-      const refInput = document.getElementById("idempotencyRefInput");
-      if (billing.fsmPhase === "PROCESSING" && billing.activeTx?.reference) {
-        refInput.value = billing.activeTx.reference;
-      } else if (!refInput.value) {
-        refInput.value = createIdempotencyRef();
+        const fb = await queryGeminiFallback(prompt);
+        finalAnswer = fb.text;
+        confidence = fb.ok ? 0.78 : localHit.score;
+      } catch (err) {
+        routeUsed = "FALLBACK_ERROR";
+        finalAnswer = localHit.fact
+          ? `External lookup failed (${err.message}). Closest local note (${localHit.topic}): ${localHit.fact}`
+          : `External lookup failed (${err.message}) and no high-confidence local match was found.`;
+        appendAudit("FALLBACK_ERROR", { error: err.message });
       }
     }
 
-    function renderFsmStrip() {
-      const phases = ["stepIdle", "stepProcessing", "stepVerified", "stepFailed"];
-      phases.forEach((id) => {
-        document.getElementById(id).className = "fsm-step";
-      });
+    const guard = passesGuardrail(finalAnswer);
+    if (!guard.ok) {
+      finalAnswer = `Response blocked by guardrail (${guard.reason}).`;
+      routeUsed = "GUARDRAIL_BLOCK";
+    }
 
-      const submitBtn = document.getElementById("submitPaymentBtn");
-      const adminBtn = document.getElementById("adminVerifyBtn");
-      const timerText = document.getElementById("txTimerText");
+    state.lastAiText = finalAnswer;
+    const meta = { confidence, route: routeUsed, voice: state.config.voice };
+    state.cache[cacheKey] = { text: finalAnswer, meta };
+    saveJson(STORAGE_KEYS.CACHE, state.cache);
 
-      if (billing.fsmPhase === "IDLE") {
-        document.getElementById("stepIdle").classList.add("current");
-        submitBtn.disabled = false;
-        adminBtn.style.display = "none";
-        timerText.textContent = "Ready — Select package & lock reference";
-      } else if (billing.fsmPhase === "PROCESSING") {
-        document.getElementById("stepProcessing").classList.add("current");
-        submitBtn.disabled = true;
-        adminBtn.style.display = "inline-flex";
+    appendMessage("ai", finalAnswer, meta);
+    appendAudit("RESPONSE_EMITTED", meta);
+  }
 
-        const expiresAt = billing.activeTx?.expiresAt || Date.now() + TX_TIMEOUT_MS;
-        const minsLeft = Math.max(0, Math.ceil((expiresAt - Date.now()) / 60000));
-        if (minsLeft === 0) {
-          billing.fsmPhase = "FAILED";
-          saveBillingState();
-          renderFsmStrip();
-          return;
-        }
-        timerText.textContent = `Awaiting Admin Verification · Window expires in ${minsLeft}m`;
-      } else if (billing.fsmPhase === "VERIFIED") {
-        document.getElementById("stepVerified").classList.add("verified");
-        submitBtn.disabled = false;
-        adminBtn.style.display = "none";
-        timerText.textContent = "Payment Verified · Authority Stamp Minted";
-      } else if (billing.fsmPhase === "FAILED") {
-        document.getElementById("stepFailed").classList.add("failed");
-        submitBtn.disabled = false;
-        adminBtn.style.display = "none";
-        timerText.textContent = "Session Timed Out — Generate a fresh reference to retry";
+  function ensureAudio() {
+    if (!state.audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      state.audioCtx = new Ctx();
+    }
+    if (state.audioCtx.state === "suspended") {
+      state.audioCtx.resume();
+    }
+    return state.audioCtx;
+  }
+
+  function stopAudio() {
+    for (const node of state.activeOscs) {
+      try { node.stop(); node.disconnect(); } catch {}
+    }
+    state.activeOscs = [];
+  }
+
+  function speakPhrase(phrase, voiceName = state.config.voice) {
+    stopAudio();
+    const profile = VOICE_PROFILES[voiceName] || VOICE_PROFILES.Genius;
+    const text = String(phrase || "").trim();
+    if (!text) return;
+
+    try {
+      const ctx = ensureAudio();
+      const syllables = Math.max(2, Math.min(18, Math.ceil(text.split(/\s+/).length * 1.4)));
+      const stepSec = 0.14;
+      const now = ctx.currentTime + 0.02;
+
+      for (let i = 0; i < syllables; i++) {
+        const start = now + i * stepSec;
+        const dur = stepSec * 0.85;
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        const pitchMod = 1 + Math.sin(i * 0.85) * 0.12;
+        osc.type = profile.waveform;
+        osc.frequency.setValueAtTime(profile.baseHz * pitchMod, start);
+
+        filter.type = profile.filterType;
+        filter.frequency.setValueAtTime(profile.cutoffHz + (i % 3) * 140, start);
+        filter.Q.setValueAtTime(profile.q, start);
+
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.18, start + Math.min(profile.attack, dur * 0.4));
+        gain.gain.linearRampToValueAtTime(0.18 * profile.sustain, start + dur * 0.65);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(start);
+        osc.stop(start + dur + 0.01);
+        state.activeOscs.push(osc);
       }
+
+      appendAudit("VOICE_SYNTH_PREVIEW", { voice: voiceName, syllables });
+    } catch (err) {
+      appendAudit("VOICE_SYNTH_ERROR", { error: err.message });
     }
+  }
 
-    function renderCatalog() {
-      const grid = document.getElementById("catalogGrid");
-      grid.innerHTML = "";
+  function buildVirtualKeyboard() {
+    const rows = [
+      ["q","w","e","r","t","y","u","i","o","p"],
+      ["a","s","d","f","g","h","j","k","l"],
+      ["z","x","c","v","b","n","m","?","."],
+      ["SPACE","BACK","CLEAR"]
+    ];
+    const vk = $("virtualKeyboard");
+    vk.innerHTML = "";
+    const editor = $("promptEditor");
 
-      CATALOG.forEach((item) => {
-        const isSelected = item.id === billing.selectedItemId;
-        const owned = billing.stamps.some((s) => s.itemId === item.id);
-        const card = document.createElement("article");
-        card.className = `plan-card ${isSelected ? "selected" : ""}`;
-        card.innerHTML = `
-          <div>
-            <div class="plan-top">
-              <span class="badge ${item.type === "voice" ? "amber" : ""}">${item.badge}</span>
-              ${owned ? `<span class="badge ok">Unlocked</span>` : ""}
-            </div>
-            <h3 style="margin-top:10px; font-size:1.02rem;">${item.title}</h3>
-            <p class="small" style="margin-top:6px;">${item.desc}</p>
-          </div>
-
-          <div>
-            <div class="price-tag">${formatMoney(item)}</div>
-            <div class="small" style="margin-top:2px;">Includes +${item.grantCredits.toLocaleString()} Cr &amp; +${item.grantMb} MB/day</div>
-            <div class="btn-row" style="margin-top:10px;">
-              <button class="${isSelected ? "btn-amber" : "btn-primary"} btn-sm" type="button" data-select-item="${item.id}">
-                ${isSelected ? "Selected for Checkout" : "Select Package"}
-              </button>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function renderKeySelectors() {
-      const keys = loadApiKeysList();
-      const targetSel = document.getElementById("targetApiKeySelect");
-      targetSel.innerHTML = "";
-      keys.forEach((k) => {
-        const opt = document.createElement("option");
-        opt.value = k.id;
-        opt.textContent = `${k.name} (${(k.platform || "api").toUpperCase()})`;
-        targetSel.appendChild(opt);
-      });
-    }
-
-    function renderStampsAndLedger() {
-      const stampList = document.getElementById("stampList");
-      stampList.innerHTML = "";
-
-      if (!billing.stamps.length) {
-        stampList.innerHTML = `<div class="ledger-row"><span class="muted">No paid voice or storage authority stamps minted yet. Complete a payment above to generate your signed stamp.</span></div>`;
-      } else {
-        billing.stamps.forEach((st) => {
-          const row = document.createElement("div");
-          row.className = "ledger-row";
-          row.innerHTML = `
-            <div>
-              <strong>${st.title}</strong> <span class="badge ok">VERIFIED</span>
-              <div class="small mono" style="margin-top:3px;">Stamp ID: ${st.stampId} · Bound Key: ${st.boundKeyId}</div>
-            </div>
-            <div class="btn-row" style="margin-top:0;">
-              <button class="btn-sm" type="button" data-copy-stamp="${st.stampId}">Copy Stamp ID</button>
-              <a class="btn-link btn-sm btn-primary" href="../api-keys/index.html">Link in API Config</a>
-            </div>
-          `;
-          stampList.appendChild(row);
+    rows.forEach((row) => {
+      const rowEl = document.createElement("div");
+      rowEl.className = "vk-row";
+      row.forEach((k) => {
+        const keyEl = document.createElement("div");
+        keyEl.className = "vk-key" + (k === "SPACE" ? " wide" : "");
+        keyEl.textContent = k;
+        keyEl.addEventListener("click", () => {
+          editor.focus();
+          const current = editor.textContent || "";
+          if (k === "SPACE") editor.textContent = current + " ";
+          else if (k === "BACK") editor.textContent = current.slice(0, -1);
+          else if (k === "CLEAR") editor.textContent = "";
+          else editor.textContent = current + k;
         });
-      }
-
-      const txList = document.getElementById("txLedgerList");
-      const disputeSel = document.getElementById("disputeTxSelect");
-      txList.innerHTML = "";
-      disputeSel.innerHTML = `<option value="general">General Billing / Account Inquiry</option>`;
-      document.getElementById("txCountLabel").textContent = `${billing.transactions.length} transactions`;
-
-      billing.transactions.forEach((tx) => {
-        const opt = document.createElement("option");
-        opt.value = tx.reference;
-        opt.textContent = `${tx.reference} — ${tx.itemTitle} (${tx.status})`;
-        disputeSel.appendChild(opt);
-
-        const badgeClass = tx.status === "VERIFIED" ? "ok" : tx.status === "PROCESSING" ? "amber" : "danger";
-        const row = document.createElement("div");
-        row.className = "ledger-row";
-        row.innerHTML = `
-          <div>
-            <strong>${tx.itemTitle}</strong>
-            <span class="badge ${badgeClass}">${tx.status}</span>
-            <div class="small mono" style="margin-top:2px;">Ref: ${tx.reference} · Receipt: ${tx.receiptRef}</div>
-          </div>
-          <div class="small">${tx.amountLabel} · ${tx.createdAt}</div>
-        `;
-        txList.appendChild(row);
+        rowEl.appendChild(keyEl);
       });
-    }
+      vk.appendChild(rowEl);
+    });
+  }
 
-    // Mint cryptographically signed Authority Stamp & inject directly into api-keys local store + RTDB
-    async function finalizeVerificationAndMint(tx) {
-      const sigBytes = new Uint8Array(6);
-      crypto.getRandomValues(sigBytes);
-      const sigHex = [...sigBytes].map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
-      const stampId = `STAMP-${tx.grantVoiceId.toUpperCase()}-${sigHex}`;
+  function renderAudit() {
+    const list = $("auditList");
+    list.innerHTML = "";
+    [...state.audit].reverse().slice(0, 40).forEach((entry) => {
+      const div = document.createElement("div");
+      div.className = "log-entry";
+      div.textContent = `#${entry.seq} [${entry.type}] ${JSON.stringify(entry.payload)}`;
+      list.appendChild(div);
+    });
+  }
 
-      const stampRecord = {
-        stampId,
-        itemId: tx.itemId,
-        title: tx.itemTitle,
-        grantVoiceId: tx.grantVoiceId,
-        boundKeyId: tx.boundKeyId,
-        reference: tx.reference,
-        issuedAt: new Date().toISOString()
-      };
+  function renderVoiceProfile() {
+    const p = VOICE_PROFILES[state.config.voice] || VOICE_PROFILES.Genius;
+    $("voiceProfileReadout").innerHTML = `<div class="log-entry">${JSON.stringify(p, null, 2)}</div>`;
+  }
 
-      billing.stamps.unshift(stampRecord);
-      tx.status = "VERIFIED";
-      tx.stampId = stampId;
-      billing.fsmPhase = "VERIFIED";
-      saveBillingState();
+  function initTabs() {
+    document.querySelectorAll(".tabs button[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.classList.remove("active-tab"));
+        document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.remove("active"));
+        btn.classList.add("active-tab");
+        $(btn.dataset.tab).classList.add("active");
+      });
+    });
+  }
 
-      // Automatically link the minted voice & storage boost into the api-keys module store
-      try {
-        const apiState = JSON.parse(localStorage.getItem(API_KEYS_STORE_KEY) || "null");
-        if (apiState && Array.isArray(apiState.keys)) {
-          const targetKey = apiState.keys.find((k) => k.id === tx.boundKeyId) || apiState.keys[0];
-          if (targetKey) {
-            targetKey.brain = targetKey.brain || {};
-            targetKey.brain.voiceMode = tx.grantVoiceId;
-            targetKey.brain.voiceStamp = stampId;
-            targetKey.creditCap = (targetKey.creditCap || 10000) + tx.grantCredits;
-            targetKey.dailyMbCap = (targetKey.dailyMbCap || 100) + tx.grantMb;
-            localStorage.setItem(API_KEYS_STORE_KEY, JSON.stringify(apiState));
-          }
+  function bindEvents() {
+    $("sendBtn").addEventListener("click", () => {
+      const editor = $("promptEditor");
+      const val = editor.textContent;
+      editor.textContent = "";
+      handlePrompt(val);
+    });
+
+    $("speakLastBtn").addEventListener("click", () => {
+      speakPhrase(state.lastAiText || "No response generated yet.");
+    });
+
+    $("stopSpeakBtn").addEventListener("click", stopAudio);
+
+    $("toggleVkBtn").addEventListener("click", () => {
+      $("virtualKeyboard").classList.toggle("open");
+    });
+
+    $("clearCacheBtn").addEventListener("click", () => {
+      state.cache = {};
+      saveJson(STORAGE_KEYS.CACHE, state.cache);
+      appendAudit("CACHE_CLEARED");
+    });
+
+    $("voiceSelect").addEventListener("change", (e) => {
+      state.config.voice = e.target.value;
+      saveJson(STORAGE_KEYS.CONFIG, state.config);
+      renderVoiceProfile();
+      appendAudit("VOICE_CHANGED", { voice: state.config.voice });
+    });
+
+    $("confSlider").addEventListener("input", (e) => {
+      $("confValue").textContent = Number(e.target.value).toFixed(2);
+    });
+
+    $("quotaSlider").addEventListener("input", (e) => {
+      $("quotaCapValue").textContent = `${Number(e.target.value).toFixed(1)} KB`;
+    });
+
+    $("saveConfigBtn").addEventListener("click", () => {
+      state.config.confidenceThreshold = Number($("confSlider").value);
+      state.config.quotaKb = Number($("quotaSlider").value);
+      state.config.geminiKey = $("geminiKeyInput").value;
+      saveJson(STORAGE_KEYS.CONFIG, state.config);
+      updateQuotaLabel();
+      $("routerStatus").textContent = "Configuration saved.";
+      appendAudit("CONFIG_SAVED", {
+        confidenceThreshold: state.config.confidenceThreshold,
+        quotaKb: state.config.quotaKb
+      });
+    });
+
+    $("seedSamplesBtn").addEventListener("click", () => {
+      for (const item of CORE_KNOWLEDGE) {
+        const candidate = [...state.remembrance, { ...item, ts: Date.now() }];
+        if (byteSize(candidate) <= state.config.quotaKb * 1024) {
+          state.remembrance = candidate;
         }
-      } catch (_e) {}
-
-      if (db) {
-        try {
-          await update(ref(db, `gomution/billing/transactions/${businessSlug}/${tx.reference}`), {
-            status: "VERIFIED",
-            stampId,
-            verifiedAt: Date.now()
-          });
-          await set(ref(db, `gomution/billing/stamps/${businessSlug}/${userCtx.uid}/${stampId}`), stampRecord);
-        } catch (_e) {}
       }
-
-      renderAll();
-      toast(`Payment verified! Stamp ${stampId} minted & linked. Redirecting to confirmation...`);
-
-      setTimeout(() => {
-        window.location.href = `./payment-successful.html?ref=${encodeURIComponent(tx.reference)}&stamp=${encodeURIComponent(stampId)}`;
-      }, 1500);
-    }
-
-    function renderAll() {
-      document.getElementById("billingHeaderMeta").textContent =
-        `Business: ${userCtx.businessName} · Account: ${userCtx.ownerName} (${userCtx.uid})`;
-      renderCatalog();
-      renderAccountDetails();
-      renderFsmStrip();
-      renderKeySelectors();
-      renderStampsAndLedger();
-    }
-
-    // Event Listeners
-    document.getElementById("currencyTogglePill").addEventListener("click", () => {
-      billing.currency = billing.currency === "NGN" ? "USD" : "NGN";
-      saveBillingState();
-      renderCatalog();
-      renderAccountDetails();
+      saveJson(STORAGE_KEYS.REMEMBRANCE, state.remembrance);
+      updateQuotaLabel();
+      $("learnStatus").textContent = "Seeded local sample facts within quota.";
+      appendAudit("SAMPLE_FACTS_SEEDED", { count: state.remembrance.length });
     });
 
-    document.getElementById("catalogGrid").addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-select-item]");
-      if (!btn) return;
-      billing.selectedItemId = btn.dataset.selectItem;
-      if (billing.fsmPhase !== "PROCESSING") {
-        billing.fsmPhase = "IDLE";
-        document.getElementById("idempotencyRefInput").value = createIdempotencyRef();
-      }
-      saveBillingState();
-      renderCatalog();
-      renderAccountDetails();
-      renderFsmStrip();
-    });
-
-    document.getElementById("refreshAccountBtn").addEventListener("click", () => {
-      fetchFirebasePaymentAccount();
-      toast("Synced latest destination account from Firebase.");
-    });
-
-    document.getElementById("copyAcctBtn").addEventListener("click", async () => {
-      await navigator.clipboard?.writeText(billing.treasuryAccount.accountNumber).catch(() => {});
-      toast("Account number copied.");
-    });
-
-    document.getElementById("copyRefBtn").addEventListener("click", async () => {
-      const val = document.getElementById("idempotencyRefInput").value;
-      await navigator.clipboard?.writeText(val).catch(() => {});
-      toast("Idempotency reference copied.");
-    });
-
-    // Submit Payment Proof -> Transitions FSM from IDLE to PROCESSING
-    document.getElementById("paymentLockForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (billing.fsmPhase === "PROCESSING") {
-        toast("A transaction is already locked in PROCESSING state.");
+    $("commitLearnBtn").addEventListener("click", () => {
+      const topic = $("learnTopicInput").value.trim();
+      const fact = $("learnFactInput").value.trim();
+      if (!topic || !fact) {
+        $("learnStatus").textContent = "Both topic and fact are required.";
         return;
       }
-
-      const item = getSelectedItem();
-      const reference = sanitize(document.getElementById("idempotencyRefInput").value, 48) || createIdempotencyRef();
-      const boundKeyId = document.getElementById("targetApiKeySelect").value;
-      const senderName = sanitize(document.getElementById("senderNameInput").value, 80);
-      const receiptRef = sanitize(document.getElementById("receiptRefInput").value, 80);
-
-      if (!senderName || !receiptRef) return;
-
-      // Prevent duplicate submission with identical receipt reference
-      if (billing.transactions.some((t) => t.receiptRef.toLowerCase() === receiptRef.toLowerCase())) {
-        toast("Duplicate receipt reference blocked by idempotency guard.");
+      const next = [...state.remembrance.filter((x) => x.topic.toLowerCase() !== topic.toLowerCase()), { topic, fact, ts: Date.now() }];
+      const maxBytes = state.config.quotaKb * 1024;
+      if (byteSize(next) > maxBytes) {
+        $("learnStatus").textContent = "Quota cap exceeded. Increase quota cap or trim entries.";
+        appendAudit("QUOTA_EXCEEDED", { capBytes: maxBytes });
         return;
       }
-
-      const txRecord = {
-        reference,
-        uid: userCtx.uid,
-        businessName: userCtx.businessName,
-        itemId: item.id,
-        itemTitle: item.title,
-        grantVoiceId: item.grantVoiceId,
-        grantCredits: item.grantCredits,
-        grantMb: item.grantMb,
-        boundKeyId,
-        senderName,
-        receiptRef,
-        amountLabel: formatMoney(item),
-        status: "PROCESSING",
-        expiresAt: Date.now() + TX_TIMEOUT_MS,
-        createdAt: new Date().toLocaleString()
-      };
-
-      billing.fsmPhase = "PROCESSING";
-      billing.activeTx = txRecord;
-      billing.transactions.unshift(txRecord);
-      saveBillingState();
-
-      if (db) {
-        try {
-          await set(ref(db, `gomution/billing/transactions/${businessSlug}/${reference}`), txRecord);
-          // Listen in real time for admin approval in Firebase RTDB
-          onValue(ref(db, `gomution/billing/transactions/${businessSlug}/${reference}/status`), (snap) => {
-            if (snap.val() === "VERIFIED" && billing.fsmPhase === "PROCESSING") {
-              finalizeVerificationAndMint(txRecord);
-            }
-          });
-        } catch (_e) {}
-      }
-
-      renderAll();
-      toast(`Payment locked (${reference}). Awaiting verification.`);
+      state.remembrance = next;
+      saveJson(STORAGE_KEYS.REMEMBRANCE, state.remembrance);
+      updateQuotaLabel();
+      $("learnTopicInput").value = "";
+      $("learnFactInput").value = "";
+      $("learnStatus").textContent = `Committed "${topic}".`;
+      appendAudit("LEARN_COMMITTED", { topic });
     });
 
-    // Immediate Verification Trigger (for admin testing or instant approval)
-    document.getElementById("adminVerifyBtn").addEventListener("click", async () => {
-      if (!billing.activeTx) return;
-      await finalizeVerificationAndMint(billing.activeTx);
+    $("exportLearnBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state.remembrance, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "remembrance-export.json";
+      a.click();
+      URL.revokeObjectURL(url);
     });
 
-    document.getElementById("stampList").addEventListener("click", async (e) => {
-      const btn = e.target.closest("button[data-copy-stamp]");
-      if (!btn) return;
-      await navigator.clipboard?.writeText(btn.dataset.copyStamp).catch(() => {});
-      toast("Authority Stamp ID copied.");
+    $("previewVoiceBtn").addEventListener("click", () => {
+      speakPhrase($("testPhraseInput").value, state.config.voice);
     });
 
-    // Payment Issue / Dispute Ticket Logger
-    document.getElementById("disputeForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const txRef = sanitize(document.getElementById("disputeTxSelect").value, 64);
-      const category = sanitize(document.getElementById("disputeCategorySelect").value, 64);
-      const note = sanitize(document.getElementById("disputeNoteInput").value, 600);
-      if (!note) return;
-
-      const ticket = {
-        ticketId: `TCK-${Date.now()}`,
-        uid: userCtx.uid,
-        businessName: userCtx.businessName,
-        txRef,
-        category,
-        note,
-        createdAt: Date.now()
-      };
-
-      billing.tickets.unshift(ticket);
-      saveBillingState();
-
-      if (db) {
-        try {
-          await set(ref(db, `gomution/billing/disputes/${businessSlug}/${ticket.ticketId}`), ticket);
-        } catch (_e) {}
-      }
-
-      e.target.reset();
-      toast(`Support ticket ${ticket.ticketId} logged to Firebase.`);
+    $("sweepVoiceBtn").addEventListener("click", () => {
+      speakPhrase("One two three four five six seven eight", state.config.voice);
     });
 
-    // Boot
-    renderAll();
-    fetchFirebasePaymentAccount();
-  </script>
+    $("exportAuditBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state.audit, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hgma-audit-trail.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  function init() {
+    state.config = { ...state.config, ...loadJson(STORAGE_KEYS.CONFIG, {}) };
+    state.remembrance = loadJson(STORAGE_KEYS.REMEMBRANCE, []);
+    state.cache = loadJson(STORAGE_KEYS.CACHE, {});
+    state.audit = loadJson(STORAGE_KEYS.AUDIT, []);
+
+    $("voiceSelect").value = state.config.voice;
+    $("confSlider").value = state.config.confidenceThreshold;
+    $("confValue").textContent = Number(state.config.confidenceThreshold).toFixed(2);
+    $("quotaSlider").value = state.config.quotaKb;
+    $("geminiKeyInput").value = state.config.geminiKey || "";
+
+    initTabs();
+    buildVirtualKeyboard();
+    bindEvents();
+    updateQuotaLabel();
+    renderVoiceProfile();
+    renderAudit();
+
+    appendMessage(
+      "ai",
+      "Genius HGMA AI Lab initialized. Ask a question or switch to Voice DSP to test Genius, Apex, and Zenith.",
+      { confidence: 0.99, route: "BOOT", voice: state.config.voice }
+    );
+    appendAudit("LAB_BOOT", { voice: state.config.voice });
+  }
+
+  init();
+})();
+</script>
 </body>
 </html>
