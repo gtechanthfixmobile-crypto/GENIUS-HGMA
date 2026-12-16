@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F19" />
   <meta name="description" content="GENIUS HGMA — Ask Once. Get The Perfect Answer. Text + Voice." />
-  <title>GENIUS HGMA — Hive Global Mind Archive | Unified Intelligence</title>
+  <title>GENIUS HGMA — Ask Once. Get The Perfect Answer. Text + Voice.</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,7 +26,7 @@
       --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-smooth: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -39,7 +39,7 @@
       background-color: var(--bg-obsidian);
       color: var(--fg-primary);
       font-family: var(--font-body);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       scroll-behavior: smooth;
     }
@@ -55,19 +55,25 @@
       transition: var(--transition-smooth);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .hg-topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(11, 15, 25, 0.90);
+      background-color: rgba(11, 15, 25, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-hairline);
-      padding: 1rem 1.5rem;
+      padding: 0.95rem 1.4rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -91,7 +97,7 @@
     }
 
     .hg-brand:hover .hg-logo {
-      transform: scale(1.05);
+      transform: scale(1.04);
       border-color: var(--accent-teal);
     }
 
@@ -102,19 +108,19 @@
     }
 
     .hg-brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--fg-muted);
     }
 
     .hg-nav {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
     .hg-nav-link {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 500;
       padding: 0.48rem 0.9rem;
       border-radius: 8px;
@@ -138,16 +144,15 @@
     .hg-shell {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 4.5rem;
+      padding: 2.25rem 1.25rem 4.25rem;
       display: grid;
       grid-template-columns: minmax(0, 1.85fr) minmax(275px, 1fr);
-      gap: 2.5rem;
+      gap: 2.25rem;
       align-items: start;
     }
 
     .hg-ticker {
-      border-top: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-hairline);
       background-color: var(--bg-surface);
       padding: 0.9rem 1.15rem;
       margin-bottom: 1.75rem;
@@ -157,13 +162,14 @@
       gap: 0.85rem;
       flex-wrap: wrap;
       border-radius: 10px;
+      animation: fadeUp 0.35s ease-out;
     }
 
     .hg-ticker-meta {
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-family: var(--font-mono);
     }
 
@@ -183,7 +189,7 @@
 
     .hg-ticker-msg {
       color: var(--fg-primary);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       flex: 1 1 260px;
     }
 
@@ -197,8 +203,8 @@
       color: var(--fg-muted);
       border: 1px solid var(--border-hairline);
       border-radius: 7px;
-      padding: 0.32rem 0.68rem;
-      font-size: 0.78rem;
+      padding: 0.34rem 0.7rem;
+      font-size: 0.8rem;
       cursor: pointer;
       transition: var(--transition-smooth);
     }
@@ -214,11 +220,11 @@
       padding-bottom: 2rem;
       border-bottom: 1px solid var(--border-hairline);
       margin-bottom: 2rem;
-      animation: fadeIn 0.45s ease-out;
+      animation: fadeUp 0.45s ease-out;
     }
 
     .hg-hero h1 {
-      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      font-size: clamp(2.05rem, 4.3vw, 3.2rem);
       line-height: 1.12;
       font-weight: 800;
       margin-bottom: 1rem;
@@ -232,10 +238,10 @@
 
     .hg-hero p {
       color: var(--fg-muted);
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       max-width: 68ch;
-      margin-bottom: 1.6rem;
-      line-height: 1.68;
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
     }
 
     .hg-actions {
@@ -290,7 +296,7 @@
       border-radius: 12px;
       padding: 1.5rem;
       margin-bottom: 2rem;
-      animation: fadeIn 0.5s ease-out;
+      animation: fadeUp 0.5s ease-out;
     }
 
     .hg-card-top {
@@ -299,13 +305,13 @@
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid rgba(248, 250, 252, 0.08);
     }
 
     .hg-card-title {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -314,8 +320,8 @@
 
     .hg-pill {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 0.2rem 0.6rem;
+      font-size: 0.76rem;
+      padding: 0.2rem 0.65rem;
       border-radius: 999px;
       border: 1px solid rgba(0, 245, 212, 0.25);
       background: rgba(0, 245, 212, 0.08);
@@ -324,7 +330,7 @@
 
     .hg-guide-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
       gap: 1rem;
     }
 
@@ -332,7 +338,7 @@
       background: var(--bg-elevated);
       border: 1px solid rgba(248, 250, 252, 0.06);
       border-radius: 10px;
-      padding: 1.1rem;
+      padding: 1.15rem;
       transition: var(--transition-smooth);
     }
 
@@ -343,17 +349,27 @@
 
     .hg-guide-item h4 {
       color: var(--accent-teal);
-      font-size: 0.98rem;
+      font-size: 1rem;
       margin-bottom: 0.45rem;
     }
 
     .hg-guide-item p {
       color: var(--fg-muted);
-      font-size: 0.9rem;
-      line-height: 1.55;
+      font-size: 0.92rem;
+      line-height: 1.6;
     }
 
-    /* Socket (sock) Test Harness */
+    .hg-welcome-copy p {
+      color: var(--fg-muted);
+      font-size: 0.98rem;
+      margin-bottom: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .hg-welcome-copy p:last-child {
+      margin-bottom: 0;
+    }
+
     .sock-controls {
       display: flex;
       gap: 0.65rem;
@@ -473,7 +489,7 @@
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
       gap: 1rem;
-      animation: fadeIn 0.35s ease-out;
+      animation: fadeUp 0.35s ease-out;
     }
 
     .hg-row:hover {
@@ -519,7 +535,7 @@
     }
 
     .hg-row-desc {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--fg-muted);
     }
 
@@ -578,7 +594,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.3rem 0;
+      padding: 0.35rem 0;
     }
 
     .hg-links a:hover {
@@ -611,7 +627,6 @@
       text-decoration: underline;
     }
 
-    /* Wide AI Floating Button & Panel */
     .wide-ai-toggle {
       position: fixed;
       bottom: 22px;
@@ -782,20 +797,21 @@
 
     <nav class="hg-nav" aria-label="Main Navigation">
       <a href="./index.html" class="hg-nav-link active">Home</a>
-      <a href="./HGME.html" class="hg-nav-link" data-protected-route="./HGME.html">HGME Engine</a>
-      <a href="./developer.html" class="hg-nav-link" data-protected-route="./developer.html">Developer &amp; API</a>
+      <a href="./HOW-TO-REGISTER/auth.html" class="hg-nav-link">Sign In / Sign Up</a>
+      <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="hg-nav-link" data-protected-route="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">AI Lab</a>
+      <a href="./terms.html" class="hg-nav-link">Terms</a>
     </nav>
   </header>
 
   <main class="hg-shell">
-    <section aria-label="Workspace Overview">
+    <section aria-label="Welcome and Workspace Guide">
       <div class="hg-ticker" id="hg-ticker">
         <div class="hg-ticker-meta">
-          <span class="hg-ticker-tag" id="ticker-badge">LIVE</span>
+          <span class="hg-ticker-tag" id="ticker-badge">VOICE + TEXT</span>
           <span id="ticker-clock">00:00:00</span>
         </div>
         <p class="hg-ticker-msg" id="ticker-msg">
-          Ask once, get the perfect answer. Type or speak to explore your workspace.
+          Ask Once. Get The Perfect Answer. Text + Voice — sign in to open your workspace.
         </p>
         <div class="hg-ticker-actions">
           <button type="button" class="hg-small-btn" id="ticker-prev">Prev</button>
@@ -807,51 +823,65 @@
       <div class="hg-hero">
         <h1>Ask Once. Get The Perfect Answer. <span>Text + Voice.</span></h1>
         <p>
-          Welcome to GENIUS HGMA. Instead of opening dozens of tabs and hunting through scattered results,
-          you can ask a question by typing or speaking and get a clear answer in one place. Sign in to open
-          your personal workspace, manage your storage and credit allocations, and test live connections.
+          Welcome to GENIUS HGMA. Instead of opening many tabs and searching through scattered pages,
+          you can ask a question by typing or speaking and get a clear answer in one place. Create an account
+          or sign in to unlock your personal workspace and keep your activity organized.
         </p>
         <div class="hg-actions">
-          <a href="./developer.html" class="hg-btn-primary" data-protected-route="./developer.html">Create Account / Sign In</a>
-          <a href="./HGME.html" class="hg-btn-secondary" data-protected-route="./HGME.html">Open HGME Engine</a>
+          <a href="./HOW-TO-REGISTER/auth.html" class="hg-btn-primary">Create Account / Sign In</a>
+          <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="hg-btn-secondary" data-protected-route="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">Open AI Lab</a>
         </div>
       </div>
 
-      <!-- How the Webpage Works for Visitors -->
-      <section class="hg-card-box" aria-label="How GENIUS HGMA Works">
+      <section class="hg-card-box" aria-label="Welcome Guide">
         <div class="hg-card-top">
-          <span class="hg-card-title">How Your Workspace Works</span>
+          <span class="hg-card-title">Welcome to GENIUS HGMA</span>
           <span class="hg-pill">Step-by-Step Guide</span>
         </div>
         <div class="hg-guide-grid">
           <article class="hg-guide-item">
-            <h4>1. Start &amp; Sign In</h4>
+            <h4>1. Create Your Account</h4>
             <p>
-              Begin here on the home page, then sign in or create your account to unlock your personal
-              workspace and keep your session synced across tabs.
+              Select Create Account / Sign In to register or log in so your workspace stays ready whenever you return.
             </p>
           </article>
           <article class="hg-guide-item">
             <h4>2. Ask by Text or Voice</h4>
             <p>
-              Move into the HGME Engine to type prompts or listen with voice playback, getting direct answers
-              without extra clutter.
+              Type what you need or listen by voice to get clear, direct answers without extra steps.
             </p>
           </article>
           <article class="hg-guide-item">
-            <h4>3. Track Limits &amp; Connections</h4>
+            <h4>3. Stay in Control</h4>
             <p>
-              Check your storage and credit allocations on the side, review the Terms &amp; Conditions, and test
-              live socket messages right below.
+              Keep track of your storage and credit limits on the side, read the Terms, and test live socket messages below.
             </p>
           </article>
         </div>
       </section>
 
-      <!-- Socket (sock) Test Section -->
-      <section class="hg-card-box" id="sock-test-section" aria-label="Socket Test">
+      <section class="hg-card-box hg-welcome-copy" aria-label="What You Can Do Here">
         <div class="hg-card-top">
-          <span class="hg-card-title">Socket (Sock) Live Test</span>
+          <span class="hg-card-title">What This Page Offers</span>
+          <span class="hg-pill">Text + Voice</span>
+        </div>
+        <p>
+          Whether you are a first-time visitor exploring what GENIUS HGMA does or a returning member jumping
+          straight into your work, this welcome page brings everything together clearly. You can ask questions
+          by text or voice, move smoothly between sign-in, the AI Lab, and the Terms page, and see your
+          account limits at a glance.
+        </p>
+        <p>
+          Parent accounts include a <strong>2 GB (2048 MB)</strong> storage limit and up to <strong>10,000</strong> credits,
+          while child accounts include a <strong>20 MB</strong> storage limit and <strong>500 credits per month</strong>.
+          If you are ever unsure about any part of the page, tap the floating guide icon in the bottom corner to ask
+          a question right away without signing in.
+        </p>
+      </section>
+
+      <section class="hg-card-box" id="sock-test-section" aria-label="Live Socket Test">
+        <div class="hg-card-top">
+          <span class="hg-card-title">Live Socket (Sock) Test</span>
           <span class="hg-pill" id="sock-state-pill">SOCK: IDLE</span>
         </div>
 
@@ -861,8 +891,8 @@
             id="sock-url-input"
             class="sock-input"
             value="wss://echo.websocket.events"
-            placeholder="wss://your-socket-endpoint"
-            aria-label="Socket URL"
+            placeholder="wss://your-socket-address"
+            aria-label="Socket address"
           />
           <button type="button" class="hg-btn-primary" id="sock-connect-btn">Connect Sock</button>
           <button type="button" class="hg-btn-secondary" id="sock-disconnect-btn" disabled>Disconnect</button>
@@ -873,16 +903,16 @@
             type="text"
             id="sock-msg-input"
             class="sock-input"
-            value='{"type":"ping","from":"index.html"}'
-            placeholder="Type test message or JSON to send..."
-            aria-label="Socket Test Payload"
+            value="hello from index.html"
+            placeholder="Type a message to send..."
+            aria-label="Socket message"
           />
           <button type="button" class="hg-btn-primary" id="sock-send-btn" disabled>Send Sock Test</button>
           <button type="button" class="hg-small-btn" id="sock-clear-btn">Clear Log</button>
         </div>
 
         <div class="sock-log" id="sock-log" role="log" aria-live="polite">
-          <div>[ready] Enter a WebSocket URL and click Connect Sock to test live messages.</div>
+          <div>[ready] Enter a socket address and click Connect Sock to test live messages.</div>
         </div>
       </section>
 
@@ -890,15 +920,15 @@
         <div class="hg-tabs" role="tablist" aria-label="Highlights Filter">
           <button type="button" class="hg-tab active" data-filter="all">All</button>
           <button type="button" class="hg-tab" data-filter="experience">Text + Voice</button>
-          <button type="button" class="hg-tab" data-filter="account">Account &amp; Keys</button>
-          <button type="button" class="hg-tab" data-filter="access">Access &amp; Limits</button>
+          <button type="button" class="hg-tab" data-filter="account">Account</button>
+          <button type="button" class="hg-tab" data-filter="access">Limits</button>
         </div>
         <input
           type="search"
           id="hg-filter-input"
           class="hg-search"
-          placeholder="Search features..."
-          aria-label="Search features"
+          placeholder="Search this page..."
+          aria-label="Search this page"
         />
       </div>
 
@@ -911,20 +941,20 @@
               <span class="hg-row-tag">text + voice</span>
             </div>
             <p class="hg-row-desc">
-              Ask in plain text or listen by voice to get clear, direct answers without jumping between dozens of pages.
+              Ask in writing or listen by voice to get clear, direct answers in one place without jumping between dozens of pages.
             </p>
           </div>
         </article>
 
-        <article class="hg-row" data-category="account" data-keywords="account login sign in developer api key">
+        <article class="hg-row" data-category="account" data-keywords="account login sign in register workspace">
           <span class="hg-dot ochre"></span>
           <div>
             <div class="hg-row-top">
-              <span class="hg-row-title">Account Sign-In &amp; API Key Testing</span>
-              <span class="hg-row-tag">account required</span>
+              <span class="hg-row-title">Quick Account Sign-In &amp; Registration</span>
+              <span class="hg-row-tag">account</span>
             </div>
             <p class="hg-row-desc">
-              Sign up or log in first so your account session is verified before generating, saving, or testing an API key.
+              Create an account or sign in before opening your workspace so your session stays active and ready.
             </p>
           </div>
         </article>
@@ -933,12 +963,12 @@
           <span class="hg-dot"></span>
           <div>
             <div class="hg-row-top">
-              <span class="hg-row-title">Parent &amp; Child Account Allocations</span>
-              <span class="hg-row-tag">quotas</span>
+              <span class="hg-row-title">Parent &amp; Child Account Limits</span>
+              <span class="hg-row-tag">limits</span>
             </div>
             <p class="hg-row-desc">
-              Parent accounts have a <strong>2 GB (2048 MB)</strong> storage ceiling and <strong>10,000</strong> credit ceiling;
-              child accounts have a <strong>20 MB</strong> storage ceiling and <strong>500 Credits/month</strong>.
+              Parent accounts include a <strong>2 GB (2048 MB)</strong> storage limit and up to <strong>10,000</strong> credits;
+              child accounts include a <strong>20 MB</strong> storage limit and <strong>500 credits per month</strong>.
             </p>
           </div>
         </article>
@@ -947,12 +977,12 @@
 
     <aside aria-label="Quick Links and Allocations">
       <div class="hg-aside-block">
-        <div class="hg-aside-title">Workspace Pages</div>
+        <div class="hg-aside-title">Quick Access</div>
         <ul class="hg-links">
-          <li><a href="./index.html"><strong>index.html</strong> <span>Home &amp; Sign-In</span></a></li>
-          <li><a href="./HGME.html" data-protected-route="./HGME.html"><strong>HGME.html</strong> <span>Text + Voice &rarr;</span></a></li>
-          <li><a href="./developer.html" data-protected-route="./developer.html"><strong>developer.html</strong> <span>Account &amp; API &rarr;</span></a></li>
-          <li><a href="./terms.html"><strong>terms.html</strong> <span>Terms &rarr;</span></a></li>
+          <li><a href="./index.html"><strong>Home Welcome</strong> <span>Current Page</span></a></li>
+          <li><a href="./HOW-TO-REGISTER/auth.html"><strong>Sign In / Sign Up</strong> <span>Account &rarr;</span></a></li>
+          <li><a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" data-protected-route="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html"><strong>AI Lab</strong> <span>Text + Voice &rarr;</span></a></li>
+          <li><a href="./terms.html"><strong>Terms &amp; Conditions</strong> <span>Read &rarr;</span></a></li>
         </ul>
       </div>
 
@@ -967,12 +997,12 @@
       </div>
 
       <div class="hg-aside-block">
-        <div class="hg-aside-title">Session &amp; Connection</div>
+        <div class="hg-aside-title">Status</div>
         <ul class="hg-list">
           <li><span>Connection</span><strong id="hg-conn-status">Checking...</strong></li>
           <li><span>Socket (Sock)</span><strong id="hg-sock-status">Disconnected</strong></li>
           <li><span>Sign-In State</span><strong id="hg-auth-status">Guest</strong></li>
-          <li><span>Active View</span><strong id="hg-active-filter">all</strong></li>
+          <li><span>Current View</span><strong id="hg-active-filter">all</strong></li>
         </ul>
       </div>
     </aside>
@@ -982,13 +1012,12 @@
     <span>GENIUS HGMA</span>
     <div class="hg-footer-links">
       <a href="./terms.html">Terms &amp; Conditions</a>
-      <a href="./HGME.html" data-protected-route="./HGME.html">HGME Engine</a>
-      <a href="./developer.html" data-protected-route="./developer.html">Developer &amp; API</a>
+      <a href="./HOW-TO-REGISTER/auth.html">Sign In / Sign Up</a>
+      <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" data-protected-route="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">AI Lab</a>
     </div>
   </footer>
 
-  <!-- Wide AI Floating Assistant (Standard Inline SVG Icon) -->
-  <button type="button" class="wide-ai-toggle" id="wideAiToggle" aria-label="Open Wide AI Assistant" aria-expanded="false">
+  <button type="button" class="wide-ai-toggle" id="wideAiToggle" aria-label="Open Wide AI Guide" aria-expanded="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="4" y="6" width="16" height="12" rx="3"></rect>
       <path d="M12 2v4"></path>
@@ -1009,8 +1038,8 @@
 
     <div class="wide-ai-body" id="wideAiBody">
       <div class="wide-ai-msg">
-        Welcome to GENIUS HGMA. Ask me anything about this page, text and voice answers, account limits,
-        or testing your socket connection. No sign-in required.
+        Welcome to GENIUS HGMA. Ask me anything about this page, text and voice answers, signing in,
+        account limits, or testing your socket connection. No sign-in required.
       </div>
     </div>
 
@@ -1027,22 +1056,21 @@
     (function () {
       "use strict";
 
-      // Ticker rotation & clock
       const messages = [
         {
           badge: "VOICE + TEXT",
           ochre: false,
-          text: "Ask Once. Get The Perfect Answer. Text + Voice — sign in first to enter your workspace."
+          text: "Ask Once. Get The Perfect Answer. Text + Voice — sign in to open your workspace."
         },
         {
-          badge: "ACCOUNT GATE",
+          badge: "ACCOUNT",
           ochre: true,
-          text: "Create an account or log in before accessing protected pages or generating and testing an API key."
+          text: "Create an account or sign in before entering your workspace so your session stays ready."
         },
         {
-          badge: "ALLOCATIONS",
+          badge: "LIMITS",
           ochre: false,
-          text: "Parent ceiling: 2 GB (2048 MB) & 10,000 credits • Child ceiling: 20 MB & 500 Credits/month."
+          text: "Parent limit: 2 GB (2048 MB) & 10,000 credits • Child limit: 20 MB & 500 credits per month."
         }
       ];
 
@@ -1089,7 +1117,6 @@
       tickClock();
       showMessage(0);
 
-      // Feature tabs & search filter
       const tabs = Array.from(document.querySelectorAll(".hg-tab"));
       const rows = Array.from(document.querySelectorAll(".hg-row"));
       const input = document.getElementById("hg-filter-input");
@@ -1121,7 +1148,6 @@
 
       if (input) input.addEventListener("input", filterRows);
 
-      // Network status
       const connEl = document.getElementById("hg-conn-status");
       function updateConn() {
         if (!connEl) return;
@@ -1131,7 +1157,7 @@
       window.addEventListener("offline", updateConn);
       updateConn();
 
-      // Socket (sock) test logic exposed on window.HGMA_SOCK for easy reuse
+      // Live sock test helper exposed on window.HGMA_SOCK
       const sockUrlInput = document.getElementById("sock-url-input");
       const sockConnectBtn = document.getElementById("sock-connect-btn");
       const sockDisconnectBtn = document.getElementById("sock-disconnect-btn");
@@ -1166,7 +1192,7 @@
       function connectSock(customUrl) {
         const url = String(customUrl || (sockUrlInput ? sockUrlInput.value : "") || "").trim();
         if (!url) {
-          appendSockLog("Please enter a valid ws:// or wss:// URL.", "out");
+          appendSockLog("Enter a socket address first.", "out");
           return;
         }
         if (activeSock) {
@@ -1181,7 +1207,7 @@
 
           ws.addEventListener("open", () => {
             setSockUiState("Connected", "SOCK: OPEN", true);
-            appendSockLog("Socket connection opened.", "in");
+            appendSockLog("Socket connected.", "in");
           });
 
           ws.addEventListener("message", (evt) => {
@@ -1190,23 +1216,23 @@
 
           ws.addEventListener("close", (evt) => {
             setSockUiState("Disconnected", "SOCK: CLOSED", false);
-            appendSockLog(`Socket closed (code ${evt.code}).`);
+            appendSockLog(`Socket closed (${evt.code}).`);
             activeSock = null;
           });
 
           ws.addEventListener("error", () => {
             setSockUiState("Error", "SOCK: ERROR", false);
-            appendSockLog("Socket connection error. Check URL or network.", "out");
+            appendSockLog("Could not connect. Check the address or connection.", "out");
           });
         } catch (err) {
           setSockUiState("Error", "SOCK: ERROR", false);
-          appendSockLog(`Failed to open socket: ${err.message || err}`, "out");
+          appendSockLog(`Connection failed: ${err.message || err}`, "out");
         }
       }
 
       function disconnectSock() {
         if (activeSock) {
-          appendSockLog("Closing socket connection...");
+          appendSockLog("Disconnecting socket...");
           activeSock.close(1000, "Client disconnect");
           activeSock = null;
         }
@@ -1216,7 +1242,7 @@
       function sendSockTest(payloadText) {
         const payload = String(payloadText !== undefined ? payloadText : (sockMsgInput ? sockMsgInput.value : "")).trim();
         if (!activeSock || activeSock.readyState !== WebSocket.OPEN) {
-          appendSockLog("Socket is not connected yet.", "out");
+          appendSockLog("Connect the socket first before sending a test.", "out");
           return;
         }
         if (!payload) return;
@@ -1226,14 +1252,10 @@
 
       if (sockConnectBtn) sockConnectBtn.addEventListener("click", () => connectSock());
       if (sockDisconnectBtn) sockDisconnectBtn.addEventListener("click", disconnectSock);
-      if (sockSendBtn) {
-        sockSendBtn.addEventListener("click", () => {
-          sendSockTest();
-        });
-      }
+      if (sockSendBtn) sockSendBtn.addEventListener("click", () => sendSockTest());
       if (sockClearBtn) {
         sockClearBtn.addEventListener("click", () => {
-          if (sockLog) sockLog.innerHTML = "<div>[cleared] Socket log reset.</div>";
+          if (sockLog) sockLog.innerHTML = "<div>[cleared] Log reset.</div>";
         });
       }
 
@@ -1243,7 +1265,6 @@
         send: sendSockTest
       };
 
-      // Guard hook for auth.js / router.js
       window.HGMA_GUARD = {
         setAuthState: function (isSignedIn, labelText) {
           const authEl = document.getElementById("hg-auth-status");
@@ -1253,7 +1274,6 @@
         }
       };
 
-      // Wide AI guide logic
       const aiToggle = document.getElementById("wideAiToggle");
       const aiModal = document.getElementById("wideAiModal");
       const aiClose = document.getElementById("wideAiClose");
@@ -1294,19 +1314,19 @@
 
       function answerWideAi(question) {
         const q = question.toLowerCase();
-        if (q.includes("sock") || q.includes("socket") || q.includes("websocket") || q.includes("test")) {
-          return "Use the Socket (Sock) Live Test box on this page to enter a WebSocket URL, click Connect Sock, and send test messages while watching live IN and OUT logs.";
+        if (q.includes("sock") || q.includes("socket") || q.includes("test") || q.includes("connect")) {
+          return "Use the Live Socket (Sock) Test box on this page to enter a socket address, click Connect Sock, and send test messages while watching IN and OUT replies.";
         }
-        if (q.includes("storage") || q.includes("credit") || q.includes("quota") || q.includes("parent") || q.includes("child") || q.includes("mb") || q.includes("gb")) {
-          return "Parent accounts have a 2 GB (2048 MB) storage ceiling and 10,000 max credits. Child accounts have a 20 MB max storage ceiling and 500 credits per month.";
+        if (q.includes("storage") || q.includes("credit") || q.includes("limit") || q.includes("parent") || q.includes("child") || q.includes("mb") || q.includes("gb")) {
+          return "Parent accounts have a 2 GB (2048 MB) storage limit and up to 10,000 credits. Child accounts have a 20 MB storage limit and 500 credits per month.";
         }
-        if (q.includes("voice") || q.includes("text") || q.includes("hgme")) {
-          return "GENIUS HGMA lets you ask by text or voice so you get clear answers without opening dozens of tabs. Open HGME Engine from the top bar or quick links.";
+        if (q.includes("voice") || q.includes("text") || q.includes("answer") || q.includes("lab")) {
+          return "GENIUS HGMA lets you ask by text or voice so you get clear answers in one place. Use the AI Lab link in the top bar or quick links to head there.";
         }
-        if (q.includes("term") || q.includes("rule") || q.includes("account") || q.includes("api")) {
-          return "Sign in through Developer & API to verify your account session before working with protected routes or API keys, and check terms.html in the footer for Terms & Conditions.";
+        if (q.includes("sign") || q.includes("register") || q.includes("account") || q.includes("term")) {
+          return "Use Sign In / Sign Up to create an account or log in, and select Terms in the top bar or footer to read the Terms & Conditions.";
         }
-        return `About "${question}": This home page introduces GENIUS HGMA (Text + Voice answers), account allocations, Terms & Conditions (./terms.html), and live socket testing. Use the top links or ask about a specific section.`;
+        return `About "${question}": This welcome page introduces GENIUS HGMA (Ask Once. Get The Perfect Answer. Text + Voice), account limits, sign-in access, Terms, and live socket testing.`;
       }
 
       if (aiForm) {
