@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070b14" />
-  <title>GENIUS HGMA — Account Sign In &amp; Registration</title>
+  <title>GENIUS HGMA — Sign In &amp; Registration</title>
   <link rel="icon" type="image/jpeg" href="../assets/1797005668426.jpg" />
   <style>
     :root {
@@ -22,7 +22,7 @@
       --warn: #f59e0b;
       --danger: #ef4444;
       --radius: 16px;
-      --transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -44,13 +44,16 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes pulseSoft {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.65; }
+    @keyframes shakeGate {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
     }
 
     .shell {
@@ -62,7 +65,12 @@
       padding: 30px 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
       position: relative;
-      animation: fadeUp 0.3s ease-out;
+      animation: fadeUp 0.28s ease-out;
+    }
+
+    .shell.gate-alert {
+      animation: shakeGate 0.36s ease-in-out;
+      border-color: rgba(245, 158, 11, 0.7);
     }
 
     .shell::before {
@@ -71,7 +79,7 @@
       inset: -1px;
       border-radius: var(--radius);
       padding: 1px;
-      background: linear-gradient(135deg, rgba(0, 245, 212, 0.32), rgba(37, 99, 235, 0.25), transparent);
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.3), rgba(37, 99, 235, 0.25), transparent);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -93,13 +101,21 @@
       text-decoration: none;
       font-weight: 600;
       transition: var(--transition);
-      padding: 5px 9px;
-      border-radius: 7px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .top-nav a:hover {
-      background: rgba(147, 197, 253, 0.1);
+      background: rgba(147, 197, 253, 0.12);
       color: var(--teal);
+    }
+
+    .top-nav a.locked-route {
+      opacity: 0.68;
+      border: 1px dashed rgba(143, 161, 196, 0.3);
     }
 
     .brand-header {
@@ -111,8 +127,8 @@
     }
 
     .brand-logo {
-      width: 80px;
-      height: 80px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid rgba(0, 245, 212, 0.55);
@@ -142,19 +158,20 @@
       margin-top: 6px;
     }
 
-    .net-banner {
+    .gate-notice {
       display: none;
       margin-bottom: 16px;
       padding: 12px 14px;
       border-radius: 12px;
       font-size: 0.85rem;
+      line-height: 1.45;
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
-      animation: pulseSoft 2s infinite;
+      color: #fde68a;
+      animation: fadeUp 0.2s ease-out;
     }
 
-    .net-banner.visible { display: block; }
+    .gate-notice.visible { display: block; }
 
     .tabs {
       display: grid;
@@ -226,6 +243,12 @@
       text-decoration: underline;
     }
 
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
     input, select {
       width: 100%;
       padding: 12px 14px;
@@ -238,6 +261,28 @@
       transition: var(--transition);
     }
 
+    .has-toggle {
+      padding-right: 48px;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .toggle-pass-btn:hover {
+      color: var(--teal);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
     input:focus, select:focus {
       border-color: var(--border-focus);
       box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.14);
@@ -245,6 +290,28 @@
 
     input::placeholder {
       color: rgba(143, 161, 196, 0.45);
+    }
+
+    .strength-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--bg);
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease, background-color 0.25s ease;
+      background: var(--danger);
+    }
+
+    .strength-text {
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .phone-row {
@@ -257,9 +324,6 @@
       margin-top: 6px;
       font-size: 0.8rem;
       color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .btn {
@@ -376,35 +440,13 @@
       color: #fecaca;
     }
 
-    .footer-meta {
-      margin-top: 22px;
-      padding-top: 15px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      gap: 10px;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      display: inline-block;
-      box-shadow: 0 0 8px var(--success);
-      margin-right: 4px;
-    }
-
     .session-card {
       display: none;
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      margin-top: 12px;
+      margin-top: 8px;
       animation: fadeUp 0.24s ease-out;
     }
 
@@ -430,11 +472,11 @@
   </style>
 </head>
 <body>
-  <main class="shell">
+  <main id="authShell" class="shell">
     <div class="top-nav">
-      <a href="../index.html">&larr; Home</a>
-      <a href="../developer/ai-workspace.html">AI Workspace</a>
-      <a href="../developer/profile.html">Profile</a>
+      <a id="navHome" href="../index.html">&larr; Home</a>
+      <a id="navWorkspace" href="../developer/ai-workspace.html" class="locked-route" data-requires-auth="true">AI Workspace</a>
+      <a id="navProfile" href="../developer/profile.html" class="locked-route" data-requires-auth="true">Profile</a>
     </div>
 
     <header class="brand-header">
@@ -445,11 +487,11 @@
         alt="GENIUS HGMA Logo"
       />
       <h1 class="brand-title">GENIUS HGMA</h1>
-      <p class="brand-sub">Sign In or Create Your Account</p>
+      <p class="brand-sub">Sign In or Register to Access Your Account</p>
     </header>
 
-    <div id="netBanner" class="net-banner" role="status">
-      You are currently offline. Online sign-in will resume as soon as your connection returns.
+    <div id="gateNotice" class="gate-notice" role="status">
+      Please sign in or create an account first to view your data and open other pages. You can still return to Home anytime.
     </div>
 
     <div id="authTabs" class="tabs" role="tablist">
@@ -469,16 +511,19 @@
             <label for="loginPassword">Password</label>
             <button id="btnForgotPassword" class="text-link-btn" type="button">Forgot password?</button>
           </div>
-          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+          <div class="input-wrap">
+            <input id="loginPassword" class="has-toggle" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pass-btn" data-target="loginPassword">Show</button>
+          </div>
         </div>
-        <button id="btnEmailSignIn" class="btn btn-primary" type="submit" disabled>
-          Preparing Sign In...
+        <button id="btnEmailSignIn" class="btn btn-primary" type="submit">
+          Sign In
         </button>
       </form>
 
       <div class="divider">or continue with</div>
 
-      <button id="btnGoogleSignIn" class="btn btn-secondary" type="button" disabled>
+      <button id="btnGoogleSignIn" class="btn btn-secondary" type="button">
         <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
           <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -521,12 +566,20 @@
 
         <div class="field">
           <label for="regPassword">Password (at least 8 characters)</label>
-          <input id="regPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Create a strong password" required />
+          <div class="input-wrap">
+            <input id="regPassword" class="has-toggle" type="password" autocomplete="new-password" minlength="8" placeholder="Create a strong password" required />
+            <button type="button" class="toggle-pass-btn" data-target="regPassword">Show</button>
+          </div>
+          <div class="strength-bar"><div id="passwordStrengthFill" class="strength-fill"></div></div>
+          <div id="passwordStrengthText" class="strength-text">Use 8+ characters with letters, numbers, or symbols.</div>
         </div>
 
         <div class="field">
           <label for="regConfirmPassword">Confirm Password</label>
-          <input id="regConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Type your password again" required />
+          <div class="input-wrap">
+            <input id="regConfirmPassword" class="has-toggle" type="password" autocomplete="new-password" minlength="8" placeholder="Type your password again" required />
+            <button type="button" class="toggle-pass-btn" data-target="regConfirmPassword">Show</button>
+          </div>
         </div>
 
         <div class="field">
@@ -556,47 +609,42 @@
             <input id="regPhone" type="tel" placeholder="801 234 5678" required />
           </div>
           <div class="field-hint" id="geoLocationHint">
-            <span>&#9881;</span> Matching your region automatically for quick setup.
+            Select or confirm your country and phone number for your account profile.
           </div>
         </div>
 
-        <button id="btnCreateAccount" class="btn btn-primary" type="submit" disabled>
+        <button id="btnCreateAccount" class="btn btn-primary" type="submit">
           Create Account
         </button>
       </form>
     </section>
 
-    <!-- Active Session View -->
+    <!-- Authenticated Account View -->
     <section id="sessionCard" class="session-card" aria-live="polite">
-      <div class="session-row"><strong>Account Status:</strong> <span>Signed In</span></div>
+      <div class="session-row"><strong>Account Status:</strong> <span>Verified &amp; Signed In</span></div>
       <div class="session-row"><strong>Name:</strong> <span id="sessionUser">-</span></div>
       <div class="session-row"><strong>Business:</strong> <span id="sessionBusiness">-</span></div>
       <div class="session-row"><strong>Email:</strong> <span id="sessionEmail">-</span></div>
       <div class="session-row"><strong>Region:</strong> <span id="sessionRegion">-</span></div>
       <div class="session-row"><strong>Phone:</strong> <span id="sessionPhone">-</span></div>
-      <div class="session-row"><strong>Last Updated:</strong> <span id="sessionTime">-</span></div>
+      <div class="session-row"><strong>Last Sign-In:</strong> <span id="sessionTime">-</span></div>
 
       <button id="btnContinueWorkspace" class="btn btn-primary" type="button" style="margin-top: 14px;">
-        Open AI Workspace
+        Continue to AI Workspace
       </button>
       <a href="../developer/profile.html" class="btn btn-secondary">
-        Manage Profile &amp; Connection Link
+        View &amp; Manage Account Profile
       </a>
       <button id="btnSignOut" class="btn btn-danger" type="button">
         Sign Out
       </button>
     </section>
-
-    <footer class="footer-meta">
-      <span><span class="pulse-dot"></span><span id="authReadinessBadge">Connection: Starting</span></span>
-      <span id="geoBadge">Region: Auto</span>
-    </footer>
   </main>
 
   <div id="statusToast" class="status-toast" role="alert"></div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getAuth,
       onAuthStateChanged,
@@ -626,19 +674,17 @@
       "./1797005668426.jpg"
     ];
 
-    // Edge endpoints where Cloudflare Pages Functions expose FIREBASE_CONFIG
     const EDGE_CONFIG_ENDPOINTS = [
       "/webpage_asset/functions/firebase_synch",
       "../webpage_asset/functions/firebase_synch",
-      "/functions/firebase_synch"
+      "/firebase_synch",
+      "../firebase_synch"
     ];
 
     const WORKSPACE_REDIRECT_URL = "../developer/ai-workspace.html";
     const CHANNEL_NAME = "hgme_auth_sync_v1";
     const ENCRYPTED_SESSION_KEY = "hgme_enc_session_v1";
     const CRYPTO_SALT_KEY = "hgme_crypto_salt_v1";
-
-    // Shared storage keys aligned with developer/profile.html & developer/ai-workspace.html
     const PROFILE_STORAGE_KEY = "hgma_creator_profile_v1";
     const USAGE_STORAGE_KEY = "hgma_creator_usage_v1";
 
@@ -656,8 +702,12 @@
     };
 
     const el = {
+      authShell: document.getElementById("authShell"),
+      navHome: document.getElementById("navHome"),
+      navWorkspace: document.getElementById("navWorkspace"),
+      navProfile: document.getElementById("navProfile"),
       brandLogo: document.getElementById("brandLogo"),
-      netBanner: document.getElementById("netBanner"),
+      gateNotice: document.getElementById("gateNotice"),
       authTabs: document.getElementById("authTabs"),
       tabSignIn: document.getElementById("tabSignIn"),
       tabCreate: document.getElementById("tabCreate"),
@@ -673,6 +723,8 @@
       regEmail: document.getElementById("regEmail"),
       regPassword: document.getElementById("regPassword"),
       regConfirmPassword: document.getElementById("regConfirmPassword"),
+      passwordStrengthFill: document.getElementById("passwordStrengthFill"),
+      passwordStrengthText: document.getElementById("passwordStrengthText"),
       regBusinessName: document.getElementById("regBusinessName"),
       regBusinessId: document.getElementById("regBusinessId"),
       regCountryCode: document.getElementById("regCountryCode"),
@@ -690,9 +742,7 @@
       sessionTime: document.getElementById("sessionTime"),
       btnContinueWorkspace: document.getElementById("btnContinueWorkspace"),
       btnSignOut: document.getElementById("btnSignOut"),
-      statusToast: document.getElementById("statusToast"),
-      authReadinessBadge: document.getElementById("authReadinessBadge"),
-      geoBadge: document.getElementById("geoBadge")
+      statusToast: document.getElementById("statusToast")
     };
 
     let logoIndex = 0;
@@ -710,12 +760,13 @@
     let firebaseReady = false;
 
     const state = {
-      authReady: false,
+      isAuthenticated: false,
       isBusy: false,
+      pendingTargetUrl: null,
       channel: typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null,
       cryptoKey: null,
       geoData: {
-        status: "pending",
+        status: "auto",
         regionCode: "NG",
         lat: null,
         lon: null,
@@ -736,95 +787,91 @@
       }, 4500);
     }
 
-    function announceVoice(text) {
-      if (window.apexVoice && typeof window.apexVoice.remoteSpeak === "function") {
-        try {
-          window.apexVoice.remoteSpeak(text, { source: "auth.html" });
-        } catch {}
-      }
+    function updateNavigationLocks() {
+      const protectedLinks = document.querySelectorAll('a[data-requires-auth="true"]');
+      protectedLinks.forEach((link) => {
+        link.classList.toggle("locked-route", !state.isAuthenticated);
+        link.setAttribute("aria-disabled", String(!state.isAuthenticated));
+      });
     }
 
-    function syncActionButtons() {
-      const canInteract = state.authReady && !state.isBusy && navigator.onLine;
-      el.btnEmailSignIn.disabled = !canInteract;
-      el.btnGoogleSignIn.disabled = !canInteract;
-      el.btnCreateAccount.disabled = !canInteract;
+    function triggerAuthGateBlock(targetHref = "") {
+      state.pendingTargetUrl = targetHref || WORKSPACE_REDIRECT_URL;
+      el.gateNotice.classList.add("visible");
+      el.authShell.classList.remove("gate-alert");
+      void el.authShell.offsetWidth;
+      el.authShell.classList.add("gate-alert");
+      switchTab("signin");
+      showToast("Sign in or create an account first to access other pages and your data.", "info");
+      setTimeout(() => el.loginEmail.focus(), 80);
+    }
 
-      if (!state.authReady) {
-        el.btnEmailSignIn.textContent = "Preparing Sign In...";
-        el.authReadinessBadge.textContent = "Connection: Starting";
-      } else if (state.isBusy) {
-        el.btnEmailSignIn.textContent = "Please wait...";
-        el.authReadinessBadge.textContent = "Connection: Working";
-      } else {
-        el.btnEmailSignIn.textContent = "Sign In";
-        el.authReadinessBadge.textContent = firebaseReady ? "Connection: Ready" : "Connection: Offline Mode";
-      }
+    // Intercept protected navigation links while unauthenticated
+    document.querySelectorAll('a[data-requires-auth="true"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const hasActiveUser = Boolean(state.isAuthenticated || auth?.currentUser);
+        if (!hasActiveUser) {
+          e.preventDefault();
+          triggerAuthGateBlock(link.getAttribute("href"));
+        }
+      });
+    });
+
+    function syncButtonStates() {
+      const disabled = state.isBusy;
+      el.btnEmailSignIn.disabled = disabled;
+      el.btnGoogleSignIn.disabled = disabled;
+      el.btnCreateAccount.disabled = disabled;
+      el.btnSignOut.disabled = disabled;
+      el.btnContinueWorkspace.disabled = disabled;
+
+      el.btnEmailSignIn.textContent = state.isBusy ? "Signing In..." : "Sign In";
+      el.btnCreateAccount.textContent = state.isBusy ? "Creating Account..." : "Create Account";
     }
 
     function setBusy(busy) {
       state.isBusy = busy;
-      syncActionButtons();
+      syncButtonStates();
     }
 
-    /**
-     * Fetches FIREBASE_CONFIG securely from Cloudflare Pages Function (`firebase_synch.js`).
-     */
-    async function loadFirebaseConfigFromEdge() {
-      if (window.__HGMA_FIREBASE_CONFIG__ && window.__HGMA_FIREBASE_CONFIG__.apiKey) {
-        return window.__HGMA_FIREBASE_CONFIG__;
-      }
+    // Password show/hide toggles
+    document.querySelectorAll(".toggle-pass-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        if (!input) return;
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        btn.textContent = isHidden ? "Hide" : "Show";
+      });
+    });
 
-      for (const endpoint of EDGE_CONFIG_ENDPOINTS) {
-        try {
-          const res = await fetch(endpoint, {
-            method: "GET",
-            headers: { Accept: "application/json" },
-            cache: "no-store"
-          });
-          if (!res.ok) continue;
-          const payload = await res.json();
-          const cfg = payload?.config && typeof payload.config === "object" ? payload.config : {};
-          const resolved = {
-            apiKey: cfg.apiKey || payload.apiKey || "",
-            authDomain: cfg.authDomain || "geniushgma.firebaseapp.com",
-            databaseURL: cfg.databaseURL || payload.databaseURL || "https://geniushgma-default-rtdb.firebaseio.com",
-            projectId: cfg.projectId || "geniushgma",
-            storageBucket: cfg.storageBucket || "geniushgma.appspot.com",
-            messagingSenderId: cfg.messagingSenderId || "",
-            appId: cfg.appId || ""
-          };
-          if (resolved.apiKey && resolved.apiKey !== "YOUR_FIREBASE_API_KEY") {
-            return resolved;
-          }
-        } catch {
-          // Try next endpoint candidate
-        }
-      }
-      return null;
+    // Password strength meter
+    function evaluatePasswordStrength(pw) {
+      let score = 0;
+      if (pw.length >= 8) score++;
+      if (pw.length >= 12) score++;
+      if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+      return Math.min(score, 4);
     }
 
-    async function initFirebaseFromEdge() {
-      const cfg = await loadFirebaseConfigFromEdge();
-      if (!cfg || !cfg.apiKey) {
-        firebaseReady = false;
-        return false;
+    el.regPassword.addEventListener("input", () => {
+      const val = el.regPassword.value;
+      if (!val) {
+        el.passwordStrengthFill.style.width = "0%";
+        el.passwordStrengthText.textContent = "Use 8+ characters with letters, numbers, or symbols.";
+        return;
       }
+      const score = evaluatePasswordStrength(val);
+      const widths = ["25%", "50%", "75%", "90%", "100%"];
+      const colors = ["#ef4444", "#f59e0b", "#3b82f6", "#10b981", "#00f5d4"];
+      const labels = ["Weak password", "Fair password", "Good password", "Strong password", "Very strong password"];
 
-      try {
-        app = initializeApp(cfg);
-        auth = getAuth(app);
-        db = getDatabase(app);
-        googleProvider = new GoogleAuthProvider();
-        googleProvider.setCustomParameters({ prompt: "select_account" });
-        firebaseReady = true;
-        return true;
-      } catch (initErr) {
-        console.warn("Firebase startup notice:", initErr);
-        firebaseReady = false;
-        return false;
-      }
-    }
+      el.passwordStrengthFill.style.width = widths[score];
+      el.passwordStrengthFill.style.backgroundColor = colors[score];
+      el.passwordStrengthText.textContent = labels[score];
+    });
 
     el.regRegion.addEventListener("change", () => {
       const dial = REGION_TO_DIAL[el.regRegion.value];
@@ -849,26 +896,19 @@
     }
 
     function initGeolocation() {
-      if (!("geolocation" in navigator)) {
-        el.geoBadge.textContent = "Region: Auto";
-        el.geoLocationHint.textContent = "Default region selected (+234).";
-        return;
-      }
-
-      el.geoBadge.textContent = "Region: Detecting...";
+      if (!("geolocation" in navigator)) return;
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const lat = Number(pos.coords.latitude.toFixed(4));
           const lon = Number(pos.coords.longitude.toFixed(4));
           const inferred = inferRegionFromCoords(lat, lon);
           state.geoData = {
-            status: "granted",
+            status: "matched",
             regionCode: inferred.regionCode,
             lat,
             lon,
             timestamp: Date.now()
           };
-
           if (el.regRegion && !el.regRegion.value) {
             const hasOption = Array.from(el.regRegion.options).some((o) => o.value === inferred.regionCode);
             if (hasOption) el.regRegion.value = inferred.regionCode;
@@ -877,23 +917,84 @@
             el.regCountryCode.value = inferred.dial;
           }
           if (el.geoLocationHint) {
-            el.geoLocationHint.innerHTML = `<span>&#10004;</span> Region matched (${inferred.dial}).`;
-          }
-          el.geoBadge.textContent = `Region: ${inferred.regionCode}`;
-        },
-        () => {
-          el.geoBadge.textContent = "Region: Auto";
-          if (el.geoLocationHint) {
-            el.geoLocationHint.textContent = "Region ready. You can also select your country above.";
+            el.geoLocationHint.textContent = `Region matched (${inferred.regionCode} ${inferred.dial}).`;
           }
         },
-        { enableHighAccuracy: false, timeout: 6000 }
+        () => {},
+        { enableHighAccuracy: false, timeout: 5000 }
       );
+    }
+
+    async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+          signal: controller.signal
+        });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function loadFirebaseConfig() {
+      if (window.__HGMA_FIREBASE_CONFIG__?.apiKey) {
+        return window.__HGMA_FIREBASE_CONFIG__;
+      }
+
+      for (const endpoint of EDGE_CONFIG_ENDPOINTS) {
+        const payload = await fetchJsonWithTimeout(endpoint);
+        if (!payload) continue;
+        const cfg = payload?.config && typeof payload.config === "object" ? payload.config : {};
+        const resolved = {
+          apiKey: cfg.apiKey || payload.apiKey || "",
+          authDomain: cfg.authDomain || "geniushgma.firebaseapp.com",
+          databaseURL: cfg.databaseURL || payload.databaseURL || "https://geniushgma-default-rtdb.firebaseio.com",
+          projectId: cfg.projectId || "geniushgma",
+          storageBucket: cfg.storageBucket || "geniushgma.appspot.com",
+          messagingSenderId: cfg.messagingSenderId || "",
+          appId: cfg.appId || ""
+        };
+        if (resolved.apiKey && !resolved.apiKey.startsWith("YOUR_")) {
+          window.__HGMA_FIREBASE_CONFIG__ = resolved;
+          return resolved;
+        }
+      }
+      return null;
+    }
+
+    async function initFirebase() {
+      const cfg = await loadFirebaseConfig();
+      if (!cfg || !cfg.apiKey) {
+        firebaseReady = false;
+        return false;
+      }
+
+      try {
+        app = getApps().length ? getApps()[0] : initializeApp(cfg);
+        auth = getAuth(app);
+        db = getDatabase(app);
+        googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
+        firebaseReady = true;
+        return true;
+      } catch (err) {
+        console.warn("Firebase init warning:", err);
+        firebaseReady = false;
+        return false;
+      }
     }
 
     async function getOrCreateAesKey() {
       if (state.cryptoKey) return state.cryptoKey;
-      if (!window.crypto || !window.crypto.subtle) return null;
+      if (!window.crypto?.subtle) return null;
 
       let saltB64 = sessionStorage.getItem(CRYPTO_SALT_KEY);
       if (!saltB64) {
@@ -936,44 +1037,31 @@
       });
     }
 
-    function updateNetworkState() {
-      const online = navigator.onLine;
-      el.netBanner.classList.toggle("visible", !online);
-      syncActionButtons();
-    }
-
-    window.addEventListener("online", updateNetworkState);
-    window.addEventListener("offline", updateNetworkState);
-
     function mapAuthError(err) {
       switch (err?.code) {
         case "auth/invalid-credential":
         case "auth/wrong-password":
         case "auth/user-not-found":
-          return "Incorrect email or password. Please check and try again.";
+          return "Incorrect email or password.";
         case "auth/invalid-email":
           return "Please enter a valid email address.";
         case "auth/email-already-in-use":
-          return "This email is already registered. Please sign in instead.";
+          return "This email is already registered. Switch to Sign In.";
         case "auth/weak-password":
-          return "Your password must be at least 8 characters long.";
+          return "Password must be at least 8 characters.";
         case "auth/network-request-failed":
-          return "Connection interrupted. Check your internet and retry.";
+          return "Network issue while connecting. Please check your connection and try again.";
         case "auth/popup-blocked":
-          return "Pop-up was blocked by your browser. Continuing with redirect...";
+          return "Pop-up blocked. Switching to redirect sign-in...";
         case "auth/popup-closed-by-user":
-          return "Google sign-in window was closed before completing.";
+          return "Google sign-in window was closed.";
         case "auth/unauthorized-domain":
-          return "This domain needs to be authorized in your Firebase sign-in settings.";
+          return "Add this domain to Firebase Authorized Domains to allow sign-in.";
         default:
-          return err?.message || "Could not complete sign in. Please try again.";
+          return err?.message || "Authentication failed. Please try again.";
       }
     }
 
-    /**
-     * Syncs the authenticated account into localStorage so profile.html and ai-workspace.html
-     * immediately show the user's name, business info, email, User ID, and storage/credit allowances.
-     */
     function syncCreatorLocalStorage(profileData) {
       try {
         const existingRaw = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY)) || {};
@@ -982,7 +1070,6 @@
           month: "long",
           day: "numeric"
         });
-
         const handleBase = (profileData.email || profileData.displayName || "creator")
           .split("@")[0]
           .toLowerCase()
@@ -990,7 +1077,7 @@
 
         const mergedProfile = {
           userId: profileData.uid || existingRaw.userId || "HGMA-" + Math.floor(100000 + Math.random() * 900000),
-          developerName: profileData.displayName || existingRaw.developerName || "Creator Account",
+          developerName: profileData.displayName || existingRaw.developerName || "Account User",
           businessName: profileData.businessName || existingRaw.businessName || "",
           businessId: profileData.businessId ?? existingRaw.businessId ?? "",
           originDate: existingRaw.originDate || originFormatted,
@@ -1064,7 +1151,7 @@
         uid: user.uid,
         email: user.email || extraData.email || existing.email || "",
         displayName:
-          String(extraData.name || existing.displayName || user.displayName || "").trim() || "Creator",
+          String(extraData.name || existing.displayName || user.displayName || "").trim() || "Account User",
         photoURL: user.photoURL || existing.photoURL || "",
         region: extraData.region || existing.region || state.geoData.regionCode || "NG",
         businessName: String(extraData.businessName || existing.businessName || "").trim(),
@@ -1094,10 +1181,12 @@
         sessionStorage.setItem(ENCRYPTED_SESSION_KEY, encrypted);
       } catch {}
 
+      state.isAuthenticated = true;
+      el.gateNotice.classList.remove("visible");
+      updateNavigationLocks();
       state.channel?.postMessage({ type: "SESSION_ACTIVE", uid: user.uid });
       renderAuthenticatedUI(profileData);
-      showToast(`Welcome, ${profileData.displayName}! Your account is ready.`, "success");
-      announceVoice(`Welcome back, ${profileData.displayName}.`);
+      showToast(`Signed in as ${profileData.displayName}.`, "success");
     }
 
     function renderAuthenticatedUI(profile) {
@@ -1106,7 +1195,7 @@
       el.panelCreate.classList.remove("active");
       el.sessionCard.classList.add("active");
 
-      el.sessionUser.textContent = profile.displayName || "Creator";
+      el.sessionUser.textContent = profile.displayName || "Account User";
       el.sessionBusiness.textContent = profile.businessName || "Personal Account";
       el.sessionEmail.textContent = profile.email || "-";
       el.sessionRegion.textContent = profile.region || "-";
@@ -1115,6 +1204,8 @@
     }
 
     function renderSignedOutUI() {
+      state.isAuthenticated = false;
+      updateNavigationLocks();
       el.sessionCard.classList.remove("active");
       el.authTabs.style.display = "grid";
       switchTab("signin");
@@ -1126,6 +1217,7 @@
         sessionStorage.removeItem(ENCRYPTED_SESSION_KEY);
         sessionStorage.removeItem(CRYPTO_SALT_KEY);
         state.cryptoKey = null;
+        state.pendingTargetUrl = null;
 
         if (firebaseReady && auth?.currentUser) {
           await signOut(auth);
@@ -1136,7 +1228,7 @@
         }
 
         renderSignedOutUI();
-        showToast("You have been signed out.", "info");
+        showToast("Signed out. Please sign in again to view your data.", "info");
       } finally {
         setBusy(false);
       }
@@ -1147,7 +1239,7 @@
         if (event.data?.type === "SESSION_CLEARED") {
           sessionStorage.removeItem(ENCRYPTED_SESSION_KEY);
           renderSignedOutUI();
-          showToast("Signed out in another tab.", "info");
+          showToast("Session ended in another tab.", "info");
         } else if (event.data?.type === "SESSION_ACTIVE" && auth?.currentUser) {
           await syncUserProfileAndRoute(auth.currentUser);
         }
@@ -1165,14 +1257,18 @@
     el.tabSignIn.addEventListener("click", () => switchTab("signin"));
     el.tabCreate.addEventListener("click", () => switchTab("create"));
 
-    // Create Account Handler
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    }
+
+    // Create Account
     el.createForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (state.isBusy) return;
 
       const name = el.regName.value.trim();
       const region = el.regRegion.value;
-      const email = el.regEmail.value.trim();
+      const email = el.regEmail.value.trim().toLowerCase();
       const password = el.regPassword.value;
       const confirmPassword = el.regConfirmPassword.value;
       const businessName = el.regBusinessName.value.trim();
@@ -1181,7 +1277,11 @@
       const phone = el.regPhone.value.trim();
 
       if (!name || !region || !email || !password || !businessName || !phone) {
-        showToast("Please fill in all required fields.", "error");
+        showToast("Please complete all required fields.", "error");
+        return;
+      }
+      if (!isValidEmail(email)) {
+        showToast("Please enter a valid email address.", "error");
         return;
       }
       if (password.length < 8) {
@@ -1198,7 +1298,10 @@
 
       try {
         if (!firebaseReady || !auth) {
-          throw new Error("Sign-up service is still connecting. Refresh and try again.");
+          await initFirebase();
+        }
+        if (!firebaseReady || !auth) {
+          throw new Error("Account service could not connect. Check your network and try again.");
         }
 
         try {
@@ -1224,6 +1327,12 @@
           countryCode,
           phone
         });
+
+        const destination = state.pendingTargetUrl || WORKSPACE_REDIRECT_URL;
+        state.pendingTargetUrl = null;
+        setTimeout(() => {
+          window.location.href = destination;
+        }, 500);
       } catch (err) {
         showToast(mapAuthError(err), "error");
       } finally {
@@ -1231,16 +1340,20 @@
       }
     });
 
-    // Email Sign In Handler
+    // Sign In
     el.signInForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (state.isBusy) return;
 
-      const email = el.loginEmail.value.trim();
+      const email = el.loginEmail.value.trim().toLowerCase();
       const password = el.loginPassword.value;
 
       if (!email || !password) {
-        showToast("Please enter both your email and password.", "error");
+        showToast("Enter your email address and password.", "error");
+        return;
+      }
+      if (!isValidEmail(email)) {
+        showToast("Please enter a valid email address.", "error");
         return;
       }
 
@@ -1249,8 +1362,12 @@
 
       try {
         if (!firebaseReady || !auth) {
-          throw new Error("Sign-in service is still connecting. Refresh and try again.");
+          await initFirebase();
         }
+        if (!firebaseReady || !auth) {
+          throw new Error("Sign-in service could not connect. Check your network and try again.");
+        }
+
         const cred = await signInWithEmailAndPassword(auth, email, password);
         let existing = {};
         if (db) {
@@ -1259,7 +1376,14 @@
             if (snapshot.exists()) existing = snapshot.val() || {};
           } catch {}
         }
+
         await syncUserProfileAndRoute(cred.user, existing);
+
+        const destination = state.pendingTargetUrl || WORKSPACE_REDIRECT_URL;
+        state.pendingTargetUrl = null;
+        setTimeout(() => {
+          window.location.href = destination;
+        }, 450);
       } catch (err) {
         showToast(mapAuthError(err), "error");
       } finally {
@@ -1267,23 +1391,23 @@
       }
     });
 
-    // Password Reset Handler
+    // Forgot Password
     el.btnForgotPassword.addEventListener("click", async () => {
-      const email = el.loginEmail.value.trim();
-      if (!email) {
-        showToast("Enter your email address in the field above first.", "info");
+      const email = el.loginEmail.value.trim().toLowerCase();
+      if (!email || !isValidEmail(email)) {
+        showToast("Enter your valid email address in the email field first.", "info");
         el.loginEmail.focus();
         return;
       }
-      if (!firebaseReady || !auth) {
-        showToast("Password reset is unavailable while offline.", "error");
-        return;
-      }
 
       setBusy(true);
       try {
+        if (!firebaseReady || !auth) await initFirebase();
+        if (!firebaseReady || !auth) {
+          throw new Error("Unable to send reset email right now. Check your connection.");
+        }
         await sendPasswordResetEmail(auth, email);
-        showToast(`Password reset instructions sent to ${email}.`, "success");
+        showToast(`Password reset email sent to ${email}.`, "success");
       } catch (err) {
         showToast(mapAuthError(err), "error");
       } finally {
@@ -1291,18 +1415,28 @@
       }
     });
 
-    // Google Sign In Handler
+    // Google Sign In
     el.btnGoogleSignIn.addEventListener("click", async () => {
       if (state.isBusy) return;
       setBusy(true);
-      showToast("Opening Google sign-in...", "info");
+      showToast("Connecting Google sign-in...", "info");
 
       try {
         if (!firebaseReady || !auth || !googleProvider) {
-          throw new Error("Google sign-in is unavailable right now. Please check your connection.");
+          await initFirebase();
         }
+        if (!firebaseReady || !auth || !googleProvider) {
+          throw new Error("Google sign-in service is temporarily unreachable. Please try again.");
+        }
+
         const cred = await signInWithPopup(auth, googleProvider);
         await syncUserProfileAndRoute(cred.user);
+
+        const destination = state.pendingTargetUrl || WORKSPACE_REDIRECT_URL;
+        state.pendingTargetUrl = null;
+        setTimeout(() => {
+          window.location.href = destination;
+        }, 450);
       } catch (err) {
         if (
           err?.code === "auth/popup-blocked" ||
@@ -1319,22 +1453,23 @@
     });
 
     el.btnContinueWorkspace.addEventListener("click", () => {
+      if (!state.isAuthenticated && !auth?.currentUser) {
+        triggerAuthGateBlock(WORKSPACE_REDIRECT_URL);
+        return;
+      }
       window.location.href = WORKSPACE_REDIRECT_URL;
     });
 
     el.btnSignOut.addEventListener("click", () => purgeSessionAndSignOut(true));
 
     async function bootAuth() {
-      updateNetworkState();
+      updateNavigationLocks();
       initGeolocation();
       await getOrCreateAesKey();
 
-      const connected = await initFirebaseFromEdge();
-
-      if (!connected || !auth) {
-        state.authReady = true;
-        syncActionButtons();
-        showToast("Could not reach the sign-in service. Check your connection and refresh.", "error");
+      const ready = await initFirebase();
+      if (!ready || !auth) {
+        renderSignedOutUI();
         return;
       }
 
@@ -1344,13 +1479,10 @@
           await syncUserProfileAndRoute(redirectRes.user);
         }
       } catch (err) {
-        console.warn("Redirect handling:", err);
+        console.warn("Redirect sign-in note:", err);
       }
 
       onAuthStateChanged(auth, async (user) => {
-        state.authReady = true;
-        syncActionButtons();
-
         if (user) {
           let existing = {};
           if (db) {
