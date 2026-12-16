@@ -2,60 +2,118 @@
  * Reads and parses the FIREBASE_CONFIG environment variable from Cloudflare.
  * Supports:
  *  - A JSON string containing Firebase config fields (or nested under `.config` / `.firebaseConfig`)
- *  - A plain API key / config string fallback
+ *  - A plain API key string fallback
  */
 export function parseFirebaseConfig(env) {
   const defaultDbUrl = "https://geniushgma-default-rtdb.firebaseio.com";
-  const raw = env && typeof env.FIREBASE_CONFIG === "string"
-    ? env.FIREBASE_CONFIG.trim()
-    : "";
+  const defaultAuthDomain = "geniushgma.firebaseapp.com";
+  const defaultProjectId = "geniushgma";
+  const defaultStorageBucket = "geniushgma.appspot.com";
+
+  const raw =
+    env && typeof env.FIREBASE_CONFIG === "string"
+      ? env.FIREBASE_CONFIG.trim()
+      : "";
 
   if (!raw) {
     return {
       raw: "",
       config: {},
       apiKey: "",
-      databaseURL: defaultDbUrl
+      databaseURL: defaultDbUrl,
+      parseError: null
     };
   }
 
+  const looksLikeJson =
+    (raw.startsWith("{") && raw.endsWith("}")) ||
+    (raw.startsWith("[") && raw.endsWith("]")) ||
+    raw.startsWith("{");
+
   try {
     const parsed = JSON.parse(raw);
-    const root = parsed && typeof parsed === "object" ? parsed : {};
+    const root = parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? parsed
+      : {};
+
     const nested =
-      (root.firebaseConfig && typeof root.firebaseConfig === "object" && root.firebaseConfig) ||
-      (root.config && typeof root.config === "object" && root.config) ||
+      (root.firebaseConfig &&
+        typeof root.firebaseConfig === "object" &&
+        !Array.isArray(root.firebaseConfig) &&
+        root.firebaseConfig) ||
+      (root.config &&
+        typeof root.config === "object" &&
+        !Array.isArray(root.config) &&
+        root.config) ||
       root;
+
+    const pickField = (...keys) => {
+      for (const key of keys) {
+        if (nested[key] !== undefined && nested[key] !== null && String(nested[key]).trim() !== "") {
+          return String(nested[key]).trim();
+        }
+        if (root[key] !== undefined && root[key] !== null && String(root[key]).trim() !== "") {
+          return String(root[key]).trim();
+        }
+      }
+      return "";
+    };
+
+    const apiKey = pickField("apiKey", "API_KEY", "api_key", "key");
+    const authDomain = pickField("authDomain", "auth_domain", "AUTH_DOMAIN") || defaultAuthDomain;
+    const databaseURL =
+      pickField("databaseURL", "databaseUrl", "database_url", "DATABASE_URL") || defaultDbUrl;
+    const projectId = pickField("projectId", "project_id", "PROJECT_ID") || defaultProjectId;
+    const storageBucket =
+      pickField("storageBucket", "storage_bucket", "STORAGE_BUCKET") || defaultStorageBucket;
+    const messagingSenderId = pickField(
+      "messagingSenderId",
+      "messaging_sender_id",
+      "MESSAGING_SENDER_ID"
+    );
+    const appId = pickField("appId", "app_id", "APP_ID");
 
     const configObj = {
       ...nested,
-      apiKey:
-        nested.apiKey ||
-        nested.API_KEY ||
-        nested.api_key ||
-        root.apiKey ||
-        root.API_KEY ||
-        "",
-      databaseURL:
-        nested.databaseURL ||
-        nested.databaseUrl ||
-        root.databaseURL ||
-        root.databaseUrl ||
-        defaultDbUrl
+      apiKey,
+      authDomain,
+      databaseURL,
+      projectId,
+      storageBucket,
+      ...(messagingSenderId ? { messagingSenderId } : {}),
+      ...(appId ? { appId } : {})
     };
 
     return {
       raw,
       config: configObj,
-      apiKey: String(configObj.apiKey || ""),
-      databaseURL: String(configObj.databaseURL || defaultDbUrl)
+      apiKey,
+      databaseURL,
+      parseError: null
     };
-  } catch {
+  } catch (err) {
+    if (looksLikeJson) {
+      return {
+        raw,
+        config: {},
+        apiKey: "",
+        databaseURL: defaultDbUrl,
+        parseError: `Invalid JSON in FIREBASE_CONFIG: ${err?.message || "parse error"}`
+      };
+    }
+
     return {
       raw,
-      config: { value: raw, apiKey: raw, databaseURL: defaultDbUrl },
+      config: {
+        apiKey: raw,
+        authDomain: defaultAuthDomain,
+        databaseURL: defaultDbUrl,
+        projectId: defaultProjectId,
+        storageBucket: defaultStorageBucket
+      },
       apiKey: raw,
-      databaseURL: defaultDbUrl
+      databaseURL: defaultDbUrl,
+      parseError: null
     };
   }
 }
@@ -89,7 +147,8 @@ function jsonResponse(payload, status = 200) {
  * Runs on Cloudflare's edge runtime (no firebase-admin or serviceAccountKey.json).
  */
 export async function onRequest(context) {
-  const { request, env } = context;
+  const request = context?.request;
+  const env = context?.env || {};
 
   if (request && request.method === "OPTIONS") {
     return new Response(null, {
@@ -121,6 +180,16 @@ export async function onRequest(context) {
     );
   }
 
+  if (parsed.parseError) {
+    return jsonResponse(
+      {
+        ok: false,
+        error: parsed.parseError
+      },
+      500
+    );
+  }
+
   return jsonResponse(
     {
       ok: true,
@@ -133,4 +202,3 @@ export async function onRequest(context) {
     200
   );
 }
- 
