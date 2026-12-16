@@ -675,11 +675,14 @@
     ];
 
     const EDGE_CONFIG_ENDPOINTS = [
+      "/firebase-synch",
+      "/functions/firebase-synch",
       "/functions/firebase_synch",
-      "/webpage_asset/functions/firebase_synch",
-      "../webpage_asset/functions/firebase_synch",
-      "../firebase_synch"
+      "../firebase-synch"
     ];
+
+    // Must match FIREBASE_SYNC_SECRET (or FIREBASE_Config_synch_secret) in Cloudflare Pages
+    const FIREBASE_SYNC_TOKEN = "3245PRcbde@";
 
     const CACHED_CONFIG_KEY = "hgma_cached_fb_cfg_v1";
     const WORKSPACE_REDIRECT_URL = "../developer/ai-workspace.html";
@@ -928,9 +931,17 @@
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
+        const headers = {
+          Accept: "application/json"
+        };
+        if (FIREBASE_SYNC_TOKEN) {
+          headers.Authorization = `Bearer ${FIREBASE_SYNC_TOKEN}`;
+          headers["X-Firebase-Sync-Key"] = FIREBASE_SYNC_TOKEN;
+        }
+
         const res = await fetch(url, {
           method: "GET",
-          headers: { Accept: "application/json" },
+          headers,
           cache: "no-store",
           signal: controller.signal
         });
@@ -999,7 +1010,7 @@
       const cfg = await loadFirebaseConfig();
       if (!cfg) {
         firebaseReady = false;
-        lastInitError = "Firebase configuration endpoint is not returning credentials yet. Ensure /functions/firebase_synch.js is deployed with FIREBASE_CONFIG set.";
+        lastInitError = "Firebase configuration endpoint is not returning credentials yet. Ensure /functions/firebase-synch.js is deployed with FIREBASE_CONFIG and FIREBASE_SYNC_SECRET set.";
         return false;
       }
 
