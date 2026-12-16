@@ -129,6 +129,55 @@ export function getFirebaseKey(env, keyName = "apiKey") {
   return config[keyName] ?? "";
 }
 
+/**
+ * Extracts token from `Authorization: Bearer <token>` or `X-Firebase-Sync-Key` header.
+ */
+function extractProvidedToken(request) {
+  if (!request || !request.headers) return "";
+
+  const authHeader = request.headers.get("Authorization") || "";
+  if (authHeader.toLowerCase().startsWith("bearer ")) {
+    return authHeader.slice(7).trim();
+  }
+
+  const customHeader = request.headers.get("X-Firebase-Sync-Key") || "";
+  return customHeader.trim();
+}
+
+/**
+ * Constant-time string comparison to reduce timing side-channel risk.
+ */
+function timingSafeEqualString(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  const encoder = new TextEncoder();
+  const bytesA = encoder.encode(a);
+  const bytesB = encoder.encode(b);
+  if (bytesA.length !== bytesB.length) return false;
+  let diff = 0;
+  for (let i = 0; i < bytesA.length; i++) {
+    diff |= bytesA[i] ^ bytesB[i];
+  }
+  return diff === 0;
+}
+
+function isAuthorizedRequest(request, env) {
+  const expectedSecret =
+    env && typeof env.FIREBASE_SYNC_SECRET === "string"
+      ? env.FIREBASE_SYNC_SECRET.trim()
+      : "";
+
+  // If no secret is configured yet, do not brick existing clients
+  if (!expectedSecret) {
+    console.warn("FIREBASE_SYNC_SECRET is not set; endpoint is currently unprotected.");
+    return true;
+  }
+
+  const providedToken = extractProvidedToken(request);
+  if (!providedToken) return false;
+
+  return timingSafeEqualString(providedToken, expectedSecret);
+}
+
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
     status,
@@ -137,7 +186,7 @@ function jsonResponse(payload, status = 200) {
       "Cache-Control": "no-store, max-age=0",
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Authorization"
+      "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Firebase-Sync-Key"
     }
   });
 }
@@ -156,7 +205,7 @@ export async function onRequest(context) {
       headers: {
         "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Methods": "GET, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type, Authorization"
+        "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Firebase-Sync-Key"
       }
     });
   }
@@ -165,6 +214,13 @@ export async function onRequest(context) {
     return jsonResponse(
       { ok: false, error: "Method not allowed. Use GET." },
       405
+    );
+  }
+
+  if (!isAuthorizedRequest(request, env)) {
+    return jsonResponse(
+      { ok: false, error: "Unauthorized" },
+      401
     );
   }
 
