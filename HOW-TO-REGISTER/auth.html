@@ -681,7 +681,7 @@
       "../firebase-synch"
     ];
 
-    // Must match FIREBASE_SYNC_SECRET (or FIREBASE_Config_synch_secret) in Cloudflare Pages
+    // Matches FIREBASE_synch_secret in Cloudflare Pages
     const FIREBASE_SYNC_TOKEN = "3245PRcbde@";
 
     const CACHED_CONFIG_KEY = "hgma_cached_fb_cfg_v1";
@@ -946,15 +946,23 @@
           cache: "no-store",
           signal: controller.signal
         });
-        if (!res.ok) {
-          return { ok: false, reason: `${url} returned HTTP ${res.status}` };
-        }
+
         const text = await res.text();
-        if (!text || text.trim().startsWith("<")) {
-          return { ok: false, reason: `${url} did not return JSON` };
+        let parsed = null;
+        try {
+          parsed = text ? JSON.parse(text) : null;
+        } catch {
+          parsed = null;
         }
-        const parsed = JSON.parse(text);
-        if (parsed && parsed.ok === false) {
+
+        if (!res.ok) {
+          const serverMsg = parsed && parsed.error ? ` (${parsed.error})` : "";
+          return { ok: false, reason: `${url} returned HTTP ${res.status}${serverMsg}` };
+        }
+        if (!parsed || typeof parsed !== "object") {
+          return { ok: false, reason: `${url} did not return a JSON object` };
+        }
+        if (parsed.ok === false) {
           return { ok: false, reason: parsed.error || `${url} reported failure` };
         }
         return { ok: true, payload: parsed };
@@ -968,13 +976,11 @@
     function normalizeConfig(rawPayload) {
       if (!rawPayload || typeof rawPayload !== "object") return null;
 
-      // Support nested { config: { ... } }, { firebaseConfig: { ... } }, or flat { apiKey, ... }
       const candidateObj =
         (rawPayload.config && typeof rawPayload.config === "object" && rawPayload.config) ||
         (rawPayload.firebaseConfig && typeof rawPayload.firebaseConfig === "object" && rawPayload.firebaseConfig) ||
         rawPayload;
 
-      // If apiKey is also at top-level of rawPayload, use it as fallback
       const rawApiKey = String(candidateObj.apiKey || rawPayload.apiKey || "").trim();
 
       const resolved = {
@@ -987,7 +993,6 @@
         appId: String(candidateObj.appId || rawPayload.appId || "").trim()
       };
 
-      // Firebase web API keys typically start with "AIza" and must not be placeholders
       if (
         !resolved.apiKey ||
         resolved.apiKey.startsWith("YOUR_") ||
@@ -1043,7 +1048,7 @@
         } catch {}
       }
 
-      lastInitError = errors[0] || "Firebase configuration endpoint is not returning a valid apiKey.";
+      lastInitError = errors[0] || "Firebase configuration endpoint did not return a valid apiKey.";
       console.warn("Firebase config load issues:", errors);
       return null;
     }
@@ -1147,7 +1152,7 @@
     function mapAuthError(err) {
       if (err?.code === "auth/invalid-api-key") {
         clearStaleCachedConfig();
-        return "Firebase API key was rejected (auth/invalid-api-key). Check FIREBASE_CONFIG in Cloudflare and redeploy.";
+        return "Firebase rejected the API key (auth/invalid-api-key). Verify apiKey in Cloudflare FIREBASE_CONFIG and redeploy.";
       }
       switch (err?.code) {
         case "auth/invalid-credential":
