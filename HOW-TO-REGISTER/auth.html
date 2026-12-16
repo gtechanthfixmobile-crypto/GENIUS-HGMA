@@ -415,15 +415,15 @@
 <body>
   <main class="shell">
     <div class="top-nav">
-      <a href="./index.html">&larr; Home</a>
-      <a href="./developer.html">Developer Deck</a>
+      <a href="../index.html">&larr; Home</a>
+      <a href="../developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">AI Lab</a>
     </div>
 
     <header class="brand-header">
       <img
         id="brandLogo"
         class="brand-logo"
-        src="./assets/1797005668426.jpg"
+        src="../assets/1797005668426.jpg"
         alt="GENIUS HGMA Logo"
       />
       <h1 class="brand-title">HGME</h1>
@@ -552,7 +552,7 @@
       <div class="session-row"><strong>Last Sync:</strong> <span id="sessionTime">-</span></div>
 
       <button id="btnContinueWorkspace" class="btn btn-primary" type="button" style="margin-top: 14px;">
-        Continue to Workspace
+        Continue to AI Lab
       </button>
       <button id="btnSignOut" class="btn btn-danger" type="button">
         Sign Out &amp; Purge Session
@@ -590,13 +590,12 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const LOGO_CANDIDATES = [
-      "./assets/1797005668426.jpg",
       "../assets/1797005668426.jpg",
-      "./1797005668426.jpg",
-      "./67.png",
-      "./167.png"
+      "./assets/1797005668426.jpg",
+      "../1797005668426.jpg",
+      "./1797005668426.jpg"
     ];
-    const WORKSPACE_REDIRECT_URL = "./workspace.html";
+    const WORKSPACE_REDIRECT_URL = "../developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html";
     const CHANNEL_NAME = "hgme_auth_sync_v1";
     const ENCRYPTED_SESSION_KEY = "hgme_enc_session_v1";
     const CRYPTO_SALT_KEY = "hgme_crypto_salt_v1";
@@ -616,10 +615,10 @@
 
     const FIREBASE_CONFIG = {
       apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "g-tech-anthoflock-security-web.firebaseapp.com",
-      databaseURL: "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com",
-      projectId: "g-tech-anthoflock-security-web",
-      storageBucket: "g-tech-anthoflock-security-web.appspot.com",
+      authDomain: "geniushgma.firebaseapp.com",
+      databaseURL: "https://geniushgma-default-rtdb.firebaseio.com",
+      projectId: "geniushgma",
+      storageBucket: "geniushgma.appspot.com",
       messagingSenderId: "YOUR_SENDER_ID",
       appId: "YOUR_APP_ID"
     };
