@@ -4,19 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070b14" />
-  <meta
-    http-equiv="Content-Security-Policy"
-    content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.gstatic.com https://*.pages.dev data: blob:; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.gstatic.com;"
-  />
   <title>HGME — Developer Workspace Auth</title>
   <link rel="icon" type="image/jpeg" href="./assets/1797005668426.jpg" />
-  <link rel="stylesheet" href="./css/global.css" />
   <style>
     :root {
       --bg: #070b14;
       --card: #0e1525;
       --card-2: #141e33;
       --border: #1e2d4a;
+      --border-focus: #3b82f6;
       --text: #eef3ff;
       --muted: #8fa1c4;
       --accent: #2563eb;
@@ -24,7 +20,8 @@
       --success: #10b981;
       --warn: #f59e0b;
       --danger: #ef4444;
-      --radius: 14px;
+      --radius: 16px;
+      --transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -36,12 +33,23 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #111c33 0%, var(--bg) 65%);
+      background: radial-gradient(circle at top, #111c33 0%, var(--bg) 75%);
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
     }
 
     .shell {
@@ -49,26 +57,45 @@
       max-width: 480px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      position: relative;
+      animation: fadeUp 0.28s ease-out;
+    }
+
+    .shell::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: var(--radius);
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(16, 185, 129, 0.12), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
 
     .top-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      font-size: 0.8rem;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
     }
 
     .top-nav a {
       color: #93c5fd;
       text-decoration: none;
       font-weight: 600;
+      transition: var(--transition);
+      padding: 4px 8px;
+      border-radius: 6px;
     }
 
     .top-nav a:hover {
+      background: rgba(147, 197, 253, 0.1);
       text-decoration: underline;
     }
 
@@ -77,40 +104,51 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .brand-logo {
-      width: 76px;
-      height: 76px;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(59, 130, 246, 0.45);
+      border: 2px solid rgba(59, 130, 246, 0.5);
       background: var(--card-2);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: var(--transition);
+    }
+
+    .brand-logo:hover {
+      transform: scale(1.04);
+      border-color: rgba(59, 130, 246, 0.85);
     }
 
     .brand-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #fff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .brand-sub {
       color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 4px;
+      font-size: 0.9rem;
+      margin-top: 6px;
     }
 
     .net-banner {
       display: none;
-      margin-bottom: 14px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      background: rgba(245, 158, 11, 0.14);
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.45);
       color: #fcd34d;
+      animation: pulseSoft 2s infinite;
     }
 
     .net-banner.visible {
@@ -120,32 +158,35 @@
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
       background: var(--bg);
-      padding: 5px;
-      border-radius: 12px;
+      padding: 6px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
 
     .tab-btn {
       padding: 10px;
       border: none;
-      border-radius: 9px;
+      border-radius: 10px;
       background: transparent;
       color: var(--muted);
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s ease;
+      transition: var(--transition);
+      font-size: 0.9rem;
     }
 
     .tab-btn.active {
       background: var(--accent);
       color: #fff;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
     }
 
     .panel {
       display: none;
+      animation: fadeUp 0.22s ease-out;
     }
 
     .panel.active {
@@ -153,29 +194,36 @@
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 6px;
+      font-weight: 500;
     }
 
     input, select {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 11px;
+      padding: 12px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--text);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       outline: none;
+      transition: var(--transition);
     }
 
     input:focus, select:focus {
-      border-color: var(--accent);
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    input::placeholder {
+      color: rgba(143, 161, 196, 0.42);
     }
 
     .phone-row {
@@ -185,39 +233,49 @@
     }
 
     .field-hint {
-      margin-top: 5px;
-      font-size: 0.78rem;
+      margin-top: 6px;
+      font-size: 0.8rem;
       color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn {
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 16px;
       border: none;
-      border-radius: 11px;
+      border-radius: 12px;
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: 0.2s ease;
-      margin-bottom: 10px;
+      gap: 10px;
+      transition: var(--transition);
+      margin-bottom: 12px;
     }
 
     .btn:disabled {
-      opacity: 0.55;
+      opacity: 0.6;
       cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
     }
 
     .btn-primary {
       background: var(--accent);
       color: #fff;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
     }
 
     .btn-primary:hover:not(:disabled) {
       background: var(--accent-hover);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
     }
 
     .btn-secondary {
@@ -226,71 +284,107 @@
       border: 1px solid var(--border);
     }
 
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
     .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
+      background: rgba(239, 68, 68, 0.12);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.2);
     }
 
     .divider {
       text-align: center;
       color: var(--muted);
-      font-size: 0.78rem;
-      margin: 12px 0;
+      font-size: 0.8rem;
+      margin: 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .status-box {
-      margin-top: 14px;
-      padding: 11px 13px;
-      border-radius: 11px;
-      font-size: 0.85rem;
-      line-height: 1.4;
-      display: none;
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .status-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
       border: 1px solid transparent;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition);
+      z-index: 1000;
+      max-width: 380px;
+      pointer-events: none;
     }
 
-    .status-box.show {
-      display: block;
+    .status-toast.show {
+      transform: translateY(0);
+      opacity: 1;
     }
 
-    .status-box.info {
-      background: rgba(37, 99, 235, 0.14);
-      border-color: rgba(37, 99, 235, 0.4);
+    .status-toast.info {
+      background: #1e2d4a;
+      border-color: var(--border-focus);
       color: #bfdbfe;
     }
 
-    .status-box.success {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.45);
+    .status-toast.success {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.5);
       color: #a7f3d0;
     }
 
-    .status-box.error {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.45);
+    .status-toast.error {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.5);
       color: #fecaca;
     }
 
     .footer-meta {
-      margin-top: 18px;
-      padding-top: 14px;
+      margin-top: 24px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
       gap: 10px;
-      flex-wrap: wrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--success);
     }
 
     .session-card {
       display: none;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 14px;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 16px;
+      animation: fadeUp 0.24s ease-out;
     }
 
     .session-card.active {
@@ -298,14 +392,23 @@
     }
 
     .session-row {
-      font-size: 0.86rem;
-      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
       color: var(--muted);
       word-break: break-word;
     }
 
     .session-row strong {
       color: var(--text);
+    }
+
+    .google-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -328,7 +431,7 @@
     </header>
 
     <div id="netBanner" class="net-banner" role="status">
-      You are offline. Network requests are paused until connection returns.
+      You are offline. Network operations will resume once connectivity returns.
     </div>
 
     <div id="authTabs" class="tabs" role="tablist">
@@ -336,12 +439,11 @@
       <button id="tabCreate" class="tab-btn" type="button" role="tab">Create Account</button>
     </div>
 
-    <!-- Sign In Panel -->
     <section id="panelSignIn" class="panel active">
       <form id="signInForm" novalidate>
         <div class="field">
           <label for="loginEmail">Email Address</label>
-          <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="developer@hgma.ai" required />
         </div>
         <div class="field">
           <label for="loginPassword">Password</label>
@@ -355,103 +457,101 @@
       <div class="divider">or continue with</div>
 
       <button id="btnGoogleSignIn" class="btn btn-secondary" type="button" disabled>
-        <span>G</span> Continue with Google
+        <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        Continue with Google
       </button>
     </section>
 
-    <!-- Create Account Panel -->
     <section id="panelCreate" class="panel">
       <form id="createForm" novalidate>
-        <!-- 1. Full Name -->
         <div class="field">
           <label for="regName">Full Name</label>
           <input id="regName" type="text" placeholder="Enter your full name" required />
         </div>
 
-        <!-- 2. Region / Nationality -->
         <div class="field">
           <label for="regRegion">Region / Nationality</label>
           <select id="regRegion" required>
             <option value="" disabled selected>Select your region or nationality</option>
-            <option value="NG" data-dial="+234">Nigeria (NG)</option>
-            <option value="US" data-dial="+1">United States (US)</option>
-            <option value="GB" data-dial="+44">United Kingdom (GB)</option>
-            <option value="CA" data-dial="+1">Canada (CA)</option>
-            <option value="DE" data-dial="+49">Germany (DE)</option>
-            <option value="FR" data-dial="+33">France (FR)</option>
-            <option value="IN" data-dial="+91">India (IN)</option>
-            <option value="ZA" data-dial="+27">South Africa (ZA)</option>
-            <option value="GH" data-dial="+233">Ghana (GH)</option>
-            <option value="KE" data-dial="+254">Kenya (KE)</option>
+            <option value="NG">Nigeria (NG)</option>
+            <option value="US">United States (US)</option>
+            <option value="GB">United Kingdom (GB)</option>
+            <option value="CA">Canada (CA)</option>
+            <option value="DE">Germany (DE)</option>
+            <option value="FR">France (FR)</option>
+            <option value="IN">India (IN)</option>
+            <option value="ZA">South Africa (ZA)</option>
+            <option value="GH">Ghana (GH)</option>
+            <option value="KE">Kenya (KE)</option>
           </select>
         </div>
 
         <div class="field">
           <label for="regEmail">Email Address</label>
-          <input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+          <input id="regEmail" type="email" autocomplete="email" placeholder="developer@hgma.ai" required />
         </div>
 
-        <!-- 6. Password -->
         <div class="field">
           <label for="regPassword">Password (min 8 characters)</label>
           <input id="regPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Create a password" required />
         </div>
 
-        <!-- 3. Confirm Password -->
         <div class="field">
           <label for="regConfirmPassword">Confirm Password</label>
           <input id="regConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Confirm your password" required />
         </div>
 
-        <!-- 5. Business Name -->
         <div class="field">
           <label for="regBusinessName">Business Name</label>
           <input id="regBusinessName" type="text" placeholder="Enter your business or studio name" required />
         </div>
 
-        <!-- 4. Business ID (Optional) -->
         <div class="field">
           <label for="regBusinessId">Business ID (Optional)</label>
-          <input id="regBusinessId" type="text" placeholder="Optional business registration or ID" />
+          <input id="regBusinessId" type="text" placeholder="Optional registration or ID" />
         </div>
 
-        <!-- 8 & 9. Phone Number, Country Code & Geolocation-Detected Location/ID -->
         <div class="field">
-          <label for="regPhone">Phone Number &amp; Country Code</label>
+          <label for="regPhone">Phone Number</label>
           <div class="phone-row">
             <select id="regCountryCode" aria-label="Country Phone Code">
-              <option value="+234" data-region="NG">+234 (NG)</option>
-              <option value="+1" data-region="US">+1 (US/CA)</option>
-              <option value="+44" data-region="GB">+44 (UK)</option>
-              <option value="+49" data-region="DE">+49 (DE)</option>
-              <option value="+33" data-region="FR">+33 (FR)</option>
-              <option value="+91" data-region="IN">+91 (IN)</option>
-              <option value="+27" data-region="ZA">+27 (ZA)</option>
-              <option value="+233" data-region="GH">+233 (GH)</option>
-              <option value="+254" data-region="KE">+254 (KE)</option>
+              <option value="+234">+234 (NG)</option>
+              <option value="+1">+1 (US/CA)</option>
+              <option value="+44">+44 (UK)</option>
+              <option value="+49">+49 (DE)</option>
+              <option value="+33">+33 (FR)</option>
+              <option value="+91">+91 (IN)</option>
+              <option value="+27">+27 (ZA)</option>
+              <option value="+233">+233 (GH)</option>
+              <option value="+254">+254 (KE)</option>
             </select>
             <input id="regPhone" type="tel" placeholder="801 234 5678" required />
           </div>
           <div class="field-hint" id="geoLocationHint">
-            Geolocation permission is used to auto-detect your region code and location address for your profile.
+            <span>&#9881;</span> Automatically detecting region for faster activation.
           </div>
         </div>
 
         <button id="btnCreateAccount" class="btn btn-primary" type="submit" disabled>
-          Create Account
+          Create Workspace Account
         </button>
       </form>
     </section>
 
-    <!-- Active Session Card -->
     <section id="sessionCard" class="session-card" aria-live="polite">
-      <div class="session-row"><strong>Status:</strong> Authenticated</div>
+      <div class="session-row"><strong>Status:</strong> <span>Active Session</span></div>
       <div class="session-row"><strong>User:</strong> <span id="sessionUser">-</span></div>
       <div class="session-row"><strong>Email:</strong> <span id="sessionEmail">-</span></div>
       <div class="session-row"><strong>Region:</strong> <span id="sessionRegion">-</span></div>
       <div class="session-row"><strong>Phone:</strong> <span id="sessionPhone">-</span></div>
-      <div class="session-row"><strong>Last Timestamp:</strong> <span id="sessionTime">-</span></div>
-      <button id="btnContinueWorkspace" class="btn btn-primary" type="button">
+      <div class="session-row"><strong>Last Sync:</strong> <span id="sessionTime">-</span></div>
+
+      <button id="btnContinueWorkspace" class="btn btn-primary" type="button" style="margin-top: 14px;">
         Continue to Workspace
       </button>
       <button id="btnSignOut" class="btn btn-danger" type="button">
@@ -459,13 +559,13 @@
       </button>
     </section>
 
-    <div id="statusBox" class="status-box" role="alert"></div>
-
     <footer class="footer-meta">
-      <span id="authReadinessBadge">Auth: Booting</span>
-      <span id="geoBadge">Geo: Requesting...</span>
+      <span><span class="pulse-dot"></span> <span id="authReadinessBadge">Auth: Booting</span></span>
+      <span id="geoBadge">Geo: Standby</span>
     </footer>
   </main>
+
+  <div id="statusToast" class="status-toast" role="alert"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -491,6 +591,7 @@
 
     const LOGO_CANDIDATES = [
       "./assets/1797005668426.jpg",
+      "../assets/1797005668426.jpg",
       "./1797005668426.jpg",
       "./67.png",
       "./167.png"
@@ -500,7 +601,19 @@
     const ENCRYPTED_SESSION_KEY = "hgme_enc_session_v1";
     const CRYPTO_SALT_KEY = "hgme_crypto_salt_v1";
 
-    // Connected to your live RTDB endpoint; replace API/project keys with your own Firebase web keys if needed
+    const REGION_TO_DIAL = {
+      NG: "+234",
+      US: "+1",
+      GB: "+44",
+      CA: "+1",
+      DE: "+49",
+      FR: "+33",
+      IN: "+91",
+      ZA: "+27",
+      GH: "+233",
+      KE: "+254"
+    };
+
     const FIREBASE_CONFIG = {
       apiKey: "YOUR_FIREBASE_API_KEY",
       authDomain: "g-tech-anthoflock-security-web.firebaseapp.com",
@@ -544,12 +657,11 @@
       sessionTime: document.getElementById("sessionTime"),
       btnContinueWorkspace: document.getElementById("btnContinueWorkspace"),
       btnSignOut: document.getElementById("btnSignOut"),
-      statusBox: document.getElementById("statusBox"),
+      statusToast: document.getElementById("statusToast"),
       authReadinessBadge: document.getElementById("authReadinessBadge"),
       geoBadge: document.getElementById("geoBadge")
     };
 
-    // Resilient logo loader across folder paths
     let logoIndex = 0;
     function applyNextLogo() {
       if (!el.brandLogo || logoIndex >= LOGO_CANDIDATES.length) return;
@@ -572,35 +684,42 @@
       googleProvider.setCustomParameters({ prompt: "select_account" });
       firebaseReady = true;
     } catch (initErr) {
-      console.warn("Firebase SDK init fallback mode:", initErr);
+      console.warn("Auth initialization fallback:", initErr);
     }
 
     const state = {
       authReady: false,
       isBusy: false,
-      failedAttempts: 0,
-      backoffUntil: 0,
       channel: typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null,
       cryptoKey: null,
       geoData: {
         status: "pending",
+        regionCode: "NG",
         lat: null,
         lon: null,
-        accuracy: null,
-        regionCode: null,
-        locationAddress: "Pending geolocation permission",
         timestamp: null
       }
     };
 
-    function setStatus(message, type = "info") {
+    function showToast(message, type = "info") {
       if (!message) {
-        el.statusBox.className = "status-box";
-        el.statusBox.textContent = "";
+        el.statusToast.className = "status-toast";
         return;
       }
-      el.statusBox.className = `status-box show ${type}`;
-      el.statusBox.textContent = message;
+      el.statusToast.textContent = message;
+      el.statusToast.className = `status-toast show ${type}`;
+      clearTimeout(el.statusToast.timer);
+      el.statusToast.timer = setTimeout(() => {
+        el.statusToast.className = "status-toast";
+      }, 4500);
+    }
+
+    function announceVoice(text) {
+      if (window.apexVoice && typeof window.apexVoice.remoteSpeak === "function") {
+        try {
+          window.apexVoice.remoteSpeak(text, { source: "auth.html" });
+        } catch {}
+      }
     }
 
     function syncActionButtons() {
@@ -613,11 +732,11 @@
         el.btnEmailSignIn.textContent = "Initializing Auth...";
         el.authReadinessBadge.textContent = "Auth: Booting";
       } else if (state.isBusy) {
-        el.btnEmailSignIn.textContent = "Authenticating...";
+        el.btnEmailSignIn.textContent = "Processing...";
         el.authReadinessBadge.textContent = "Auth: Busy";
       } else {
         el.btnEmailSignIn.textContent = "Sign In";
-        el.authReadinessBadge.textContent = "Auth: Ready";
+        el.authReadinessBadge.textContent = "Auth: Active";
       }
     }
 
@@ -626,96 +745,71 @@
       syncActionButtons();
     }
 
-    // Sync region selector and phone country code automatically
     el.regRegion.addEventListener("change", () => {
-      const opt = el.regRegion.selectedOptions[0];
-      const dial = opt?.dataset?.dial;
+      const dial = REGION_TO_DIAL[el.regRegion.value];
       if (dial && el.regCountryCode) {
         el.regCountryCode.value = dial;
       }
     });
 
     function inferRegionFromCoords(lat, lon) {
-      // Rough bounding check for Nigeria, otherwise fallback to timezone/browser region
       if (lat >= 4.0 && lat <= 14.0 && lon >= 2.6 && lon <= 14.7) {
-        return { regionCode: "NG", dial: "+234", label: "Nigeria (Geolocation)" };
+        return { regionCode: "NG", dial: "+234" };
       }
       try {
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-        if (tz.includes("Lagos")) return { regionCode: "NG", dial: "+234", label: "Nigeria (Timezone)" };
+        if (tz.includes("Lagos")) return { regionCode: "NG", dial: "+234" };
         if (tz.includes("New_York") || tz.includes("Chicago") || tz.includes("Los_Angeles")) {
-          return { regionCode: "US", dial: "+1", label: "United States (Timezone)" };
+          return { regionCode: "US", dial: "+1" };
         }
-        if (tz.includes("London")) return { regionCode: "GB", dial: "+44", label: "United Kingdom (Timezone)" };
-      } catch (_e) {}
-      return { regionCode: "NG", dial: "+234", label: "Default Region" };
+        if (tz.includes("London")) return { regionCode: "GB", dial: "+44" };
+      } catch {}
+      return { regionCode: "NG", dial: "+234" };
     }
 
-    // Automatic Geolocation Permission & Phone Country Code Mapping (Requirements 8 & 9)
-    function captureGeolocation() {
+    function initGeolocation() {
       if (!("geolocation" in navigator)) {
-        const fallback = inferRegionFromCoords(0, 0);
-        state.geoData = {
-          status: "unsupported",
-          lat: null,
-          lon: null,
-          accuracy: null,
-          regionCode: fallback.regionCode,
-          locationAddress: fallback.label,
-          timestamp: Date.now()
-        };
-        el.geoBadge.textContent = "Geo: Fallback";
-        el.geoLocationHint.textContent = `Geolocation unavailable — using ${fallback.label} (${fallback.dial}).`;
+        el.geoBadge.textContent = "Geo: Auto";
+        el.geoLocationHint.textContent = "Region fallback active (+234).";
         return;
       }
 
-      el.geoBadge.textContent = "Geo: Requesting...";
+      el.geoBadge.textContent = "Geo: Checking...";
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const lat = Number(pos.coords.latitude.toFixed(6));
-          const lon = Number(pos.coords.longitude.toFixed(6));
+          const lat = Number(pos.coords.latitude.toFixed(4));
+          const lon = Number(pos.coords.longitude.toFixed(4));
           const inferred = inferRegionFromCoords(lat, lon);
-
           state.geoData = {
             status: "granted",
+            regionCode: inferred.regionCode,
             lat,
             lon,
-            accuracy: Math.round(pos.coords.accuracy || 0),
-            regionCode: inferred.regionCode,
-            locationAddress: `${lat}, ${lon} (${inferred.label})`,
-            timestamp: pos.timestamp || Date.now()
+            timestamp: Date.now()
           };
 
           if (el.regRegion && !el.regRegion.value) {
-            const exists = Array.from(el.regRegion.options).some((o) => o.value === inferred.regionCode);
-            if (exists) el.regRegion.value = inferred.regionCode;
+            const hasOption = Array.from(el.regRegion.options).some((o) => o.value === inferred.regionCode);
+            if (hasOption) el.regRegion.value = inferred.regionCode;
           }
           if (el.regCountryCode) {
             el.regCountryCode.value = inferred.dial;
           }
-
+          if (el.geoLocationHint) {
+            el.geoLocationHint.innerHTML = `<span>&#10004;</span> Region matched (${inferred.dial}) at ${lat}, ${lon}.`;
+          }
           el.geoBadge.textContent = "Geo: Tracked";
-          el.geoLocationHint.textContent = `Tracked (${inferred.dial}) • Coords: ${lat}, ${lon}`;
         },
-        (err) => {
-          const fallback = inferRegionFromCoords(0, 0);
-          state.geoData = {
-            status: "denied_or_fallback",
-            lat: null,
-            lon: null,
-            accuracy: null,
-            regionCode: fallback.regionCode,
-            locationAddress: `${fallback.label} (${err?.message || "Permission fallback"})`,
-            timestamp: Date.now()
-          };
-          el.geoBadge.textContent = "Geo: Fallback";
-          el.geoLocationHint.textContent = `Location permission not granted — fallback applied (${fallback.dial}). You can still complete sign-up.`;
+        () => {
+          el.geoBadge.textContent = "Geo: Auto";
+          if (el.geoLocationHint) {
+            el.geoLocationHint.textContent = "Automatic region ready. You can also choose manually.";
+          }
         },
-        { enableHighAccuracy: true, timeout: 7000, maximumAge: 60000 }
+        { enableHighAccuracy: false, timeout: 6000 }
       );
     }
 
-    // AES-GCM Encryption Helper
     async function getOrCreateAesKey() {
       if (state.cryptoKey) return state.cryptoKey;
       if (!window.crypto || !window.crypto.subtle) return null;
@@ -728,19 +822,15 @@
       }
 
       const rawSalt = Uint8Array.from(atob(saltB64), (c) => c.charCodeAt(0));
-      const material = `${window.location.origin}|${navigator.userAgent}|HGME_V1`;
+      const material = `${window.location.origin}|HGME_V1`;
       const enc = new TextEncoder();
 
       const keyMaterial = await window.crypto.subtle.importKey(
-        "raw",
-        enc.encode(material),
-        "PBKDF2",
-        false,
-        ["deriveKey"]
+        "raw", enc.encode(material), "PBKDF2", false, ["deriveKey"]
       );
 
       state.cryptoKey = await window.crypto.subtle.deriveKey(
-        { name: "PBKDF2", salt: rawSalt, iterations: 100000, hash: "SHA-256" },
+        { name: "PBKDF2", salt: rawSalt, iterations: 60000, hash: "SHA-256" },
         keyMaterial,
         { name: "AES-GCM", length: 256 },
         false,
@@ -765,92 +855,24 @@
       });
     }
 
-    // Network Guard & Retry
     function updateNetworkState() {
       const online = navigator.onLine;
       el.netBanner.classList.toggle("visible", !online);
       syncActionButtons();
     }
 
-    function ensureOnline() {
-      if (!navigator.onLine) {
-        throw new Error("OFFLINE_NO_NETWORK");
-      }
-    }
-
     window.addEventListener("online", updateNetworkState);
     window.addEventListener("offline", updateNetworkState);
 
-    function getBackoffRemainingMs() {
-      return Math.max(0, state.backoffUntil - Date.now());
-    }
-
-    function recordFailureAndCalcBackoff() {
-      state.failedAttempts += 1;
-      const delayMs = Math.min(30000, 1000 * Math.pow(2, state.failedAttempts - 1));
-      state.backoffUntil = Date.now() + delayMs;
-      return delayMs;
-    }
-
-    function resetBackoff() {
-      state.failedAttempts = 0;
-      state.backoffUntil = 0;
-    }
-
-    async function runWithRetry(fn, maxRetries = 2) {
-      ensureOnline();
-      const waitMs = getBackoffRemainingMs();
-      if (waitMs > 0) {
-        const secs = Math.ceil(waitMs / 1000);
-        throw new Error(`RATE_BACKOFF:${secs}`);
-      }
-
-      let lastErr;
-      for (let attempt = 0; attempt <= maxRetries; attempt++) {
-        try {
-          ensureOnline();
-          const result = await fn();
-          resetBackoff();
-          return result;
-        } catch (err) {
-          lastErr = err;
-          const retriable =
-            err?.code === "auth/network-request-failed" ||
-            err?.code === "auth/too-many-requests" ||
-            err?.message === "OFFLINE_NO_NETWORK";
-          if (!retriable || attempt === maxRetries) break;
-          await new Promise((r) => setTimeout(r, 400 * Math.pow(2, attempt)));
-        }
-      }
-
-      recordFailureAndCalcBackoff();
-      throw lastErr;
-    }
-
     function mapAuthError(err) {
-      if (err?.message === "OFFLINE_NO_NETWORK") {
-        return "No internet connection detected. Check your network and try again.";
-      }
-      if (err?.message?.startsWith("RATE_BACKOFF:")) {
-        return `Too many attempts. Please wait ${err.message.split(":")[1]}s before retrying.`;
-      }
       switch (err?.code) {
-        case "auth/invalid-credential":
-        case "auth/wrong-password":
-        case "auth/user-not-found":
-          return "Invalid email or password.";
-        case "auth/email-already-in-use":
-          return "An account with this email already exists. Switch to Sign In instead.";
-        case "auth/weak-password":
-          return "Password must be at least 8 characters.";
-        case "auth/invalid-email":
-          return "Please enter a valid email address.";
-        case "auth/popup-blocked":
-          return "Pop-up was blocked by your browser. Switching to redirect sign-in...";
-        case "auth/popup-closed-by-user":
-          return "Google sign-in window was closed before completing.";
-        default:
-          return err?.message || "Authentication failed. Please try again.";
+        case "auth/invalid-credential": return "Incorrect email or password.";
+        case "auth/email-already-in-use": return "This email is already registered. Switch to Sign In.";
+        case "auth/weak-password": return "Password must be at least 8 characters.";
+        case "auth/network-request-failed": return "Network error. Please check your connection.";
+        case "auth/popup-blocked": return "Pop-up blocked. Switching to redirect sign-in...";
+        case "auth/popup-closed-by-user": return "Google sign-in window was closed.";
+        default: return err?.message || "Authentication failed.";
       }
     }
 
@@ -860,7 +882,7 @@
       const providers = (user.providerData || []).map((p) => p.providerId);
       const emailKey = (user.email || extraData.email || "").trim().toLowerCase();
 
-      let existingSnapVal = {};
+      let existing = {};
       if (firebaseReady && db && user.uid) {
         try {
           if (emailKey) {
@@ -868,7 +890,7 @@
             const emailIndexRef = ref(db, `emailRegistry/${safeEmailKey}`);
             const emailSnap = await get(emailIndexRef);
             if (emailSnap.exists() && emailSnap.val()?.uid && emailSnap.val().uid !== user.uid) {
-              throw new Error("One account per email is enforced: this email is bound to another profile.");
+              throw new Error("This email is already linked to another account.");
             }
             if (!emailSnap.exists()) {
               await set(emailIndexRef, {
@@ -879,61 +901,52 @@
             }
           }
 
-          const userRef = ref(db, `users/${user.uid}`);
-          const snap = await get(userRef);
-          if (snap.exists()) existingSnapVal = snap.val() || {};
-        } catch (dbReadErr) {
-          if (String(dbReadErr?.message || "").includes("One account per email")) {
-            throw dbReadErr;
-          }
-          console.warn("RTDB read fallback:", dbReadErr);
+          const snap = await get(ref(db, `users/${user.uid}`));
+          if (snap.exists()) existing = snap.val() || {};
+        } catch (dbErr) {
+          if (String(dbErr?.message || "").includes("already linked")) throw dbErr;
+          console.warn("Profile read fallback:", dbErr);
         }
       }
 
-      const dialCode = extraData.countryCode || existingSnapVal.countryCode || el.regCountryCode?.value || "+234";
-      const rawPhone = String(extraData.phone || existingSnapVal.phoneNumber || "").trim();
-      const fullPhone = rawPhone
-        ? (rawPhone.startsWith("+") ? rawPhone : `${dialCode} ${rawPhone}`)
-        : (existingSnapVal.phone || "");
+      const dialCode = extraData.countryCode || existing.countryCode || el.regCountryCode?.value || "+234";
+      const rawPhone = String(extraData.phone || existing.phoneNumber || "").trim();
 
       const profileData = {
         uid: user.uid,
-        email: user.email || extraData.email || existingSnapVal.email || "",
+        email: user.email || extraData.email || existing.email || "",
         displayName:
-          String(extraData.name || existingSnapVal.displayName || user.displayName || "").trim() ||
-          ((user.email || "").split("@")[0] || "Developer"),
-        region: extraData.region || existingSnapVal.region || state.geoData.regionCode || "NG",
-        businessName: String(extraData.businessName || existingSnapVal.businessName || "").trim(),
-        businessId: extraData.businessId !== undefined
-          ? (extraData.businessId || null)
-          : (existingSnapVal.businessId ?? null),
+          String(extraData.name || existing.displayName || user.displayName || "").trim() || "Developer",
+        region: extraData.region || existing.region || state.geoData.regionCode || "NG",
+        businessName: String(extraData.businessName || existing.businessName || "").trim(),
+        businessId: extraData.businessId !== undefined ? (extraData.businessId || null) : (existing.businessId ?? null),
         countryCode: dialCode,
-        phoneNumber: rawPhone || existingSnapVal.phoneNumber || "",
-        phone: fullPhone,
+        phoneNumber: rawPhone,
+        phone: rawPhone ? (rawPhone.startsWith("+") ? rawPhone : `${dialCode} ${rawPhone}`) : (existing.phone || ""),
         geoData: state.geoData,
         providers: providers.length ? providers : ["password"],
         lastAuthTimestamp: nowIso,
-        lastSignInAt: nowMs,
         updatedAt: nowMs,
-        createdAt: existingSnapVal.createdAt || nowMs
+        createdAt: existing.createdAt || nowMs
       };
 
       if (firebaseReady && db && user.uid) {
         try {
           await update(ref(db, `users/${user.uid}`), profileData);
-        } catch (dbWriteErr) {
-          console.warn("RTDB write fallback:", dbWriteErr);
+        } catch (writeErr) {
+          console.warn("Profile write fallback:", writeErr);
         }
       }
 
       try {
         const encrypted = await encryptSessionPayload(profileData);
         sessionStorage.setItem(ENCRYPTED_SESSION_KEY, encrypted);
-      } catch (_e) {}
+      } catch {}
 
       state.channel?.postMessage({ type: "SESSION_ACTIVE", uid: user.uid });
       renderAuthenticatedUI(profileData);
-      setStatus(`Authenticated as ${profileData.displayName}.`, "success");
+      showToast(`Signed in as ${profileData.displayName}.`, "success");
+      announceVoice(`Welcome back, ${profileData.displayName}.`);
     }
 
     function renderAuthenticatedUI(profile) {
@@ -943,9 +956,9 @@
       el.sessionCard.classList.add("active");
 
       el.sessionUser.textContent = profile.displayName || "Developer";
-      el.sessionEmail.textContent = profile.email || "No email";
+      el.sessionEmail.textContent = profile.email || "-";
       el.sessionRegion.textContent = profile.region || "-";
-      el.sessionPhone.textContent = profile.phone || "-";
+      el.sessionPhone.textContent = profile.phone || "Not configured";
       el.sessionTime.textContent = profile.lastAuthTimestamp || new Date().toISOString();
     }
 
@@ -971,9 +984,7 @@
         }
 
         renderSignedOutUI();
-        setStatus("Signed out and purged local session data.", "info");
-      } catch (err) {
-        setStatus(mapAuthError(err), "error");
+        showToast("Session signed out and cleared.", "info");
       } finally {
         setBusy(false);
       }
@@ -984,18 +995,12 @@
         if (event.data?.type === "SESSION_CLEARED") {
           sessionStorage.removeItem(ENCRYPTED_SESSION_KEY);
           renderSignedOutUI();
-          setStatus("Session ended in another tab.", "info");
-        } else if (event.data?.type === "SESSION_ACTIVE" && firebaseReady && auth?.currentUser) {
+          showToast("Session closed in another tab.", "info");
+        } else if (event.data?.type === "SESSION_ACTIVE" && auth?.currentUser) {
           await syncUserProfileAndRoute(auth.currentUser);
         }
       };
     }
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === ENCRYPTED_SESSION_KEY && !e.newValue) {
-        renderSignedOutUI();
-      }
-    });
 
     function switchTab(mode) {
       const isSignIn = mode === "signin";
@@ -1003,7 +1008,6 @@
       el.tabCreate.classList.toggle("active", !isSignIn);
       el.panelSignIn.classList.toggle("active", isSignIn);
       el.panelCreate.classList.toggle("active", !isSignIn);
-      setStatus("");
     }
 
     el.tabSignIn.addEventListener("click", () => switchTab("signin"));
@@ -1011,7 +1015,7 @@
 
     el.createForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!state.authReady || state.isBusy) return;
+      if (state.isBusy) return;
 
       const name = el.regName.value.trim();
       const region = el.regRegion.value;
@@ -1020,38 +1024,32 @@
       const confirmPassword = el.regConfirmPassword.value;
       const businessName = el.regBusinessName.value.trim();
       const businessId = el.regBusinessId.value.trim() || null;
-      const countryCode = el.regCountryCode.value || "+234";
+      const countryCode = el.regCountryCode.value;
       const phone = el.regPhone.value.trim();
 
       if (!name || !region || !email || !password || !businessName || !phone) {
-        setStatus("Please fill out all required fields.", "error");
+        showToast("Please complete all required fields.", "error");
         return;
       }
-
       if (password.length < 8) {
-        setStatus("Password must be at least 8 characters long.", "error");
+        showToast("Password must be at least 8 characters.", "error");
         return;
       }
-
       if (password !== confirmPassword) {
-        setStatus("Passwords do not match.", "error");
+        showToast("Passwords do not match.", "error");
         return;
       }
 
       setBusy(true);
-      setStatus("Creating account...", "info");
+      showToast("Creating workspace account...", "info");
 
       try {
-        if (!firebaseReady || !auth) {
-          throw new Error("Firebase Auth is not configured with a valid apiKey yet.");
-        }
-
-        const existingMethods = await runWithRetry(() => fetchSignInMethodsForEmail(auth, email));
-        if (Array.isArray(existingMethods) && existingMethods.length > 0) {
+        if (!firebaseReady || !auth) throw new Error("Auth configuration incomplete.");
+        const methods = await fetchSignInMethodsForEmail(auth, email);
+        if (Array.isArray(methods) && methods.length > 0) {
           throw { code: "auth/email-already-in-use" };
         }
-
-        const cred = await runWithRetry(() => createUserWithEmailAndPassword(auth, email, password));
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
         await syncUserProfileAndRoute(cred.user, {
           name,
           region,
@@ -1062,7 +1060,7 @@
           phone
         });
       } catch (err) {
-        setStatus(mapAuthError(err), "error");
+        showToast(mapAuthError(err), "error");
       } finally {
         setBusy(false);
       }
@@ -1070,24 +1068,22 @@
 
     el.signInForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!state.authReady || state.isBusy) return;
+      if (state.isBusy) return;
 
       const email = el.loginEmail.value.trim();
       const password = el.loginPassword.value;
 
       if (!email || !password) {
-        setStatus("Please enter both your email address and password.", "error");
+        showToast("Enter your email and password.", "error");
         return;
       }
 
       setBusy(true);
-      setStatus("Signing in...", "info");
+      showToast("Signing in...", "info");
 
       try {
-        if (!firebaseReady || !auth) {
-          throw new Error("Firebase Auth is not configured with a valid apiKey yet.");
-        }
-        const cred = await runWithRetry(() => signInWithEmailAndPassword(auth, email, password));
+        if (!firebaseReady || !auth) throw new Error("Auth configuration incomplete.");
+        const cred = await signInWithEmailAndPassword(auth, email, password);
         let existing = {};
         if (db) {
           const snapshot = await get(ref(db, `users/${cred.user.uid}`));
@@ -1095,36 +1091,33 @@
         }
         await syncUserProfileAndRoute(cred.user, existing);
       } catch (err) {
-        setStatus(mapAuthError(err), "error");
+        showToast(mapAuthError(err), "error");
       } finally {
         setBusy(false);
       }
     });
 
     el.btnGoogleSignIn.addEventListener("click", async () => {
-      if (!state.authReady || state.isBusy) return;
+      if (state.isBusy) return;
       setBusy(true);
-      setStatus("Launching Google Sign-In...", "info");
+      showToast("Opening Google sign-in...", "info");
 
       try {
-        ensureOnline();
         if (!firebaseReady || !auth || !googleProvider) {
-          throw new Error("Firebase Auth is not configured with a valid apiKey yet.");
+          throw new Error("Auth configuration incomplete.");
         }
         const cred = await signInWithPopup(auth, googleProvider);
-        resetBackoff();
         await syncUserProfileAndRoute(cred.user);
       } catch (err) {
         if (
           err?.code === "auth/popup-blocked" ||
           err?.code === "auth/operation-not-supported-in-this-environment"
         ) {
-          setStatus(mapAuthError(err), "info");
+          showToast(mapAuthError(err), "info");
           await signInWithRedirect(auth, googleProvider);
           return;
         }
-        recordFailureAndCalcBackoff();
-        setStatus(mapAuthError(err), "error");
+        showToast(mapAuthError(err), "error");
       } finally {
         setBusy(false);
       }
@@ -1138,13 +1131,13 @@
 
     async function bootAuth() {
       updateNetworkState();
-      captureGeolocation();
+      initGeolocation();
       await getOrCreateAesKey();
 
       if (!firebaseReady || !auth) {
         state.authReady = true;
         syncActionButtons();
-        setStatus("Add your Firebase Web apiKey/appId in FIREBASE_CONFIG to activate live sign-in.", "info");
+        showToast("Ready in local preview mode.", "info");
         return;
       }
 
@@ -1154,7 +1147,7 @@
           await syncUserProfileAndRoute(redirectRes.user);
         }
       } catch (err) {
-        setStatus(mapAuthError(err), "error");
+        console.warn("Redirect handling:", err);
       }
 
       onAuthStateChanged(auth, async (user) => {
@@ -1162,16 +1155,12 @@
         syncActionButtons();
 
         if (user) {
-          try {
-            let existing = {};
-            if (db) {
-              const snapshot = await get(ref(db, `users/${user.uid}`));
-              if (snapshot.exists()) existing = snapshot.val() || {};
-            }
-            await syncUserProfileAndRoute(user, existing);
-          } catch (err) {
-            setStatus(mapAuthError(err), "error");
+          let existing = {};
+          if (db) {
+            const snapshot = await get(ref(db, `users/${user.uid}`));
+            if (snapshot.exists()) existing = snapshot.val() || {};
           }
+          await syncUserProfileAndRoute(user, existing);
         } else {
           renderSignedOutUI();
         }
