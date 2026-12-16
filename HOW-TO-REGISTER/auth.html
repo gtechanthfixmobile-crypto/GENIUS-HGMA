@@ -763,6 +763,7 @@
     let googleProvider = null;
     let firebaseReady = false;
     let lastInitError = "";
+    let initPromise = null;
 
     const state = {
       isAuthenticated: false,
@@ -927,7 +928,7 @@
       );
     }
 
-    async function fetchJsonWithTimeout(url, timeoutMs = 5000) {
+    async function fetchConfigFromEndpoint(url, timeoutMs = 6000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -945,12 +946,20 @@
           cache: "no-store",
           signal: controller.signal
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+          return { ok: false, reason: `${url} returned HTTP ${res.status}` };
+        }
         const text = await res.text();
-        if (!text || text.trim().startsWith("<")) return null;
-        return JSON.parse(text);
-      } catch {
-        return null;
+        if (!text || text.trim().startsWith("<")) {
+          return { ok: false, reason: `${url} did not return JSON` };
+        }
+        const parsed = JSON.parse(text);
+        if (parsed && parsed.ok === false) {
+          return { ok: false, reason: parsed.error || `${url} reported failure` };
+        }
+        return { ok: true, payload: parsed };
+      } catch (err) {
+        return { ok: false, reason: `${url}: ${err?.message || "request failed"}` };
       } finally {
         clearTimeout(timer);
       }
@@ -958,33 +967,61 @@
 
     function normalizeConfig(rawPayload) {
       if (!rawPayload || typeof rawPayload !== "object") return null;
-      const cfg = rawPayload.config && typeof rawPayload.config === "object"
-        ? rawPayload.config
-        : rawPayload;
+
+      // Support nested { config: { ... } }, { firebaseConfig: { ... } }, or flat { apiKey, ... }
+      const candidateObj =
+        (rawPayload.config && typeof rawPayload.config === "object" && rawPayload.config) ||
+        (rawPayload.firebaseConfig && typeof rawPayload.firebaseConfig === "object" && rawPayload.firebaseConfig) ||
+        rawPayload;
+
+      // If apiKey is also at top-level of rawPayload, use it as fallback
+      const rawApiKey = String(candidateObj.apiKey || rawPayload.apiKey || "").trim();
 
       const resolved = {
-        apiKey: String(cfg.apiKey || "").trim(),
-        authDomain: String(cfg.authDomain || "geniushgma.firebaseapp.com").trim(),
-        databaseURL: String(cfg.databaseURL || "https://geniushgma-default-rtdb.firebaseio.com").trim(),
-        projectId: String(cfg.projectId || "geniushgma").trim(),
-        storageBucket: String(cfg.storageBucket || "geniushgma.appspot.com").trim(),
-        messagingSenderId: String(cfg.messagingSenderId || "").trim(),
-        appId: String(cfg.appId || "").trim()
+        apiKey: rawApiKey,
+        authDomain: String(candidateObj.authDomain || rawPayload.authDomain || "geniushgma.firebaseapp.com").trim(),
+        databaseURL: String(candidateObj.databaseURL || rawPayload.databaseURL || "https://geniushgma-default-rtdb.firebaseio.com").trim(),
+        projectId: String(candidateObj.projectId || rawPayload.projectId || "geniushgma").trim(),
+        storageBucket: String(candidateObj.storageBucket || rawPayload.storageBucket || "geniushgma.appspot.com").trim(),
+        messagingSenderId: String(candidateObj.messagingSenderId || rawPayload.messagingSenderId || "").trim(),
+        appId: String(candidateObj.appId || rawPayload.appId || "").trim()
       };
 
-      if (!resolved.apiKey || resolved.apiKey.startsWith("YOUR_")) return null;
+      // Firebase web API keys typically start with "AIza" and must not be placeholders
+      if (
+        !resolved.apiKey ||
+        resolved.apiKey.startsWith("YOUR_") ||
+        resolved.apiKey.toLowerCase().includes("placeholder") ||
+        resolved.apiKey.length < 20
+      ) {
+        return null;
+      }
+
       return resolved;
     }
 
-    async function loadFirebaseConfig() {
-      if (window.__HGMA_FIREBASE_CONFIG__) {
+    function clearStaleCachedConfig() {
+      try {
+        delete window.__HGMA_FIREBASE_CONFIG__;
+        localStorage.removeItem(CACHED_CONFIG_KEY);
+      } catch {}
+    }
+
+    async function loadFirebaseConfig(forceRefresh = false) {
+      if (!forceRefresh && window.__HGMA_FIREBASE_CONFIG__) {
         const inlineCfg = normalizeConfig(window.__HGMA_FIREBASE_CONFIG__);
         if (inlineCfg) return inlineCfg;
+        clearStaleCachedConfig();
       }
 
+      const errors = [];
       for (const endpoint of EDGE_CONFIG_ENDPOINTS) {
-        const payload = await fetchJsonWithTimeout(endpoint);
-        const edgeCfg = normalizeConfig(payload);
+        const result = await fetchConfigFromEndpoint(endpoint);
+        if (!result.ok) {
+          errors.push(result.reason);
+          continue;
+        }
+        const edgeCfg = normalizeConfig(result.payload);
         if (edgeCfg) {
           window.__HGMA_FIREBASE_CONFIG__ = edgeCfg;
           try {
@@ -992,42 +1029,74 @@
           } catch {}
           return edgeCfg;
         }
+        errors.push(`${endpoint} returned JSON without a valid apiKey`);
       }
 
-      try {
-        const cachedRaw = localStorage.getItem(CACHED_CONFIG_KEY);
-        if (cachedRaw) {
-          const cachedCfg = normalizeConfig(JSON.parse(cachedRaw));
-          if (cachedCfg) return cachedCfg;
-        }
-      } catch {}
+      if (!forceRefresh) {
+        try {
+          const cachedRaw = localStorage.getItem(CACHED_CONFIG_KEY);
+          if (cachedRaw) {
+            const cachedCfg = normalizeConfig(JSON.parse(cachedRaw));
+            if (cachedCfg) return cachedCfg;
+            localStorage.removeItem(CACHED_CONFIG_KEY);
+          }
+        } catch {}
+      }
 
+      lastInitError = errors[0] || "Firebase configuration endpoint is not returning a valid apiKey.";
+      console.warn("Firebase config load issues:", errors);
       return null;
     }
 
-    async function initFirebase() {
-      lastInitError = "";
-      const cfg = await loadFirebaseConfig();
-      if (!cfg) {
-        firebaseReady = false;
-        lastInitError = "Firebase configuration endpoint is not returning credentials yet. Ensure /functions/firebase-synch.js is deployed with FIREBASE_CONFIG and FIREBASE_SYNC_SECRET set.";
-        return false;
+    async function initFirebase(forceRefresh = false) {
+      if (!forceRefresh && firebaseReady && auth && db && googleProvider) {
+        return true;
+      }
+      if (!forceRefresh && initPromise) {
+        return initPromise;
       }
 
-      try {
-        app = getApps().length ? getApps()[0] : initializeApp(cfg);
-        auth = getAuth(app);
-        db = getDatabase(app);
-        googleProvider = new GoogleAuthProvider();
-        googleProvider.setCustomParameters({ prompt: "select_account" });
-        firebaseReady = true;
-        return true;
-      } catch (err) {
-        console.warn("Firebase init warning:", err);
-        firebaseReady = false;
-        lastInitError = err?.message || "Failed to start Firebase sign-in client.";
-        return false;
+      initPromise = (async () => {
+        try {
+          lastInitError = "";
+          const cfg = await loadFirebaseConfig(forceRefresh);
+          if (!cfg) {
+            firebaseReady = false;
+            return false;
+          }
+
+          app = getApps().length ? getApps()[0] : initializeApp(cfg);
+          auth = getAuth(app);
+          db = getDatabase(app);
+          googleProvider = new GoogleAuthProvider();
+          googleProvider.setCustomParameters({ prompt: "select_account" });
+          firebaseReady = true;
+          return true;
+        } catch (err) {
+          console.warn("Firebase init error:", err);
+          firebaseReady = false;
+          if (err?.code === "auth/invalid-api-key") {
+            clearStaleCachedConfig();
+          }
+          lastInitError = err?.message || "Failed to start Firebase sign-in client.";
+          return false;
+        } finally {
+          initPromise = null;
+        }
+      })();
+
+      return initPromise;
+    }
+
+    async function ensureAuthReady() {
+      let ready = await initFirebase(false);
+      if (!ready) {
+        ready = await initFirebase(true);
       }
+      if (!ready || !auth) {
+        throw new Error(lastInitError || "Authentication service could not be initialized.");
+      }
+      return auth;
     }
 
     async function getOrCreateAesKey() {
@@ -1076,6 +1145,10 @@
     }
 
     function mapAuthError(err) {
+      if (err?.code === "auth/invalid-api-key") {
+        clearStaleCachedConfig();
+        return "Firebase API key was rejected (auth/invalid-api-key). Check FIREBASE_CONFIG in Cloudflare and redeploy.";
+      }
       switch (err?.code) {
         case "auth/invalid-credential":
         case "auth/wrong-password":
@@ -1334,15 +1407,10 @@
       showToast("Creating your account...", "info");
 
       try {
-        if (!firebaseReady || !auth) {
-          await initFirebase();
-        }
-        if (!firebaseReady || !auth) {
-          throw new Error(lastInitError || "Auth service is not configured on the server yet.");
-        }
+        const activeAuth = await ensureAuthReady();
 
         try {
-          const methods = await fetchSignInMethodsForEmail(auth, email);
+          const methods = await fetchSignInMethodsForEmail(activeAuth, email);
           if (Array.isArray(methods) && methods.length > 0) {
             throw { code: "auth/email-already-in-use" };
           }
@@ -1350,7 +1418,7 @@
           if (lookupErr?.code === "auth/email-already-in-use") throw lookupErr;
         }
 
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const cred = await createUserWithEmailAndPassword(activeAuth, email, password);
         try {
           await updateProfile(cred.user, { displayName: name });
         } catch {}
@@ -1397,14 +1465,9 @@
       showToast("Signing in...", "info");
 
       try {
-        if (!firebaseReady || !auth) {
-          await initFirebase();
-        }
-        if (!firebaseReady || !auth) {
-          throw new Error(lastInitError || "Auth service is not configured on the server yet.");
-        }
+        const activeAuth = await ensureAuthReady();
+        const cred = await signInWithEmailAndPassword(activeAuth, email, password);
 
-        const cred = await signInWithEmailAndPassword(auth, email, password);
         let existing = {};
         if (db) {
           try {
@@ -1437,11 +1500,8 @@
 
       setBusy(true);
       try {
-        if (!firebaseReady || !auth) await initFirebase();
-        if (!firebaseReady || !auth) {
-          throw new Error(lastInitError || "Auth service is not configured on the server yet.");
-        }
-        await sendPasswordResetEmail(auth, email);
+        const activeAuth = await ensureAuthReady();
+        await sendPasswordResetEmail(activeAuth, email);
         showToast(`Password reset email sent to ${email}.`, "success");
       } catch (err) {
         showToast(mapAuthError(err), "error");
@@ -1456,14 +1516,13 @@
       showToast("Connecting Google sign-in...", "info");
 
       try {
-        if (!firebaseReady || !auth || !googleProvider) {
-          await initFirebase();
-        }
-        if (!firebaseReady || !auth || !googleProvider) {
-          throw new Error(lastInitError || "Google sign-in service is not configured on the server yet.");
+        const activeAuth = await ensureAuthReady();
+        if (!googleProvider) {
+          googleProvider = new GoogleAuthProvider();
+          googleProvider.setCustomParameters({ prompt: "select_account" });
         }
 
-        const cred = await signInWithPopup(auth, googleProvider);
+        const cred = await signInWithPopup(activeAuth, googleProvider);
         await syncUserProfileAndRoute(cred.user);
 
         const destination = state.pendingTargetUrl || WORKSPACE_REDIRECT_URL;
@@ -1501,7 +1560,7 @@
       initGeolocation();
       await getOrCreateAesKey();
 
-      const ready = await initFirebase();
+      const ready = await initFirebase(false);
       if (!ready || !auth) {
         renderSignedOutUI();
         return;
