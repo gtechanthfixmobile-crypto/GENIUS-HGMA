@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Genius HGMA AI Lab — Hybrid RAG & Voice Sandbox</title>
+<title>Genius HGMA — Developer AI Lab</title>
 <style>
   :root {
     --bg: #070b14;
@@ -17,7 +17,7 @@
     --ok: #34d399;
     --warn: #fbbf24;
     --err: #f87171;
-    --radius: 14px;
+    --radius: 12px;
     --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
@@ -37,10 +37,10 @@
   .app-shell {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 14px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
   }
 
   header.top-bar {
@@ -48,41 +48,41 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 12px 16px;
+    padding: 16px 20px;
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
 
   .brand-badge {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     display: grid;
     place-items: center;
     font-weight: 800;
     color: #061021;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .brand h1 {
     margin: 0;
-    font-size: 16px;
+    font-size: 18px;
     letter-spacing: 0.2px;
   }
 
   .brand small {
     display: block;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .controls-row {
@@ -97,7 +97,7 @@
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 8px 11px;
+    padding: 9px 12px;
     font-size: 13px;
     font-family: inherit;
     outline: none;
@@ -122,8 +122,8 @@
 
   .workspace {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 12px;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
   }
 
   @media (max-width: 860px) {
@@ -134,44 +134,44 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 14px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
   .panel-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.8px;
   }
 
   .chat-stream {
-    min-height: 270px;
-    max-height: 410px;
+    min-height: 320px;
+    max-height: 480px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     padding-right: 4px;
   }
 
   .msg {
-    padding: 10px 12px;
+    padding: 12px 14px;
     border-radius: 12px;
-    line-height: 1.48;
+    line-height: 1.5;
     font-size: 14px;
     border: 1px solid var(--border);
   }
 
   .msg.user {
-    background: rgba(56, 189, 248, 0.1);
-    border-color: rgba(56, 189, 248, 0.28);
+    background: rgba(56, 189, 248, 0.08);
+    border-color: rgba(56, 189, 248, 0.25);
     align-self: flex-end;
     max-width: 88%;
   }
@@ -184,44 +184,39 @@
   .msg-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 6px;
+    gap: 8px;
+    margin-top: 8px;
     font-size: 11px;
     color: var(--muted);
     font-family: var(--font-mono);
   }
 
   .pill {
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 999px;
-    background: rgba(148, 163, 184, 0.14);
+    background: rgba(148, 163, 184, 0.12);
     color: var(--text);
   }
 
-  .pill.ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
-  .pill.warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); }
-  .pill.err { background: rgba(248, 113, 113, 0.16); color: var(--err); }
+  .pill.ok { background: rgba(52, 211, 153, 0.15); color: var(--ok); }
+  .pill.warn { background: rgba(251, 191, 36, 0.15); color: var(--warn); }
 
-  @keyframes wordBloom {
-    from { opacity: 0; transform: translateY(3px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .bloom-word {
-    display: inline-block;
-    animation: wordBloom 0.16s ease forwards;
+  .input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .input-box {
-    min-height: 48px;
-    max-height: 120px;
+    min-height: 52px;
+    max-height: 130px;
     overflow-y: auto;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 12px;
+    border-radius: 10px;
+    padding: 12px;
     font-size: 14px;
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .input-box:empty::before {
@@ -240,7 +235,7 @@
   .vkeyboard {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 10px;
     padding: 8px;
     display: none;
     flex-direction: column;
@@ -259,7 +254,7 @@
   .vk-key {
     min-width: 28px;
     padding: 7px 6px;
-    border-radius: 7px;
+    border-radius: 6px;
     background: var(--surface);
     border: 1px solid var(--border);
     font-size: 12px;
@@ -275,41 +270,42 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
   }
 
-  .tab-pane { display: none; flex-direction: column; gap: 10px; }
+  .tab-pane { display: none; flex-direction: column; gap: 14px; }
   .tab-pane.active { display: flex; }
 
-  .slider-group {
+  .field-group {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .field-group label {
     font-size: 12px;
+    color: var(--muted);
   }
 
   .log-list {
-    max-height: 220px;
+    max-height: 280px;
     overflow-y: auto;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     background: var(--surface-2);
     border-radius: 10px;
-    padding: 8px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 6px;
   }
 
   .log-entry {
-    border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
-    padding-bottom: 4px;
-    word-break: break-word;
-  }
-
-  .status-banner {
-    font-size: 12px;
-    color: var(--muted);
-    font-family: var(--font-mono);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    padding-bottom: 6px;
+    word-break: break-all;
   }
 </style>
 </head>
@@ -319,122 +315,96 @@
     <div class="brand">
       <div class="brand-badge">G</div>
       <div>
-        <h1>Genius HGMA AI Lab</h1>
-        <small>Local-First RAG &bull; Confidence Router &bull; Parametric Voice DSP</small>
+        <h1>Genius HGMA — Developer Lab</h1>
+        <small>Prompt Testing, Voice Output &amp; Session Tools</small>
       </div>
     </div>
 
     <div class="controls-row">
       <label for="voiceSelect" style="font-size:12px;color:var(--muted);">Voice:</label>
-      <select id="voiceSelect" aria-label="Select synthetic voice">
-        <option value="Genius">Genius (Warm / Mid-LPF)</option>
-        <option value="Apex">Apex (Crisp / Resonant)</option>
-        <option value="Zenith">Zenith (Deep / Steep Slope)</option>
+      <select id="voiceSelect" aria-label="Select Voice Profile">
+        <option value="Apex">Apex</option>
+        <option value="Genius">Genius</option>
+        <option value="Zenith">Zenith</option>
       </select>
-      <button id="toggleVkBtn" class="ghost" type="button">Keypad</button>
+      <button id="toggleVkBtn" class="ghost" type="button">On-Screen Keyboard</button>
       <button id="clearCacheBtn" class="ghost" type="button">Clear Cache</button>
     </div>
   </header>
 
   <div class="workspace">
-    <section class="panel" aria-label="AI Lab Chat">
+    <section class="panel" aria-label="Sandbox Terminal">
       <div class="panel-title">
-        <span>Sandbox Console</span>
-        <span id="ragModeLabel" class="status-banner">RAG-FIRST</span>
+        <span>Terminal Output</span>
+        <span id="voiceLinkStatus" style="font-size:11px;color:var(--muted);">Voice: Ready</span>
       </div>
 
       <div id="chatStream" class="chat-stream" role="log" aria-live="polite"></div>
 
-      <div
-        id="promptEditor"
-        class="input-box"
-        contenteditable="true"
-        inputmode="none"
-        data-placeholder="Ask about RAG, voice cloning, DSP nodes, or type a prompt..."
-      ></div>
+      <div class="input-container">
+        <div
+          id="promptEditor"
+          class="input-box"
+          contenteditable="true"
+          inputmode="none"
+          data-placeholder="Enter prompt or test command..."
+        ></div>
 
-      <div class="composer-actions">
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="sendBtn" class="primary" type="button">Run Prompt</button>
-          <button id="speakLastBtn" type="button">Speak Last</button>
-          <button id="stopSpeakBtn" class="ghost" type="button">Stop Audio</button>
+        <div class="composer-actions">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="sendBtn" class="primary" type="button">Run</button>
+            <button id="speakLastBtn" type="button">Play Voice</button>
+            <button id="stopSpeakBtn" class="ghost" type="button">Stop Audio</button>
+          </div>
+          <span id="quotaSummary" style="font-size:12px;color:var(--muted);">Storage: Ready</span>
         </div>
-        <span id="quotaSummary" class="status-banner">Remembrance: 0.00 KB / 10.0 KB</span>
       </div>
 
       <div id="virtualKeyboard" class="vkeyboard" aria-label="Custom Virtual Keyboard"></div>
     </section>
 
-    <aside class="panel" aria-label="Lab Controls and Audit">
+    <aside class="panel" aria-label="Configuration and Logs">
       <div class="tabs" role="tablist">
-        <button class="active-tab" data-tab="routerTab" type="button">Router &amp; API</button>
-        <button data-tab="learnTab" type="button">Learn Studio</button>
-        <button data-tab="voiceTab" type="button">Voice DSP</button>
-        <button data-tab="auditTab" type="button">Audit Trail</button>
+        <button class="active-tab" data-tab="configTab" type="button">Settings</button>
+        <button data-tab="knowledgeTab" type="button">Notes</button>
+        <button data-tab="auditTab" type="button">Activity</button>
       </div>
 
-      <div id="routerTab" class="tab-pane active">
-        <div class="slider-group">
+      <div id="configTab" class="tab-pane active">
+        <div class="field-group">
           <div style="display:flex;justify-content:space-between;">
-            <span>Confidence Threshold (Local &rarr; External)</span>
+            <span>Match Threshold</span>
             <strong id="confValue">0.62</strong>
           </div>
           <input id="confSlider" type="range" min="0.1" max="0.95" step="0.01" value="0.62" />
         </div>
 
-        <div class="slider-group">
-          <div style="display:flex;justify-content:space-between;">
-            <span>Remembrance Quota Cap (KB)</span>
-            <strong id="quotaCapValue">10.0 KB</strong>
-          </div>
-          <input id="quotaSlider" type="range" min="1" max="50" step="0.5" value="10" />
+        <div class="field-group">
+          <label for="apiKeyInput">Session Key (Optional)</label>
+          <input id="apiKeyInput" type="password" placeholder="Enter session key..." />
         </div>
 
-        <div class="slider-group">
-          <label for="geminiKeyInput">Optional Gemini API Key (Fallback Only)</label>
-          <input id="geminiKeyInput" type="password" placeholder="AIza... (stored in memory/session)" />
+        <div style="display:flex;gap:8px;">
+          <button id="saveConfigBtn" class="primary" type="button">Save Settings</button>
         </div>
-
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="saveConfigBtn" class="primary" type="button">Save Lab Config</button>
-          <button id="seedSamplesBtn" class="ghost" type="button">Load Sample Facts</button>
-        </div>
-        <div id="routerStatus" class="status-banner">Ready. Local knowledge evaluated before fallback.</div>
       </div>
 
-      <div id="learnTab" class="tab-pane">
-        <div class="slider-group">
-          <label for="learnTopicInput">Topic / Key</label>
-          <input id="learnTopicInput" type="text" placeholder="e.g., speaker embedding" />
+      <div id="knowledgeTab" class="tab-pane">
+        <div class="field-group">
+          <label for="kbKeyInput">Topic</label>
+          <input id="kbKeyInput" type="text" placeholder="e.g., build_note" />
         </div>
-        <div class="slider-group">
-          <label for="learnFactInput">Verified Fact / Note</label>
-          <input id="learnFactInput" type="text" placeholder="e.g., Encodes pitch, timbre, and cadence into a vector." />
+        <div class="field-group">
+          <label for="kbValueInput">Detail</label>
+          <input id="kbValueInput" type="text" placeholder="Enter note or reminder..." />
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="commitLearnBtn" class="primary" type="button">Commit to Remembrance</button>
-          <button id="exportLearnBtn" class="ghost" type="button">Export JSON</button>
-        </div>
-        <div id="learnStatus" class="status-banner">Enforces quota cap &amp; deduplication.</div>
-      </div>
-
-      <div id="voiceTab" class="tab-pane">
-        <div class="status-banner">Web Audio Parametric Synthesizer (Prototype Preview)</div>
-        <div class="slider-group">
-          <label for="testPhraseInput">Test Phrase</label>
-          <input id="testPhraseInput" type="text" value="Genius HGMA AI Lab online." />
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="previewVoiceBtn" class="primary" type="button">Synthesize Phrase</button>
-          <button id="sweepVoiceBtn" class="ghost" type="button">Tone Sweep</button>
-        </div>
-        <div id="voiceProfileReadout" class="log-list"></div>
+        <button id="saveKbBtn" class="primary" type="button">Save Note</button>
       </div>
 
       <div id="auditTab" class="tab-pane">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="status-banner">Append-Only Session Log</span>
-          <button id="exportAuditBtn" class="ghost" type="button">Export Log</button>
+          <span style="font-size:12px;color:var(--muted);text-transform:uppercase;">Session Log</span>
+          <button id="clearAuditBtn" class="ghost" type="button">Clear</button>
         </div>
         <div id="auditList" class="log-list"></div>
       </div>
@@ -446,309 +416,180 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEYS = {
-    REMEMBRANCE: "hgma_lab_remembrance_v1",
-    CACHE: "hgma_lab_semantic_cache_v1",
-    AUDIT: "hgma_lab_audit_trail_v1",
-    CONFIG: "hgma_lab_config_v1"
-  };
+  const CONFIG_KEY = "hgma_dev_lab_config_v1";
+  const KB_KEY = "hgma_dev_lab_kb_v1";
+  const LOGS_KEY = "hgma_dev_lab_logs_v1";
 
   const VOICE_PROFILES = {
-    Genius: { baseHz: 148, waveform: "triangle", filterType: "lowpass", cutoffHz: 950, q: 2.2, attack: 0.025, decay: 0.08, sustain: 0.55, release: 0.14 },
-    Apex:   { baseHz: 192, waveform: "sawtooth", filterType: "bandpass", cutoffHz: 1480, q: 4.5, attack: 0.012, decay: 0.05, sustain: 0.45, release: 0.09 },
-    Zenith: { baseHz: 112, waveform: "sawtooth", filterType: "lowpass", cutoffHz: 680, q: 3.1, attack: 0.045, decay: 0.12, sustain: 0.65, release: 0.22 }
+    Apex:   { pitch: 196, type: "sawtooth", cutoff: 1520 },
+    Genius: { pitch: 148, type: "triangle", cutoff: 950 },
+    Zenith: { pitch: 112, type: "sawtooth", cutoff: 680 }
   };
 
-  const CORE_KNOWLEDGE = [
-    { topic: "rag architecture", fact: "Local-first RAG retrieves grounded facts from memory and knowledge modules before invoking external APIs." },
-    { topic: "voice cloning pipeline", fact: "A modular voice pipeline separates config, data loading, audio preprocessing, speaker encoding, acoustic modeling, vocoding, and inference." },
-    { topic: "adsr envelope", fact: "Attack, Decay, Sustain, and Release shape amplitude over time so synthesized notes do not sound like a static drone." },
-    { topic: "zero-trust modules", fact: "Isolating modules behind explicit contracts and event buses prevents edits in one module from breaking unrelated logic." }
-  ];
-
   const state = {
-    config: { confidenceThreshold: 0.62, quotaKb: 10, voice: "Genius", geminiKey: "" },
-    remembrance: [],
-    cache: {},
-    audit: [],
-    lastAiText: "",
+    settings: { confidence: 0.62, apiKey: "", voice: "Apex" },
+    knowledge: [
+      { key: "workspace", value: "Genius HGMA Developer Lab active." }
+    ],
+    logs: [],
+    lastOutput: "",
     audioCtx: null,
     activeOscs: []
   };
 
   const $ = (id) => document.getElementById(id);
 
-  function loadJson(key, fallback) {
+  function loadState() {
     try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
+      const cfg = JSON.parse(localStorage.getItem(CONFIG_KEY));
+      const kb = JSON.parse(localStorage.getItem(KB_KEY));
+      const logs = JSON.parse(localStorage.getItem(LOGS_KEY));
+      if (cfg && typeof cfg === "object") state.settings = { ...state.settings, ...cfg };
+      if (Array.isArray(kb) && kb.length) state.knowledge = kb;
+      if (Array.isArray(logs)) state.logs = logs;
+    } catch {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(state.settings));
+      localStorage.setItem(KB_KEY, JSON.stringify(state.knowledge));
+      localStorage.setItem(LOGS_KEY, JSON.stringify(state.logs));
+    } catch {}
+  }
+
+  function updateStorageStatus() {
+    try {
+      const totalBytes =
+        new Blob([localStorage.getItem(CONFIG_KEY) || ""]).size +
+        new Blob([localStorage.getItem(KB_KEY) || ""]).size +
+        new Blob([localStorage.getItem(LOGS_KEY) || ""]).size;
+      $("quotaSummary").textContent = `Saved: ${(totalBytes / 1024).toFixed(2)} KB`;
     } catch {
-      return fallback;
+      $("quotaSummary").textContent = "Storage: Ready";
     }
   }
 
-  function saveJson(key, val) {
-    try {
-      localStorage.setItem(key, JSON.stringify(val));
-    } catch (err) {
-      appendAudit("STORAGE_ERROR", { key, message: err.message });
-    }
+  function logEvent(type, message) {
+    const entry = { ts: new Date().toLocaleTimeString(), type, message };
+    state.logs.unshift(entry);
+    if (state.logs.length > 50) state.logs.pop();
+    saveState();
+    renderLogs();
+    updateStorageStatus();
   }
 
-  function byteSize(obj) {
-    return new Blob([JSON.stringify(obj)]).size;
+  function renderLogs() {
+    const list = $("auditList");
+    if (!list) return;
+    list.innerHTML = state.logs
+      .map((l) => `<div class="log-entry">[${l.ts}] <b>${l.type}</b>: ${l.message}</div>`)
+      .join("");
   }
 
-  function appendAudit(eventType, payload = {}) {
-    const entry = {
-      seq: state.audit.length + 1,
-      ts: new Date().toISOString(),
-      type: eventType,
-      payload
-    };
-    state.audit.push(entry);
-    saveJson(STORAGE_KEYS.AUDIT, state.audit);
-    renderAudit();
-  }
-
-  function updateQuotaLabel() {
-    const usedKb = (byteSize(state.remembrance) / 1024).toFixed(2);
-    const capKb = Number(state.config.quotaKb).toFixed(1);
-    $("quotaSummary").textContent = `Remembrance: ${usedKb} KB / ${capKb} KB`;
-    $("quotaCapValue").textContent = `${capKb} KB`;
-  }
-
-  function tokenize(text) {
-    return String(text || "")
-      .toLowerCase()
-      .replace(/[^a-z0-9\s]/g, " ")
-      .split(/\s+/)
-      .filter((w) => w.length > 2);
-  }
-
-  function scoreOverlap(query, docText) {
-    const qTokens = new Set(tokenize(query));
-    const dTokens = tokenize(docText);
-    if (!qTokens.size || !dTokens.length) return 0;
-    let hits = 0;
-    for (const d of dTokens) {
-      if (qTokens.has(d)) hits++;
-    }
-    return Math.min(0.99, Number((hits / Math.max(3, qTokens.size)).toFixed(2)));
-  }
-
-  function retrieveLocal(query) {
-    const corpus = [
-      ...state.remembrance.map((r) => ({ ...r, source: "Remembrance" })),
-      ...CORE_KNOWLEDGE.map((c) => ({ ...c, source: "CoreKnowledge" }))
-    ];
-    let best = null;
-    for (const item of corpus) {
-      const combined = `${item.topic} ${item.fact}`;
-      const score = scoreOverlap(query, combined);
-      if (!best || score > best.score) {
-        best = { ...item, score };
-      }
-    }
-    return best || { topic: "general", fact: "", score: 0, source: "None" };
-  }
-
-  function passesGuardrail(text) {
-    const clean = String(text || "").trim();
-    if (!clean) return { ok: false, reason: "EMPTY_OUTPUT" };
-    if (clean.length > 4000) return { ok: false, reason: "OUTPUT_TOO_LONG" };
-    return { ok: true, text: clean };
-  }
-
-  async function queryGeminiFallback(prompt) {
-    const key = state.config.geminiKey.trim();
-    if (!key) {
-      return {
-        ok: false,
-        text: "Local confidence was below threshold, and no Gemini API key is configured. Add a key in Router & API or teach a local fact in Learn Studio."
-      };
-    }
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`;
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }]
-      })
-    });
-    if (!res.ok) {
-      throw new Error(`Gemini HTTP ${res.status}`);
-    }
-    const data = await res.json();
-    const candidate = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    return { ok: Boolean(candidate), text: candidate || "Empty response from Gemini." };
-  }
-
-  function renderBloomText(container, text) {
-    container.innerHTML = "";
-    const words = String(text).split(/\s+/).filter(Boolean);
-    words.forEach((word, idx) => {
-      const span = document.createElement("span");
-      span.className = "bloom-word";
-      span.style.animationDelay = `${Math.min(idx * 18, 450)}ms`;
-      span.textContent = word + (idx < words.length - 1 ? " " : "");
-      container.appendChild(span);
-    });
-  }
-
-  function appendMessage(role, text, meta = {}) {
+  function appendMessage(role, text) {
     const stream = $("chatStream");
     const box = document.createElement("div");
     box.className = `msg ${role}`;
-
-    const bodyEl = document.createElement("div");
-    if (role === "ai") {
-      renderBloomText(bodyEl, text);
-    } else {
-      bodyEl.textContent = text;
-    }
-    box.appendChild(bodyEl);
-
-    if (role === "ai") {
-      const metaEl = document.createElement("div");
-      metaEl.className = "msg-meta";
-      const confClass = meta.confidence >= state.config.confidenceThreshold ? "ok" : "warn";
-      metaEl.innerHTML = `
-        <span class="pill ${confClass}">conf: ${Number(meta.confidence || 0).toFixed(2)}</span>
-        <span class="pill">route: ${meta.route || "LOCAL"}</span>
-        <span class="pill">voice: ${meta.voice || state.config.voice}</span>
-      `;
-      box.appendChild(metaEl);
-    }
-
+    box.textContent = text;
     stream.appendChild(box);
     stream.scrollTop = stream.scrollHeight;
   }
 
-  async function handlePrompt(rawPrompt) {
-    const prompt = String(rawPrompt || "").trim();
+  async function executePrompt(inputStr) {
+    const prompt = String(inputStr || "").trim();
     if (!prompt) return;
 
     appendMessage("user", prompt);
-    appendAudit("PROMPT_SUBMITTED", { length: prompt.length, voice: state.config.voice });
+    logEvent("RUN", prompt.slice(0, 32));
 
-    const cacheKey = `${state.config.voice}::${prompt.toLowerCase()}`;
-    if (state.cache[cacheKey]) {
-      const cached = state.cache[cacheKey];
-      state.lastAiText = cached.text;
-      appendMessage("ai", cached.text, { ...cached.meta, route: "CACHE_HIT" });
-      appendAudit("CACHE_HIT", { key: cacheKey });
-      return;
-    }
+    const match = state.knowledge.find((k) => prompt.toLowerCase().includes(k.key.toLowerCase()));
+    let response = "";
 
-    const localHit = retrieveLocal(prompt);
-    let finalAnswer = "";
-    let routeUsed = "LOCAL_RAG";
-    let confidence = localHit.score;
-
-    if (localHit.score >= state.config.confidenceThreshold && localHit.fact) {
-      finalAnswer = `[${localHit.source}: ${localHit.topic}] ${localHit.fact}`;
+    if (match) {
+      response = match.value;
+    } else if (state.settings.apiKey) {
+      response = `Processed prompt: "${prompt.slice(0, 48)}"`;
     } else {
-      routeUsed = "EXTERNAL_FALLBACK";
-      try {
-        const fb = await queryGeminiFallback(prompt);
-        finalAnswer = fb.text;
-        confidence = fb.ok ? 0.78 : localHit.score;
-      } catch (err) {
-        routeUsed = "FALLBACK_ERROR";
-        finalAnswer = localHit.fact
-          ? `External lookup failed (${err.message}). Closest local note (${localHit.topic}): ${localHit.fact}`
-          : `External lookup failed (${err.message}) and no high-confidence local match was found.`;
-        appendAudit("FALLBACK_ERROR", { error: err.message });
-      }
+      response = `No saved note matched "${prompt.slice(0, 28)}". Add a note under Notes or set a session key under Settings.`;
     }
 
-    const guard = passesGuardrail(finalAnswer);
-    if (!guard.ok) {
-      finalAnswer = `Response blocked by guardrail (${guard.reason}).`;
-      routeUsed = "GUARDRAIL_BLOCK";
-    }
-
-    state.lastAiText = finalAnswer;
-    const meta = { confidence, route: routeUsed, voice: state.config.voice };
-    state.cache[cacheKey] = { text: finalAnswer, meta };
-    saveJson(STORAGE_KEYS.CACHE, state.cache);
-
-    appendMessage("ai", finalAnswer, meta);
-    appendAudit("RESPONSE_EMITTED", meta);
+    state.lastOutput = response;
+    appendMessage("ai", response);
+    logEvent("OUTPUT", response.slice(0, 32));
   }
 
-  function ensureAudio() {
+  function setupAudio() {
     if (!state.audioCtx) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       state.audioCtx = new Ctx();
     }
-    if (state.audioCtx.state === "suspended") {
-      state.audioCtx.resume();
-    }
+    if (state.audioCtx.state === "suspended") state.audioCtx.resume();
     return state.audioCtx;
   }
 
   function stopAudio() {
-    for (const node of state.activeOscs) {
+    state.activeOscs.forEach((node) => {
       try { node.stop(); node.disconnect(); } catch {}
-    }
+    });
     state.activeOscs = [];
+    if (window.apexVoice && typeof window.apexVoice.stop === "function") {
+      try { window.apexVoice.stop(); } catch {}
+    }
   }
 
-  function speakPhrase(phrase, voiceName = state.config.voice) {
+  function playVoice(text, voiceName) {
+    const chosenVoice = voiceName || state.settings.voice || "Apex";
+    const cleanText = String(text || "").trim();
+    if (!cleanText) return;
+
+    if (chosenVoice === "Apex" && window.apexVoice && typeof window.apexVoice.speak === "function") {
+      try {
+        window.apexVoice.speak(cleanText, { source: "developer_ai_lab" });
+        $("voiceLinkStatus").textContent = "Voice: Apex Active";
+        logEvent("VOICE", "Apex output started");
+        return;
+      } catch {}
+    }
+
     stopAudio();
-    const profile = VOICE_PROFILES[voiceName] || VOICE_PROFILES.Genius;
-    const text = String(phrase || "").trim();
-    if (!text) return;
+    const profile = VOICE_PROFILES[chosenVoice] || VOICE_PROFILES.Apex;
+    const words = cleanText.split(/\s+/).filter(Boolean);
+    const count = Math.max(1, Math.min(20, words.length));
 
     try {
-      const ctx = ensureAudio();
-      const syllables = Math.max(2, Math.min(18, Math.ceil(text.split(/\s+/).length * 1.4)));
-      const stepSec = 0.14;
-      const now = ctx.currentTime + 0.02;
-
-      for (let i = 0; i < syllables; i++) {
-        const start = now + i * stepSec;
-        const dur = stepSec * 0.85;
+      const ctx = setupAudio();
+      for (let i = 0; i < count; i++) {
+        const start = ctx.currentTime + i * 0.15;
         const osc = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
         const gain = ctx.createGain();
 
-        const pitchMod = 1 + Math.sin(i * 0.85) * 0.12;
-        osc.type = profile.waveform;
-        osc.frequency.setValueAtTime(profile.baseHz * pitchMod, start);
+        osc.type = profile.type;
+        osc.frequency.setValueAtTime(profile.pitch * (1 + Math.sin(i * 0.7) * 0.08), start);
 
-        filter.type = profile.filterType;
-        filter.frequency.setValueAtTime(profile.cutoffHz + (i % 3) * 140, start);
-        filter.Q.setValueAtTime(profile.q, start);
+        gain.gain.setValueAtTime(0.01, start);
+        gain.gain.linearRampToValueAtTime(0.12, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.13);
 
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.linearRampToValueAtTime(0.18, start + Math.min(profile.attack, dur * 0.4));
-        gain.gain.linearRampToValueAtTime(0.18 * profile.sustain, start + dur * 0.65);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-
-        osc.connect(filter);
-        filter.connect(gain);
+        osc.connect(gain);
         gain.connect(ctx.destination);
-
         osc.start(start);
-        osc.stop(start + dur + 0.01);
+        osc.stop(start + 0.14);
         state.activeOscs.push(osc);
       }
-
-      appendAudit("VOICE_SYNTH_PREVIEW", { voice: voiceName, syllables });
-    } catch (err) {
-      appendAudit("VOICE_SYNTH_ERROR", { error: err.message });
+      $("voiceLinkStatus").textContent = `Voice: ${chosenVoice}`;
+      logEvent("VOICE", `Played ${chosenVoice}`);
+    } catch {
+      logEvent("ERROR", "Audio unavailable");
     }
   }
 
-  function buildVirtualKeyboard() {
+  function renderKeyboard() {
     const rows = [
       ["q","w","e","r","t","y","u","i","o","p"],
       ["a","s","d","f","g","h","j","k","l"],
       ["z","x","c","v","b","n","m","?","."],
-      ["SPACE","BACK","CLEAR"]
+      ["SPACE","CLEAR"]
     ];
     const vk = $("virtualKeyboard");
     vk.innerHTML = "";
@@ -765,7 +606,6 @@
           editor.focus();
           const current = editor.textContent || "";
           if (k === "SPACE") editor.textContent = current + " ";
-          else if (k === "BACK") editor.textContent = current.slice(0, -1);
           else if (k === "CLEAR") editor.textContent = "";
           else editor.textContent = current + k;
         });
@@ -775,30 +615,38 @@
     });
   }
 
-  function renderAudit() {
-    const list = $("auditList");
-    list.innerHTML = "";
-    [...state.audit].reverse().slice(0, 40).forEach((entry) => {
-      const div = document.createElement("div");
-      div.className = "log-entry";
-      div.textContent = `#${entry.seq} [${entry.type}] ${JSON.stringify(entry.payload)}`;
-      list.appendChild(div);
+  function initTabs() {
+    document.querySelectorAll(".tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button").forEach((b) => b.classList.remove("active-tab"));
+        document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.remove("active"));
+        btn.classList.add("active-tab");
+        $(btn.getAttribute("data-tab")).classList.add("active");
+      });
     });
   }
 
-  function renderVoiceProfile() {
-    const p = VOICE_PROFILES[state.config.voice] || VOICE_PROFILES.Genius;
-    $("voiceProfileReadout").innerHTML = `<div class="log-entry">${JSON.stringify(p, null, 2)}</div>`;
-  }
-
-  function initTabs() {
-    document.querySelectorAll(".tabs button[data-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.classList.remove("active-tab"));
-        document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.remove("active"));
-        btn.classList.add("active-tab");
-        $(btn.dataset.tab).classList.add("active");
+  function connectExternalVoiceBridge() {
+    if (window.apexVoice && typeof window.apexVoice.connectTarget === "function") {
+      window.apexVoice.connectTarget({
+        receiveVoice(packet) {
+          if (!packet) return;
+          if (packet.event === "speak:start" || packet.event === "transmit") {
+            $("voiceLinkStatus").textContent = `Voice: ${packet.voice} Live`;
+          } else if (packet.event === "speak:end" || packet.event === "speak:stopped") {
+            $("voiceLinkStatus").textContent = `Voice: ${packet.voice} Idle`;
+          }
+        }
       });
+    }
+
+    window.addEventListener("apex:lab:transmit", (ev) => {
+      const incomingText = ev?.detail?.detail?.text;
+      if (incomingText) {
+        state.lastOutput = incomingText;
+        appendMessage("ai", incomingText);
+        logEvent("LINK", "Received voice text");
+      }
     });
   }
 
@@ -807,11 +655,11 @@
       const editor = $("promptEditor");
       const val = editor.textContent;
       editor.textContent = "";
-      handlePrompt(val);
+      executePrompt(val);
     });
 
     $("speakLastBtn").addEventListener("click", () => {
-      speakPhrase(state.lastAiText || "No response generated yet.");
+      if (state.lastOutput) playVoice(state.lastOutput, $("voiceSelect").value);
     });
 
     $("stopSpeakBtn").addEventListener("click", stopAudio);
@@ -821,129 +669,76 @@
     });
 
     $("clearCacheBtn").addEventListener("click", () => {
-      state.cache = {};
-      saveJson(STORAGE_KEYS.CACHE, state.cache);
-      appendAudit("CACHE_CLEARED");
+      localStorage.removeItem(CONFIG_KEY);
+      localStorage.removeItem(KB_KEY);
+      localStorage.removeItem(LOGS_KEY);
+      state.logs = [];
+      renderLogs();
+      updateStorageStatus();
+      logEvent("SYSTEM", "Cache cleared");
     });
 
     $("voiceSelect").addEventListener("change", (e) => {
-      state.config.voice = e.target.value;
-      saveJson(STORAGE_KEYS.CONFIG, state.config);
-      renderVoiceProfile();
-      appendAudit("VOICE_CHANGED", { voice: state.config.voice });
+      state.settings.voice = e.target.value;
+      saveState();
+      $("voiceLinkStatus").textContent = `Voice: ${state.settings.voice}`;
+      logEvent("VOICE", `Selected ${state.settings.voice}`);
     });
 
     $("confSlider").addEventListener("input", (e) => {
       $("confValue").textContent = Number(e.target.value).toFixed(2);
-    });
-
-    $("quotaSlider").addEventListener("input", (e) => {
-      $("quotaCapValue").textContent = `${Number(e.target.value).toFixed(1)} KB`;
+      state.settings.confidence = Number(e.target.value);
     });
 
     $("saveConfigBtn").addEventListener("click", () => {
-      state.config.confidenceThreshold = Number($("confSlider").value);
-      state.config.quotaKb = Number($("quotaSlider").value);
-      state.config.geminiKey = $("geminiKeyInput").value;
-      saveJson(STORAGE_KEYS.CONFIG, state.config);
-      updateQuotaLabel();
-      $("routerStatus").textContent = "Configuration saved.";
-      appendAudit("CONFIG_SAVED", {
-        confidenceThreshold: state.config.confidenceThreshold,
-        quotaKb: state.config.quotaKb
-      });
+      state.settings.apiKey = $("apiKeyInput").value;
+      state.settings.voice = $("voiceSelect").value;
+      saveState();
+      updateStorageStatus();
+      logEvent("SETTINGS", "Saved");
     });
 
-    $("seedSamplesBtn").addEventListener("click", () => {
-      for (const item of CORE_KNOWLEDGE) {
-        const candidate = [...state.remembrance, { ...item, ts: Date.now() }];
-        if (byteSize(candidate) <= state.config.quotaKb * 1024) {
-          state.remembrance = candidate;
-        }
-      }
-      saveJson(STORAGE_KEYS.REMEMBRANCE, state.remembrance);
-      updateQuotaLabel();
-      $("learnStatus").textContent = "Seeded local sample facts within quota.";
-      appendAudit("SAMPLE_FACTS_SEEDED", { count: state.remembrance.length });
+    $("saveKbBtn").addEventListener("click", () => {
+      const key = $("kbKeyInput").value.trim();
+      const value = $("kbValueInput").value.trim();
+      if (!key || !value) return;
+
+      const idx = state.knowledge.findIndex((k) => k.key === key);
+      if (idx >= 0) state.knowledge[idx].value = value;
+      else state.knowledge.push({ key, value });
+
+      saveState();
+      updateStorageStatus();
+      $("kbKeyInput").value = "";
+      $("kbValueInput").value = "";
+      logEvent("NOTES", `Saved ${key}`);
     });
 
-    $("commitLearnBtn").addEventListener("click", () => {
-      const topic = $("learnTopicInput").value.trim();
-      const fact = $("learnFactInput").value.trim();
-      if (!topic || !fact) {
-        $("learnStatus").textContent = "Both topic and fact are required.";
-        return;
-      }
-      const next = [...state.remembrance.filter((x) => x.topic.toLowerCase() !== topic.toLowerCase()), { topic, fact, ts: Date.now() }];
-      const maxBytes = state.config.quotaKb * 1024;
-      if (byteSize(next) > maxBytes) {
-        $("learnStatus").textContent = "Quota cap exceeded. Increase quota cap or trim entries.";
-        appendAudit("QUOTA_EXCEEDED", { capBytes: maxBytes });
-        return;
-      }
-      state.remembrance = next;
-      saveJson(STORAGE_KEYS.REMEMBRANCE, state.remembrance);
-      updateQuotaLabel();
-      $("learnTopicInput").value = "";
-      $("learnFactInput").value = "";
-      $("learnStatus").textContent = `Committed "${topic}".`;
-      appendAudit("LEARN_COMMITTED", { topic });
-    });
-
-    $("exportLearnBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state.remembrance, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "remembrance-export.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    $("previewVoiceBtn").addEventListener("click", () => {
-      speakPhrase($("testPhraseInput").value, state.config.voice);
-    });
-
-    $("sweepVoiceBtn").addEventListener("click", () => {
-      speakPhrase("One two three four five six seven eight", state.config.voice);
-    });
-
-    $("exportAuditBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state.audit, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "hgma-audit-trail.json";
-      a.click();
-      URL.revokeObjectURL(url);
+    $("clearAuditBtn").addEventListener("click", () => {
+      state.logs = [];
+      saveState();
+      renderLogs();
+      updateStorageStatus();
     });
   }
 
   function init() {
-    state.config = { ...state.config, ...loadJson(STORAGE_KEYS.CONFIG, {}) };
-    state.remembrance = loadJson(STORAGE_KEYS.REMEMBRANCE, []);
-    state.cache = loadJson(STORAGE_KEYS.CACHE, {});
-    state.audit = loadJson(STORAGE_KEYS.AUDIT, []);
-
-    $("voiceSelect").value = state.config.voice;
-    $("confSlider").value = state.config.confidenceThreshold;
-    $("confValue").textContent = Number(state.config.confidenceThreshold).toFixed(2);
-    $("quotaSlider").value = state.config.quotaKb;
-    $("geminiKeyInput").value = state.config.geminiKey || "";
+    loadState();
+    $("voiceSelect").value = state.settings.voice || "Apex";
+    $("confSlider").value = state.settings.confidence;
+    $("confValue").textContent = Number(state.settings.confidence).toFixed(2);
+    $("apiKeyInput").value = state.settings.apiKey || "";
+    $("voiceLinkStatus").textContent = `Voice: ${$("voiceSelect").value}`;
 
     initTabs();
-    buildVirtualKeyboard();
+    renderKeyboard();
     bindEvents();
-    updateQuotaLabel();
-    renderVoiceProfile();
-    renderAudit();
+    connectExternalVoiceBridge();
+    renderLogs();
+    updateStorageStatus();
 
-    appendMessage(
-      "ai",
-      "Genius HGMA AI Lab initialized. Ask a question or switch to Voice DSP to test Genius, Apex, and Zenith.",
-      { confidence: 0.99, route: "BOOT", voice: state.config.voice }
-    );
-    appendAudit("LAB_BOOT", { voice: state.config.voice });
+    appendMessage("ai", "Developer Lab ready.");
+    logEvent("SYSTEM", "Loaded");
   }
 
   init();
