@@ -32,9 +32,10 @@ export function parseFirebaseConfig(env) {
 
   try {
     const parsed = JSON.parse(raw);
-    const root = parsed && typeof parsed === "object" && !Array.isArray(parsed)
-      ? parsed
-      : {};
+    const root =
+      parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? parsed
+        : {};
 
     const nested =
       (root.firebaseConfig &&
@@ -49,10 +50,18 @@ export function parseFirebaseConfig(env) {
 
     const pickField = (...keys) => {
       for (const key of keys) {
-        if (nested[key] !== undefined && nested[key] !== null && String(nested[key]).trim() !== "") {
+        if (
+          nested[key] !== undefined &&
+          nested[key] !== null &&
+          String(nested[key]).trim() !== ""
+        ) {
           return String(nested[key]).trim();
         }
-        if (root[key] !== undefined && root[key] !== null && String(root[key]).trim() !== "") {
+        if (
+          root[key] !== undefined &&
+          root[key] !== null &&
+          String(root[key]).trim() !== ""
+        ) {
           return String(root[key]).trim();
         }
       }
@@ -60,12 +69,16 @@ export function parseFirebaseConfig(env) {
     };
 
     const apiKey = pickField("apiKey", "API_KEY", "api_key", "key");
-    const authDomain = pickField("authDomain", "auth_domain", "AUTH_DOMAIN") || defaultAuthDomain;
+    const authDomain =
+      pickField("authDomain", "auth_domain", "AUTH_DOMAIN") || defaultAuthDomain;
     const databaseURL =
-      pickField("databaseURL", "databaseUrl", "database_url", "DATABASE_URL") || defaultDbUrl;
-    const projectId = pickField("projectId", "project_id", "PROJECT_ID") || defaultProjectId;
+      pickField("databaseURL", "databaseUrl", "database_url", "DATABASE_URL") ||
+      defaultDbUrl;
+    const projectId =
+      pickField("projectId", "project_id", "PROJECT_ID") || defaultProjectId;
     const storageBucket =
-      pickField("storageBucket", "storage_bucket", "STORAGE_BUCKET") || defaultStorageBucket;
+      pickField("storageBucket", "storage_bucket", "STORAGE_BUCKET") ||
+      defaultStorageBucket;
     const messagingSenderId = pickField(
       "messagingSenderId",
       "messaging_sender_id",
@@ -129,9 +142,20 @@ export function getFirebaseKey(env, keyName = "apiKey") {
   return config[keyName] ?? "";
 }
 
-/**
- * Extracts token from `Authorization: Bearer <token>` or `X-Firebase-Sync-Key` header.
- */
+function getExpectedSecret(env) {
+  if (!env || typeof env !== "object") return "";
+  const candidates = [
+    env.FIREBASE_SYNC_SECRET,
+    env.FIREBASE_Config_synch_secret
+  ];
+  for (const val of candidates) {
+    if (typeof val === "string" && val.trim() !== "") {
+      return val.trim();
+    }
+  }
+  return "";
+}
+
 function extractProvidedToken(request) {
   if (!request || !request.headers) return "";
 
@@ -144,9 +168,6 @@ function extractProvidedToken(request) {
   return customHeader.trim();
 }
 
-/**
- * Constant-time string comparison to reduce timing side-channel risk.
- */
 function timingSafeEqualString(a, b) {
   if (typeof a !== "string" || typeof b !== "string") return false;
   const encoder = new TextEncoder();
@@ -161,14 +182,11 @@ function timingSafeEqualString(a, b) {
 }
 
 function isAuthorizedRequest(request, env) {
-  const expectedSecret =
-    env && typeof env.FIREBASE_SYNC_SECRET === "string"
-      ? env.FIREBASE_SYNC_SECRET.trim()
-      : "";
-
-  // If no secret is configured yet, do not brick existing clients
+  const expectedSecret = getExpectedSecret(env);
   if (!expectedSecret) {
-    console.warn("FIREBASE_SYNC_SECRET is not set; endpoint is currently unprotected.");
+    console.warn(
+      "FIREBASE_SYNC_SECRET is not configured; allowing request during setup."
+    );
     return true;
   }
 
@@ -186,7 +204,8 @@ function jsonResponse(payload, status = 200) {
       "Cache-Control": "no-store, max-age=0",
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Firebase-Sync-Key"
+      "Access-Control-Allow-Headers":
+        "Content-Type, Authorization, X-Firebase-Sync-Key"
     }
   });
 }
@@ -205,7 +224,8 @@ export async function onRequest(context) {
       headers: {
         "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Methods": "GET, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Firebase-Sync-Key"
+        "Access-Control-Allow-Headers":
+          "Content-Type, Authorization, X-Firebase-Sync-Key"
       }
     });
   }
