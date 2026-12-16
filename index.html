@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F19" />
   <meta name="description" content="GENIUS HGMA — Ask Once. Get The Perfect Answer. Text + Voice." />
-  <title>GENIUS HGMA — Hive Global Mind Archive</title>
+  <title>GENIUS HGMA — Hive Global Mind Archive | Unified Intelligence</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-obsidian: #0B0F19;
@@ -20,6 +23,10 @@
       --accent-ochre: #F59E0B;
       --border-hairline: rgba(248, 250, 252, 0.12);
       --border-strong: rgba(248, 250, 252, 0.22);
+      --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -31,68 +38,86 @@
     html, body {
       background-color: var(--bg-obsidian);
       color: var(--fg-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.55;
+      font-family: var(--font-body);
+      line-height: 1.6;
       min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, .hg-brand-name, .hg-row-title, .hg-aside-title {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
     }
 
     a {
       color: inherit;
       text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .hg-topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(11, 15, 25, 0.95);
-      backdrop-filter: blur(8px);
+      background-color: rgba(11, 15, 25, 0.90);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-hairline);
-      padding: 0.75rem 1.25rem;
+      padding: 1rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.9rem;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
     .hg-brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.8rem;
     }
 
     .hg-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 6px;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
       object-fit: cover;
       border: 1px solid var(--border-strong);
+      transition: var(--transition-smooth);
+    }
+
+    .hg-brand:hover .hg-logo {
+      transform: scale(1.05);
+      border-color: var(--accent-teal);
     }
 
     .hg-brand-name {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 1.1rem;
       color: var(--accent-teal);
     }
 
     .hg-brand-sub {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--fg-muted);
     }
 
     .hg-nav {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
 
     .hg-nav-link {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      padding: 0.4rem 0.72rem;
-      border-radius: 6px;
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
       border: 1px solid transparent;
       color: var(--fg-primary);
     }
@@ -100,21 +125,23 @@
     .hg-nav-link:hover {
       background-color: var(--bg-elevated);
       border-color: var(--border-hairline);
+      color: var(--accent-teal);
     }
 
     .hg-nav-link.active {
       color: var(--accent-teal);
-      border-color: rgba(0, 245, 212, 0.35);
-      background-color: rgba(0, 245, 212, 0.08);
+      border-color: rgba(0, 245, 212, 0.4);
+      background-color: rgba(0, 245, 212, 0.1);
+      font-weight: 600;
     }
 
     .hg-shell {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 1.5rem 1.25rem 3rem;
+      padding: 2.5rem 1.25rem 4.5rem;
       display: grid;
-      grid-template-columns: minmax(0, 1.8fr) minmax(265px, 1fr);
-      gap: 1.8rem;
+      grid-template-columns: minmax(0, 1.85fr) minmax(275px, 1fr);
+      gap: 2.5rem;
       align-items: start;
     }
 
@@ -122,29 +149,30 @@
       border-top: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
       background-color: var(--bg-surface);
-      padding: 0.8rem 1rem;
-      margin-bottom: 1.3rem;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.8rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
+      border-radius: 10px;
     }
 
     .hg-ticker-meta {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.65rem;
       font-size: 0.78rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
     }
 
     .hg-ticker-tag {
       background-color: var(--accent-teal);
       color: var(--bg-obsidian);
       font-weight: 700;
-      padding: 0.14rem 0.48rem;
-      border-radius: 4px;
+      padding: 0.18rem 0.55rem;
+      border-radius: 5px;
       font-size: 0.72rem;
     }
 
@@ -156,57 +184,63 @@
     .hg-ticker-msg {
       color: var(--fg-primary);
       font-size: 0.92rem;
-      flex: 1 1 250px;
+      flex: 1 1 260px;
     }
 
     .hg-ticker-actions {
       display: flex;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
 
     .hg-small-btn {
       background: transparent;
       color: var(--fg-muted);
       border: 1px solid var(--border-hairline);
-      border-radius: 6px;
-      padding: 0.25rem 0.55rem;
-      font-size: 0.76rem;
+      border-radius: 7px;
+      padding: 0.32rem 0.68rem;
+      font-size: 0.78rem;
       cursor: pointer;
+      transition: var(--transition-smooth);
     }
 
     .hg-small-btn:hover,
     .hg-small-btn[aria-pressed="true"] {
       color: var(--fg-primary);
       border-color: var(--accent-teal);
+      background-color: var(--bg-elevated);
     }
 
     .hg-hero {
-      padding-bottom: 1.35rem;
+      padding-bottom: 2rem;
       border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 1.25rem;
+      margin-bottom: 2rem;
+      animation: fadeIn 0.45s ease-out;
     }
 
     .hg-hero h1 {
-      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
-      line-height: 1.15;
-      font-weight: 700;
-      margin-bottom: 0.7rem;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 1rem;
     }
 
     .hg-hero h1 span {
-      color: var(--accent-teal);
+      background: linear-gradient(135deg, var(--accent-teal) 0%, #38bdf8 55%, #4ade80 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hg-hero p {
       color: var(--fg-muted);
-      font-size: 0.98rem;
-      max-width: 65ch;
-      margin-bottom: 1.15rem;
+      font-size: 1.05rem;
+      max-width: 68ch;
+      margin-bottom: 1.6rem;
+      line-height: 1.68;
     }
 
     .hg-actions {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
 
@@ -214,35 +248,172 @@
       background-color: var(--accent-teal);
       color: var(--bg-obsidian);
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.62rem 1.1rem;
-      border-radius: 6px;
+      font-size: 0.94rem;
+      padding: 0.78rem 1.45rem;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hg-btn-primary:hover {
+      background-color: #38bdf8;
+      transform: translateY(-1px);
     }
 
     .hg-btn-secondary {
       background-color: transparent;
       color: var(--accent-ochre);
       font-weight: 600;
+      font-size: 0.94rem;
+      padding: 0.78rem 1.45rem;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hg-btn-secondary:hover {
+      background-color: rgba(245, 158, 11, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .hg-card-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .hg-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(248, 250, 252, 0.08);
+    }
+
+    .hg-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--fg-primary);
+    }
+
+    .hg-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      background: rgba(0, 245, 212, 0.08);
+      color: var(--accent-teal);
+    }
+
+    .hg-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .hg-guide-item {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(248, 250, 252, 0.06);
+      border-radius: 10px;
+      padding: 1.1rem;
+      transition: var(--transition-smooth);
+    }
+
+    .hg-guide-item:hover {
+      border-color: rgba(0, 245, 212, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .hg-guide-item h4 {
+      color: var(--accent-teal);
+      font-size: 0.98rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .hg-guide-item p {
+      color: var(--fg-muted);
       font-size: 0.9rem;
-      padding: 0.62rem 1.1rem;
-      border-radius: 6px;
-      border: 1px solid rgba(245, 158, 11, 0.5);
+      line-height: 1.55;
+    }
+
+    /* Socket (sock) Test Harness */
+    .sock-controls {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .sock-input {
+      flex: 1 1 240px;
+      background-color: var(--bg-obsidian);
+      color: var(--fg-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.88rem;
+      font-family: var(--font-mono);
+    }
+
+    .sock-input:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+    }
+
+    .sock-log {
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 0.85rem;
+      max-height: 210px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--fg-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .sock-entry-in {
+      color: var(--accent-teal);
+    }
+
+    .sock-entry-out {
+      color: var(--accent-ochre);
     }
 
     .hg-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
-      padding-bottom: 0.8rem;
+      padding-bottom: 0.9rem;
       border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 0.3rem;
+      margin-bottom: 1.25rem;
     }
 
     .hg-tabs {
       display: flex;
-      gap: 0.35rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
@@ -251,25 +422,35 @@
       color: var(--fg-muted);
       border: 1px solid transparent;
       border-bottom: 2px solid transparent;
-      padding: 0.38rem 0.62rem;
-      font-size: 0.85rem;
-      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 500;
       cursor: pointer;
+      border-radius: 7px;
+      transition: var(--transition-smooth);
+    }
+
+    .hg-tab:hover {
+      color: var(--fg-primary);
+      background-color: var(--bg-surface);
     }
 
     .hg-tab.active {
       color: var(--fg-primary);
       border-bottom-color: var(--accent-teal);
+      font-weight: 600;
+      background-color: rgba(0, 245, 212, 0.06);
     }
 
     .hg-search {
       background-color: var(--bg-surface);
       color: var(--fg-primary);
       border: 1px solid var(--border-hairline);
-      border-radius: 6px;
-      padding: 0.42rem 0.7rem;
-      font-size: 0.85rem;
-      min-width: 200px;
+      border-radius: 8px;
+      padding: 0.52rem 0.85rem;
+      font-size: 0.88rem;
+      min-width: 220px;
+      transition: var(--transition-smooth);
     }
 
     .hg-search:focus {
@@ -277,20 +458,36 @@
       border-color: var(--accent-teal);
     }
 
+    #hg-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
     .hg-row {
-      padding: 1rem 0.2rem;
-      border-bottom: 1px solid var(--border-hairline);
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      transition: var(--transition-smooth);
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.75rem;
+      gap: 1rem;
+      animation: fadeIn 0.35s ease-out;
+    }
+
+    .hg-row:hover {
+      border-color: rgba(0, 245, 212, 0.35);
+      transform: translateX(4px);
     }
 
     .hg-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      margin-top: 0.48rem;
+      margin-top: 0.55rem;
       background-color: var(--accent-teal);
+      flex-shrink: 0;
     }
 
     .hg-dot.ochre {
@@ -303,96 +500,272 @@
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 0.24rem;
+      margin-bottom: 0.35rem;
     }
 
     .hg-row-title {
-      font-weight: 600;
-      font-size: 0.98rem;
+      font-weight: 700;
+      font-size: 1.05rem;
     }
 
     .hg-row-tag {
-      font-size: 0.76rem;
-      color: var(--fg-subtle);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--accent-teal);
+      font-family: var(--font-mono);
+      padding: 0.15rem 0.55rem;
+      border-radius: 5px;
+      background: rgba(0, 245, 212, 0.08);
+      border: 1px solid rgba(0, 245, 212, 0.18);
     }
 
     .hg-row-desc {
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       color: var(--fg-muted);
     }
 
     .hg-aside-block {
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .hg-aside-block:first-child {
-      padding-top: 0;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-bottom: 1.35rem;
     }
 
     .hg-aside-title {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--fg-subtle);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.9rem;
       font-weight: 700;
     }
 
     .hg-list {
       list-style: none;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     .hg-list li {
       display: flex;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.36rem 0;
-      border-bottom: 1px dashed rgba(248, 250, 252, 0.07);
+      padding: 0.52rem 0;
+      border-bottom: 1px solid rgba(248, 250, 252, 0.06);
       color: var(--fg-muted);
+    }
+
+    .hg-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
     .hg-list li strong {
       color: var(--fg-primary);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
     }
 
     .hg-links {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      font-size: 0.9rem;
+      gap: 0.55rem;
+      font-size: 0.92rem;
     }
 
     .hg-links a {
-      color: var(--accent-teal);
+      color: var(--fg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.3rem 0;
     }
 
     .hg-links a:hover {
-      text-decoration: underline;
+      color: var(--accent-teal);
+      padding-left: 4px;
     }
 
     .hg-footer {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 1.25rem;
+      padding: 2rem 1.25rem;
       border-top: 1px solid var(--border-hairline);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       color: var(--fg-subtle);
+    }
+
+    .hg-footer-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .hg-footer-links a:hover {
+      color: var(--accent-teal);
+      text-decoration: underline;
+    }
+
+    /* Wide AI Floating Button & Panel */
+    .wide-ai-toggle {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1000;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-teal);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      transition: var(--transition-smooth);
+    }
+
+    .wide-ai-toggle:hover {
+      transform: scale(1.06);
+      border-color: var(--accent-teal);
+    }
+
+    .wide-ai-toggle svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .wide-ai-modal {
+      position: fixed;
+      bottom: 88px;
+      right: 22px;
+      width: 370px;
+      max-width: calc(100vw - 44px);
+      max-height: 520px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.97);
+      transition: var(--transition-smooth);
+    }
+
+    .wide-ai-modal.active {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0) scale(1);
+    }
+
+    .wide-ai-header {
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-elevated);
+      border-radius: 14px 14px 0 0;
+    }
+
+    .wide-ai-identity {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .wide-ai-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+    }
+
+    .wide-ai-header h3 {
+      font-size: 0.95rem;
+    }
+
+    .wide-ai-close {
+      background: transparent;
+      border: none;
+      color: var(--fg-muted);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .wide-ai-close:hover {
+      color: var(--fg-primary);
+    }
+
+    .wide-ai-body {
+      padding: 1rem 1.15rem;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .wide-ai-msg {
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      color: var(--fg-primary);
+      line-height: 1.5;
+    }
+
+    .wide-ai-msg.user {
+      align-self: flex-end;
+      background: rgba(0, 245, 212, 0.12);
+      border: 1px solid rgba(0, 245, 212, 0.25);
+    }
+
+    .wide-ai-input-area {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .wide-ai-input {
+      flex: 1;
+      background: var(--bg-obsidian);
+      color: var(--fg-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .wide-ai-input:focus {
+      outline: none;
+      border-color: var(--accent-teal);
     }
 
     @media (max-width: 860px) {
       .hg-shell {
         grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .wide-ai-modal {
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 0;
       }
     }
   </style>
@@ -422,7 +795,7 @@
           <span id="ticker-clock">00:00:00</span>
         </div>
         <p class="hg-ticker-msg" id="ticker-msg">
-          Ask Once. Get The Perfect Answer. Text + Voice — create an account or sign in to unlock your workspace.
+          Ask once, get the perfect answer. Type or speak to explore your workspace.
         </p>
         <div class="hg-ticker-actions">
           <button type="button" class="hg-small-btn" id="ticker-prev">Prev</button>
@@ -434,14 +807,84 @@
       <div class="hg-hero">
         <h1>Ask Once. Get The Perfect Answer. <span>Text + Voice.</span></h1>
         <p>
-          Start on the home page, create your account or log in, and move into your personal research workspace
-          with text and voice answers, account allocations, and developer API key testing.
+          Welcome to GENIUS HGMA. Instead of opening dozens of tabs and hunting through scattered results,
+          you can ask a question by typing or speaking and get a clear answer in one place. Sign in to open
+          your personal workspace, manage your storage and credit allocations, and test live connections.
         </p>
         <div class="hg-actions">
           <a href="./developer.html" class="hg-btn-primary" data-protected-route="./developer.html">Create Account / Sign In</a>
           <a href="./HGME.html" class="hg-btn-secondary" data-protected-route="./HGME.html">Open HGME Engine</a>
         </div>
       </div>
+
+      <!-- How the Webpage Works for Visitors -->
+      <section class="hg-card-box" aria-label="How GENIUS HGMA Works">
+        <div class="hg-card-top">
+          <span class="hg-card-title">How Your Workspace Works</span>
+          <span class="hg-pill">Step-by-Step Guide</span>
+        </div>
+        <div class="hg-guide-grid">
+          <article class="hg-guide-item">
+            <h4>1. Start &amp; Sign In</h4>
+            <p>
+              Begin here on the home page, then sign in or create your account to unlock your personal
+              workspace and keep your session synced across tabs.
+            </p>
+          </article>
+          <article class="hg-guide-item">
+            <h4>2. Ask by Text or Voice</h4>
+            <p>
+              Move into the HGME Engine to type prompts or listen with voice playback, getting direct answers
+              without extra clutter.
+            </p>
+          </article>
+          <article class="hg-guide-item">
+            <h4>3. Track Limits &amp; Connections</h4>
+            <p>
+              Check your storage and credit allocations on the side, review the Terms &amp; Conditions, and test
+              live socket messages right below.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Socket (sock) Test Section -->
+      <section class="hg-card-box" id="sock-test-section" aria-label="Socket Test">
+        <div class="hg-card-top">
+          <span class="hg-card-title">Socket (Sock) Live Test</span>
+          <span class="hg-pill" id="sock-state-pill">SOCK: IDLE</span>
+        </div>
+
+        <div class="sock-controls">
+          <input
+            type="url"
+            id="sock-url-input"
+            class="sock-input"
+            value="wss://echo.websocket.events"
+            placeholder="wss://your-socket-endpoint"
+            aria-label="Socket URL"
+          />
+          <button type="button" class="hg-btn-primary" id="sock-connect-btn">Connect Sock</button>
+          <button type="button" class="hg-btn-secondary" id="sock-disconnect-btn" disabled>Disconnect</button>
+        </div>
+
+        <div class="sock-controls">
+          <input
+            type="text"
+            id="sock-msg-input"
+            class="sock-input"
+            value='{"type":"ping","from":"index.html"}'
+            placeholder="Type test message or JSON to send..."
+            aria-label="Socket Test Payload"
+          />
+          <button type="button" class="hg-btn-primary" id="sock-send-btn" disabled>Send Sock Test</button>
+          <button type="button" class="hg-small-btn" id="sock-clear-btn">Clear Log</button>
+        </div>
+
+        <div class="sock-log" id="sock-log" role="log" aria-live="polite">
+          <div>[ready] Enter a WebSocket URL and click Connect Sock to test live messages.</div>
+        </div>
+      </section>
 
       <div class="hg-toolbar">
         <div class="hg-tabs" role="tablist" aria-label="Highlights Filter">
@@ -468,7 +911,7 @@
               <span class="hg-row-tag">text + voice</span>
             </div>
             <p class="hg-row-desc">
-              Ask in plain text or speak by voice to get clear, direct answers without searching across dozens of tabs.
+              Ask in plain text or listen by voice to get clear, direct answers without jumping between dozens of pages.
             </p>
           </div>
         </article>
@@ -481,7 +924,7 @@
               <span class="hg-row-tag">account required</span>
             </div>
             <p class="hg-row-desc">
-              Sign up or log in first so your account session is verified before generating, storing, or testing an API key.
+              Sign up or log in first so your account session is verified before generating, saving, or testing an API key.
             </p>
           </div>
         </article>
@@ -506,9 +949,10 @@
       <div class="hg-aside-block">
         <div class="hg-aside-title">Workspace Pages</div>
         <ul class="hg-links">
-          <li><a href="./index.html">index.html — Home &amp; Sign-In Entry</a></li>
-          <li><a href="./HGME.html" data-protected-route="./HGME.html">HGME.html — Text + Voice Workspace</a></li>
-          <li><a href="./developer.html" data-protected-route="./developer.html">developer.html — Account &amp; API Key</a></li>
+          <li><a href="./index.html"><strong>index.html</strong> <span>Home &amp; Sign-In</span></a></li>
+          <li><a href="./HGME.html" data-protected-route="./HGME.html"><strong>HGME.html</strong> <span>Text + Voice &rarr;</span></a></li>
+          <li><a href="./developer.html" data-protected-route="./developer.html"><strong>developer.html</strong> <span>Account &amp; API &rarr;</span></a></li>
+          <li><a href="./terms.html"><strong>terms.html</strong> <span>Terms &rarr;</span></a></li>
         </ul>
       </div>
 
@@ -526,6 +970,7 @@
         <div class="hg-aside-title">Session &amp; Connection</div>
         <ul class="hg-list">
           <li><span>Connection</span><strong id="hg-conn-status">Checking...</strong></li>
+          <li><span>Socket (Sock)</span><strong id="hg-sock-status">Disconnected</strong></li>
           <li><span>Sign-In State</span><strong id="hg-auth-status">Guest</strong></li>
           <li><span>Active View</span><strong id="hg-active-filter">all</strong></li>
         </ul>
@@ -535,14 +980,54 @@
 
   <footer class="hg-footer">
     <span>GENIUS HGMA</span>
-    <span>Ask Once. Get The Perfect Answer. Text + Voice.</span>
+    <div class="hg-footer-links">
+      <a href="./terms.html">Terms &amp; Conditions</a>
+      <a href="./HGME.html" data-protected-route="./HGME.html">HGME Engine</a>
+      <a href="./developer.html" data-protected-route="./developer.html">Developer &amp; API</a>
+    </div>
   </footer>
+
+  <!-- Wide AI Floating Assistant (Standard Inline SVG Icon) -->
+  <button type="button" class="wide-ai-toggle" id="wideAiToggle" aria-label="Open Wide AI Assistant" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="6" width="16" height="12" rx="3"></rect>
+      <path d="M12 2v4"></path>
+      <circle cx="9" cy="12" r="1.2"></circle>
+      <circle cx="15" cy="12" r="1.2"></circle>
+      <path d="M9 15.5h6"></path>
+    </svg>
+  </button>
+
+  <aside class="wide-ai-modal" id="wideAiModal" aria-hidden="true">
+    <div class="wide-ai-header">
+      <div class="wide-ai-identity">
+        <span class="wide-ai-dot"></span>
+        <h3>Wide AI Guide</h3>
+      </div>
+      <button type="button" class="wide-ai-close" id="wideAiClose" aria-label="Close Wide AI">&times;</button>
+    </div>
+
+    <div class="wide-ai-body" id="wideAiBody">
+      <div class="wide-ai-msg">
+        Welcome to GENIUS HGMA. Ask me anything about this page, text and voice answers, account limits,
+        or testing your socket connection. No sign-in required.
+      </div>
+    </div>
+
+    <form class="wide-ai-input-area" id="wideAiForm">
+      <input type="text" class="wide-ai-input" id="wideAiInput" placeholder="Ask about this page or features..." autocomplete="off" />
+      <button type="submit" class="hg-btn-primary" style="padding:0.55rem 0.95rem;font-size:0.85rem;">Ask</button>
+    </form>
+  </aside>
 
   <script src="./bus.js" defer></script>
   <script src="./router.js" defer></script>
   <script src="./auth.js" defer></script>
   <script>
     (function () {
+      "use strict";
+
+      // Ticker rotation & clock
       const messages = [
         {
           badge: "VOICE + TEXT",
@@ -578,9 +1063,7 @@
           badge.textContent = item.badge;
           badge.classList.toggle("ochre", Boolean(item.ochre));
         }
-        if (msg) {
-          msg.textContent = item.text;
-        }
+        if (msg) msg.textContent = item.text;
       }
 
       function tickClock() {
@@ -606,6 +1089,7 @@
       tickClock();
       showMessage(0);
 
+      // Feature tabs & search filter
       const tabs = Array.from(document.querySelectorAll(".hg-tab"));
       const rows = Array.from(document.querySelectorAll(".hg-row"));
       const input = document.getElementById("hg-filter-input");
@@ -637,6 +1121,7 @@
 
       if (input) input.addEventListener("input", filterRows);
 
+      // Network status
       const connEl = document.getElementById("hg-conn-status");
       function updateConn() {
         if (!connEl) return;
@@ -646,7 +1131,119 @@
       window.addEventListener("offline", updateConn);
       updateConn();
 
-      // Hook for auth.js / router.js session state updates
+      // Socket (sock) test logic exposed on window.HGMA_SOCK for easy reuse
+      const sockUrlInput = document.getElementById("sock-url-input");
+      const sockConnectBtn = document.getElementById("sock-connect-btn");
+      const sockDisconnectBtn = document.getElementById("sock-disconnect-btn");
+      const sockMsgInput = document.getElementById("sock-msg-input");
+      const sockSendBtn = document.getElementById("sock-send-btn");
+      const sockClearBtn = document.getElementById("sock-clear-btn");
+      const sockLog = document.getElementById("sock-log");
+      const sockPill = document.getElementById("sock-state-pill");
+      const sockStatusAside = document.getElementById("hg-sock-status");
+
+      let activeSock = null;
+
+      function appendSockLog(text, kind) {
+        if (!sockLog) return;
+        const line = document.createElement("div");
+        if (kind === "in") line.className = "sock-entry-in";
+        if (kind === "out") line.className = "sock-entry-out";
+        const stamp = new Date().toLocaleTimeString([], { hour12: false });
+        line.textContent = `[${stamp}] ${text}`;
+        sockLog.appendChild(line);
+        sockLog.scrollTop = sockLog.scrollHeight;
+      }
+
+      function setSockUiState(statusText, pillText, connected) {
+        if (sockStatusAside) sockStatusAside.textContent = statusText;
+        if (sockPill) sockPill.textContent = pillText;
+        if (sockConnectBtn) sockConnectBtn.disabled = connected;
+        if (sockDisconnectBtn) sockDisconnectBtn.disabled = !connected;
+        if (sockSendBtn) sockSendBtn.disabled = !connected;
+      }
+
+      function connectSock(customUrl) {
+        const url = String(customUrl || (sockUrlInput ? sockUrlInput.value : "") || "").trim();
+        if (!url) {
+          appendSockLog("Please enter a valid ws:// or wss:// URL.", "out");
+          return;
+        }
+        if (activeSock) {
+          try { activeSock.close(); } catch {}
+          activeSock = null;
+        }
+        try {
+          setSockUiState("Connecting...", "SOCK: CONNECTING", false);
+          appendSockLog(`Connecting to ${url}...`);
+          const ws = new WebSocket(url);
+          activeSock = ws;
+
+          ws.addEventListener("open", () => {
+            setSockUiState("Connected", "SOCK: OPEN", true);
+            appendSockLog("Socket connection opened.", "in");
+          });
+
+          ws.addEventListener("message", (evt) => {
+            appendSockLog(`IN: ${evt.data}`, "in");
+          });
+
+          ws.addEventListener("close", (evt) => {
+            setSockUiState("Disconnected", "SOCK: CLOSED", false);
+            appendSockLog(`Socket closed (code ${evt.code}).`);
+            activeSock = null;
+          });
+
+          ws.addEventListener("error", () => {
+            setSockUiState("Error", "SOCK: ERROR", false);
+            appendSockLog("Socket connection error. Check URL or network.", "out");
+          });
+        } catch (err) {
+          setSockUiState("Error", "SOCK: ERROR", false);
+          appendSockLog(`Failed to open socket: ${err.message || err}`, "out");
+        }
+      }
+
+      function disconnectSock() {
+        if (activeSock) {
+          appendSockLog("Closing socket connection...");
+          activeSock.close(1000, "Client disconnect");
+          activeSock = null;
+        }
+        setSockUiState("Disconnected", "SOCK: CLOSED", false);
+      }
+
+      function sendSockTest(payloadText) {
+        const payload = String(payloadText !== undefined ? payloadText : (sockMsgInput ? sockMsgInput.value : "")).trim();
+        if (!activeSock || activeSock.readyState !== WebSocket.OPEN) {
+          appendSockLog("Socket is not connected yet.", "out");
+          return;
+        }
+        if (!payload) return;
+        activeSock.send(payload);
+        appendSockLog(`OUT: ${payload}`, "out");
+      }
+
+      if (sockConnectBtn) sockConnectBtn.addEventListener("click", () => connectSock());
+      if (sockDisconnectBtn) sockDisconnectBtn.addEventListener("click", disconnectSock);
+      if (sockSendBtn) {
+        sockSendBtn.addEventListener("click", () => {
+          sendSockTest();
+        });
+      }
+      if (sockClearBtn) {
+        sockClearBtn.addEventListener("click", () => {
+          if (sockLog) sockLog.innerHTML = "<div>[cleared] Socket log reset.</div>";
+        });
+      }
+
+      window.HGMA_SOCK = {
+        connect: connectSock,
+        disconnect: disconnectSock,
+        send: sendSockTest
+      };
+
+      // Guard hook for auth.js / router.js
       window.HGMA_GUARD = {
         setAuthState: function (isSignedIn, labelText) {
           const authEl = document.getElementById("hg-auth-status");
@@ -655,6 +1252,75 @@
           }
         }
       };
+
+      // Wide AI guide logic
+      const aiToggle = document.getElementById("wideAiToggle");
+      const aiModal = document.getElementById("wideAiModal");
+      const aiClose = document.getElementById("wideAiClose");
+      const aiForm = document.getElementById("wideAiForm");
+      const aiInput = document.getElementById("wideAiInput");
+      const aiBody = document.getElementById("wideAiBody");
+
+      function setAiOpen(isOpen) {
+        if (!aiModal || !aiToggle) return;
+        aiModal.classList.toggle("active", isOpen);
+        aiModal.setAttribute("aria-hidden", String(!isOpen));
+        aiToggle.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen && aiInput) aiInput.focus();
+      }
+
+      if (aiToggle) {
+        aiToggle.addEventListener("click", () => {
+          const isOpen = aiModal && aiModal.classList.contains("active");
+          setAiOpen(!isOpen);
+        });
+      }
+      if (aiClose) aiClose.addEventListener("click", () => setAiOpen(false));
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && aiModal && aiModal.classList.contains("active")) {
+          setAiOpen(false);
+        }
+      });
+
+      function addAiBubble(role, text) {
+        if (!aiBody) return;
+        const div = document.createElement("div");
+        div.className = `wide-ai-msg ${role === "user" ? "user" : ""}`;
+        div.textContent = text;
+        aiBody.appendChild(div);
+        aiBody.scrollTop = aiBody.scrollHeight;
+      }
+
+      function answerWideAi(question) {
+        const q = question.toLowerCase();
+        if (q.includes("sock") || q.includes("socket") || q.includes("websocket") || q.includes("test")) {
+          return "Use the Socket (Sock) Live Test box on this page to enter a WebSocket URL, click Connect Sock, and send test messages while watching live IN and OUT logs.";
+        }
+        if (q.includes("storage") || q.includes("credit") || q.includes("quota") || q.includes("parent") || q.includes("child") || q.includes("mb") || q.includes("gb")) {
+          return "Parent accounts have a 2 GB (2048 MB) storage ceiling and 10,000 max credits. Child accounts have a 20 MB max storage ceiling and 500 credits per month.";
+        }
+        if (q.includes("voice") || q.includes("text") || q.includes("hgme")) {
+          return "GENIUS HGMA lets you ask by text or voice so you get clear answers without opening dozens of tabs. Open HGME Engine from the top bar or quick links.";
+        }
+        if (q.includes("term") || q.includes("rule") || q.includes("account") || q.includes("api")) {
+          return "Sign in through Developer & API to verify your account session before working with protected routes or API keys, and check terms.html in the footer for Terms & Conditions.";
+        }
+        return `About "${question}": This home page introduces GENIUS HGMA (Text + Voice answers), account allocations, Terms & Conditions (./terms.html), and live socket testing. Use the top links or ask about a specific section.`;
+      }
+
+      if (aiForm) {
+        aiForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = aiInput ? aiInput.value.trim() : "";
+          if (!text) return;
+          addAiBubble("user", text);
+          if (aiInput) aiInput.value = "";
+          setTimeout(() => {
+            addAiBubble("bot", answerWideAi(text));
+          }, 250);
+        });
+      }
 
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
