@@ -10,33 +10,45 @@ export function parseFirebaseConfig(env) {
   const defaultProjectId = "geniushgma";
   const defaultStorageBucket = "geniushgma.appspot.com";
 
+  const hasEnvObj = Boolean(env && typeof env === "object");
+  const rawType = hasEnvObj ? typeof env.FIREBASE_CONFIG : "undefined";
   const raw =
-    env && typeof env.FIREBASE_CONFIG === "string"
+    hasEnvObj && typeof env.FIREBASE_CONFIG === "string"
       ? env.FIREBASE_CONFIG.trim()
       : "";
 
   if (!raw) {
     return {
       raw: "",
+      rawType,
       config: {},
       apiKey: "",
       databaseURL: defaultDbUrl,
-      parseError: null
+      parseError: `FIREBASE_CONFIG is empty or missing (received type: ${rawType}).`
     };
   }
 
   const looksLikeJson =
-    (raw.startsWith("{") && raw.endsWith("}")) ||
-    (raw.startsWith("[") && raw.endsWith("]")) ||
-    raw.startsWith("{");
+    raw.startsWith("{") ||
+    raw.startsWith("[") ||
+    raw.includes('"apiKey"') ||
+    raw.includes("'apiKey'");
 
   try {
     const parsed = JSON.parse(raw);
-    const root =
-      parsed && typeof parsed === "object" && !Array.isArray(parsed)
-        ? parsed
-        : {};
 
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return {
+        raw,
+        rawType,
+        config: {},
+        apiKey: "",
+        databaseURL: defaultDbUrl,
+        parseError: `FIREBASE_CONFIG parsed as ${Array.isArray(parsed) ? "an array" : typeof parsed}, expected a JSON object.`
+      };
+    }
+
+    const root = parsed;
     const nested =
       (root.firebaseConfig &&
         typeof root.firebaseConfig === "object" &&
@@ -85,6 +97,22 @@ export function parseFirebaseConfig(env) {
       "MESSAGING_SENDER_ID"
     );
     const appId = pickField("appId", "app_id", "APP_ID");
+    const measurementId = pickField(
+      "measurementId",
+      "measurement_id",
+      "MEASUREMENT_ID"
+    );
+
+    if (!apiKey) {
+      return {
+        raw,
+        rawType,
+        config: {},
+        apiKey: "",
+        databaseURL,
+        parseError: `FIREBASE_CONFIG JSON parsed, but no non-empty apiKey was found. Keys present: [${Object.keys(nested).join(", ")}].`
+      };
+    }
 
     const configObj = {
       ...nested,
@@ -94,11 +122,13 @@ export function parseFirebaseConfig(env) {
       projectId,
       storageBucket,
       ...(messagingSenderId ? { messagingSenderId } : {}),
-      ...(appId ? { appId } : {})
+      ...(appId ? { appId } : {}),
+      ...(measurementId ? { measurementId } : {})
     };
 
     return {
       raw,
+      rawType,
       config: configObj,
       apiKey,
       databaseURL,
@@ -108,15 +138,18 @@ export function parseFirebaseConfig(env) {
     if (looksLikeJson) {
       return {
         raw,
+        rawType,
         config: {},
         apiKey: "",
         databaseURL: defaultDbUrl,
-        parseError: `Invalid JSON in FIREBASE_CONFIG: ${err?.message || "parse error"}`
+        parseError: `Invalid JSON in FIREBASE_CONFIG: ${err?.message || "parse error"} (length: ${raw.length}).`
       };
     }
 
+    // Plain string fallback (treated as raw API key)
     return {
       raw,
+      rawType,
       config: {
         apiKey: raw,
         authDomain: defaultAuthDomain,
@@ -186,7 +219,7 @@ function isAuthorizedRequest(request, env) {
   const expectedSecret = getExpectedSecret(env);
   if (!expectedSecret) {
     console.warn(
-      "FIREBASE_synch_secret is not configured; allowing request during setup."
+      "No sync secret environment variable is set; allowing request during setup."
     );
     return true;
   }
@@ -233,7 +266,7 @@ export async function onRequest(context) {
 
   if (request && request.method !== "GET") {
     return jsonResponse(
-      { ok: false, error: "Method not allowed. Use GET." },
+      { ok: false, error: `Method ${request.method} not allowed. Use GET.` },
       405
     );
   }
@@ -247,21 +280,12 @@ export async function onRequest(context) {
 
   const parsed = parseFirebaseConfig(env);
 
-  if (!parsed.raw) {
-    return jsonResponse(
-      {
-        ok: false,
-        error: "FIREBASE_CONFIG is not set in Cloudflare environment variables."
-      },
-      500
-    );
-  }
-
   if (parsed.parseError) {
     return jsonResponse(
       {
         ok: false,
-        error: parsed.parseError
+        error: parsed.parseError,
+        rawLength: parsed.raw.length
       },
       500
     );
@@ -272,7 +296,6 @@ export async function onRequest(context) {
       ok: true,
       databaseURL: parsed.databaseURL,
       hasApiKey: Boolean(parsed.apiKey),
-      apiKey: parsed.apiKey,
       config: parsed.config,
       keysLoaded: Object.keys(parsed.config)
     },
