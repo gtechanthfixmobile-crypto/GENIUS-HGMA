@@ -675,12 +675,13 @@
     ];
 
     const EDGE_CONFIG_ENDPOINTS = [
+      "/functions/firebase_synch",
       "/webpage_asset/functions/firebase_synch",
       "../webpage_asset/functions/firebase_synch",
-      "/firebase_synch",
       "../firebase_synch"
     ];
 
+    const CACHED_CONFIG_KEY = "hgma_cached_fb_cfg_v1";
     const WORKSPACE_REDIRECT_URL = "../developer/ai-workspace.html";
     const CHANNEL_NAME = "hgme_auth_sync_v1";
     const ENCRYPTED_SESSION_KEY = "hgme_enc_session_v1";
@@ -758,6 +759,7 @@
     let db = null;
     let googleProvider = null;
     let firebaseReady = false;
+    let lastInitError = "";
 
     const state = {
       isAuthenticated: false,
@@ -784,7 +786,7 @@
       clearTimeout(el.statusToast.timer);
       el.statusToast.timer = setTimeout(() => {
         el.statusToast.className = "status-toast";
-      }, 4500);
+      }, 5000);
     }
 
     function updateNavigationLocks() {
@@ -802,11 +804,10 @@
       void el.authShell.offsetWidth;
       el.authShell.classList.add("gate-alert");
       switchTab("signin");
-      showToast("Sign in or create an account first to access other pages and your data.", "info");
+      showToast("Sign in or create an account first to view your data and open other pages.", "info");
       setTimeout(() => el.loginEmail.focus(), 80);
     }
 
-    // Intercept protected navigation links while unauthenticated
     document.querySelectorAll('a[data-requires-auth="true"]').forEach((link) => {
       link.addEventListener("click", (e) => {
         const hasActiveUser = Boolean(state.isAuthenticated || auth?.currentUser);
@@ -834,7 +835,6 @@
       syncButtonStates();
     }
 
-    // Password show/hide toggles
     document.querySelectorAll(".toggle-pass-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const input = document.getElementById(btn.dataset.target);
@@ -845,7 +845,6 @@
       });
     });
 
-    // Password strength meter
     function evaluatePasswordStrength(pw) {
       let score = 0;
       if (pw.length >= 8) score++;
@@ -925,7 +924,7 @@
       );
     }
 
-    async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
+    async function fetchJsonWithTimeout(url, timeoutMs = 5000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -936,7 +935,9 @@
           signal: controller.signal
         });
         if (!res.ok) return null;
-        return await res.json();
+        const text = await res.text();
+        if (!text || text.trim().startsWith("<")) return null;
+        return JSON.parse(text);
       } catch {
         return null;
       } finally {
@@ -944,36 +945,61 @@
       }
     }
 
+    function normalizeConfig(rawPayload) {
+      if (!rawPayload || typeof rawPayload !== "object") return null;
+      const cfg = rawPayload.config && typeof rawPayload.config === "object"
+        ? rawPayload.config
+        : rawPayload;
+
+      const resolved = {
+        apiKey: String(cfg.apiKey || "").trim(),
+        authDomain: String(cfg.authDomain || "geniushgma.firebaseapp.com").trim(),
+        databaseURL: String(cfg.databaseURL || "https://geniushgma-default-rtdb.firebaseio.com").trim(),
+        projectId: String(cfg.projectId || "geniushgma").trim(),
+        storageBucket: String(cfg.storageBucket || "geniushgma.appspot.com").trim(),
+        messagingSenderId: String(cfg.messagingSenderId || "").trim(),
+        appId: String(cfg.appId || "").trim()
+      };
+
+      if (!resolved.apiKey || resolved.apiKey.startsWith("YOUR_")) return null;
+      return resolved;
+    }
+
     async function loadFirebaseConfig() {
-      if (window.__HGMA_FIREBASE_CONFIG__?.apiKey) {
-        return window.__HGMA_FIREBASE_CONFIG__;
+      if (window.__HGMA_FIREBASE_CONFIG__) {
+        const inlineCfg = normalizeConfig(window.__HGMA_FIREBASE_CONFIG__);
+        if (inlineCfg) return inlineCfg;
       }
 
       for (const endpoint of EDGE_CONFIG_ENDPOINTS) {
         const payload = await fetchJsonWithTimeout(endpoint);
-        if (!payload) continue;
-        const cfg = payload?.config && typeof payload.config === "object" ? payload.config : {};
-        const resolved = {
-          apiKey: cfg.apiKey || payload.apiKey || "",
-          authDomain: cfg.authDomain || "geniushgma.firebaseapp.com",
-          databaseURL: cfg.databaseURL || payload.databaseURL || "https://geniushgma-default-rtdb.firebaseio.com",
-          projectId: cfg.projectId || "geniushgma",
-          storageBucket: cfg.storageBucket || "geniushgma.appspot.com",
-          messagingSenderId: cfg.messagingSenderId || "",
-          appId: cfg.appId || ""
-        };
-        if (resolved.apiKey && !resolved.apiKey.startsWith("YOUR_")) {
-          window.__HGMA_FIREBASE_CONFIG__ = resolved;
-          return resolved;
+        const edgeCfg = normalizeConfig(payload);
+        if (edgeCfg) {
+          window.__HGMA_FIREBASE_CONFIG__ = edgeCfg;
+          try {
+            localStorage.setItem(CACHED_CONFIG_KEY, JSON.stringify(edgeCfg));
+          } catch {}
+          return edgeCfg;
         }
       }
+
+      try {
+        const cachedRaw = localStorage.getItem(CACHED_CONFIG_KEY);
+        if (cachedRaw) {
+          const cachedCfg = normalizeConfig(JSON.parse(cachedRaw));
+          if (cachedCfg) return cachedCfg;
+        }
+      } catch {}
+
       return null;
     }
 
     async function initFirebase() {
+      lastInitError = "";
       const cfg = await loadFirebaseConfig();
-      if (!cfg || !cfg.apiKey) {
+      if (!cfg) {
         firebaseReady = false;
+        lastInitError = "Firebase configuration endpoint is not returning credentials yet. Ensure /functions/firebase_synch.js is deployed with FIREBASE_CONFIG set.";
         return false;
       }
 
@@ -988,6 +1014,7 @@
       } catch (err) {
         console.warn("Firebase init warning:", err);
         firebaseReady = false;
+        lastInitError = err?.message || "Failed to start Firebase sign-in client.";
         return false;
       }
     }
@@ -1050,7 +1077,7 @@
         case "auth/weak-password":
           return "Password must be at least 8 characters.";
         case "auth/network-request-failed":
-          return "Network issue while connecting. Please check your connection and try again.";
+          return "Network issue while reaching Firebase. Please check your connection and retry.";
         case "auth/popup-blocked":
           return "Pop-up blocked. Switching to redirect sign-in...";
         case "auth/popup-closed-by-user":
@@ -1261,7 +1288,6 @@
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
     }
 
-    // Create Account
     el.createForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (state.isBusy) return;
@@ -1301,7 +1327,7 @@
           await initFirebase();
         }
         if (!firebaseReady || !auth) {
-          throw new Error("Account service could not connect. Check your network and try again.");
+          throw new Error(lastInitError || "Auth service is not configured on the server yet.");
         }
 
         try {
@@ -1340,7 +1366,6 @@
       }
     });
 
-    // Sign In
     el.signInForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (state.isBusy) return;
@@ -1365,7 +1390,7 @@
           await initFirebase();
         }
         if (!firebaseReady || !auth) {
-          throw new Error("Sign-in service could not connect. Check your network and try again.");
+          throw new Error(lastInitError || "Auth service is not configured on the server yet.");
         }
 
         const cred = await signInWithEmailAndPassword(auth, email, password);
@@ -1391,7 +1416,6 @@
       }
     });
 
-    // Forgot Password
     el.btnForgotPassword.addEventListener("click", async () => {
       const email = el.loginEmail.value.trim().toLowerCase();
       if (!email || !isValidEmail(email)) {
@@ -1404,7 +1428,7 @@
       try {
         if (!firebaseReady || !auth) await initFirebase();
         if (!firebaseReady || !auth) {
-          throw new Error("Unable to send reset email right now. Check your connection.");
+          throw new Error(lastInitError || "Auth service is not configured on the server yet.");
         }
         await sendPasswordResetEmail(auth, email);
         showToast(`Password reset email sent to ${email}.`, "success");
@@ -1415,7 +1439,6 @@
       }
     });
 
-    // Google Sign In
     el.btnGoogleSignIn.addEventListener("click", async () => {
       if (state.isBusy) return;
       setBusy(true);
@@ -1426,7 +1449,7 @@
           await initFirebase();
         }
         if (!firebaseReady || !auth || !googleProvider) {
-          throw new Error("Google sign-in service is temporarily unreachable. Please try again.");
+          throw new Error(lastInitError || "Google sign-in service is not configured on the server yet.");
         }
 
         const cred = await signInWithPopup(auth, googleProvider);
