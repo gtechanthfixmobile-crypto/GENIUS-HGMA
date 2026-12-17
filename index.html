@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F19" />
-  <meta name="description" content="GENIUS HGMA — Ask Once. Get The Perfect Answer. Text + Voice." />
+  <meta name="description" content="GENIUS HGMA & GENMA — Ask Once. Get The Perfect Answer. Text + Voice." />
   <title>GENIUS HGMA — Ask Once. Get The Perfect Answer. Text + Voice.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-obsidian: #0B0F19;
@@ -18,23 +18,25 @@
       --fg-muted: #94A3B8;
       --fg-subtle: #64748B;
       --accent-teal: #00F5D4;
+      --accent-sky: #38BDF8;
       --accent-ochre: #F59E0B;
+      --ok: #34D399;
       --border-hairline: rgba(248, 250, 252, 0.12);
       --border-strong: rgba(248, 250, 252, 0.22);
       --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --transition-smooth: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: all 0.28s var(--ease);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 245, 212, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.07), transparent 38%);
       color: var(--fg-primary);
       font-family: var(--font-body);
       line-height: 1.65;
@@ -47,739 +49,291 @@
       letter-spacing: -0.02em;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: var(--transition-smooth);
-    }
+    a { color: inherit; text-decoration: none; transition: var(--transition); }
+    :focus-visible { outline: 2px solid var(--accent-teal); outline-offset: 2px; border-radius: 6px; }
 
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
 
     .hg-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      position: sticky; top: 0; z-index: 50;
       background-color: rgba(11, 15, 25, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-hairline);
-      padding: 0.95rem 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
+      padding: 0.9rem 1.35rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     }
 
-    .hg-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
-
+    .hg-brand { display: flex; align-items: center; gap: 0.8rem; }
     .hg-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--border-strong);
-      transition: var(--transition-smooth);
+      width: 40px; height: 40px; border-radius: 9px; object-fit: cover;
+      border: 1px solid var(--border-strong); transition: var(--transition);
     }
+    .hg-brand:hover .hg-logo { transform: scale(1.05); border-color: var(--accent-teal); }
+    .hg-brand-name { font-weight: 800; font-size: 1.08rem; color: var(--accent-teal); }
+    .hg-brand-sub { font-size: 0.78rem; color: var(--fg-muted); }
 
-    .hg-brand:hover .hg-logo {
-      transform: scale(1.04);
-      border-color: var(--accent-teal);
-    }
-
-    .hg-brand-name {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--accent-teal);
-    }
-
-    .hg-brand-sub {
-      font-size: 0.8rem;
-      color: var(--fg-muted);
-    }
-
-    .hg-nav {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-
+    .hg-nav { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
     .hg-nav-link {
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 0.48rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      color: var(--fg-primary);
+      font-size: 0.88rem; font-weight: 500; padding: 0.46rem 0.9rem;
+      border-radius: 8px; border: 1px solid transparent; color: var(--fg-primary);
     }
-
-    .hg-nav-link:hover {
-      background-color: var(--bg-elevated);
-      border-color: var(--border-hairline);
-      color: var(--accent-teal);
-    }
-
+    .hg-nav-link:hover { background: var(--bg-elevated); border-color: var(--border-hairline); color: var(--accent-teal); }
     .hg-nav-link.active {
-      color: var(--accent-teal);
-      border-color: rgba(0, 245, 212, 0.4);
-      background-color: rgba(0, 245, 212, 0.1);
-      font-weight: 600;
+      color: var(--accent-teal); border-color: rgba(0, 245, 212, 0.4);
+      background: rgba(0, 245, 212, 0.1); font-weight: 600;
     }
 
     .hg-shell {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 2.25rem 1.25rem 4.25rem;
-      display: grid;
-      grid-template-columns: minmax(0, 1.85fr) minmax(275px, 1fr);
-      gap: 2.25rem;
-      align-items: start;
+      max-width: 1220px; margin: 0 auto; padding: 2rem 1.25rem 5rem;
+      display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+      gap: 2rem; align-items: start;
     }
 
     .hg-ticker {
-      border: 1px solid var(--border-hairline);
-      background-color: var(--bg-surface);
-      padding: 0.9rem 1.15rem;
-      margin-bottom: 1.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-      border-radius: 10px;
+      border: 1px solid var(--border-hairline); background: var(--bg-surface);
+      padding: 0.85rem 1.1rem; margin-bottom: 1.6rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.8rem; flex-wrap: wrap; border-radius: 10px;
       animation: fadeUp 0.35s ease-out;
     }
-
-    .hg-ticker-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-size: 0.8rem;
-      font-family: var(--font-mono);
-    }
-
+    .hg-ticker-meta { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; font-family: var(--font-mono); }
     .hg-ticker-tag {
-      background-color: var(--accent-teal);
-      color: var(--bg-obsidian);
-      font-weight: 700;
-      padding: 0.18rem 0.55rem;
-      border-radius: 5px;
-      font-size: 0.72rem;
+      background: var(--accent-teal); color: var(--bg-obsidian);
+      font-weight: 700; padding: 0.16rem 0.52rem; border-radius: 5px; font-size: 0.7rem;
     }
-
-    .hg-ticker-tag.ochre {
-      background-color: var(--accent-ochre);
-      color: var(--bg-obsidian);
-    }
-
-    .hg-ticker-msg {
-      color: var(--fg-primary);
-      font-size: 0.94rem;
-      flex: 1 1 260px;
-    }
-
-    .hg-ticker-actions {
-      display: flex;
-      gap: 0.4rem;
-    }
+    .hg-ticker-tag.ochre { background: var(--accent-ochre); }
+    .hg-ticker-msg { color: var(--fg-primary); font-size: 0.92rem; flex: 1 1 250px; }
+    .hg-ticker-actions { display: flex; gap: 0.35rem; }
 
     .hg-small-btn {
-      background: transparent;
-      color: var(--fg-muted);
-      border: 1px solid var(--border-hairline);
-      border-radius: 7px;
-      padding: 0.34rem 0.7rem;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: var(--transition-smooth);
+      background: transparent; color: var(--fg-muted); border: 1px solid var(--border-hairline);
+      border-radius: 7px; padding: 0.32rem 0.68rem; font-size: 0.78rem; cursor: pointer;
+      transition: var(--transition);
     }
-
-    .hg-small-btn:hover,
-    .hg-small-btn[aria-pressed="true"] {
-      color: var(--fg-primary);
-      border-color: var(--accent-teal);
-      background-color: var(--bg-elevated);
+    .hg-small-btn:hover, .hg-small-btn[aria-pressed="true"] {
+      color: var(--fg-primary); border-color: var(--accent-teal); background: var(--bg-elevated);
     }
 
     .hg-hero {
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 2rem;
-      animation: fadeUp 0.45s ease-out;
+      padding-bottom: 1.85rem; border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 1.85rem; animation: fadeUp 0.45s ease-out;
     }
-
-    .hg-hero h1 {
-      font-size: clamp(2.05rem, 4.3vw, 3.2rem);
-      line-height: 1.12;
-      font-weight: 800;
-      margin-bottom: 1rem;
-    }
-
+    .hg-hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.12; font-weight: 800; margin-bottom: 0.9rem; }
     .hg-hero h1 span {
-      background: linear-gradient(135deg, var(--accent-teal) 0%, #38bdf8 55%, #4ade80 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-sky) 55%, #4ade80 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-
-    .hg-hero p {
-      color: var(--fg-muted);
-      font-size: 1.06rem;
-      max-width: 68ch;
-      margin-bottom: 1.5rem;
-      line-height: 1.7;
-    }
-
-    .hg-actions {
-      display: flex;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
+    .hg-hero p { color: var(--fg-muted); font-size: 1.04rem; max-width: 66ch; margin-bottom: 1.4rem; }
+    .hg-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
     .hg-btn-primary {
-      background-color: var(--accent-teal);
-      color: var(--bg-obsidian);
-      font-weight: 700;
-      font-size: 0.94rem;
-      padding: 0.78rem 1.45rem;
-      border-radius: 9px;
-      border: none;
-      cursor: pointer;
-      transition: var(--transition-smooth);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky));
+      color: #051020; font-weight: 700; font-size: 0.92rem; padding: 0.72rem 1.35rem;
+      border-radius: 9px; border: none; cursor: pointer; transition: var(--transition);
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
     }
-
-    .hg-btn-primary:hover {
-      background-color: #38bdf8;
-      transform: translateY(-1px);
-    }
+    .hg-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
     .hg-btn-secondary {
-      background-color: transparent;
-      color: var(--accent-ochre);
-      font-weight: 600;
-      font-size: 0.94rem;
-      padding: 0.78rem 1.45rem;
-      border-radius: 9px;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      cursor: pointer;
-      transition: var(--transition-smooth);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: transparent; color: var(--accent-ochre); font-weight: 600; font-size: 0.92rem;
+      padding: 0.72rem 1.3rem; border-radius: 9px; border: 1px solid rgba(245, 158, 11, 0.45);
+      cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center;
     }
-
-    .hg-btn-secondary:hover {
-      background-color: rgba(245, 158, 11, 0.12);
-      transform: translateY(-1px);
-    }
+    .hg-btn-secondary:hover { background: rgba(245, 158, 11, 0.12); transform: translateY(-1px); }
 
     .hg-card-box {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 13px; padding: 1.4rem; margin-bottom: 1.7rem;
       animation: fadeUp 0.5s ease-out;
     }
-
     .hg-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.1rem;
-      padding-bottom: 0.75rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; padding-bottom: 0.7rem;
       border-bottom: 1px solid rgba(248, 250, 252, 0.08);
     }
-
-    .hg-card-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--fg-primary);
-    }
-
+    .hg-card-title { font-size: 0.92rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
     .hg-pill {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 245, 212, 0.25);
-      background: rgba(0, 245, 212, 0.08);
-      color: var(--accent-teal);
+      font-family: var(--font-mono); font-size: 0.74rem; padding: 0.18rem 0.62rem;
+      border-radius: 999px; border: 1px solid rgba(0, 245, 212, 0.28);
+      background: rgba(0, 245, 212, 0.08); color: var(--accent-teal);
     }
+    .hg-pill.ochre { border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); color: var(--accent-ochre); }
 
-    .hg-guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 1rem;
-    }
-
+    .hg-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 0.95rem; }
     .hg-guide-item {
-      background: var(--bg-elevated);
-      border: 1px solid rgba(248, 250, 252, 0.06);
-      border-radius: 10px;
-      padding: 1.15rem;
-      transition: var(--transition-smooth);
+      background: var(--bg-elevated); border: 1px solid rgba(248, 250, 252, 0.06);
+      border-radius: 10px; padding: 1.1rem; transition: var(--transition);
+    }
+    .hg-guide-item:hover { border-color: rgba(0, 245, 212, 0.35); transform: translateY(-2px); }
+    .hg-guide-item h4 { color: var(--accent-teal); font-size: 0.98rem; margin-bottom: 0.38rem; }
+    .hg-guide-item p { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.55; }
+
+    /* Interactive 4-Step Flow */
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.65rem; margin-bottom: 0.9rem; }
+    .flow-btn {
+      background: var(--bg-elevated); border: 1px solid var(--border-hairline); color: var(--fg-muted);
+      border-radius: 9px; padding: 0.62rem 0.7rem; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      transition: var(--transition); text-align: center;
+    }
+    .flow-btn.active { border-color: var(--accent-teal); color: var(--accent-teal); background: rgba(0, 245, 212, 0.09); }
+    .flow-detail { background: var(--bg-obsidian); border: 1px solid var(--border-hairline); border-radius: 9px; padding: 0.9rem 1rem; font-size: 0.92rem; color: var(--fg-primary); }
+
+    /* Billing & Scaling Shift Showcase */
+    .billing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 0.95rem; }
+    .billing-card {
+      background: var(--bg-elevated); border: 1px solid var(--border-hairline);
+      border-radius: 12px; padding: 1.15rem; transition: transform 0.32s var(--ease), border-color 0.28s ease;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;
+    }
+    .billing-card:hover, .billing-card.is-featured {
+      transform: translateY(-4px) scale(1.02);
+      border-color: rgba(0, 245, 212, 0.45);
+    }
+    .billing-price { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; color: var(--accent-teal); }
+    .billing-sub { font-size: 0.8rem; color: var(--fg-muted); }
+    .billing-list { list-style: none; font-size: 0.85rem; color: var(--fg-muted); display: flex; flex-direction: column; gap: 0.35rem; }
+    .billing-list li::before { content: "• "; color: var(--accent-teal); font-weight: 700; }
+
+    /* Estimator Slider */
+    .estimator-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 0.95rem; }
+    .estimator-box { background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 0.9rem 1rem; }
+    .estimator-box label { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--fg-muted); margin-bottom: 0.45rem; }
+    .estimator-box strong { color: var(--accent-teal); }
+    .estimator-box input[type="range"] { width: 100%; accent-color: var(--accent-teal); }
+    .estimator-result {
+      background: var(--bg-obsidian); border: 1px solid var(--border-hairline); border-radius: 9px;
+      padding: 0.85rem 1rem; font-size: 0.9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
     }
 
-    .hg-guide-item:hover {
-      border-color: rgba(0, 245, 212, 0.35);
-      transform: translateY(-2px);
-    }
-
-    .hg-guide-item h4 {
-      color: var(--accent-teal);
-      font-size: 1rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .hg-guide-item p {
-      color: var(--fg-muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
-    }
-
-    .hg-welcome-copy p {
-      color: var(--fg-muted);
-      font-size: 0.98rem;
-      margin-bottom: 0.95rem;
-      line-height: 1.7;
-    }
-
-    .hg-welcome-copy p:last-child {
-      margin-bottom: 0;
-    }
-
-    .sock-controls {
-      display: flex;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.9rem;
-    }
-
+    /* Live Socket Test */
+    .sock-controls { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
     .sock-input {
-      flex: 1 1 240px;
-      background-color: var(--bg-obsidian);
-      color: var(--fg-primary);
-      border: 1px solid var(--border-hairline);
-      border-radius: 8px;
-      padding: 0.62rem 0.85rem;
-      font-size: 0.88rem;
-      font-family: var(--font-mono);
+      flex: 1 1 220px; background: var(--bg-obsidian); color: var(--fg-primary);
+      border: 1px solid var(--border-hairline); border-radius: 8px; padding: 0.6rem 0.85rem;
+      font-size: 0.86rem; font-family: var(--font-mono);
     }
-
-    .sock-input:focus {
-      outline: none;
-      border-color: var(--accent-teal);
-    }
-
     .sock-log {
-      background-color: var(--bg-obsidian);
-      border: 1px solid var(--border-hairline);
-      border-radius: 8px;
-      padding: 0.85rem;
-      max-height: 210px;
-      overflow-y: auto;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--fg-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
+      background: var(--bg-obsidian); border: 1px solid var(--border-hairline); border-radius: 8px;
+      padding: 0.8rem; max-height: 190px; overflow-y: auto; font-family: var(--font-mono);
+      font-size: 0.78rem; color: var(--fg-muted); display: flex; flex-direction: column; gap: 0.35rem;
     }
-
-    .sock-entry-in {
-      color: var(--accent-teal);
-    }
-
-    .sock-entry-out {
-      color: var(--accent-ochre);
-    }
+    .sock-entry-in { color: var(--accent-teal); }
+    .sock-entry-out { color: var(--accent-ochre); }
 
     .hg-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap;
+      padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-hairline); margin-bottom: 1.15rem;
     }
-
-    .hg-tabs {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-
+    .hg-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .hg-tab {
-      background: transparent;
-      color: var(--fg-muted);
-      border: 1px solid transparent;
-      border-bottom: 2px solid transparent;
-      padding: 0.45rem 0.85rem;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      border-radius: 7px;
-      transition: var(--transition-smooth);
+      background: transparent; color: var(--fg-muted); border: 1px solid transparent;
+      border-bottom: 2px solid transparent; padding: 0.42rem 0.8rem; font-size: 0.86rem;
+      font-weight: 500; cursor: pointer; border-radius: 7px; transition: var(--transition);
     }
-
-    .hg-tab:hover {
-      color: var(--fg-primary);
-      background-color: var(--bg-surface);
-    }
-
-    .hg-tab.active {
-      color: var(--fg-primary);
-      border-bottom-color: var(--accent-teal);
-      font-weight: 600;
-      background-color: rgba(0, 245, 212, 0.06);
-    }
-
+    .hg-tab.active { color: var(--fg-primary); border-bottom-color: var(--accent-teal); font-weight: 600; background: rgba(0, 245, 212, 0.06); }
     .hg-search {
-      background-color: var(--bg-surface);
-      color: var(--fg-primary);
-      border: 1px solid var(--border-hairline);
-      border-radius: 8px;
-      padding: 0.52rem 0.85rem;
-      font-size: 0.88rem;
-      min-width: 220px;
-      transition: var(--transition-smooth);
+      background: var(--bg-surface); color: var(--fg-primary); border: 1px solid var(--border-hairline);
+      border-radius: 8px; padding: 0.48rem 0.85rem; font-size: 0.86rem; min-width: 210px;
     }
 
-    .hg-search:focus {
-      outline: none;
-      border-color: var(--accent-teal);
-    }
-
-    #hg-highlights {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
+    #hg-highlights { display: flex; flex-direction: column; gap: 0.65rem; }
     .hg-row {
-      padding: 1.25rem;
-      border-radius: 10px;
-      border: 1px solid var(--border-hairline);
-      background-color: var(--bg-surface);
-      transition: var(--transition-smooth);
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 1rem;
-      animation: fadeUp 0.35s ease-out;
+      padding: 1.15rem; border-radius: 10px; border: 1px solid var(--border-hairline);
+      background: var(--bg-surface); display: grid; grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.9rem; transition: var(--transition);
     }
+    .hg-row:hover { border-color: rgba(0, 245, 212, 0.35); transform: translateX(3px); }
+    .hg-dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 0.52rem; background: var(--accent-teal); }
+    .hg-dot.ochre { background: var(--accent-ochre); }
+    .hg-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
+    .hg-row-title { font-weight: 700; font-size: 1rem; }
+    .hg-row-tag { font-size: 0.72rem; color: var(--accent-teal); font-family: var(--font-mono); padding: 0.14rem 0.5rem; border-radius: 5px; background: rgba(0, 245, 212, 0.08); border: 1px solid rgba(0, 245, 212, 0.18); }
+    .hg-row-desc { font-size: 0.92rem; color: var(--fg-muted); }
 
-    .hg-row:hover {
-      border-color: rgba(0, 245, 212, 0.35);
-      transform: translateX(4px);
-    }
-
-    .hg-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      margin-top: 0.55rem;
-      background-color: var(--accent-teal);
-      flex-shrink: 0;
-    }
-
-    .hg-dot.ochre {
-      background-color: var(--accent-ochre);
-    }
-
-    .hg-row-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.35rem;
-    }
-
-    .hg-row-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-
-    .hg-row-tag {
-      font-size: 0.75rem;
-      color: var(--accent-teal);
-      font-family: var(--font-mono);
-      padding: 0.15rem 0.55rem;
-      border-radius: 5px;
-      background: rgba(0, 245, 212, 0.08);
-      border: 1px solid rgba(0, 245, 212, 0.18);
-    }
-
-    .hg-row-desc {
-      font-size: 0.95rem;
-      color: var(--fg-muted);
-    }
-
-    .hg-aside-block {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 1.35rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .hg-aside-title {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--fg-subtle);
-      margin-bottom: 0.9rem;
-      font-weight: 700;
-    }
-
-    .hg-list {
-      list-style: none;
-      font-size: 0.9rem;
-    }
-
-    .hg-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.52rem 0;
-      border-bottom: 1px solid rgba(248, 250, 252, 0.06);
-      color: var(--fg-muted);
-    }
-
-    .hg-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .hg-list li strong {
-      color: var(--fg-primary);
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-    }
-
-    .hg-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      font-size: 0.92rem;
-    }
-
-    .hg-links a {
-      color: var(--fg-primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.35rem 0;
-    }
-
-    .hg-links a:hover {
-      color: var(--accent-teal);
-      padding-left: 4px;
-    }
+    .hg-aside-block { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; }
+    .hg-aside-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-subtle); margin-bottom: 0.85rem; font-weight: 700; }
+    .hg-list { list-style: none; font-size: 0.88rem; }
+    .hg-list li { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.48rem 0; border-bottom: 1px solid rgba(248, 250, 252, 0.06); color: var(--fg-muted); }
+    .hg-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .hg-list li strong { color: var(--fg-primary); font-family: var(--font-mono); font-size: 0.82rem; }
+    .hg-links { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem; }
+    .hg-links a { display: flex; align-items: center; justify-content: space-between; padding: 0.3rem 0; }
+    .hg-links a:hover { color: var(--accent-teal); padding-left: 4px; }
+    .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; animation: pulseDot 2s infinite; }
 
     .hg-footer {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem;
+      max-width: 1220px; margin: 0 auto; padding: 2rem 1.25rem;
       border-top: 1px solid var(--border-hairline);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      font-size: 0.86rem;
-      color: var(--fg-subtle);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1.15rem; flex-wrap: wrap; font-size: 0.84rem; color: var(--fg-subtle);
     }
+    .hg-footer-links { display: flex; gap: 1.15rem; flex-wrap: wrap; }
+    .hg-footer-links a:hover { color: var(--accent-teal); text-decoration: underline; }
 
-    .hg-footer-links {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
+    /* Floating GENMA Bubble & Modal (5s Hold-to-Drag) */
+    .genma-toggle {
+      position: fixed; bottom: 22px; right: 22px; z-index: 1000;
+      background: var(--bg-surface); border: 2px solid var(--accent-teal);
+      color: var(--accent-teal); width: 56px; height: 56px; border-radius: 50%;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65); touch-action: none;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
     }
+    .genma-toggle:hover { transform: scale(1.06); }
+    .genma-toggle.is-dragging { box-shadow: 0 0 20px rgba(0, 245, 212, 0.7); cursor: grabbing; }
+    .genma-toggle svg { width: 26px; height: 26px; pointer-events: none; }
 
-    .hg-footer-links a:hover {
-      color: var(--accent-teal);
-      text-decoration: underline;
-    }
-
-    .wide-ai-toggle {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 1000;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      color: var(--accent-teal);
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-      transition: var(--transition-smooth);
-    }
-
-    .wide-ai-toggle:hover {
-      transform: scale(1.06);
-      border-color: var(--accent-teal);
-    }
-
-    .wide-ai-toggle svg {
-      width: 26px;
-      height: 26px;
-    }
-
-    .wide-ai-modal {
-      position: fixed;
-      bottom: 88px;
-      right: 22px;
-      width: 370px;
-      max-width: calc(100vw - 44px);
-      max-height: 520px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      z-index: 1001;
-      display: flex;
-      flex-direction: column;
+    .genma-modal {
+      position: fixed; bottom: 88px; right: 22px; width: 380px; max-width: calc(100vw - 28px);
+      max-height: 540px; background: var(--bg-surface); border: 1px solid var(--border-strong);
+      border-radius: 14px; z-index: 1001; display: flex; flex-direction: column;
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(12px) scale(0.97);
-      transition: var(--transition-smooth);
+      opacity: 0; pointer-events: none; transform: translateY(12px) scale(0.97);
+      transition: var(--transition);
     }
-
-    .wide-ai-modal.active {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateY(0) scale(1);
+    .genma-modal.active { opacity: 1; pointer-events: all; transform: translateY(0) scale(1); }
+    .genma-header {
+      padding: 0.85rem 1.05rem; border-bottom: 1px solid var(--border-hairline);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      background: var(--bg-elevated); border-radius: 14px 14px 0 0;
     }
-
-    .wide-ai-header {
-      padding: 0.9rem 1.15rem;
-      border-bottom: 1px solid var(--border-hairline);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-elevated);
-      border-radius: 14px 14px 0 0;
+    .genma-identity { display: flex; align-items: center; gap: 0.55rem; }
+    .genma-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-teal); }
+    .genma-header h3 { font-size: 0.94rem; }
+    .genma-actions { display: flex; align-items: center; gap: 0.35rem; }
+    .genma-close { background: transparent; border: none; color: var(--fg-muted); font-size: 1.25rem; cursor: pointer; padding: 2px 6px; }
+    .genma-body {
+      padding: 0.95rem 1rem; flex: 1; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.88rem;
     }
-
-    .wide-ai-identity {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
+    .genma-msg {
+      padding: 0.68rem 0.88rem; border-radius: 10px; background: var(--bg-elevated);
+      color: var(--fg-primary); line-height: 1.5; position: relative;
     }
-
-    .wide-ai-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-teal);
+    .genma-msg.user { align-self: flex-end; background: rgba(0, 245, 212, 0.12); border: 1px solid rgba(0, 245, 212, 0.28); }
+    .genma-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; padding: 0.5rem 0.9rem 0; }
+    .genma-chip {
+      background: var(--bg-obsidian); border: 1px solid var(--border-hairline); color: var(--fg-muted);
+      border-radius: 999px; padding: 0.24rem 0.65rem; font-size: 0.74rem; cursor: pointer;
     }
-
-    .wide-ai-header h3 {
-      font-size: 0.95rem;
-    }
-
-    .wide-ai-close {
-      background: transparent;
-      border: none;
-      color: var(--fg-muted);
-      font-size: 1.25rem;
-      line-height: 1;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-
-    .wide-ai-close:hover {
-      color: var(--fg-primary);
-    }
-
-    .wide-ai-body {
-      padding: 1rem 1.15rem;
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      font-size: 0.9rem;
-    }
-
-    .wide-ai-msg {
-      padding: 0.7rem 0.9rem;
-      border-radius: 10px;
-      background: var(--bg-elevated);
-      color: var(--fg-primary);
-      line-height: 1.5;
-    }
-
-    .wide-ai-msg.user {
-      align-self: flex-end;
-      background: rgba(0, 245, 212, 0.12);
-      border: 1px solid rgba(0, 245, 212, 0.25);
-    }
-
-    .wide-ai-input-area {
-      padding: 0.75rem 1rem;
-      border-top: 1px solid var(--border-hairline);
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .wide-ai-input {
-      flex: 1;
-      background: var(--bg-obsidian);
-      color: var(--fg-primary);
-      border: 1px solid var(--border-hairline);
-      border-radius: 8px;
-      padding: 0.55rem 0.75rem;
-      font-size: 0.88rem;
-    }
-
-    .wide-ai-input:focus {
-      outline: none;
-      border-color: var(--accent-teal);
+    .genma-chip:hover { border-color: var(--accent-teal); color: var(--accent-teal); }
+    .genma-input-area { padding: 0.7rem 0.9rem; border-top: 1px solid var(--border-hairline); display: flex; gap: 0.45rem; }
+    .genma-input {
+      flex: 1; background: var(--bg-obsidian); color: var(--fg-primary);
+      border: 1px solid var(--border-hairline); border-radius: 8px; padding: 0.52rem 0.75rem; font-size: 0.86rem;
     }
 
     @media (max-width: 860px) {
-      .hg-shell {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      .wide-ai-modal {
-        bottom: 0;
-        right: 0;
-        width: 100%;
-        max-width: 100%;
-        max-height: 100%;
-        border-radius: 0;
-      }
+      .hg-shell { grid-template-columns: 1fr; }
+      .genma-modal { bottom: 82px; right: 14px; left: 14px; width: auto; }
     }
   </style>
 </head>
@@ -796,7 +350,8 @@
     <nav class="hg-nav" aria-label="Main Navigation">
       <a href="./index.html" class="hg-nav-link active">Home</a>
       <a href="./HOW-TO-REGISTER/auth.html" class="hg-nav-link">Sign In / Sign Up</a>
-      <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="hg-nav-link" data-protected-route="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">AI Lab</a>
+      <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="hg-nav-link">AI Lab</a>
+      <a href="./developer/GENIUSHGMA_AI/Subscription/billing.html" class="hg-nav-link">Billing</a>
       <a href="./terms.html" class="hg-nav-link">Terms</a>
     </nav>
   </header>
@@ -809,7 +364,7 @@
           <span id="ticker-clock">00:00:00</span>
         </div>
         <p class="hg-ticker-msg" id="ticker-msg">
-          Ask Once. Get The Perfect Answer. Text + Voice — sign in to open your workspace.
+          Ask Once. Get The Perfect Answer. Text + Voice — powered by GENMA.
         </p>
         <div class="hg-ticker-actions">
           <button type="button" class="hg-small-btn" id="ticker-prev">Prev</button>
@@ -821,60 +376,120 @@
       <div class="hg-hero">
         <h1>Ask Once. Get The Perfect Answer. <span>Text + Voice.</span></h1>
         <p>
-          Welcome to GENIUS HGMA. Instead of opening many tabs and searching through scattered pages,
-          you can ask a question by typing or speaking and get a clear answer in one place. Create an account
-          or sign in to unlock your personal workspace and keep your activity organized.
+          Welcome to <strong>GENIUS HGMA</strong> — home of <strong>GENMA</strong>. Instead of opening many tabs and
+          searching through scattered pages, ask by typing or speaking and get a clear answer in one place.
+          Built to work seamlessly alongside <strong>Gomution</strong> for your everyday projects and offline study packs.
         </p>
         <div class="hg-actions">
           <a href="./HOW-TO-REGISTER/auth.html" class="hg-btn-primary">Create Account / Sign In</a>
-          <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="hg-btn-secondary" data-protected-route="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">Open AI Lab</a>
+          <button type="button" class="hg-btn-secondary" id="openSandboxBtn">Test GENMA Sandbox</button>
+          <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="hg-small-btn" style="padding:0.72rem 1.1rem;font-size:0.88rem;">Open AI Lab</a>
         </div>
       </div>
 
-      <section class="hg-card-box" aria-label="Welcome Guide">
+      <section class="hg-card-box" aria-label="How GENMA Works">
         <div class="hg-card-top">
-          <span class="hg-card-title">Welcome to GENIUS HGMA</span>
-          <span class="hg-pill">Step-by-Step Guide</span>
+          <span class="hg-card-title">How GENMA Works</span>
+          <span class="hg-pill">4 Simple Steps</span>
+        </div>
+        <div class="flow-steps" role="tablist">
+          <button type="button" class="flow-btn active" data-flow="0">1. Ask</button>
+          <button type="button" class="flow-btn" data-flow="1">2. Analyze</button>
+          <button type="button" class="flow-btn" data-flow="2">3. Sync</button>
+          <button type="button" class="flow-btn" data-flow="3">4. Reply</button>
+        </div>
+        <div class="flow-detail" id="flowDetailBox">
+          Type a question or speak by voice — whether you are browsing as a guest or working inside the AI Lab.
+        </div>
+      </section>
+
+      <section class="hg-card-box" aria-label="Gomution Synergy">
+        <div class="hg-card-top">
+          <span class="hg-card-title">GENIUS HGMA + Gomution</span>
+          <span class="hg-pill">Connected Ecosystem</span>
         </div>
         <div class="hg-guide-grid">
           <article class="hg-guide-item">
-            <h4>1. Create Your Account</h4>
-            <p>
-              Select Create Account / Sign In to register or log in so your workspace stays ready whenever you return.
-            </p>
+            <h4>Gomution Front-End</h4>
+            <p>Your clean gateway for everyday discovery, community projects, and quick navigation across the web.</p>
           </article>
           <article class="hg-guide-item">
-            <h4>2. Ask by Text or Voice</h4>
-            <p>
-              Type what you need or listen by voice to get clear, direct answers without extra steps.
-            </p>
+            <h4>GENIUS HGMA Brain</h4>
+            <p>Central workspace hosting your connected AI projects, saved preferences, and GENMA voice + text answers.</p>
           </article>
           <article class="hg-guide-item">
-            <h4>3. Stay in Control</h4>
-            <p>
-              Keep track of your storage and credit limits on the side, read the Terms, and test live socket messages below.
-            </p>
+            <h4>Offline Subject Packs</h4>
+            <p>Download selected subjects with <code>download.js</code> so GENMA stays helpful even without internet access.</p>
           </article>
         </div>
       </section>
 
-      <section class="hg-card-box hg-welcome-copy" aria-label="What You Can Do Here">
+      <section class="hg-card-box" id="billing-showcase" aria-label="Plans and Pricing">
         <div class="hg-card-top">
-          <span class="hg-card-title">What This Page Offers</span>
-          <span class="hg-pill">Text + Voice</span>
+          <span class="hg-card-title">Plans &amp; Storage Showcase</span>
+          <span class="hg-pill ochre">7-Day Pro Trial</span>
         </div>
-        <p>
-          Whether you are a first-time visitor exploring what GENIUS HGMA does or a returning member jumping
-          straight into your work, this welcome page brings everything together clearly. You can ask questions
-          by text or voice, move smoothly between sign-in, the AI Lab, and the Terms page, and see your
-          account limits at a glance.
-        </p>
-        <p>
-          Parent accounts include a <strong>2 GB (2048 MB)</strong> storage limit and up to <strong>10,000</strong> credits,
-          while child accounts include a <strong>20 MB</strong> storage limit and <strong>500 credits per month</strong>.
-          If you are ever unsure about any part of the page, tap the floating guide icon in the bottom corner to ask
-          a question right away without signing in.
-        </p>
+        <div class="billing-grid">
+          <article class="billing-card">
+            <div>
+              <div class="billing-sub">Starter Free Plan</div>
+              <div class="billing-price">&#8358;0</div>
+              <ul class="billing-list" style="margin-top:0.65rem;">
+                <li>100 MB daily storage limit</li>
+                <li>10,000 monthly credits</li>
+                <li>500 MB total project storage</li>
+              </ul>
+            </div>
+            <a href="./HOW-TO-REGISTER/auth.html" class="hg-small-btn" style="text-align:center;">Start Free</a>
+          </article>
+
+          <article class="billing-card is-featured">
+            <div>
+              <div class="billing-sub">7-Day Pro Trial (New Users)</div>
+              <div class="billing-price">&#8358;700 <span style="font-size:0.8rem;font-weight:500;color:var(--fg-muted);">/ 1 GB</span></div>
+              <ul class="billing-list" style="margin-top:0.65rem;">
+                <li>Real-time cloud database storage</li>
+                <li>Priority GENMA responses</li>
+                <li>Full workspace sync</li>
+              </ul>
+            </div>
+            <a href="./developer/GENIUSHGMA_AI/Subscription/billing.html" class="hg-btn-primary" style="padding:0.55rem 0.9rem;font-size:0.84rem;">Activate Trial</a>
+          </article>
+
+          <article class="billing-card">
+            <div>
+              <div class="billing-sub">Standard Pro &amp; Offline</div>
+              <div class="billing-price">&#8358;1,000 <span style="font-size:0.8rem;font-weight:500;color:var(--fg-muted);">/ 1 GB</span></div>
+              <ul class="billing-list" style="margin-top:0.65rem;">
+                <li>After 7-day trial period</li>
+                <li>Pay-per-subject offline downloads</li>
+                <li>AI works offline per subject</li>
+              </ul>
+            </div>
+            <a href="./developer/GENIUSHGMA_AI/Subscription/billing.html" class="hg-btn-secondary" style="padding:0.5rem 0.9rem;font-size:0.82rem;">View Billing</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="hg-card-box" aria-label="Storage Estimator">
+        <div class="hg-card-top">
+          <span class="hg-card-title">Interactive Storage Estimator</span>
+          <span class="hg-pill" id="estBadge">Free Tier Fits</span>
+        </div>
+        <div class="estimator-row">
+          <div class="estimator-box">
+            <label for="estProjectsRange"><span>Active Projects</span><strong id="estProjectsVal">2</strong></label>
+            <input type="range" id="estProjectsRange" min="1" max="20" value="2" />
+          </div>
+          <div class="estimator-box">
+            <label for="estSubjectsRange"><span>Offline Subjects</span><strong id="estSubjectsVal">1</strong></label>
+            <input type="range" id="estSubjectsRange" min="0" max="12" value="1" />
+          </div>
+        </div>
+        <div class="estimator-result">
+          <span>Estimated Need: <strong id="estTotalMb">60 MB</strong></span>
+          <span id="estPlanNote">Fits comfortably inside your 100 MB daily / 500 MB total free quota.</span>
+        </div>
       </section>
 
       <section class="hg-card-box" id="sock-test-section" aria-label="Live Socket Test">
@@ -882,33 +497,16 @@
           <span class="hg-card-title">Live Socket (Sock) Test</span>
           <span class="hg-pill" id="sock-state-pill">SOCK: IDLE</span>
         </div>
-
         <div class="sock-controls">
-          <input
-            type="url"
-            id="sock-url-input"
-            class="sock-input"
-            value="wss://echo.websocket.events"
-            placeholder="wss://your-socket-address"
-            aria-label="Socket address"
-          />
+          <input type="url" id="sock-url-input" class="sock-input" value="wss://echo.websocket.events" placeholder="wss://your-socket-address" />
           <button type="button" class="hg-btn-primary" id="sock-connect-btn">Connect Sock</button>
           <button type="button" class="hg-btn-secondary" id="sock-disconnect-btn" disabled>Disconnect</button>
         </div>
-
         <div class="sock-controls">
-          <input
-            type="text"
-            id="sock-msg-input"
-            class="sock-input"
-            value="hello from index.html"
-            placeholder="Type a message to send..."
-            aria-label="Socket message"
-          />
-          <button type="button" class="hg-btn-primary" id="sock-send-btn" disabled>Send Sock Test</button>
+          <input type="text" id="sock-msg-input" class="sock-input" value="hello from GENIUS HGMA" placeholder="Type a message to send..." />
+          <button type="button" class="hg-btn-primary" id="sock-send-btn" disabled>Send Test</button>
           <button type="button" class="hg-small-btn" id="sock-clear-btn">Clear Log</button>
         </div>
-
         <div class="sock-log" id="sock-log" role="log" aria-live="polite">
           <div>[ready] Enter a socket address and click Connect Sock to test live messages.</div>
         </div>
@@ -921,29 +519,20 @@
           <button type="button" class="hg-tab" data-filter="account">Account</button>
           <button type="button" class="hg-tab" data-filter="access">Limits</button>
         </div>
-        <input
-          type="search"
-          id="hg-filter-input"
-          class="hg-search"
-          placeholder="Search this page..."
-          aria-label="Search this page"
-        />
+        <input type="search" id="hg-filter-input" class="hg-search" placeholder="Search this page..." />
       </div>
 
       <div id="hg-highlights">
-        <article class="hg-row" data-category="experience" data-keywords="text voice answer fast clear">
+        <article class="hg-row" data-category="experience" data-keywords="text voice answer fast clear genma">
           <span class="hg-dot"></span>
           <div>
             <div class="hg-row-top">
               <span class="hg-row-title">Direct Answers by Text or Voice</span>
               <span class="hg-row-tag">text + voice</span>
             </div>
-            <p class="hg-row-desc">
-              Ask in writing or listen by voice to get clear, direct answers in one place without jumping between dozens of pages.
-            </p>
+            <p class="hg-row-desc">Ask in writing or listen by voice to get clear, direct answers from GENMA in one place.</p>
           </div>
         </article>
-
         <article class="hg-row" data-category="account" data-keywords="account login sign in register workspace">
           <span class="hg-dot ochre"></span>
           <div>
@@ -951,51 +540,46 @@
               <span class="hg-row-title">Quick Account Sign-In &amp; Registration</span>
               <span class="hg-row-tag">account</span>
             </div>
-            <p class="hg-row-desc">
-              Create an account or sign in before opening your workspace so your session stays active and ready.
-            </p>
+            <p class="hg-row-desc">Create an account or sign in before opening your workspace so your projects stay synced.</p>
           </div>
         </article>
-
-        <article class="hg-row" data-category="access" data-keywords="storage credits quota parent child limits">
+        <article class="hg-row" data-category="access" data-keywords="storage credits quota free pro mb gb">
           <span class="hg-dot"></span>
           <div>
             <div class="hg-row-top">
-              <span class="hg-row-title">Parent &amp; Child Account Limits</span>
+              <span class="hg-row-title">Free &amp; Pro Storage Limits</span>
               <span class="hg-row-tag">limits</span>
             </div>
-            <p class="hg-row-desc">
-              Parent accounts include a <strong>2 GB (2048 MB)</strong> storage limit and up to <strong>10,000</strong> credits;
-              child accounts include a <strong>20 MB</strong> storage limit and <strong>500 credits per month</strong>.
-            </p>
+            <p class="hg-row-desc">Free plan includes <strong>100 MB daily</strong>, <strong>10,000 monthly credits</strong>, and <strong>500 MB total project storage</strong>. Pro scales at &#8358;700/1 GB (7-day trial) and &#8358;1,000/1 GB after.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <aside aria-label="Quick Links and Allocations">
+    <aside aria-label="Quick Links and Status">
       <div class="hg-aside-block">
         <div class="hg-aside-title">Quick Access</div>
         <ul class="hg-links">
-          <li><a href="./index.html"><strong>Home Welcome</strong> <span>Current Page</span></a></li>
+          <li><a href="./index.html"><strong>Home Welcome</strong> <span>Current</span></a></li>
           <li><a href="./HOW-TO-REGISTER/auth.html"><strong>Sign In / Sign Up</strong> <span>Account &rarr;</span></a></li>
-          <li><a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" data-protected-route="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html"><strong>AI Lab</strong> <span>Text + Voice &rarr;</span></a></li>
+          <li><a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html"><strong>AI Lab</strong> <span>Text + Voice &rarr;</span></a></li>
+          <li><a href="./developer/GENIUSHGMA_AI/Subscription/billing.html"><strong>Billing &amp; Plans</strong> <span>Upgrade &rarr;</span></a></li>
+          <li><a href="https://gomution.pages.dev" target="_blank" rel="noopener"><strong>Gomution</strong> <span>Visit &rarr;</span></a></li>
           <li><a href="./terms.html"><strong>Terms &amp; Conditions</strong> <span>Read &rarr;</span></a></li>
         </ul>
       </div>
 
       <div class="hg-aside-block">
-        <div class="hg-aside-title">Account Allocations</div>
+        <div class="hg-aside-title">Live Community</div>
         <ul class="hg-list">
-          <li><span>Parent Storage</span><strong>2 GB (2048 MB)</strong></li>
-          <li><span>Parent Credits</span><strong>10,000 Max</strong></li>
-          <li><span>Child Storage</span><strong>20 MB Max</strong></li>
-          <li><span>Child Credits</span><strong>500 / month</strong></li>
+          <li><span>Status</span><strong><span class="live-dot"></span>Online</strong></li>
+          <li><span>Community</span><strong>50+ Creators</strong></li>
+          <li><span>Sample Key</span><strong>DEMO-ONLY-XXXX</strong></li>
         </ul>
       </div>
 
       <div class="hg-aside-block">
-        <div class="hg-aside-title">Status</div>
+        <div class="hg-aside-title">Session Status</div>
         <ul class="hg-list">
           <li><span>Connection</span><strong id="hg-conn-status">Checking...</strong></li>
           <li><span>Socket (Sock)</span><strong id="hg-sock-status">Disconnected</strong></li>
@@ -1007,15 +591,18 @@
   </main>
 
   <footer class="hg-footer">
-    <span>GENIUS HGMA</span>
+    <div>
+      <strong>&copy; 2026 GENIUS HGMA</strong> &bull; Built with <strong>Gomution</strong> &amp; the <strong>G-Tech AnthoFlock</strong> developer community.
+    </div>
     <div class="hg-footer-links">
+      <a href="https://gomution.pages.dev" target="_blank" rel="noopener">gomution.pages.dev</a>
       <a href="./terms.html">Terms &amp; Conditions</a>
-      <a href="./HOW-TO-REGISTER/auth.html">Sign In / Sign Up</a>
-      <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" data-protected-route="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">AI Lab</a>
+      <a href="./developer/GENIUSHGMA_AI/Subscription/billing.html">Billing</a>
+      <a href="./HOW-TO-REGISTER/auth.html">Sign In</a>
     </div>
   </footer>
 
-  <button type="button" class="wide-ai-toggle" id="wideAiToggle" aria-label="Open Wide AI Guide" aria-expanded="false">
+  <button type="button" class="genma-toggle" id="genmaToggle" aria-label="Open GENMA AI (Hold 5s to move)" title="Tap to chat • Hold 5s to move">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="4" y="6" width="16" height="12" rx="3"></rect>
       <path d="M12 2v4"></path>
@@ -1025,25 +612,30 @@
     </svg>
   </button>
 
-  <aside class="wide-ai-modal" id="wideAiModal" aria-hidden="true">
-    <div class="wide-ai-header">
-      <div class="wide-ai-identity">
-        <span class="wide-ai-dot"></span>
-        <h3>Wide AI Guide</h3>
+  <aside class="genma-modal" id="genmaModal" aria-hidden="true">
+    <div class="genma-header">
+      <div class="genma-identity">
+        <span class="genma-dot"></span>
+        <h3>GENMA AI</h3>
       </div>
-      <button type="button" class="wide-ai-close" id="wideAiClose" aria-label="Close Wide AI">&times;</button>
-    </div>
-
-    <div class="wide-ai-body" id="wideAiBody">
-      <div class="wide-ai-msg">
-        Welcome to GENIUS HGMA. Ask me anything about this page, text and voice answers, signing in,
-        account limits, or testing your socket connection. No sign-in required.
+      <div class="genma-actions">
+        <button type="button" class="hg-small-btn" id="genmaVoiceToggle" aria-pressed="true">Voice: On</button>
+        <button type="button" class="hg-small-btn" id="genmaClearBtn" title="Clear local history">Clear</button>
+        <button type="button" class="genma-close" id="genmaClose" aria-label="Close GENMA">&times;</button>
       </div>
     </div>
 
-    <form class="wide-ai-input-area" id="wideAiForm">
-      <input type="text" class="wide-ai-input" id="wideAiInput" placeholder="Ask about this page or features..." autocomplete="off" />
-      <button type="submit" class="hg-btn-primary" style="padding:0.55rem 0.95rem;font-size:0.85rem;">Ask</button>
+    <div class="genma-body" id="genmaBody" role="log" aria-live="polite"></div>
+
+    <div class="genma-chips">
+      <button type="button" class="genma-chip" data-prompt="What is Gomution?">What is Gomution?</button>
+      <button type="button" class="genma-chip" data-prompt="Explain storage limits">Storage limits</button>
+      <button type="button" class="genma-chip" data-prompt="How do I sign up?">How to sign up</button>
+    </div>
+
+    <form class="genma-input-area" id="genmaForm">
+      <input type="text" class="genma-input" id="genmaInput" placeholder="Ask GENMA anything..." autocomplete="off" />
+      <button type="submit" class="hg-btn-primary" style="padding:0.5rem 0.9rem;font-size:0.84rem;">Ask</button>
     </form>
   </aside>
 
@@ -1051,292 +643,342 @@
     (function () {
       "use strict";
 
-      const messages = [
-        {
-          badge: "VOICE + TEXT",
-          ochre: false,
-          text: "Ask Once. Get The Perfect Answer. Text + Voice — sign in to open your workspace."
-        },
-        {
-          badge: "ACCOUNT",
-          ochre: true,
-          text: "Create an account or sign in before entering your workspace so your session stays ready."
-        },
-        {
-          badge: "LIMITS",
-          ochre: false,
-          text: "Parent limit: 2 GB (2048 MB) & 10,000 credits • Child limit: 20 MB & 500 credits per month."
-        }
+      // 1. Ticker & Clock
+      const tickerItems = [
+        { badge: "VOICE + TEXT", ochre: false, text: "Ask Once. Get The Perfect Answer. Text + Voice — powered by GENMA." },
+        { badge: "FREE PLAN", ochre: false, text: "100 MB daily storage • 10,000 monthly credits • 500 MB total project storage." },
+        { badge: "PRO TRIAL", ochre: true, text: "7-day Pro trial at ₦700 / 1 GB, then ₦1,000 / 1 GB for real-time database storage." }
       ];
-
-      let idx = 0;
-      let auto = true;
-
-      const badge = document.getElementById("ticker-badge");
-      const msg = document.getElementById("ticker-msg");
-      const clock = document.getElementById("ticker-clock");
-      const prev = document.getElementById("ticker-prev");
-      const next = document.getElementById("ticker-next");
-      const autoBtn = document.getElementById("ticker-auto");
-
-      function showMessage(i) {
-        idx = (i + messages.length) % messages.length;
-        const item = messages[idx];
-        if (badge) {
-          badge.textContent = item.badge;
-          badge.classList.toggle("ochre", Boolean(item.ochre));
-        }
-        if (msg) msg.textContent = item.text;
+      let tIdx = 0, tAuto = true;
+      const tBadge = document.getElementById("ticker-badge");
+      const tMsg = document.getElementById("ticker-msg");
+      const tClock = document.getElementById("ticker-clock");
+      function renderTicker(i) {
+        tIdx = (i + tickerItems.length) % tickerItems.length;
+        const item = tickerItems[tIdx];
+        tBadge.textContent = item.badge;
+        tBadge.classList.toggle("ochre", item.ochre);
+        tMsg.textContent = item.text;
       }
+      function tickClock() { tClock.textContent = new Date().toLocaleTimeString([], { hour12: false }); }
+      document.getElementById("ticker-prev").addEventListener("click", () => renderTicker(tIdx - 1));
+      document.getElementById("ticker-next").addEventListener("click", () => renderTicker(tIdx + 1));
+      const tAutoBtn = document.getElementById("ticker-auto");
+      tAutoBtn.addEventListener("click", () => {
+        tAuto = !tAuto;
+        tAutoBtn.setAttribute("aria-pressed", String(tAuto));
+        tAutoBtn.textContent = tAuto ? "Auto" : "Paused";
+      });
+      setInterval(() => { tickClock(); if (tAuto) renderTicker(tIdx + 1); }, 5000);
+      tickClock(); renderTicker(0);
 
-      function tickClock() {
-        if (!clock) return;
-        clock.textContent = new Date().toLocaleTimeString([], { hour12: false });
-      }
-
-      if (prev) prev.addEventListener("click", () => showMessage(idx - 1));
-      if (next) next.addEventListener("click", () => showMessage(idx + 1));
-      if (autoBtn) {
-        autoBtn.addEventListener("click", () => {
-          auto = !auto;
-          autoBtn.setAttribute("aria-pressed", String(auto));
-          autoBtn.textContent = auto ? "Auto" : "Paused";
-        });
-      }
-
-      setInterval(() => {
-        tickClock();
-        if (auto) showMessage(idx + 1);
-      }, 5000);
-
-      tickClock();
-      showMessage(0);
-
-      const tabs = Array.from(document.querySelectorAll(".hg-tab"));
-      const rows = Array.from(document.querySelectorAll(".hg-row"));
-      const input = document.getElementById("hg-filter-input");
-      const activeLabel = document.getElementById("hg-active-filter");
-      let currentCategory = "all";
-
-      function filterRows() {
-        const q = (input ? input.value : "").trim().toLowerCase();
-        rows.forEach((row) => {
-          const cat = row.getAttribute("data-category") || "";
-          const kw = (row.getAttribute("data-keywords") || "") + " " + row.textContent.toLowerCase();
-          const matchCat = currentCategory === "all" || cat === currentCategory;
-          const matchQ = !q || kw.includes(q);
-          row.style.display = matchCat && matchQ ? "grid" : "none";
-        });
-        if (activeLabel) {
-          activeLabel.textContent = q ? `${currentCategory} ("${q}")` : currentCategory;
-        }
-      }
-
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          tabs.forEach((t) => t.classList.remove("active"));
-          tab.classList.add("active");
-          currentCategory = tab.getAttribute("data-filter") || "all";
-          filterRows();
+      // 2. Interactive 4-Step Flow
+      const flowCopy = [
+        "Type a question or speak by voice — whether you are browsing as a guest or working inside the AI Lab.",
+        "GENMA analyzes your question, checks context, and prepares a clear, direct response.",
+        "Your workspace state and account preferences stay synchronized across devices when signed in.",
+        "Receive a clean text answer with optional spoken playback, ready to copy or continue."
+      ];
+      const flowBtns = document.querySelectorAll(".flow-btn");
+      const flowDetail = document.getElementById("flowDetailBox");
+      flowBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          flowBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          flowDetail.textContent = flowCopy[Number(btn.dataset.flow)] || flowCopy[0];
         });
       });
 
-      if (input) input.addEventListener("input", filterRows);
-
-      const connEl = document.getElementById("hg-conn-status");
-      function updateConn() {
-        if (!connEl) return;
-        connEl.textContent = navigator.onLine ? "Online" : "Offline";
+      // 3. Storage Estimator Slider
+      const estProjects = document.getElementById("estProjectsRange");
+      const estSubjects = document.getElementById("estSubjectsRange");
+      function updateEstimator() {
+        const p = Number(estProjects.value);
+        const s = Number(estSubjects.value);
+        const totalMb = p * 20 + s * 20;
+        document.getElementById("estProjectsVal").textContent = p;
+        document.getElementById("estSubjectsVal").textContent = s;
+        document.getElementById("estTotalMb").textContent = totalMb + " MB";
+        const badge = document.getElementById("estBadge");
+        const note = document.getElementById("estPlanNote");
+        if (totalMb <= 500) {
+          badge.textContent = "Free Tier Fits";
+          badge.classList.remove("ochre");
+          note.textContent = "Fits inside your 500 MB total free project storage (100 MB daily cap).";
+        } else {
+          badge.textContent = "Pro Recommended";
+          badge.classList.add("ochre");
+          note.textContent = "Exceeds 500 MB free cap — upgrade to 1 GB Pro (₦700 7-day trial, then ₦1,000/1 GB).";
+        }
       }
+      estProjects.addEventListener("input", updateEstimator);
+      estSubjects.addEventListener("input", updateEstimator);
+      updateEstimator();
+
+      // 4. Filter Tabs & Search
+      const tabs = Array.from(document.querySelectorAll(".hg-tab"));
+      const rows = Array.from(document.querySelectorAll(".hg-row"));
+      const searchInput = document.getElementById("hg-filter-input");
+      const activeFilter = document.getElementById("hg-active-filter");
+      let currentCat = "all";
+      function filterRows() {
+        const q = searchInput.value.trim().toLowerCase();
+        rows.forEach((r) => {
+          const catOk = currentCat === "all" || r.dataset.category === currentCat;
+          const qOk = !q || (r.dataset.keywords + " " + r.textContent.toLowerCase()).includes(q);
+          r.style.display = catOk && qOk ? "grid" : "none";
+        });
+        activeFilter.textContent = q ? `${currentCat} ("${q}")` : currentCat;
+      }
+      tabs.forEach((t) => t.addEventListener("click", () => {
+        tabs.forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        currentCat = t.dataset.filter;
+        filterRows();
+      }));
+      searchInput.addEventListener("input", filterRows);
+
+      // 5. Connection Status
+      const connEl = document.getElementById("hg-conn-status");
+      function updateConn() { connEl.textContent = navigator.onLine ? "Online" : "Offline"; }
       window.addEventListener("online", updateConn);
       window.addEventListener("offline", updateConn);
       updateConn();
 
-      // Live sock test helper exposed on window.HGMA_SOCK
-      const sockUrlInput = document.getElementById("sock-url-input");
-      const sockConnectBtn = document.getElementById("sock-connect-btn");
-      const sockDisconnectBtn = document.getElementById("sock-disconnect-btn");
-      const sockMsgInput = document.getElementById("sock-msg-input");
-      const sockSendBtn = document.getElementById("sock-send-btn");
-      const sockClearBtn = document.getElementById("sock-clear-btn");
+      // 6. Live Socket (Sock) Test
+      let activeSock = null;
       const sockLog = document.getElementById("sock-log");
       const sockPill = document.getElementById("sock-state-pill");
-      const sockStatusAside = document.getElementById("hg-sock-status");
-
-      let activeSock = null;
-
-      function appendSockLog(text, kind) {
-        if (!sockLog) return;
-        const line = document.createElement("div");
-        if (kind === "in") line.className = "sock-entry-in";
-        if (kind === "out") line.className = "sock-entry-out";
-        const stamp = new Date().toLocaleTimeString([], { hour12: false });
-        line.textContent = `[${stamp}] ${text}`;
-        sockLog.appendChild(line);
+      const sockAside = document.getElementById("hg-sock-status");
+      const sConnect = document.getElementById("sock-connect-btn");
+      const sDisconnect = document.getElementById("sock-disconnect-btn");
+      const sSend = document.getElementById("sock-send-btn");
+      function addLog(text, kind) {
+        const d = document.createElement("div");
+        if (kind === "in") d.className = "sock-entry-in";
+        if (kind === "out") d.className = "sock-entry-out";
+        d.textContent = `[${new Date().toLocaleTimeString([], { hour12: false })}] ${text}`;
+        sockLog.appendChild(d);
         sockLog.scrollTop = sockLog.scrollHeight;
       }
-
-      function setSockUiState(statusText, pillText, connected) {
-        if (sockStatusAside) sockStatusAside.textContent = statusText;
-        if (sockPill) sockPill.textContent = pillText;
-        if (sockConnectBtn) sockConnectBtn.disabled = connected;
-        if (sockDisconnectBtn) sockDisconnectBtn.disabled = !connected;
-        if (sockSendBtn) sockSendBtn.disabled = !connected;
+      function setSockUi(label, pill, open) {
+        sockAside.textContent = label;
+        sockPill.textContent = pill;
+        sConnect.disabled = open;
+        sDisconnect.disabled = !open;
+        sSend.disabled = !open;
       }
-
-      function connectSock(customUrl) {
-        const url = String(customUrl || (sockUrlInput ? sockUrlInput.value : "") || "").trim();
-        if (!url) {
-          appendSockLog("Enter a socket address first.", "out");
-          return;
-        }
-        if (activeSock) {
-          try { activeSock.close(); } catch {}
-          activeSock = null;
-        }
+      sConnect.addEventListener("click", () => {
+        const url = document.getElementById("sock-url-input").value.trim();
+        if (!url) return addLog("Enter a socket URL first.", "out");
         try {
-          setSockUiState("Connecting...", "SOCK: CONNECTING", false);
-          appendSockLog(`Connecting to ${url}...`);
-          const ws = new WebSocket(url);
-          activeSock = ws;
+          if (activeSock) activeSock.close();
+          setSockUi("Connecting...", "SOCK: CONNECTING", false);
+          activeSock = new WebSocket(url);
+          activeSock.onopen = () => { setSockUi("Connected", "SOCK: OPEN", true); addLog("Socket connected.", "in"); };
+          activeSock.onmessage = (e) => addLog(`IN: ${e.data}`, "in");
+          activeSock.onclose = (e) => { setSockUi("Disconnected", "SOCK: CLOSED", false); addLog(`Closed (${e.code}).`); activeSock = null; };
+          activeSock.onerror = () => { setSockUi("Error", "SOCK: ERROR", false); addLog("Connection error.", "out"); };
+        } catch (err) { setSockUi("Error", "SOCK: ERROR", false); addLog(err.message, "out"); }
+      });
+      sDisconnect.addEventListener("click", () => { if (activeSock) activeSock.close(1000, "User disconnect"); });
+      sSend.addEventListener("click", () => {
+        const msg = document.getElementById("sock-msg-input").value.trim();
+        if (!msg || !activeSock || activeSock.readyState !== WebSocket.OPEN) return;
+        activeSock.send(msg);
+        addLog(`OUT: ${msg}`, "out");
+      });
+      document.getElementById("sock-clear-btn").addEventListener("click", () => { sockLog.innerHTML = "<div>[cleared] Log reset.</div>"; });
+      window.HGMA_GUARD = { setAuthState: (ok, txt) => { document.getElementById("hg-auth-status").textContent = txt || (ok ? "Signed In" : "Guest"); } };
 
-          ws.addEventListener("open", () => {
-            setSockUiState("Connected", "SOCK: OPEN", true);
-            appendSockLog("Socket connected.", "in");
-          });
+      // 7. GENMA Floating Bubble (5s Hold-to-Drag + LocalStorage Memory + Voice + Typewriter)
+      const toggle = document.getElementById("genmaToggle");
+      const modal = document.getElementById("genmaModal");
+      const body = document.getElementById("genmaBody");
+      const form = document.getElementById("genmaForm");
+      const input = document.getElementById("genmaInput");
+      const voiceBtn = document.getElementById("genmaVoiceToggle");
+      const HIST_KEY = "genma_home_history_v1";
+      const POS_KEY = "genma_widget_pos_v1";
+      let voiceOn = true, userMsgCount = 0;
 
-          ws.addEventListener("message", (evt) => {
-            appendSockLog(`IN: ${evt.data}`, "in");
-          });
+      // Saved position
+      let savedPos = { right: 22, bottom: 22 };
+      try {
+        const p = JSON.parse(localStorage.getItem(POS_KEY) || "null");
+        if (p && typeof p.right === "number" && typeof p.bottom === "number") savedPos = p;
+      } catch {}
+      function applyPos() {
+        toggle.style.right = savedPos.right + "px";
+        toggle.style.bottom = savedPos.bottom + "px";
+      }
+      applyPos();
 
-          ws.addEventListener("close", (evt) => {
-            setSockUiState("Disconnected", "SOCK: CLOSED", false);
-            appendSockLog(`Socket closed (${evt.code}).`);
-            activeSock = null;
-          });
-
-          ws.addEventListener("error", () => {
-            setSockUiState("Error", "SOCK: ERROR", false);
-            appendSockLog("Could not connect. Check the address or connection.", "out");
-          });
-        } catch (err) {
-          setSockUiState("Error", "SOCK: ERROR", false);
-          appendSockLog(`Connection failed: ${err.message || err}`, "out");
+      let holdTimer = null, dragging = false, moved = false;
+      function startHold() {
+        moved = false;
+        holdTimer = setTimeout(() => {
+          dragging = true;
+          toggle.classList.add("is-dragging");
+          modal.classList.remove("active");
+        }, 5000);
+      }
+      function moveHold(e) {
+        if (!dragging) return;
+        moved = true;
+        const pt = e.touches ? e.touches[0] : e;
+        savedPos.right = Math.max(10, Math.min(window.innerWidth - 66, window.innerWidth - pt.clientX - 28));
+        savedPos.bottom = Math.max(10, Math.min(window.innerHeight - 66, window.innerHeight - pt.clientY - 28));
+        applyPos();
+      }
+      function endHold() {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        if (dragging) {
+          dragging = false;
+          toggle.classList.remove("is-dragging");
+          localStorage.setItem(POS_KEY, JSON.stringify(savedPos));
         }
       }
+      toggle.addEventListener("mousedown", startHold);
+      toggle.addEventListener("touchstart", startHold, { passive: true });
+      window.addEventListener("mousemove", moveHold);
+      window.addEventListener("touchmove", moveHold, { passive: true });
+      window.addEventListener("mouseup", endHold);
+      window.addEventListener("touchend", endHold);
+      toggle.addEventListener("click", () => { if (!moved && !dragging) setModal(!modal.classList.contains("active")); });
 
-      function disconnectSock() {
-        if (activeSock) {
-          appendSockLog("Disconnecting socket...");
-          activeSock.close(1000, "Client disconnect");
-          activeSock = null;
-        }
-        setSockUiState("Disconnected", "SOCK: CLOSED", false);
+      function setModal(open) {
+        modal.classList.toggle("active", open);
+        modal.setAttribute("aria-hidden", String(!open));
+        if (open) input.focus();
       }
+      document.getElementById("genmaClose").addEventListener("click", () => setModal(false));
+      document.getElementById("openSandboxBtn").addEventListener("click", () => setModal(true));
 
-      function sendSockTest(payloadText) {
-        const payload = String(payloadText !== undefined ? payloadText : (sockMsgInput ? sockMsgInput.value : "")).trim();
-        if (!activeSock || activeSock.readyState !== WebSocket.OPEN) {
-          appendSockLog("Connect the socket first before sending a test.", "out");
-          return;
-        }
-        if (!payload) return;
-        activeSock.send(payload);
-        appendSockLog(`OUT: ${payload}`, "out");
-      }
-
-      if (sockConnectBtn) sockConnectBtn.addEventListener("click", () => connectSock());
-      if (sockDisconnectBtn) sockDisconnectBtn.addEventListener("click", disconnectSock);
-      if (sockSendBtn) sockSendBtn.addEventListener("click", () => sendSockTest());
-      if (sockClearBtn) {
-        sockClearBtn.addEventListener("click", () => {
-          if (sockLog) sockLog.innerHTML = "<div>[cleared] Log reset.</div>";
-        });
-      }
-
-      window.HGMA_SOCK = {
-        connect: connectSock,
-        disconnect: disconnectSock,
-        send: sendSockTest
-      };
-
-      window.HGMA_GUARD = {
-        setAuthState: function (isSignedIn, labelText) {
-          const authEl = document.getElementById("hg-auth-status");
-          if (authEl) {
-            authEl.textContent = labelText || (isSignedIn ? "Signed In" : "Sign In Required");
-          }
-        }
-      };
-
-      const aiToggle = document.getElementById("wideAiToggle");
-      const aiModal = document.getElementById("wideAiModal");
-      const aiClose = document.getElementById("wideAiClose");
-      const aiForm = document.getElementById("wideAiForm");
-      const aiInput = document.getElementById("wideAiInput");
-      const aiBody = document.getElementById("wideAiBody");
-
-      function setAiOpen(isOpen) {
-        if (!aiModal || !aiToggle) return;
-        aiModal.classList.toggle("active", isOpen);
-        aiModal.setAttribute("aria-hidden", String(!isOpen));
-        aiToggle.setAttribute("aria-expanded", String(isOpen));
-        if (isOpen && aiInput) aiInput.focus();
-      }
-
-      if (aiToggle) {
-        aiToggle.addEventListener("click", () => {
-          const isOpen = aiModal && aiModal.classList.contains("active");
-          setAiOpen(!isOpen);
-        });
-      }
-      if (aiClose) aiClose.addEventListener("click", () => setAiOpen(false));
-
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && aiModal && aiModal.classList.contains("active")) {
-          setAiOpen(false);
-        }
+      voiceBtn.addEventListener("click", () => {
+        voiceOn = !voiceOn;
+        voiceBtn.setAttribute("aria-pressed", String(voiceOn));
+        voiceBtn.textContent = voiceOn ? "Voice: On" : "Voice: Off";
+        if (!voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
       });
 
-      function addAiBubble(role, text) {
-        if (!aiBody) return;
+      function speak(text) {
+        if (!voiceOn || !("speechSynthesis" in window)) return;
+        try { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(text)); } catch {}
+      }
+
+      function saveHistory(role, text) {
+        try {
+          const arr = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+          arr.push({ role, text });
+          if (arr.length > 30) arr.shift();
+          localStorage.setItem(HIST_KEY, JSON.stringify(arr));
+        } catch {}
+      }
+
+      function appendBubble(role, text, save = true) {
         const div = document.createElement("div");
-        div.className = `wide-ai-msg ${role === "user" ? "user" : ""}`;
+        div.className = "genma-msg" + (role === "user" ? " user" : "");
         div.textContent = text;
-        aiBody.appendChild(div);
-        aiBody.scrollTop = aiBody.scrollHeight;
+        body.appendChild(div);
+        body.scrollTop = body.scrollHeight;
+        if (save) saveHistory(role, text);
+        return div;
       }
 
-      function answerWideAi(question) {
-        const q = question.toLowerCase();
-        if (q.includes("sock") || q.includes("socket") || q.includes("test") || q.includes("connect")) {
-          return "Use the Live Socket (Sock) Test box on this page to enter a socket address, click Connect Sock, and send test messages while watching IN and OUT replies.";
+      function loadHistory() {
+        body.innerHTML = "";
+        appendBubble("bot", "Hello! I am GENMA, the AI guide for GENIUS HGMA. Tap my bubble anytime to chat, or hold it steady for 5 seconds to move it.", false);
+        try {
+          const arr = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+          arr.forEach((m) => appendBubble(m.role, m.text, false));
+        } catch {}
+      }
+      document.getElementById("genmaClearBtn").addEventListener("click", () => {
+        localStorage.removeItem(HIST_KEY);
+        loadHistory();
+      });
+
+      function localGenmaReply(qRaw) {
+        const q = qRaw.trim().toLowerCase();
+        if (/^(hi|hello|hey|good morning|good afternoon|good evening|sup|howdy)/.test(q)) {
+          return "Hello! Welcome to GENIUS HGMA. How can I help you explore our platform or Gomution today?";
         }
-        if (q.includes("storage") || q.includes("credit") || q.includes("limit") || q.includes("parent") || q.includes("child") || q.includes("mb") || q.includes("gb")) {
-          return "Parent accounts have a 2 GB (2048 MB) storage limit and up to 10,000 credits. Child accounts have a 20 MB storage limit and 500 credits per month.";
+        if (q.includes("gomution")) {
+          return "Gomution (gomution.pages.dev) is our companion front-end platform connected with GENIUS HGMA, bringing your tools and community projects together.";
         }
-        if (q.includes("voice") || q.includes("text") || q.includes("answer") || q.includes("lab")) {
-          return "GENIUS HGMA lets you ask by text or voice so you get clear answers in one place. Use the AI Lab link in the top bar or quick links to head there.";
+        if (q.includes("limit") || q.includes("storage") || q.includes("price") || q.includes("billing") || q.includes("pro") || q.includes("free")) {
+          return "Free Plan: 100 MB daily storage, 10,000 monthly credits, and 500 MB total project storage. Pro Trial: ₦700 / 1 GB for 7 days, then ₦1,000 / 1 GB for real-time database storage.";
         }
-        if (q.includes("sign") || q.includes("register") || q.includes("account") || q.includes("term")) {
-          return "Use Sign In / Sign Up to create an account or log in, and select Terms in the top bar or footer to read the Terms & Conditions.";
+        if (q.includes("sign") || q.includes("register") || q.includes("account") || q.includes("login")) {
+          return "Click 'Create Account / Sign In' at the top of the page to register and unlock your personal AI Lab workspace.";
         }
-        return `About "${question}": This welcome page introduces GENIUS HGMA (Ask Once. Get The Perfect Answer. Text + Voice), account limits, sign-in access, Terms, and live socket testing.`;
+        if (q.includes("offline") || q.includes("download")) {
+          return "You can download selected subjects (via download.js) so GENMA can answer questions offline for those subjects.";
+        }
+        return `GENMA here: "${qRaw}" — you can ask me about Gomution, storage limits, the 7-day Pro trial, signing up, or testing live sockets right here.`;
       }
 
-      if (aiForm) {
-        aiForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const text = aiInput ? aiInput.value.trim() : "";
-          if (!text) return;
-          addAiBubble("user", text);
-          if (aiInput) aiInput.value = "";
-          setTimeout(() => {
-            addAiBubble("bot", answerWideAi(text));
-          }, 250);
-        });
+      async function handleSend(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        appendBubble("user", clean, true);
+        userMsgCount++;
+        input.value = "";
+
+        let reply = "";
+        try {
+          const res = await fetch("/genma-chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: clean, persona: "GENMA" })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.reply) reply = data.reply.trim();
+          }
+        } catch {}
+        if (!reply) reply = localGenmaReply(clean);
+        if (userMsgCount === 5) {
+          reply += " Tip: You've been chatting for a while — sign up free to save your projects and unlock the AI Lab!";
+        }
+        appendBubble("bot", reply, true);
+        speak(reply);
       }
+
+      form.addEventListener("submit", (e) => { e.preventDefault(); handleSend(input.value); });
+      document.querySelectorAll(".genma-chip").forEach((c) => c.addEventListener("click", () => handleSend(c.dataset.prompt)));
+      loadHistory();
     })();
+  </script>
+
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    async function initIndexAuth() {
+      let cfg = null;
+      try {
+        const c = JSON.parse(localStorage.getItem("hgma_cached_fb_cfg_v1") || "null");
+        if (c && c.apiKey && c.apiKey.length >= 20) cfg = c;
+      } catch {}
+      if (!cfg) {
+        try {
+          const res = await fetch("/firebase-synch", { cache: "no-store" });
+          if (res.ok) {
+            const p = await res.json();
+            const cand = p?.config || p?.firebaseConfig || p;
+            if (cand && cand.apiKey && cand.apiKey.length >= 20) cfg = cand;
+          }
+        } catch {}
+      }
+      if (!cfg) return window.HGMA_GUARD?.setAuthState(false, "Guest");
+      try {
+        const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+        onAuthStateChanged(getAuth(app), (u) => window.HGMA_GUARD?.setAuthState(Boolean(u), u ? (u.email || "Signed In") : "Guest"));
+      } catch { window.HGMA_GUARD?.setAuthState(false, "Guest"); }
+    }
+    initIndexAuth();
   </script>
 </body>
 </html>
