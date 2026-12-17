@@ -4,204 +4,539 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070B14" />
-  <meta name="description" content="GENIUS HGMA — Ask Once. Get The Perfect Answer. Developer ecosystem connected with Gomution." />
-  <title>GENIUS HGMA — Introduction &amp; Architecture</title>
+  <meta name="description" content="GENIUS HGMA — Ask Once. Get The Perfect Answer. Link your website brain, manage scopes, and run offline subject packs." />
+  <title>GENIUS HGMA — Developer Architecture &amp; AI Brain</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-0: #070B14;
-      --bg-1: #0D1424;
-      --bg-2: #162036;
-      --fg: #F8FAFC;
-      --muted: #94A3B8;
-      --subtle: #475569;
-      --teal: #00F5D4;
-      --sky: #38BDF8;
-      --ochre: #F59E0B;
-      --ok: #10B981;
-      --line: rgba(255, 255, 255, 0.09);
-      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-      --font-body: 'IBM Plex Sans', system-ui, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, monospace;
+      --bg-0: #070b14;
+      --bg-1: #0e1422;
+      --bg-2: #161f33;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --teal: #00f5d4;
+      --gold: #f59e0b;
+      --sky: #38bdf8;
+      --ok: #10b981;
+      --line: rgba(248, 250, 252, 0.1);
+      --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --brightness-filter: brightness(1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html.bright-mode {
+      --brightness-filter: brightness(1.18) contrast(1.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     html, body {
       min-height: 100vh;
       background-color: var(--bg-0);
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(0, 245, 212, 0.06), transparent 36%),
-        radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.05), transparent 38%);
       color: var(--fg);
       font-family: var(--font-body);
       line-height: 1.75;
+      filter: var(--brightness-filter);
+      transition: filter 0.25s ease;
       scroll-behavior: smooth;
       overflow-x: hidden;
     }
 
-    h1, h2, h3, .brand-name {
+    h1, h2, h3, h4, .brand-name {
       font-family: var(--font-display);
       letter-spacing: -0.025em;
       font-weight: 700;
     }
 
-    a { color: inherit; text-decoration: none; }
-    code { font-family: var(--font-mono); font-size: 0.86em; color: var(--teal); }
-    :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      color: var(--teal);
+      background: rgba(0, 245, 212, 0.08);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    /* Top Bar */
     .topbar {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 1.75rem;
-      background: rgba(7, 11, 20, 0.94);
-      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.5rem;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
 
-    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
     .brand-logo {
-      width: 42px; height: 42px; border-radius: 9px;
-      object-fit: cover; border: 1px solid var(--line); display: block;
-    }
-    .brand-name { font-size: 1.12rem; color: var(--fg); }
-    .brand-sub { font-size: 0.76rem; color: var(--muted); }
-
-    .top-right { display: flex; align-items: center; gap: 0.85rem; }
-
-    .status-indicator {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-family: var(--font-mono); font-size: 0.74rem; color: var(--ok);
-      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25);
-      padding: 0.32rem 0.75rem; border-radius: 999px;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: block;
     }
 
-    .pulse-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--ok); animation: ping 2s infinite;
+    .brand-name {
+      font-size: 1.15rem;
+      color: var(--fg);
     }
 
-    @keyframes ping {
-      0% { transform: scale(1); opacity: 1; }
-      70%, 100% { transform: scale(2); opacity: 0; }
+    .brand-tag {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    .menu-btn {
-      background: var(--bg-1); border: 1px solid var(--line); color: var(--fg);
-      width: 42px; height: 42px; border-radius: 8px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.25rem; line-height: 1;
-      transition: border-color 0.2s, color 0.2s, transform 0.2s var(--ease);
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
     }
-    .menu-btn:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
 
-    .shell { max-width: 920px; margin: 0 auto; padding: 4.25rem 1.75rem 3.5rem; }
+    .icon-btn {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
 
-    .intro-banner {
-      padding-bottom: 3rem;
-      margin-bottom: 3.75rem;
+    .icon-btn:hover,
+    .icon-btn.active {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--bg-2);
+    }
+
+    /* Main Container */
+    .shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 2.5rem;
+    }
+
+    .hero {
+      padding-bottom: 2.75rem;
+      margin-bottom: 3.25rem;
       border-bottom: 1px solid var(--line);
     }
-    .intro-kicker {
-      font-family: var(--font-mono); font-size: 0.76rem;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--teal); margin-bottom: 0.65rem; display: block;
-    }
-    .intro-banner h1 {
-      font-size: clamp(2rem, 4.3vw, 3.1rem);
-      line-height: 1.12; font-weight: 800; margin-bottom: 1.1rem;
-    }
-    .intro-banner p {
-      color: var(--muted); font-size: 1.05rem; max-width: 68ch;
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 0.7rem;
     }
 
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 68ch;
+      margin-bottom: 1rem;
+    }
+
+    /* Deep Narrative Sections */
     .doc-section {
-      margin-bottom: 4.5rem;
-      padding-left: 1.6rem;
+      margin-bottom: 3.75rem;
+      padding-left: 1.4rem;
       border-left: 2px solid var(--line);
-      transition: border-color 0.3s ease;
-    }
-    .doc-section:hover { border-left-color: var(--teal); }
-    .doc-section h2 { font-size: 1.75rem; margin-bottom: 1.1rem; color: var(--fg); }
-    .doc-section p { color: var(--muted); margin-bottom: 1.35rem; max-width: 70ch; }
-
-    .code-block {
-      background: var(--bg-1); border: 1px solid var(--line); border-radius: 10px;
-      padding: 1.2rem 1.3rem; font-family: var(--font-mono); font-size: 0.86rem;
-      color: #CBD5E1; overflow-x: auto; margin: 1.4rem 0; white-space: pre;
+      transition: border-color 0.25s ease;
     }
 
-    .spec-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.9rem; margin: 1.5rem 0;
-    }
-    .spec-card {
-      background: var(--bg-1); border: 1px solid var(--line);
-      border-radius: 10px; padding: 1.05rem;
-    }
-    .spec-card strong { display: block; color: var(--teal); font-size: 1.05rem; margin-bottom: 0.25rem; }
-    .spec-card span { color: var(--muted); font-size: 0.86rem; }
-
-    /* Hierarchical Tree Drawer */
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 15, 0.65);
-      z-index: 990; opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
-    }
-    .drawer-backdrop.open { opacity: 1; pointer-events: all; }
-
-    .drawer {
-      position: fixed; top: 0; right: -430px; width: 430px; max-width: 95vw;
-      height: 100vh; background: var(--bg-1); border-left: 1px solid var(--line);
-      z-index: 1000; transition: right 0.35s var(--ease);
-      display: flex; flex-direction: column;
-    }
-    .drawer.open { right: 0; }
-
-    .drawer-head {
-      padding: 1.4rem 1.5rem; border-bottom: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 1.4rem 1.5rem; }
-    .drawer-footer {
-      padding: 1rem 1.5rem; border-top: 1px solid var(--line);
-      font-size: 0.78rem; color: var(--subtle);
-      display: flex; justify-content: space-between; align-items: center;
+    .doc-section:hover {
+      border-left-color: var(--teal);
     }
 
-    .tree-list { list-style: none; font-size: 0.92rem; }
-    .tree-branch { margin-bottom: 0.8rem; }
-    .tree-trigger {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.7rem 0.9rem; border-radius: 8px; cursor: pointer;
-      background: var(--bg-0); border: 1px solid var(--line);
-      font-weight: 600; color: var(--fg); transition: border-color 0.2s, color 0.2s;
+    .doc-section h2 {
+      font-size: 1.65rem;
+      color: var(--fg);
+      margin-bottom: 1rem;
     }
-    .tree-trigger:hover { border-color: var(--teal); color: var(--teal); }
-    .tree-arrow { transition: transform 0.25s var(--ease); }
-    .tree-branch.open .tree-arrow { transform: rotate(180deg); }
 
-    .sub-list {
-      list-style: none; margin-left: 1.15rem; border-left: 1px solid var(--line);
-      padding-left: 0.8rem; max-height: 0; overflow: hidden;
-      transition: max-height 0.32s ease, margin-top 0.32s ease;
+    .doc-section p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 70ch;
+      margin-bottom: 1.2rem;
     }
-    .tree-branch.open .sub-list { max-height: 600px; margin-top: 0.55rem; }
-    .sub-list li { margin: 0.45rem 0; }
-    .sub-list a { color: var(--muted); font-size: 0.88rem; display: block; padding: 0.2rem 0; transition: color 0.15s; }
-    .sub-list a:hover { color: var(--teal); }
 
+    .code-panel {
+      background: #060911;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.2rem 1.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 1.25rem 0 1.4rem;
+    }
+
+    /* Swiping Auto-Scaling Market / Quota Price Bubble */
+    .price-bubble-stage {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.5rem 0 1.75rem;
+    }
+
+    .bubble-track {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 0.75rem 0.25rem 1rem;
+      cursor: grab;
+    }
+
+    .bubble-track:active {
+      cursor: grabbing;
+    }
+
+    .bubble-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .market-bubble {
+      flex: 0 0 min(82%, 340px);
+      scroll-snap-align: center;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.45rem;
+      transform: scale(0.92);
+      opacity: 0.78;
+      transition: transform 0.35s var(--ease), opacity 0.35s ease, border-color 0.25s ease;
+    }
+
+    .market-bubble.is-focused {
+      transform: scale(1.02);
+      opacity: 1;
+      border-color: var(--teal);
+    }
+
+    .market-bubble.is-focused.pro-accent {
+      border-color: var(--gold);
+    }
+
+    .bubble-tier {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .bubble-price {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 0.55rem;
+    }
+
+    .market-bubble.pro-accent .bubble-price {
+      color: var(--gold);
+    }
+
+    .bubble-copy {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .bubble-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--subtle);
+    }
+
+    .bubble-dots {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .bubble-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--subtle);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .bubble-dot.active {
+      width: 20px;
+      background: var(--teal);
+    }
+
+    /* Natural Hierarchical Tree Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.65);
+      z-index: 990;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tree-drawer {
+      position: fixed;
+      top: 0;
+      right: -410px;
+      width: 410px;
+      max-width: 92vw;
+      height: 100vh;
+      background: var(--bg-1);
+      border-left: 1px solid var(--line);
+      z-index: 1000;
+      transition: right 0.32s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tree-drawer.open {
+      right: 0;
+    }
+
+    .drawer-top {
+      padding: 1.2rem 1.35rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 1rem;
+      color: var(--fg);
+    }
+
+    .drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.2rem 1.35rem;
+    }
+
+    .tree-group {
+      list-style: none;
+    }
+
+    .tree-branch {
+      margin-bottom: 0.9rem;
+    }
+
+    .branch-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 0.55rem 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .branch-head:hover {
+      color: var(--teal);
+    }
+
+    .branch-caret {
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: transform 0.22s ease;
+    }
+
+    .tree-branch.open .branch-caret {
+      transform: rotate(90deg);
+      color: var(--teal);
+    }
+
+    .branch-items {
+      list-style: none;
+      margin-left: 0.65rem;
+      padding-left: 0.85rem;
+      border-left: 1px solid var(--line);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, margin-top 0.3s ease;
+    }
+
+    .tree-branch.open .branch-items {
+      max-height: 600px;
+      margin-top: 0.45rem;
+    }
+
+    .branch-items li {
+      margin: 0.42rem 0;
+    }
+
+    .branch-items a {
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: inline-block;
+      transition: color 0.15s ease;
+    }
+
+    .branch-items a:hover {
+      color: var(--teal);
+    }
+
+    .drawer-foot {
+      padding: 0.95rem 1.35rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Footer */
     .footer {
-      max-width: 920px; margin: 0 auto; padding: 2.5rem 1.75rem 3.5rem;
-      border-top: 1px solid var(--line); font-size: 0.84rem; color: var(--subtle);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-col h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-col a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--teal);
+    }
+
+    .partner-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .footer-base {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: var(--subtle);
     }
 
     @media (max-width: 768px) {
-      .shell { padding: 3rem 1.25rem; }
-      .doc-section { padding-left: 1rem; }
+      .shell {
+        padding: 2.5rem 1.15rem 2rem;
+      }
+
+      .doc-section {
+        padding-left: 1rem;
+      }
     }
   </style>
 </head>
@@ -209,163 +544,264 @@
 
   <header class="topbar">
     <a href="./index.html" class="brand">
-      <img src="./assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg" alt="GENIUS HGMA" class="brand-logo" />
+      <img
+        src="./assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg"
+        alt="GENIUS HGMA"
+        class="brand-logo"
+      />
       <div>
         <div class="brand-name">GENIUS HGMA</div>
-        <div class="brand-sub">Ask Once. Get The Perfect Answer.</div>
+        <div class="brand-tag">Ask Once. Get The Perfect Answer.</div>
       </div>
     </a>
 
-    <div class="top-right">
-      <span class="status-indicator"><span class="pulse-dot"></span>System Ready</span>
-      <button type="button" class="menu-btn" id="drawerToggle" aria-label="Open System Tree Menu" aria-expanded="false">&#8942;</button>
+    <div class="top-controls">
+      <button
+        type="button"
+        class="icon-btn"
+        id="brightnessBtn"
+        title="Toggle Display Brightness"
+        aria-label="Toggle Display Brightness"
+        aria-pressed="false"
+      >
+        &#9728;
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn"
+        id="drawerOpenBtn"
+        title="Open Systems Tree Menu"
+        aria-label="Open Systems Tree Menu"
+        aria-expanded="false"
+      >
+        &#8942;
+      </button>
     </div>
   </header>
 
   <main class="shell">
-    <section class="intro-banner">
-      <span class="intro-kicker">GENIUS HGMA &bull; GENMA Platform Overview</span>
+    <section class="hero">
+      <span class="kicker">Developer Architecture &amp; Site Intelligence</span>
       <h1>Ask Once. Get The Perfect Answer.</h1>
       <p>
-        <strong>GENIUS HGMA</strong> is built around <strong>GENMA</strong> to give users and developers a clear,
-        responsive place to ask questions, connect projects with <strong>Gomution</strong>, manage workspace quotas,
-        and use downloadable subject packs even when offline. Use the three-dot tree menu in the top corner at any time
-        to explore sections, authentication, billing, and workspace tools without crowding the main page.
+        <strong>GENIUS HGMA</strong> turns AI from a general reference box into a dedicated intelligence layer for your
+        own website and developer workspace. By connecting your project URL, services, FAQs, and rulesets, the system
+        answers questions grounded in your actual project context rather than generic guesses.
+      </p>
+      <p>
+        Developers can keep projects <strong>Private</strong> for internal workflows or publish them as
+        <strong>Public</strong> projects so other builders and visitors can explore, ask about them, and integrate
+        through controlled API permissions.
       </p>
     </section>
 
-    <section class="doc-section" id="framework">
-      <h2>1. How GENIUS HGMA &amp; GENMA Work Together</h2>
+    <section class="doc-section" id="website-brain">
+      <h2>1. Link Your Website Brain &amp; Visibility Control</h2>
       <p>
-        Instead of forcing visitors through cluttered menus or static fallback replies, <strong>GENIUS HGMA</strong>
-        organizes guidance around clear, structured workflows. When a question is asked, GENMA evaluates context,
-        searches up-to-date information online when needed, and delivers a direct answer tailored to what you are
-        building or researching—whether you are asking about this platform, <strong>Gomution</strong>, or wider topics.
+        Linking a project to <strong>GENIUS HGMA</strong> binds your site identity, pages, pricing, and frequently asked
+        questions to an active reasoning context. When users ask what a project does, how to reach out, or what
+        services are available, responses draw directly from the linked project's knowledge rather than detached
+        general answers.
       </p>
       <p>
-        All core explanations, workspace links, and billing options stay organized cleanly across the platform so new
-        visitors can understand how everything fits together while experienced builders can jump straight into account
-        access, project setup, and live tools.
-      </p>
-    </section>
-
-    <section class="doc-section" id="synergy">
-      <h2>2. Gomution Connection &amp; Workspace Flow</h2>
-      <p>
-        <strong>GENIUS HGMA</strong> works side by side with <strong>Gomution</strong> (<code>gomution.pages.dev</code>)
-        and the broader community ecosystem. Gomution provides a fast public gateway and connected web experience,
-        while GENIUS HGMA anchors your intelligence features, project records, and account workflows.
-      </p>
-      <div class="code-block">// Ecosystem Connection Overview
-const Ecosystem = {
-  gateway: "Gomution (gomution.pages.dev)",
-  intelligenceCore: "GENIUS HGMA & GENMA",
-  offlineModule: "download.js (Per-Subject Offline Packs)",
-  community: "G-Tech AnthoFlock (2026)"
-};</div>
-      <p>
-        By keeping navigation tucked inside the three-dot tree drawer, the main reading flow stays calm and easy to
-        follow on both mobile screens and larger displays.
+        Every project carries an explicit <strong>Public / Private</strong> visibility switch. Private projects stay
+        isolated to authorized workspace keys and internal testing, while Public projects appear in discovery flows so
+        other developers and users can inspect them and ask targeted questions.
       </p>
     </section>
 
-    <section class="doc-section" id="plans">
-      <h2>3. Storage Quotas, Pro Plans &amp; Offline Subjects</h2>
+    <section class="doc-section" id="access-routing">
+      <h2>2. API Keys, Domain Whitelists &amp; Scope Rules</h2>
       <p>
-        Every account starts with clear, transparent limits so you know what is included for free and how capacity
-        scales as your projects grow. New users can also try Pro for 7 days before moving to standard real-time
-        database storage rates, or unlock individual subjects for offline use through <code>download.js</code>.
+        Every integration uses scoped access controls so a compromised or misconfigured client cannot abuse your quota.
+        Requests are checked against authorized domains, active permission switches (<code>read</code>,
+        <code>write</code>, <code>approve</code>), and subject/voice boundaries before execution completes.
       </p>
-      <div class="spec-grid">
-        <div class="spec-card">
-          <strong>100 MB / Day</strong>
-          <span>Free plan daily storage limit</span>
-        </div>
-        <div class="spec-card">
-          <strong>10,000 Credits</strong>
-          <span>Free plan total monthly credit allowance</span>
-        </div>
-        <div class="spec-card">
-          <strong>500 MB Total</strong>
-          <span>Free plan total project storage capacity</span>
-        </div>
-        <div class="spec-card">
-          <strong>&#8358;700 &rarr; &#8358;1,000 / 1 GB</strong>
-          <span>&#8358;700/1 GB for 7-day Pro trial, then &#8358;1,000/1 GB real-time DB storage</span>
-        </div>
-      </div>
-      <p>
-        When you download a subject pack via <code>download.js</code>, GENMA can continue working offline for that
-        selected subject alongside your active subscription plan.
-      </p>
-    </section>
-
-    <section class="doc-section" id="api-config">
-      <h2>4. Sample API Config &amp; Key Structure</h2>
-      <p>
-        Projects connecting to GENIUS HGMA use a structured configuration format with scoped permissions and
-        allowed domain checks. Below is a non-functional sample configuration for reference—never place real
-        production secrets in public client code.
-      </p>
-      <div class="code-block">// Sample API Config (Placeholder Only)
+      <div class="code-panel">// Sample API Configuration (Placeholder Values Only)
 {
-  "project": "genius-hgma-sample",
-  "aiEngine": "GENMA",
-  "apiKey": "hgma_sample_key_000000000000",
+  "project": "linked-site-brain",
+  "visibility": "public",
+  "apiKey": "hgma_demo_key_000000000000",
   "permissions": ["read", "write", "approve"],
   "allowedDomains": ["genius-hgma.pages.dev", "gomution.pages.dev"]
 }</div>
+      <p>
+        This layered check keeps requests predictable across your web properties while working cleanly alongside
+        <strong>Gomution</strong> (<code>gomution.pages.dev</code>) and your workspace modules.
+      </p>
+    </section>
+
+    <section class="doc-section" id="quotas">
+      <h2>3. Storage Quotas, Pro Trial &amp; Scaling Tiers</h2>
+      <p>
+        Resource usage is structured around clear free-tier limits, a 7-day Pro evaluation option, and real-time
+        database storage scaling. Swipe or tap the bubbles below to step through the current capacity tiers.
+      </p>
+
+      <div class="price-bubble-stage">
+        <div class="bubble-track" id="bubbleTrack" role="region" aria-label="Market and Quota Tiers">
+          <article class="market-bubble is-focused" data-index="0">
+            <div class="bubble-tier">Starter Free Tier</div>
+            <div class="bubble-price">&#8358;0</div>
+            <p class="bubble-copy">
+              <strong>100 MB</strong> daily storage limit, <strong>10,000</strong> monthly credits, and
+              <strong>500 MB</strong> total project capacity to build and test.
+            </p>
+          </article>
+
+          <article class="market-bubble pro-accent" data-index="1">
+            <div class="bubble-tier">Pro Trial (7 Days)</div>
+            <div class="bubble-price">&#8358;700</div>
+            <p class="bubble-copy">
+              <strong>1 GB</strong> capacity package for new developers evaluating expanded workspace throughput over a
+              7-day trial window.
+            </p>
+          </article>
+
+          <article class="market-bubble pro-accent" data-index="2">
+            <div class="bubble-tier">Standard Pro Storage</div>
+            <div class="bubble-price">&#8358;1,000</div>
+            <p class="bubble-copy">
+              <strong>1 GB</strong> real-time database storage tier after trial for ongoing project state, logs, and
+              connected site brains.
+            </p>
+          </article>
+        </div>
+
+        <div class="bubble-footer">
+          <span>Swipe or tap bubble to scale &amp; focus</span>
+          <div class="bubble-dots" id="bubbleDots">
+            <button type="button" class="bubble-dot active" data-target="0" aria-label="Show Free Tier"></button>
+            <button type="button" class="bubble-dot" data-target="1" aria-label="Show Pro Trial Tier"></button>
+            <button type="button" class="bubble-dot" data-target="2" aria-label="Show Standard Pro Tier"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="offline-packs">
+      <h2>4. Offline Subject Packs &amp; Voice Delivery</h2>
+      <p>
+        Through <code>download.js</code>, users and developers can package discrete subject material for offline use so
+        answers remain accessible even when network connectivity drops or bandwidth is tight. Once stored locally,
+        selected subjects can run without waiting on a roundtrip for every lookup.
+      </p>
+      <p>
+        Answers can also pair text responses with spoken voice playback and multi-language/explanation modes, giving
+        developers and learners flexible ways to read, listen, and test workflows across devices.
+      </p>
     </section>
   </main>
 
   <footer class="footer">
-    <div>&copy; 2026 GENIUS HGMA &bull; Gomution &amp; G-Tech AnthoFlock Community.</div>
-    <div><a href="https://gomution.pages.dev" target="_blank" rel="noopener">gomution.pages.dev</a></div>
-  </footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Ecosystem &amp; Partners</h4>
+        <ul>
+          <li>
+            <a href="https://gomution.pages.dev" target="_blank" rel="noopener">
+              <img
+                src="https://gomution.pages.dev/favicon.ico"
+                alt="Gomution"
+                class="partner-icon"
+                onerror="this.src='./assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg'"
+              />
+              <span>Gomution (gomution.pages.dev)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://g-tech-antho-flock.netlify.app" target="_blank" rel="noopener">
+              <img
+                src="https://g-tech-antho-flock.netlify.app/favicon.ico"
+                alt="G-Tech AnthoFlock"
+                class="partner-icon"
+                onerror="this.src='./assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg'"
+              />
+              <span>G-Tech AnthoFlock</span>
+            </a>
+          </li>
+        </ul>
+      </div>
 
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+      <div class="footer-col">
+        <h4>Workspace &amp; Account</h4>
+        <ul>
+          <li><a href="./HOW-TO-REGISTER/auth.html">Sign Up / Sign In</a></li>
+          <li><a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">GENIUS HGMA AI Lab</a></li>
+          <li><a href="./developer/Subscription/billing_subscription.html">Billing &amp; Subscription</a></li>
+        </ul>
+      </div>
 
-  <!-- Three-Dot Tree Menu Drawer -->
-  <aside class="drawer" id="drawer" aria-label="Systems Tree Menu" aria-hidden="true">
-    <div class="drawer-head">
-      <span style="font-family: var(--font-display); font-weight: 700; color: var(--fg);">Platform Tree</span>
-      <button type="button" class="menu-btn" id="drawerClose" aria-label="Close Menu">&times;</button>
+      <div class="footer-col">
+        <h4>Documentation &amp; Policy</h4>
+        <ul>
+          <li><a href="#website-brain">Link Your Website Brain</a></li>
+          <li><a href="#quotas">Quotas &amp; Pricing Bubbles</a></li>
+          <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
     </div>
 
-    <div class="drawer-body">
-      <ul class="tree-list">
+    <div class="footer-base">
+      <div>2026 &copy; Genius HGMA. Developed by G-Tech AnthoFlock Web Developer Community.</div>
+      <div><a href="https://g-tech-antho-flock.netlify.app" target="_blank" rel="noopener">Visit G-Tech AnthoFlock</a></div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="drawerBackdrop"></div>
+
+  <aside class="tree-drawer" id="treeDrawer" aria-label="Systems Tree Navigation" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="drawer-title">GENIUS HGMA Command Tree</span>
+      <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="Close Systems Tree Menu">&times;</button>
+    </div>
+
+    <div class="drawer-scroll">
+      <ul class="tree-group">
         <li class="tree-branch open">
-          <div class="tree-trigger" tabindex="0">
-            <span>Introduction Sections</span>
-            <span class="tree-arrow">&#9662;</span>
-          </div>
-          <ul class="sub-list">
-            <li><a href="#framework">How GENIUS HGMA &amp; GENMA Work</a></li>
-            <li><a href="#synergy">Gomution Connection</a></li>
-            <li><a href="#plans">Quotas, Pro Plans &amp; Offline AI</a></li>
-            <li><a href="#api-config">Sample API Config</a></li>
+          <button type="button" class="branch-head">
+            <span>Architecture &amp; Brain</span>
+            <span class="branch-caret">&#9656;</span>
+          </button>
+          <ul class="branch-items">
+            <li><a href="#website-brain">Link Your Website Brain</a></li>
+            <li><a href="#website-brain">Public / Private Visibility</a></li>
+            <li><a href="#access-routing">API Keys &amp; Allowed Domains</a></li>
+            <li><a href="#quotas">Quota &amp; Billing Bubbles</a></li>
+            <li><a href="#offline-packs">Offline Packs (download.js)</a></li>
           </ul>
         </li>
 
         <li class="tree-branch open">
-          <div class="tree-trigger" tabindex="0">
-            <span>Workspace &amp; Billing</span>
-            <span class="tree-arrow">&#9662;</span>
-          </div>
-          <ul class="sub-list">
-            <li><a href="./HOW-TO-REGISTER/auth.html">Sign In / Register</a></li>
-            <li><a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">GENIUS HGMA AI Lab</a></li>
-            <li><a href="./developer/Subscription/billing_subscription.html">Billing &amp; Subscription</a></li>
-            <li><a href="https://gomution.pages.dev" target="_blank" rel="noopener">Gomution (gomution.pages.dev)</a></li>
+          <button type="button" class="branch-head">
+            <span>Sign Up &amp; Workspace Tools</span>
+            <span class="branch-caret">&#9656;</span>
+          </button>
+          <ul class="branch-items">
+            <li><a href="./HOW-TO-REGISTER/auth.html">Developer Sign Up / Sign In</a></li>
+            <li><a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">AI Lab Workspace</a></li>
+            <li><a href="./developer/Subscription/billing_subscription.html">Subscription &amp; Billing</a></li>
+          </ul>
+        </li>
+
+        <li class="tree-branch">
+          <button type="button" class="branch-head">
+            <span>Connected Ecosystem</span>
+            <span class="branch-caret">&#9656;</span>
+          </button>
+          <ul class="branch-items">
+            <li><a href="https://gomution.pages.dev" target="_blank" rel="noopener">Gomution Portal</a></li>
+            <li><a href="https://g-tech-antho-flock.netlify.app" target="_blank" rel="noopener">G-Tech AnthoFlock Community</a></li>
             <li><a href="./terms.html">Terms &amp; Conditions</a></li>
           </ul>
         </li>
       </ul>
     </div>
 
-    <div class="drawer-footer">
+    <div class="drawer-foot">
       <span>GENIUS HGMA</span>
-      <span style="color: var(--ok);">&#9679; Online</span>
+      <span>Tree Menu Ready</span>
     </div>
   </aside>
 
@@ -373,41 +809,96 @@ const Ecosystem = {
     (function () {
       "use strict";
 
-      const drawer = document.getElementById("drawer");
-      const backdrop = document.getElementById("drawerBackdrop");
-      const toggle = document.getElementById("drawerToggle");
-      const close = document.getElementById("drawerClose");
-      const triggers = document.querySelectorAll(".tree-trigger");
+      // Brightness toggle
+      const brightnessBtn = document.getElementById("brightnessBtn");
+      brightnessBtn.addEventListener("click", () => {
+        const isBright = document.documentElement.classList.toggle("bright-mode");
+        brightnessBtn.classList.toggle("active", isBright);
+        brightnessBtn.setAttribute("aria-pressed", String(isBright));
+      });
 
-      function setDrawer(open) {
+      // Tree drawer controls
+      const drawer = document.getElementById("treeDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      const openBtn = document.getElementById("drawerOpenBtn");
+      const closeBtn = document.getElementById("drawerCloseBtn");
+
+      function setDrawerState(open) {
         drawer.classList.toggle("open", open);
         backdrop.classList.toggle("open", open);
         drawer.setAttribute("aria-hidden", String(!open));
-        toggle.setAttribute("aria-expanded", String(open));
+        openBtn.setAttribute("aria-expanded", String(open));
       }
 
-      toggle.addEventListener("click", () => setDrawer(true));
-      close.addEventListener("click", () => setDrawer(false));
-      backdrop.addEventListener("click", () => setDrawer(false));
+      openBtn.addEventListener("click", () => setDrawerState(true));
+      closeBtn.addEventListener("click", () => setDrawerState(false));
+      backdrop.addEventListener("click", () => setDrawerState(false));
 
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") setDrawer(false);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setDrawerState(false);
       });
 
-      triggers.forEach((t) => {
-        const toggleBranch = () => t.parentElement.classList.toggle("open");
-        t.addEventListener("click", toggleBranch);
-        t.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            toggleBranch();
+      // Expandable tree branches
+      document.querySelectorAll(".branch-head").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.classList.toggle("open");
+        });
+      });
+
+      drawer.querySelectorAll(".branch-items a[href^='#']").forEach((link) => {
+        link.addEventListener("click", () => setDrawerState(false));
+      });
+
+      // Swiping & auto-scaling market bubbles
+      const track = document.getElementById("bubbleTrack");
+      const bubbles = Array.from(track.querySelectorAll(".market-bubble"));
+      const dots = Array.from(document.querySelectorAll(".bubble-dot"));
+
+      function updateFocusedBubble() {
+        const trackRect = track.getBoundingClientRect();
+        const trackCenter = trackRect.left + trackRect.width / 2;
+
+        let closestIdx = 0;
+        let closestDist = Infinity;
+
+        bubbles.forEach((bubble, idx) => {
+          const rect = bubble.getBoundingClientRect();
+          const center = rect.left + rect.width / 2;
+          const dist = Math.abs(trackCenter - center);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIdx = idx;
+          }
+        });
+
+        bubbles.forEach((bubble, idx) => {
+          bubble.classList.toggle("is-focused", idx === closestIdx);
+        });
+
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === closestIdx);
+        });
+      }
+
+      track.addEventListener("scroll", updateFocusedBubble, { passive: true });
+      window.addEventListener("resize", updateFocusedBubble);
+
+      bubbles.forEach((bubble) => {
+        bubble.addEventListener("click", () => {
+          bubble.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        });
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const idx = Number(dot.dataset.target);
+          if (bubbles[idx]) {
+            bubbles[idx].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
           }
         });
       });
 
-      drawer.querySelectorAll(".sub-list a[href^='#']").forEach((link) => {
-        link.addEventListener("click", () => setDrawer(false));
-      });
+      updateFocusedBubble();
     })();
   </script>
 </body>
