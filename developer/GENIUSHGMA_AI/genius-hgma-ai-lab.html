@@ -8,706 +8,36 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-obsidian: #0B0F19;
-      --bg-surface: #111827;
-      --bg-elevated: #161F33;
-      --fg-primary: #F8FAFC;
-      --fg-muted: #94A3B8;
-      --fg-subtle: #64748B;
-      --accent-teal: #00F5D4;
-      --accent-sky: #38BDF8;
-      --accent-ochre: #F59E0B;
-      --ok: #34D399;
-      --err: #F87171;
-      --border-hairline: rgba(248, 250, 252, 0.12);
-      --border-strong: rgba(248, 250, 252, 0.22);
-      --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-      --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      background-color: var(--bg-obsidian);
-      color: var(--fg-primary);
-      font-family: var(--font-body);
-      line-height: 1.65;
-      min-height: 100vh;
-    }
-
-    h1, h2, h3, h4, .brand-title {
-      font-family: var(--font-display);
-      letter-spacing: -0.02em;
-    }
-
-    a { color: inherit; text-decoration: none; transition: var(--transition); }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.65; }
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(11, 15, 25, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 0.9rem 1.35rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    .menu-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .menu-btn:hover {
-      border-color: var(--accent-teal);
-      background: var(--bg-elevated);
-    }
-
-    .menu-btn span {
-      display: block;
-      width: 18px;
-      height: 2px;
-      background: var(--accent-teal);
-      border-radius: 2px;
-    }
-
-    .brand-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--accent-teal);
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--fg-muted);
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .nav-pill {
-      padding: 0.48rem 0.95rem;
-      border-radius: 9px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .nav-pill:hover {
-      border-color: var(--accent-teal);
-      color: var(--accent-teal);
-    }
-
-    .avatar-chip {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 2px solid var(--accent-teal);
-      background: var(--bg-elevated);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: var(--transition);
-    }
-
-    .avatar-chip:hover { transform: scale(1.06); }
-
-    .avatar-chip img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .avatar-chip span {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: var(--accent-teal);
-    }
-
-    /* Slide-out Menu Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 16, 0.72);
-      backdrop-filter: blur(4px);
-      z-index: 90;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    .drawer-backdrop.open { opacity: 1; pointer-events: all; }
-
-    .menu-drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 310px;
-      max-width: 86vw;
-      background: var(--bg-surface);
-      border-right: 1px solid var(--border-strong);
-      z-index: 100;
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-      transform: translateX(-102%);
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .menu-drawer.open { transform: translateX(0); }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .drawer-close {
-      background: transparent;
-      border: 1px solid var(--border-hairline);
-      color: var(--fg-muted);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .drawer-search {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-hairline);
-      border-radius: 9px;
-      padding: 0.55rem 0.8rem;
-    }
-
-    .drawer-search input {
-      background: transparent;
-      border: none;
-      color: var(--fg-primary);
-      font-size: 0.88rem;
-      width: 100%;
-      outline: none;
-    }
-
-    .drawer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .drawer-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.72rem 0.9rem;
-      border-radius: 10px;
-      background: var(--bg-elevated);
-      border: 1px solid transparent;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--fg-primary);
-      cursor: pointer;
-      transition: var(--transition);
-      text-align: left;
-    }
-
-    .drawer-item:hover, .drawer-item.active {
-      border-color: rgba(0, 245, 212, 0.45);
-      color: var(--accent-teal);
-      transform: translateX(4px);
-    }
-
-    .drawer-badge {
-      font-size: 0.72rem;
-      padding: 0.14rem 0.5rem;
-      border-radius: 999px;
-      background: rgba(0, 245, 212, 0.12);
-      color: var(--accent-teal);
-    }
-
-    /* Workspace Layout */
-    .shell {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 1.85rem 1.25rem 4rem;
-      display: grid;
-      grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
-      gap: 1.75rem;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .shell { grid-template-columns: 1fr; }
-    }
-
-    .alert-banner {
-      display: none;
-      background: rgba(248, 113, 113, 0.12);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: var(--fg-primary);
-      border-radius: 12px;
-      padding: 0.95rem 1.15rem;
-      margin-bottom: 1.35rem;
-      font-size: 0.9rem;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .alert-banner.show { display: flex; }
-
-    .view-tabs {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.35rem;
-    }
-
-    .view-tab {
-      background: var(--bg-surface);
-      color: var(--fg-muted);
-      border: 1px solid var(--border-hairline);
-      border-radius: 9px;
-      padding: 0.58rem 1rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .view-tab:hover {
-      color: var(--fg-primary);
-      border-color: var(--accent-teal);
-    }
-
-    .view-tab.active {
-      background: rgba(0, 245, 212, 0.12);
-      border-color: var(--accent-teal);
-      color: var(--accent-teal);
-    }
-
-    .view-section {
-      display: none;
-      animation: fadeSlideUp 0.36s ease-out;
-    }
-
-    .view-section.active { display: block; }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 1.45rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      padding-bottom: 0.8rem;
-      margin-bottom: 1.15rem;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .card-header h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .pill {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(0, 245, 212, 0.1);
-      border: 1px solid rgba(0, 245, 212, 0.25);
-      color: var(--accent-teal);
-    }
-
-    .pill.ochre {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.3);
-      color: var(--accent-ochre);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky));
-      color: #051020;
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 0.64rem 1.15rem;
-      border-radius: 9px;
-      border: none;
-      cursor: pointer;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-    }
-
-    .btn-secondary {
-      background: var(--bg-elevated);
-      color: var(--fg-primary);
-      font-weight: 600;
-      font-size: 0.84rem;
-      padding: 0.54rem 0.95rem;
-      border-radius: 9px;
-      border: 1px solid var(--border-hairline);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent-teal);
-      color: var(--accent-teal);
-    }
-
-    /* Projects & Explore Cards */
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-
-    .item-card {
-      background: var(--bg-elevated);
-      border: 1px solid rgba(248, 250, 252, 0.08);
-      border-radius: 12px;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.9rem;
-      transition: var(--transition);
-    }
-
-    .item-card:hover {
-      border-color: rgba(0, 245, 212, 0.38);
-      transform: translateY(-3px);
-    }
-
-    .item-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.6rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .item-title {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--fg-primary);
-    }
-
-    .item-desc {
-      font-size: 0.88rem;
-      color: var(--fg-muted);
-      line-height: 1.55;
-    }
-
-    .item-meta {
-      font-size: 0.78rem;
-      color: var(--fg-subtle);
-      margin-top: 0.55rem;
-    }
-
-    .item-actions {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    /* Form Controls */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.95rem;
-    }
-
-    @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.38rem;
-    }
-
-    .field.full { grid-column: 1 / -1; }
-
-    .field label {
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--fg-muted);
-    }
-
-    .field input, .field textarea, .field select {
-      background: var(--bg-obsidian);
-      color: var(--fg-primary);
-      border: 1px solid var(--border-hairline);
-      border-radius: 9px;
-      padding: 0.66rem 0.9rem;
-      font-size: 0.92rem;
-      font-family: inherit;
-    }
-
-    .field input:focus, .field textarea:focus, .field select:focus {
-      outline: none;
-      border-color: var(--accent-teal);
-    }
-
-    /* Live Assistant Preview */
-    .chat-box {
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 1rem;
-      min-height: 220px;
-      max-height: 320px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .bubble {
-      padding: 0.75rem 0.95rem;
-      border-radius: 11px;
-      font-size: 0.91rem;
-      max-width: 88%;
-      line-height: 1.55;
-    }
-
-    .bubble.user {
-      align-self: flex-end;
-      background: rgba(0, 245, 212, 0.12);
-      border: 1px solid rgba(0, 245, 212, 0.28);
-    }
-
-    .bubble.bot {
-      align-self: flex-start;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hairline);
-    }
-
-    .chat-compose {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .chat-compose input {
-      flex: 1 1 220px;
-      background: var(--bg-obsidian);
-      color: var(--fg-primary);
-      border: 1px solid var(--border-hairline);
-      border-radius: 9px;
-      padding: 0.66rem 0.9rem;
-      font-size: 0.92rem;
-    }
-
-    .chat-compose input:focus {
-      outline: none;
-      border-color: var(--accent-teal);
-    }
-
-    /* Sidebar Rings & User Card */
-    .rings-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1rem;
-    }
-
-    .ring-card {
-      background: var(--bg-elevated);
-      border: 1px solid rgba(248, 250, 252, 0.06);
-      border-radius: 12px;
-      padding: 0.95rem 0.7rem;
-      text-align: center;
-    }
-
-    .ring-svg {
-      width: 74px;
-      height: 74px;
-      transform: rotate(-90deg);
-      margin-bottom: 0.4rem;
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: rgba(248, 250, 252, 0.08);
-      stroke-width: 7;
-    }
-
-    .ring-fill {
-      fill: none;
-      stroke: var(--accent-teal);
-      stroke-width: 7;
-      stroke-linecap: round;
-      stroke-dasharray: 201;
-      stroke-dashoffset: 180;
-      transition: stroke-dashoffset 0.7s ease;
-    }
-
-    .ring-fill.ochre { stroke: var(--accent-ochre); }
-
-    .ring-value {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-
-    .ring-label {
-      font-size: 0.76rem;
-      color: var(--fg-muted);
-    }
-
-    .info-list {
-      list-style: none;
-      font-size: 0.87rem;
-    }
-
-    .info-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.52rem 0;
-      border-bottom: 1px solid rgba(248, 250, 252, 0.06);
-      color: var(--fg-muted);
-    }
-
-    .info-list li:last-child { border-bottom: none; padding-bottom: 0; }
-    .info-list strong { color: var(--fg-primary); }
-
-    .live-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-      margin-right: 6px;
-      animation: pulseDot 2s infinite;
-    }
-  </style>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Slide-out Navigation Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="menu-drawer" id="menuDrawer" aria-label="Workspace Navigation">
     <div class="drawer-head">
       <strong class="brand-title">GENIUS HGMA</strong>
-      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close Menu">&times;</button>
+      <span class="pill">Tree Nav</span>
     </div>
-
     <div class="drawer-search">
       <span aria-hidden="true">&#128269;</span>
-      <input type="search" id="drawerSearchInput" placeholder="Search projects or templates..." aria-label="Search workspace" />
+      <input type="search" id="drawerSearchInput" placeholder="Filter projects..." aria-label="Filter projects" />
     </div>
-
-    <nav class="drawer-links">
-      <button type="button" class="drawer-item active" data-switch-tab="projectsView">
-        <span>My Projects</span>
-        <span class="drawer-badge" id="drawerProjBadge">1</span>
-      </button>
-      <button type="button" class="drawer-item" data-switch-tab="exploreView">
-        <span>Explore Templates</span>
-        <span class="drawer-badge">Public</span>
-      </button>
-      <button type="button" class="drawer-item" data-switch-tab="createView">
-        <span>Create New Project</span>
-        <span class="drawer-badge">+ New</span>
-      </button>
-      <button type="button" class="drawer-item" data-switch-tab="assistantView">
-        <span>Test Text + Voice</span>
-        <span class="drawer-badge">Live</span>
-      </button>
-      <a href="./profile.html" class="drawer-item">
-        <span>Account &amp; Profile</span>
-        <span class="drawer-badge">Edit</span>
-      </a>
-      <a href="../index.html" class="drawer-item">
-        <span>Back to Home</span>
-      </a>
-    </nav>
+    <nav class="tree-root" id="drawerTreeRoot"></nav>
   </aside>
 
-  <!-- Top Header -->
   <header class="topbar">
     <div class="topbar-left">
-      <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="Open Menu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button type="button" class="menu-trigger" id="menuTriggerBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
       </button>
       <div>
         <div class="brand-title">GENIUS HGMA</div>
-        <div class="brand-sub">AI Workspace, Connected Projects &amp; Live Storage</div>
+        <div class="brand-sub">AI Workspace, Connected Projects &amp; Live Cloud Sync</div>
       </div>
     </div>
-
     <div class="topbar-right">
-      <a href="./profile.html" class="nav-pill">Edit Profile</a>
+      <a href="./explore.html" class="nav-pill">Explore</a>
       <a href="./profile.html" class="avatar-chip" title="Open Your Profile">
         <img id="topAvatarImg" alt="Profile picture" />
         <span id="topAvatarInitials">GH</span>
@@ -716,61 +46,45 @@
   </header>
 
   <main class="shell">
-    <!-- Left Workspace Area -->
     <div>
-      <!-- Storage Protection Alert -->
+      <div class="sync-banner" id="firebaseSyncBanner" role="status">
+        <span id="firebaseSyncText">Connecting to Firebase environment...</span>
+        <button type="button" class="btn-secondary" id="setSyncKeyBtn">Set Sync Key</button>
+      </div>
+
       <div class="alert-banner" id="storageAlertBanner" role="alert">
-        <span>
-          <strong>Daily Storage Limit Reached:</strong> You have reached your 100 MB daily storage allowance. Free up space or wait for your daily reset.
-        </span>
+        <span><strong>Daily Storage Limit Reached:</strong> You reached your 100 MB daily storage allowance.</span>
         <button type="button" class="btn-secondary" id="freeStorageBtn">Free Up 10 MB</button>
       </div>
 
-      <!-- View Switcher Tabs -->
       <div class="view-tabs" role="tablist">
         <button type="button" class="view-tab active" data-tab="projectsView">My Projects</button>
-        <button type="button" class="view-tab" data-tab="exploreView">Explore Templates</button>
         <button type="button" class="view-tab" data-tab="createView">Create New Project</button>
         <button type="button" class="view-tab" data-tab="assistantView">Live Text + Voice</button>
       </div>
 
-      <!-- 1. My Projects View -->
       <section class="view-section active" id="projectsView">
         <div class="card">
           <div class="card-header">
             <h2>Your Connected Projects</h2>
-            <button type="button" class="btn-primary" data-jump-create>+ Create New Project</button>
+            <button type="button" class="btn-primary" id="jumpCreateBtn">+ Create New Project</button>
           </div>
           <div class="grid-cards" id="projectsGrid"></div>
         </div>
       </section>
 
-      <!-- 2. Explore Templates View -->
-      <section class="view-section" id="exploreView">
-        <div class="card">
-          <div class="card-header">
-            <h2>Explore Ready-Made Templates</h2>
-            <span class="pill">Copy &amp; Customize Public Templates</span>
-          </div>
-          <div class="grid-cards" id="exploreGrid"></div>
-        </div>
-      </section>
-
-      <!-- 3. Create New Project View -->
       <section class="view-section" id="createView">
         <div class="card">
           <div class="card-header">
             <h2>Create a New Project</h2>
             <span class="pill">Automatic License Included</span>
           </div>
-
           <form id="createProjectForm">
             <div class="form-grid">
               <div class="field">
                 <label for="projNameInput">Project Name</label>
                 <input type="text" id="projNameInput" placeholder="e.g., Customer Support Assistant" required />
               </div>
-
               <div class="field">
                 <label for="projChannelSelect">Where Will You Connect It?</label>
                 <select id="projChannelSelect">
@@ -780,7 +94,6 @@
                   <option value="Custom App">Custom App</option>
                 </select>
               </div>
-
               <div class="field">
                 <label for="projVisibilitySelect">Template Sharing</label>
                 <select id="projVisibilitySelect">
@@ -788,19 +101,16 @@
                   <option value="Private">Private (Only visible to you)</option>
                 </select>
               </div>
-
               <div class="field">
                 <label for="projAutoLicenseInput">Automatic Project License</label>
                 <input type="text" id="projAutoLicenseInput" readonly />
               </div>
-
               <div class="field full">
                 <label for="projDescInput">What Should This Project Do?</label>
                 <textarea id="projDescInput" rows="3" placeholder="Describe how this project greets visitors and answers their questions..."></textarea>
               </div>
             </div>
-
-            <div style="margin-top:1.15rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+            <div style="margin-top:1.15rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
               <button type="submit" class="btn-primary">Create Project &amp; Issue License</button>
               <button type="button" class="btn-secondary" id="regenLicenseBtn">New License Code</button>
             </div>
@@ -808,20 +118,15 @@
         </div>
       </section>
 
-      <!-- 4. Live Text + Voice Tester -->
       <section class="view-section" id="assistantView">
         <div class="card">
           <div class="card-header">
             <h2>Live Text + Voice Preview</h2>
-            <span class="pill"><span class="live-dot"></span>Instant Sync Active</span>
+            <span class="pill"><span class="live-dot"></span><span id="syncPillLabel">Local Mode</span></span>
           </div>
-
           <div class="chat-box" id="assistantChatBox" role="log" aria-live="polite">
-            <div class="bubble bot">
-              Your workspace is ready. Type a message below to test instant text and spoken responses using your connected profile.
-            </div>
+            <div class="bubble bot">Your workspace is ready. Type a message below to test instant text and spoken responses.</div>
           </div>
-
           <form class="chat-compose" id="assistantForm">
             <input type="text" id="assistantInput" placeholder="Ask a question to test your project..." autocomplete="off" />
             <button type="submit" class="btn-primary">Send</button>
@@ -831,14 +136,12 @@
       </section>
     </div>
 
-    <!-- Right Sidebar: Current User Cloud & Limits -->
     <aside aria-label="Account and Storage Status">
       <section class="card">
         <div class="card-header">
           <h2>Current User Cloud</h2>
-          <span class="pill">Live</span>
+          <span class="pill" id="cloudStatusPill">Syncing</span>
         </div>
-
         <div class="rings-grid">
           <div class="ring-card">
             <svg class="ring-svg" viewBox="0 0 80 80">
@@ -848,7 +151,6 @@
             <div class="ring-value" id="storageRingText">4.2 / 100 MB</div>
             <div class="ring-label">Daily Storage</div>
           </div>
-
           <div class="ring-card">
             <svg class="ring-svg" viewBox="0 0 80 80">
               <circle class="ring-bg" cx="40" cy="40" r="32"></circle>
@@ -858,7 +160,6 @@
             <div class="ring-label">Monthly Credits</div>
           </div>
         </div>
-
         <ul class="info-list">
           <li><span>Account Name</span><strong id="sideUserName">Creator</strong></li>
           <li><span>Username</span><strong id="sideUsername">@creator</strong></li>
@@ -866,7 +167,6 @@
           <li><span>User ID</span><strong id="sideUserId">HGMA-0001</strong></li>
           <li><span>Business</span><strong id="sideBusiness">Personal</strong></li>
         </ul>
-
         <div style="margin-top:1rem;">
           <a href="./profile.html" class="btn-secondary" style="display:block;text-align:center;">Update Profile &amp; Link</a>
         </div>
@@ -874,398 +174,173 @@
     </aside>
   </main>
 
-  <script>
-    (function () {
-      "use strict";
+  <script type="module">
+    import { store } from "./state.js";
+    import { initNavigator } from "./navigator.js";
 
-      const PROFILE_KEY = "hgma_creator_profile_v1";
-      const PROJECTS_KEY = "hgma_creator_projects_v1";
-      const USAGE_KEY = "hgma_creator_usage_v1";
+    const $ = (id) => document.getElementById(id);
+    const escapeHtml = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-      const defaultProfile = {
-        userId: "HGMA-" + Math.floor(100000 + Math.random() * 900000),
-        developerName: "Creator Account",
-        businessName: "Personal Workspace",
-        email: "Not set yet",
-        username: "@creator",
-        webhookUrl: "",
-        avatarDataUrl: "",
-        settings: { publicShare: true, autoLicense: true, voiceReply: true }
-      };
+    function switchView(targetId) {
+      document.querySelectorAll(".view-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === targetId));
+      document.querySelectorAll(".view-section").forEach((s) => s.classList.toggle("active", s.id === targetId));
+    }
 
-      const defaultUsage = {
-        storageUsedMb: 4.2,
-        storageMaxMb: 100,
-        creditsRemaining: 10000,
-        creditsMax: 10000
-      };
+    initNavigator({
+      onSwitchTab: switchView,
+      onSearch: (q) => renderProjects(q)
+    });
 
-      const defaultProjects = [
-        {
-          id: "proj-welcome",
-          name: "Main Website & Chat Assistant",
-          channel: "Website Assistant",
-          visibility: "Public",
-          license: "LIC-HGMA-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
-          description: "Answers visitor questions automatically by text and voice using your saved business profile.",
-          storageMb: 4.2
-        }
-      ];
+    document.querySelectorAll(".view-tab").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.tab)));
+    $("jumpCreateBtn").addEventListener("click", () => switchView("createView"));
 
-      const exploreTemplates = [
-        {
-          id: "tpl-whatsapp",
-          name: "WhatsApp Customer Care Helper",
-          channel: "WhatsApp Messaging",
-          visibility: "Public",
-          author: "GENIUS HGMA Team",
-          description: "Greets customers on WhatsApp, shares business hours, and answers common questions automatically."
-        },
-        {
-          id: "tpl-store",
-          name: "Online Store & Order Guide",
-          channel: "Store & Payments Helper",
-          visibility: "Public",
-          author: "GENIUS HGMA Team",
-          description: "Helps shoppers check item availability, delivery details, and payment instructions in seconds."
-        },
-        {
-          id: "tpl-private-ops",
-          name: "Internal Team Knowledge Hub",
-          channel: "Custom App",
-          visibility: "Private",
-          author: "Private Creator",
-          description: "Private team template restricted from public cloning."
-        }
-      ];
+    function renderSidebar() {
+      const p = store.profile;
+      const u = store.usage;
+      const name = p.developerName || "Creator Account";
+      const initials = name.trim().split(/\s+/).map((x) => x[0]).join("").slice(0, 2).toUpperCase() || "GH";
 
-      function loadProfile() {
-        try {
-          const raw = JSON.parse(localStorage.getItem(PROFILE_KEY));
-          return raw && typeof raw === "object" ? { ...defaultProfile, ...raw } : { ...defaultProfile };
-        } catch {
-          return { ...defaultProfile };
-        }
+      $("topAvatarInitials").textContent = initials;
+      if (p.avatarDataUrl) {
+        $("topAvatarImg").src = p.avatarDataUrl;
+        $("topAvatarImg").style.display = "block";
+        $("topAvatarInitials").style.display = "none";
       }
 
-      function loadUsage() {
-        try {
-          const raw = JSON.parse(localStorage.getItem(USAGE_KEY));
-          return raw && typeof raw === "object" ? { ...defaultUsage, ...raw } : { ...defaultUsage };
-        } catch {
-          return { ...defaultUsage };
-        }
-      }
+      $("sideUserName").textContent = name;
+      $("sideUsername").textContent = p.username || "@creator";
+      $("sideEmail").textContent = p.email || "Not set yet";
+      $("sideUserId").textContent = p.userId;
+      $("sideBusiness").textContent = p.businessName || "Personal";
 
-      function loadProjects() {
-        try {
-          const raw = JSON.parse(localStorage.getItem(PROJECTS_KEY));
-          return Array.isArray(raw) && raw.length ? raw : [...defaultProjects];
-        } catch {
-          return [...defaultProjects];
-        }
-      }
+      const C = 201;
+      $("storageRingCircle").style.strokeDashoffset = String(C * (1 - Math.min(1, u.storageUsedMb / u.storageMaxMb)));
+      $("creditRingCircle").style.strokeDashoffset = String(C * (1 - Math.min(1, u.creditsRemaining / u.creditsMax)));
+      $("storageRingText").textContent = `${u.storageUsedMb.toFixed(1)} / ${u.storageMaxMb} MB`;
+      $("creditRingText").textContent = u.creditsRemaining.toLocaleString();
+      $("storageAlertBanner").classList.toggle("show", u.storageUsedMb >= u.storageMaxMb);
 
-      const profile = loadProfile();
-      const usage = loadUsage();
-      let projects = loadProjects();
+      const banner = $("firebaseSyncBanner");
+      banner.classList.remove("ok", "error");
+      banner.classList.add(store.syncState.ok ? "ok" : "error");
+      $("firebaseSyncText").textContent = store.syncState.message;
+      $("cloudStatusPill").textContent = store.syncState.ok ? "Connected" : "Local";
+      $("syncPillLabel").textContent = store.syncState.ok ? "Cloud Ready" : "Local Mode";
+    }
 
-      localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
-
-      const $ = (id) => document.getElementById(id);
-
-      // Drawer logic
-      const drawer = $("menuDrawer");
-      const backdrop = $("drawerBackdrop");
-      function setDrawer(open) {
-        drawer.classList.toggle("open", open);
-        backdrop.classList.toggle("open", open);
-      }
-      $("openDrawerBtn").addEventListener("click", () => setDrawer(true));
-      $("closeDrawerBtn").addEventListener("click", () => setDrawer(false));
-      backdrop.addEventListener("click", () => setDrawer(false));
-
-      function switchView(targetId) {
-        document.querySelectorAll(".view-tab").forEach((t) => {
-          t.classList.toggle("active", t.getAttribute("data-tab") === targetId);
-        });
-        document.querySelectorAll(".drawer-item[data-switch-tab]").forEach((d) => {
-          d.classList.toggle("active", d.getAttribute("data-switch-tab") === targetId);
-        });
-        document.querySelectorAll(".view-section").forEach((s) => {
-          s.classList.toggle("active", s.id === targetId);
-        });
-        setDrawer(false);
-      }
-
-      document.querySelectorAll(".view-tab").forEach((btn) => {
-        btn.addEventListener("click", () => switchView(btn.getAttribute("data-tab")));
-      });
-
-      document.querySelectorAll(".drawer-item[data-switch-tab]").forEach((btn) => {
-        btn.addEventListener("click", () => switchView(btn.getAttribute("data-switch-tab")));
-      });
-
-      document.querySelectorAll("[data-jump-create]").forEach((btn) => {
-        btn.addEventListener("click", () => switchView("createView"));
-      });
-
-      // Drawer search filter
-      $("drawerSearchInput").addEventListener("input", (e) => {
-        const q = e.target.value.trim().toLowerCase();
-        renderProjects(q);
-        renderExplore(q);
-      });
-
-      function generateLicenseCode() {
-        return "LIC-HGMA-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Math.floor(1000 + Math.random() * 9000);
-      }
-
-      function renderUserSidebar() {
-        const name = profile.developerName || "Creator Account";
-        const initials = name.trim().split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase() || "GH";
-
-        $("topAvatarInitials").textContent = initials;
-        if (profile.avatarDataUrl) {
-          $("topAvatarImg").src = profile.avatarDataUrl;
-          $("topAvatarImg").style.display = "block";
-          $("topAvatarInitials").style.display = "none";
-        }
-
-        $("sideUserName").textContent = name;
-        $("sideUsername").textContent = profile.username || "@creator";
-        $("sideEmail").textContent = profile.email || "Not set yet";
-        $("sideUserId").textContent = profile.userId;
-        $("sideBusiness").textContent = profile.businessName || "Personal";
-
-        const circumference = 201;
-        const storageRatio = Math.min(1, Math.max(0, usage.storageUsedMb / usage.storageMaxMb));
-        const creditRatio = Math.min(1, Math.max(0, usage.creditsRemaining / usage.creditsMax));
-
-        $("storageRingCircle").style.strokeDashoffset = String(circumference * (1 - storageRatio));
-        $("creditRingCircle").style.strokeDashoffset = String(circumference * (1 - creditRatio));
-        $("storageRingText").textContent = `${usage.storageUsedMb.toFixed(1)} / ${usage.storageMaxMb} MB`;
-        $("creditRingText").textContent = usage.creditsRemaining.toLocaleString();
-
-        $("storageAlertBanner").classList.toggle("show", usage.storageUsedMb >= usage.storageMaxMb);
-      }
-
-      function escapeHtml(str) {
-        return String(str ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function renderProjects(filterText = "") {
-        const grid = $("projectsGrid");
-        $("drawerProjBadge").textContent = String(projects.length);
-
-        const filtered = projects.filter((p) =>
-          !filterText || (p.name + " " + p.channel + " " + p.description).toLowerCase().includes(filterText)
-        );
-
-        grid.innerHTML = filtered.map((proj) => `
-          <article class="item-card">
-            <div>
-              <div class="item-top">
-                <div class="item-title">${escapeHtml(proj.name)}</div>
-                <span class="pill ${proj.visibility === "Private" ? "ochre" : ""}">${escapeHtml(proj.visibility)}</span>
-              </div>
-              <p class="item-desc">${escapeHtml(proj.description)}</p>
-              <div class="item-meta">
-                Channel: <strong>${escapeHtml(proj.channel)}</strong> &bull; License: <strong>${escapeHtml(proj.license)}</strong>
-              </div>
+    function renderProjects(filter = "") {
+      const filtered = store.projects.filter((p) =>
+        !filter || (p.name + " " + p.channel + " " + p.description).toLowerCase().includes(filter)
+      );
+      $("projectsGrid").innerHTML = filtered.map((proj) => `
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <div class="item-title">${escapeHtml(proj.name)}</div>
+              <span class="pill ${proj.visibility === "Private" ? "ochre" : ""}">${escapeHtml(proj.visibility)}</span>
             </div>
-            <div class="item-actions">
-              <button type="button" class="btn-secondary" data-toggle-vis="${escapeHtml(proj.id)}">
-                Set ${proj.visibility === "Public" ? "Private" : "Public"}
-              </button>
-              <button type="button" class="btn-secondary" data-copy-lic="${escapeHtml(proj.license)}">
-                Copy License
-              </button>
-            </div>
-          </article>
-        `).join("");
+            <p class="item-desc">${escapeHtml(proj.description)}</p>
+            <div class="item-meta">Channel: <strong>${escapeHtml(proj.channel)}</strong> &bull; License: <strong>${escapeHtml(proj.license)}</strong></div>
+          </div>
+          <div class="item-actions">
+            <button type="button" class="btn-secondary" data-toggle-vis="${escapeHtml(proj.id)}">Set ${proj.visibility === "Public" ? "Private" : "Public"}</button>
+            <button type="button" class="btn-secondary" data-copy-lic="${escapeHtml(proj.license)}">Copy License</button>
+          </div>
+        </article>
+      `).join("");
 
-        grid.querySelectorAll("[data-toggle-vis]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = btn.getAttribute("data-toggle-vis");
-            const item = projects.find((p) => p.id === id);
-            if (!item) return;
-            item.visibility = item.visibility === "Public" ? "Private" : "Public";
-            localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
-            renderProjects(filterText);
-          });
+      $("projectsGrid").querySelectorAll("[data-toggle-vis]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const item = store.projects.find((x) => x.id === btn.dataset.toggleVis);
+          if (!item) return;
+          item.visibility = item.visibility === "Public" ? "Private" : "Public";
+          await store.saveAll();
+          renderProjects(filter);
         });
-
-        grid.querySelectorAll("[data-copy-lic]").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const lic = btn.getAttribute("data-copy-lic");
-            try { await navigator.clipboard.writeText(lic); } catch {}
-            btn.textContent = "Copied!";
-            setTimeout(() => { btn.textContent = "Copy License"; }, 1600);
-          });
-        });
-      }
-
-      function renderExplore(filterText = "") {
-        const grid = $("exploreGrid");
-        const filtered = exploreTemplates.filter((t) =>
-          !filterText || (t.name + " " + t.channel + " " + t.description).toLowerCase().includes(filterText)
-        );
-
-        grid.innerHTML = filtered.map((tpl) => {
-          const isPublic = tpl.visibility === "Public";
-          return `
-            <article class="item-card">
-              <div>
-                <div class="item-top">
-                  <div class="item-title">${escapeHtml(tpl.name)}</div>
-                  <span class="pill ${isPublic ? "" : "ochre"}">${escapeHtml(tpl.visibility)}</span>
-                </div>
-                <p class="item-desc">${escapeHtml(tpl.description)}</p>
-                <div class="item-meta">Channel: <strong>${escapeHtml(tpl.channel)}</strong> &bull; By ${escapeHtml(tpl.author)}</div>
-              </div>
-              <div class="item-actions">
-                ${isPublic
-                  ? `<button type="button" class="btn-primary" data-clone-tpl="${escapeHtml(tpl.id)}">Copy Template</button>`
-                  : `<button type="button" class="btn-secondary" disabled>Private Template</button>`
-                }
-              </div>
-            </article>
-          `;
-        }).join("");
-
-        grid.querySelectorAll("[data-clone-tpl]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            if (usage.storageUsedMb + 2.5 > usage.storageMaxMb) {
-              $("storageAlertBanner").classList.add("show");
-              return;
-            }
-            const tplId = btn.getAttribute("data-clone-tpl");
-            const tpl = exploreTemplates.find((t) => t.id === tplId);
-            if (!tpl) return;
-
-            projects.unshift({
-              id: "proj-" + Date.now(),
-              name: tpl.name + " (Copy)",
-              channel: tpl.channel,
-              visibility: "Public",
-              license: generateLicenseCode(),
-              description: tpl.description,
-              storageMb: 2.5
-            });
-
-            usage.storageUsedMb = Number((usage.storageUsedMb + 2.5).toFixed(1));
-            localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
-            localStorage.setItem(USAGE_KEY, JSON.stringify(usage));
-
-            renderProjects();
-            renderUserSidebar();
-            switchView("projectsView");
-          });
-        });
-      }
-
-      // Create Project Form
-      $("projAutoLicenseInput").value = generateLicenseCode();
-      $("regenLicenseBtn").addEventListener("click", () => {
-        $("projAutoLicenseInput").value = generateLicenseCode();
       });
 
-      $("createProjectForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (usage.storageUsedMb + 3.0 > usage.storageMaxMb) {
-          $("storageAlertBanner").classList.add("show");
-          return;
-        }
-
-        const name = $("projNameInput").value.trim();
-        if (!name) return;
-
-        projects.unshift({
-          id: "proj-" + Date.now(),
-          name,
-          channel: $("projChannelSelect").value,
-          visibility: $("projVisibilitySelect").value,
-          license: $("projAutoLicenseInput").value,
-          description: $("projDescInput").value.trim() || "Connected assistant ready for text and voice answers.",
-          storageMb: 3.0
+      $("projectsGrid").querySelectorAll("[data-copy-lic]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(btn.dataset.copyLic); } catch {}
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy License"; }, 1400);
         });
-
-        usage.storageUsedMb = Number((usage.storageUsedMb + 3.0).toFixed(1));
-        localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
-        localStorage.setItem(USAGE_KEY, JSON.stringify(usage));
-
-        $("projNameInput").value = "";
-        $("projDescInput").value = "";
-        $("projAutoLicenseInput").value = generateLicenseCode();
-
-        renderProjects();
-        renderUserSidebar();
-        switchView("projectsView");
       });
+    }
 
-      // Free storage helper
-      $("freeStorageBtn").addEventListener("click", () => {
-        usage.storageUsedMb = Math.max(0, Number((usage.storageUsedMb - 10).toFixed(1)));
-        localStorage.setItem(USAGE_KEY, JSON.stringify(usage));
-        renderUserSidebar();
-      });
+    $("projAutoLicenseInput").value = store.generateLicense();
+    $("regenLicenseBtn").addEventListener("click", () => { $("projAutoLicenseInput").value = store.generateLicense(); });
 
-      // Live Text + Voice Tester
-      let lastReply = "Your workspace is ready. Ask a question to test instant text and spoken responses.";
-      const chatBox = $("assistantChatBox");
-
-      function addBubble(role, text) {
-        const div = document.createElement("div");
-        div.className = `bubble ${role}`;
-        div.textContent = text;
-        chatBox.appendChild(div);
-        chatBox.scrollTop = chatBox.scrollHeight;
+    $("createProjectForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (store.usage.storageUsedMb + 3 > store.usage.storageMaxMb) {
+        $("storageAlertBanner").classList.add("show");
+        return;
       }
-
-      function speakText(text) {
-        if (!("speechSynthesis" in window)) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        window.speechSynthesis.speak(utter);
-      }
-
-      $("assistantForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const q = $("assistantInput").value.trim();
-        if (!q) return;
-
-        addBubble("user", q);
-        $("assistantInput").value = "";
-
-        if (usage.creditsRemaining > 0) {
-          usage.creditsRemaining -= 1;
-          localStorage.setItem(USAGE_KEY, JSON.stringify(usage));
-          renderUserSidebar();
-        }
-
-        const biz = profile.businessName ? ` for ${profile.businessName}` : "";
-        const reply = `Here is your instant response${biz}: "${q}" has been received and answered cleanly via your GENIUS HGMA connection.`;
-        lastReply = reply;
-
-        setTimeout(() => {
-          addBubble("bot", reply);
-          if (profile.settings && profile.settings.voiceReply) {
-            speakText(reply);
-          }
-        }, 240);
+      store.projects.unshift({
+        id: "proj-" + Date.now(),
+        name: $("projNameInput").value.trim(),
+        channel: $("projChannelSelect").value,
+        visibility: $("projVisibilitySelect").value,
+        license: $("projAutoLicenseInput").value,
+        description: $("projDescInput").value.trim() || "Connected assistant ready for text and voice.",
+        storageMb: 3.0
       });
-
-      $("speakReplyBtn").addEventListener("click", () => speakText(lastReply));
-
-      renderUserSidebar();
+      store.usage.storageUsedMb = Number((store.usage.storageUsedMb + 3.0).toFixed(1));
+      await store.saveAll();
+      $("projNameInput").value = "";
+      $("projDescInput").value = "";
+      $("projAutoLicenseInput").value = store.generateLicense();
       renderProjects();
-      renderExplore();
-    })();
+      switchView("projectsView");
+    });
+
+    $("freeStorageBtn").addEventListener("click", async () => {
+      store.usage.storageUsedMb = Math.max(0, Number((store.usage.storageUsedMb - 10).toFixed(1)));
+      await store.saveAll();
+    });
+
+    $("setSyncKeyBtn").addEventListener("click", async () => {
+      const k = window.prompt("Enter your Firebase Sync Secret Key:");
+      if (!k || !k.trim()) return;
+      store.setSyncKey(k);
+      await store.connectFirebase();
+    });
+
+    let lastReply = "Your workspace is ready.";
+    const speakText = (t) => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+    };
+
+    $("assistantForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = $("assistantInput").value.trim();
+      if (!q) return;
+      $("assistantInput").value = "";
+      const box = $("assistantChatBox");
+      box.innerHTML += `<div class="bubble user">${escapeHtml(q)}</div>`;
+      if (store.usage.creditsRemaining > 0) {
+        store.usage.creditsRemaining -= 1;
+        await store.saveAll();
+      }
+      lastReply = `Response for ${store.profile.businessName || "Workspace"}: "${q}" received cleanly.`;
+      box.innerHTML += `<div class="bubble bot">${escapeHtml(lastReply)}</div>`;
+      box.scrollTop = box.scrollHeight;
+      if (store.profile.settings?.voiceReply) speakText(lastReply);
+    });
+
+    $("speakReplyBtn").addEventListener("click", () => speakText(lastReply));
+
+    store.subscribe(() => {
+      renderSidebar();
+      renderProjects();
+    });
+
+    renderSidebar();
+    renderProjects();
+    store.connectFirebase();
   </script>
 </body>
 </html>
