@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F19" />
+  <title>GENIUS HGMA — Explore Templates</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="menu-drawer" id="menuDrawer" aria-label="Workspace Navigation">
+    <div class="drawer-head">
+      <strong class="brand-title">GENIUS HGMA</strong>
+      <span class="pill">Explore</span>
+    </div>
+    <div class="drawer-search">
+      <span aria-hidden="true">&#128269;</span>
+      <input type="search" id="drawerSearchInput" placeholder="Search templates..." />
+    </div>
+    <nav class="tree-root" id="drawerTreeRoot"></nav>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-trigger" id="menuTriggerBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </button>
+      <div>
+        <div class="brand-title">Explore Templates</div>
+        <div class="brand-sub">Clone Public Helpers Straight Into Your AI Lab</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="./genius-hgma-ai-lab.html" class="nav-pill">Back to Lab</a>
+    </div>
+  </header>
+
+  <main class="shell-single">
+    <div class="card">
+      <div class="card-header">
+        <h2>Ready-Made Templates</h2>
+        <span class="pill">Instant Clone</span>
+      </div>
+      <div class="grid-cards" id="exploreGrid"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { store, exploreTemplates } from "./state.js";
+    import { initNavigator } from "./navigator.js";
+
+    const $ = (id) => document.getElementById(id);
+    const escapeHtml = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    initNavigator({ onSearch: (q) => renderTemplates(q) });
+
+    function renderTemplates(filter = "") {
+      const filtered = exploreTemplates.filter((t) =>
+        !filter || (t.name + " " + t.channel + " " + t.description).toLowerCase().includes(filter)
+      );
+      $("exploreGrid").innerHTML = filtered.map((tpl) => {
+        const isPublic = tpl.visibility === "Public";
+        return `
+          <article class="item-card">
+            <div>
+              <div class="item-top">
+                <div class="item-title">${escapeHtml(tpl.name)}</div>
+                <span class="pill ${isPublic ? "" : "ochre"}">${escapeHtml(tpl.visibility)}</span>
+              </div>
+              <p class="item-desc">${escapeHtml(tpl.description)}</p>
+              <div class="item-meta">Channel: <strong>${escapeHtml(tpl.channel)}</strong> &bull; By ${escapeHtml(tpl.author)}</div>
+            </div>
+            <div class="item-actions">
+              ${isPublic
+                ? `<button type="button" class="btn-primary" data-clone="${escapeHtml(tpl.id)}">Copy to Lab</button>`
+                : `<button type="button" class="btn-secondary" disabled>Private</button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      $("exploreGrid").querySelectorAll("[data-clone]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const tpl = exploreTemplates.find((t) => t.id === btn.dataset.clone);
+          if (!tpl) return;
+          store.projects.unshift({
+            id: "proj-" + Date.now(),
+            name: tpl.name + " (Copy)",
+            channel: tpl.channel,
+            visibility: "Public",
+            license: store.generateLicense(),
+            description: tpl.description,
+            storageMb: 2.5
+          });
+          store.usage.storageUsedMb = Number((store.usage.storageUsedMb + 2.5).toFixed(1));
+          await store.saveAll();
+          btn.textContent = "Cloned!";
+          setTimeout(() => { window.location.href = "./genius-hgma-ai-lab.html"; }, 600);
+        });
+      });
+    }
+
+    renderTemplates();
+    store.connectFirebase();
+  </script>
+</body>
+</html>
