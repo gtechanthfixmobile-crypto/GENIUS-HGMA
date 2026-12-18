@@ -4,79 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F19" />
-  <title>GENIUS HGMA — Creator Profile</title>
-  <style>
-    @layer base, tokens, layout, components, state;
-    @layer tokens {
-      :root {
-        --bg-obsidian: #0B0F19; --bg-surface: #111827; --bg-elevated: #161F33;
-        --fg-primary: #F8FAFC; --fg-muted: #94A3B8;
-        --accent-teal: #00F5D4; --accent-sky: #38BDF8;
-        --border-hairline: rgba(248, 250, 252, 0.12); --border-strong: rgba(248, 250, 252, 0.22);
-        --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-        --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1); --transition: all 0.28s var(--ease-smooth);
-      }
-    }
-    @layer base {
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { background: var(--bg-obsidian); color: var(--fg-primary); font-family: var(--font-body); line-height: 1.65; min-height: 100vh; }
-      a { color: inherit; text-decoration: none; }
-    }
-    @layer layout {
-      .topbar { position: sticky; top: 0; z-index: 60; background: rgba(11, 15, 25, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-hairline); padding: 0.9rem 1.35rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-      .topbar-left, .topbar-right { display: flex; align-items: center; gap: 0.85rem; }
-      .shell-single { max-width: 920px; margin: 0 auto; padding: 1.85rem 1.25rem 4rem; }
-    }
-    @layer components {
-      .brand-title { font-family: var(--font-display); font-size: 1.08rem; font-weight: 800; color: var(--accent-teal); }
-      .brand-sub { font-size: 0.78rem; color: var(--fg-muted); }
-      .menu-trigger { width: 42px; height: 42px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-hairline); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; }
-      .menu-trigger .dot { display: block; width: 18px; height: 2.5px; border-radius: 99px; background: var(--accent-teal); transform-origin: center; transition: transform 0.35s var(--ease-smooth), opacity 0.22s ease; }
-      .nav-pill { padding: 0.48rem 0.95rem; border-radius: 9px; border: 1px solid var(--border-hairline); background: var(--bg-surface); font-size: 0.85rem; font-weight: 600; }
-      .nav-pill:hover { border-color: var(--accent-teal); color: var(--accent-teal); }
-      .drawer-backdrop { position: fixed; inset: 0; background: rgba(5, 8, 16, 0.72); backdrop-filter: blur(4px); z-index: 90; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
-      .menu-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 320px; max-width: 88vw; background: var(--bg-surface); border-right: 1px solid var(--border-strong); z-index: 100; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto; transform: translateX(-102%); transition: transform 0.32s var(--ease-smooth); }
-      .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-hairline); }
-      .tree-root { display: flex; flex-direction: column; gap: 0.35rem; }
-      .tree-node { display: flex; flex-direction: column; }
-      .tree-row { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0.68rem 0.85rem; border-radius: 9px; background: var(--bg-elevated); border: 1px solid transparent; font-size: 0.89rem; font-weight: 600; color: var(--fg-primary); cursor: pointer; text-align: left; }
-      .tree-chevron { font-size: 0.72rem; color: var(--fg-muted); transition: transform 0.25s var(--ease-smooth); }
-      .tree-children { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.32s var(--ease-smooth); padding-left: 0.85rem; border-left: 1px solid var(--border-hairline); margin-left: 0.65rem; }
-      .tree-children-inner { overflow: hidden; display: flex; flex-direction: column; gap: 0.25rem; }
-      .tree-leaf { display: flex; align-items: center; justify-content: space-between; padding: 0.52rem 0.75rem; border-radius: 8px; font-size: 0.83rem; color: var(--fg-muted); width: 100%; }
-      .tree-leaf:hover { color: var(--accent-teal); background: rgba(0, 245, 212, 0.08); }
-      .drawer-badge { font-size: 0.69rem; padding: 0.12rem 0.48rem; border-radius: 999px; background: rgba(0, 245, 212, 0.12); color: var(--accent-teal); }
-      .card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 1.45rem; }
-      .card-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border-hairline); }
-      .pill { font-size: 0.76rem; font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 999px; background: rgba(0, 245, 212, 0.1); border: 1px solid rgba(0, 245, 212, 0.25); color: var(--accent-teal); }
-      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
-      @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
-      .field { display: flex; flex-direction: column; gap: 0.38rem; }
-      .field.full { grid-column: 1 / -1; }
-      .field label { font-size: 0.83rem; font-weight: 600; color: var(--fg-muted); }
-      .field input { background: var(--bg-obsidian); color: var(--fg-primary); border: 1px solid var(--border-hairline); border-radius: 9px; padding: 0.66rem 0.9rem; font-size: 0.92rem; }
-      .field input:focus { outline: none; border-color: var(--accent-teal); }
-      .btn-primary { background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky)); color: #051020; font-weight: 700; font-size: 0.88rem; padding: 0.64rem 1.15rem; border-radius: 9px; border: none; cursor: pointer; }
-      .btn-secondary { background: var(--bg-elevated); color: var(--fg-primary); font-weight: 600; font-size: 0.84rem; padding: 0.54rem 0.95rem; border-radius: 9px; border: 1px solid var(--border-hairline); cursor: pointer; display: inline-flex; align-items: center; }
-    }
-    @layer state {
-      .menu-trigger.is-open .dot:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-      .menu-trigger.is-open .dot:nth-child(2) { opacity: 0; transform: scaleX(0); }
-      .menu-trigger.is-open .dot:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
-      .drawer-backdrop.open { opacity: 1; pointer-events: all; }
-      .menu-drawer.open { transform: translateX(0); }
-      .tree-node.is-expanded > .tree-children { grid-template-rows: 1fr; }
-      .tree-node.is-expanded > .tree-row .tree-chevron { transform: rotate(90deg); color: var(--accent-teal); }
-    }
-  </style>
+  <title>GENIUS HGMA — Developer Profile &amp; Linked Website Brain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="menu-drawer" id="menuDrawer" aria-label="Workspace Navigation">
     <div class="drawer-head">
       <strong class="brand-title">GENIUS HGMA</strong>
-      <span class="pill">Profile</span>
+      <span class="pill">Tree Nav</span>
+    </div>
+    <div class="drawer-search">
+      <span aria-hidden="true">&#128269;</span>
+      <input type="search" id="drawerSearchInput" placeholder="Filter projects..." aria-label="Filter projects" />
     </div>
     <nav class="tree-root" id="drawerTreeRoot"></nav>
   </aside>
@@ -84,60 +27,58 @@
   <header class="topbar">
     <div class="topbar-left">
       <button type="button" class="menu-trigger" id="menuTriggerBtn" aria-label="Toggle Menu" aria-expanded="false">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
       </button>
       <div>
-        <div class="brand-title">Account &amp; Profile</div>
-        <div class="brand-sub">Sync Settings, Avatar &amp; Cloud Connection</div>
+        <div class="brand-title">GENIUS HGMA</div>
+        <div class="brand-sub">Developer Profile &amp; Website Brain Link</div>
       </div>
     </div>
     <div class="topbar-right">
-      <a href="./genius-hgma-ai-lab.html" class="nav-pill">Back to Lab</a>
+      <a href="./genius-hgma-ai-lab.html" class="nav-pill">Back to AI Lab</a>
+      <a href="./explore.html" class="nav-pill">Explore</a>
     </div>
   </header>
 
-  <main class="shell-single">
-    <div class="card">
+  <main class="page-shell">
+    <section class="card">
       <div class="card-header">
-        <h2>Creator Profile</h2>
-        <span class="pill" id="saveStatusPill">Saved</span>
+        <h2>Developer &amp; Website Brain Settings</h2>
+        <span class="pill" id="profileSavePill">Saved</span>
       </div>
+
       <form id="profileForm">
         <div class="form-grid">
           <div class="field">
-            <label for="devNameInput">Developer / Full Name</label>
-            <input type="text" id="devNameInput" required />
+            <label for="devNameField">Developer Name</label>
+            <input type="text" id="devNameField" required />
           </div>
           <div class="field">
-            <label for="usernameInput">Username</label>
-            <input type="text" id="usernameInput" placeholder="@creator" />
+            <label for="usernameField">Handle / Username</label>
+            <input type="text" id="usernameField" required />
           </div>
           <div class="field">
-            <label for="bizNameInput">Business / Brand Name</label>
-            <input type="text" id="bizNameInput" />
+            <label for="emailField">Email Address</label>
+            <input type="email" id="emailField" placeholder="you@example.com" />
           </div>
           <div class="field">
-            <label for="emailInput">Email Address</label>
-            <input type="email" id="emailInput" />
+            <label for="businessField">Brand / Business Name</label>
+            <input type="text" id="businessField" required />
           </div>
           <div class="field full">
-            <label for="webhookInput">Webhook URL (Optional)</label>
-            <input type="url" id="webhookInput" placeholder="https://..." />
-          </div>
-          <div class="field full">
-            <label for="syncKeyInput">Firebase Sync Secret Key (Stored in Browser)</label>
-            <input type="password" id="syncKeyInput" placeholder="Enter your sync secret key..." />
-          </div>
-          <div class="field full">
-            <label><input type="checkbox" id="voiceReplyToggle" /> Enable Automatic Voice Replies</label>
+            <label for="websiteField">Linked Website URL (Site-Aware Brain)</label>
+            <input type="url" id="websiteField" placeholder="https://gomution.pages.dev" required />
           </div>
         </div>
-        <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
-          <button type="submit" class="btn-primary">Save Profile &amp; Sync</button>
-          <a href="./genius-hgma-ai-lab.html" class="btn-secondary">Return to Workspace</a>
+
+        <div style="margin-top:1.1rem;display:flex;gap:0.7rem;flex-wrap:wrap;">
+          <button type="submit" class="btn-primary">Save Profile &amp; Brain Link</button>
+          <a href="../Subscription/billing_subscription.html" class="btn-secondary">Billing &amp; Quotas</a>
         </div>
       </form>
-    </div>
+    </section>
   </main>
 
   <script type="module">
@@ -145,34 +86,34 @@
     import { initNavigator } from "./navigator.js";
 
     const $ = (id) => document.getElementById(id);
-    initNavigator();
 
-    $("devNameInput").value = store.profile.developerName || "";
-    $("usernameInput").value = store.profile.username || "";
-    $("bizNameInput").value = store.profile.businessName || "";
-    $("emailInput").value = store.profile.email === "Not set yet" ? "" : (store.profile.email || "");
-    $("webhookInput").value = store.profile.webhookUrl || "";
-    $("syncKeyInput").value = store.getSyncKey();
-    $("voiceReplyToggle").checked = Boolean(store.profile.settings?.voiceReply);
+    initNavigator({});
+
+    function populateForm() {
+      $("devNameField").value = store.profile.developerName || "";
+      $("usernameField").value = store.profile.username || "";
+      $("emailField").value = store.profile.email || "";
+      $("businessField").value = store.profile.businessName || "";
+      $("websiteField").value = store.profile.websiteUrl || "";
+    }
 
     $("profileForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      store.profile.developerName = $("devNameInput").value.trim() || "Creator Account";
-      store.profile.username = $("usernameInput").value.trim() || "@creator";
-      store.profile.businessName = $("bizNameInput").value.trim() || "Personal Workspace";
-      store.profile.email = $("emailInput").value.trim() || "Not set yet";
-      store.profile.webhookUrl = $("webhookInput").value.trim();
-      store.profile.settings = { ...store.profile.settings, voiceReply: $("voiceReplyToggle").checked };
+      let url = $("websiteField").value.trim();
+      if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
 
-      const sk = $("syncKeyInput").value.trim();
-      if (sk) store.setSyncKey(sk);
+      store.profile.developerName = $("devNameField").value.trim();
+      store.profile.username = $("usernameField").value.trim();
+      store.profile.email = $("emailField").value.trim();
+      store.profile.businessName = $("businessField").value.trim();
+      store.profile.websiteUrl = url;
 
       await store.saveAll();
-      $("saveStatusPill").textContent = "Synced!";
-      setTimeout(() => { $("saveStatusPill").textContent = "Saved"; }, 1800);
+      $("profileSavePill").textContent = "Updated";
+      setTimeout(() => { $("profileSavePill").textContent = "Saved"; }, 1500);
     });
 
-    store.connectFirebase();
+    populateForm();
   </script>
 </body>
 </html>
