@@ -1,113 +1,188 @@
-export const MENU_TREE = [
-  {
-    id: "workspace",
-    label: "AI Workspace",
-    expanded: true,
-    children: [
-      { label: "My Projects", tab: "projectsView", badge: "Live" },
-      { label: "Create New Project", tab: "createView", badge: "+ New" },
-      { label: "Live Text + Voice Tester", tab: "assistantView", badge: "Voice" }
-    ]
-  },
-  {
-    id: "explore",
-    label: "Explore & Templates",
-    children: [
-      { label: "Browse Templates", href: "./explore.html", badge: "Public" },
-      { label: "WhatsApp Helpers", href: "./explore.html#whatsapp" },
-      { label: "Store & Payment Bots", href: "./explore.html#store" }
-    ]
-  },
-  {
-    id: "cloud",
-    label: "Developer & Cloud",
-    children: [
-      { label: "API Keys Vault", href: "../API-KEYS/vault.html" },
-      { label: "Billing & Subscription", href: "../Subscription/billing.html" },
-      { label: "Account & Profile", href: "./profile.html", badge: "Edit" }
-    ]
-  },
-  {
-    id: "home",
-    label: "Platform",
-    children: [
-      { label: "Back to Home", href: "../../index.html" }
-    ]
-  }
-];
+import { store } from "./state.js";
 
-export function initNavigator({ onSwitchTab, onSearch } = {}) {
-  const trigger = document.getElementById("menuTriggerBtn");
+function createTreeNode(label, children = [], opts = {}) {
+  const node = document.createElement("div");
+  node.className = "tree-node" + (opts.expanded ? " is-expanded" : "");
+
+  const row = document.createElement("button");
+  row.type = "button";
+  row.className = "tree-row";
+  row.setAttribute("aria-expanded", String(Boolean(opts.expanded)));
+
+  const titleSpan = document.createElement("span");
+  titleSpan.textContent = label;
+
+  const rightWrap = document.createElement("span");
+  rightWrap.style.display = "inline-flex";
+  rightWrap.style.alignItems = "center";
+  rightWrap.style.gap = "0.45rem";
+
+  if (opts.badge) {
+    const badge = document.createElement("span");
+    badge.className = "drawer-badge";
+    badge.textContent = opts.badge;
+    rightWrap.appendChild(badge);
+  }
+
+  const chevron = document.createElement("span");
+  chevron.className = "tree-chevron";
+  chevron.textContent = "▸";
+  rightWrap.appendChild(chevron);
+
+  row.append(titleSpan, rightWrap);
+
+  const childrenWrap = document.createElement("div");
+  childrenWrap.className = "tree-children";
+
+  const childrenInner = document.createElement("div");
+  childrenInner.className = "tree-children-inner";
+
+  children.forEach((child) => childrenInner.appendChild(child));
+  childrenWrap.appendChild(childrenInner);
+
+  row.addEventListener("click", () => {
+    const next = !node.classList.contains("is-expanded");
+    node.classList.toggle("is-expanded", next);
+    row.setAttribute("aria-expanded", String(next));
+  });
+
+  node.append(row, childrenWrap);
+  return node;
+}
+
+function createLeafButton(label, onSelect, metaText = "") {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "tree-leaf";
+
+  const left = document.createElement("span");
+  left.textContent = label;
+  btn.appendChild(left);
+
+  if (metaText) {
+    const right = document.createElement("span");
+    right.className = "drawer-badge";
+    right.textContent = metaText;
+    btn.appendChild(right);
+  }
+
+  btn.addEventListener("click", onSelect);
+  return btn;
+}
+
+function createLeafLink(label, href, external = false) {
+  const link = document.createElement("a");
+  link.className = "tree-leaf";
+  link.href = href;
+  link.textContent = label;
+  if (external) {
+    link.target = "_blank";
+    link.rel = "noopener";
+  }
+  return link;
+}
+
+export function initNavigator(options = {}) {
   const drawer = document.getElementById("menuDrawer");
   const backdrop = document.getElementById("drawerBackdrop");
+  const trigger = document.getElementById("menuTriggerBtn");
   const treeRoot = document.getElementById("drawerTreeRoot");
   const searchInput = document.getElementById("drawerSearchInput");
 
-  function setDrawer(open) {
-    if (drawer) drawer.classList.toggle("open", open);
-    if (backdrop) backdrop.classList.toggle("open", open);
-    if (trigger) {
-      trigger.classList.toggle("is-open", open);
-      trigger.setAttribute("aria-expanded", String(open));
+  if (!drawer || !backdrop || !trigger || !treeRoot) return;
+
+  function setDrawerOpen(open) {
+    drawer.classList.toggle("open", open);
+    backdrop.classList.toggle("open", open);
+    trigger.classList.toggle("is-open", open);
+    trigger.setAttribute("aria-expanded", String(open));
+  }
+
+  trigger.addEventListener("click", () => {
+    setDrawerOpen(!drawer.classList.contains("open"));
+  });
+
+  backdrop.addEventListener("click", () => setDrawerOpen(false));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer.classList.contains("open")) {
+      setDrawerOpen(false);
     }
-  }
+  });
 
-  if (trigger) {
-    trigger.addEventListener("click", () => {
-      const isOpen = drawer && drawer.classList.contains("open");
-      setDrawer(!isOpen);
-    });
-  }
-  if (backdrop) backdrop.addEventListener("click", () => setDrawer(false));
-
-  if (treeRoot) {
+  function renderTree(filterText = "") {
+    const q = filterText.trim().toLowerCase();
     treeRoot.innerHTML = "";
-    MENU_TREE.forEach((branch) => {
-      const nodeEl = document.createElement("div");
-      nodeEl.className = "tree-node" + (branch.expanded ? " is-expanded" : "");
 
-      const row = document.createElement("button");
-      row.type = "button";
-      row.className = "tree-row";
-      row.innerHTML = `<span>${branch.label}</span><span class="tree-chevron">&#9654;</span>`;
-      row.addEventListener("click", () => nodeEl.classList.toggle("is-expanded"));
+    const workspaceLeaves = [
+      createLeafButton("My Projects", () => {
+        if (options.onSwitchTab) options.onSwitchTab("projectsView");
+        setDrawerOpen(false);
+      }),
+      createLeafButton("Create New Project", () => {
+        if (options.onSwitchTab) options.onSwitchTab("createView");
+        setDrawerOpen(false);
+      }),
+      createLeafButton("Live Text + Voice", () => {
+        if (options.onSwitchTab) options.onSwitchTab("assistantView");
+        setDrawerOpen(false);
+      }),
+      createLeafButton("Workspace Settings", () => {
+        if (options.onSwitchTab) options.onSwitchTab("settingsView");
+        setDrawerOpen(false);
+      })
+    ];
 
-      const childrenWrap = document.createElement("div");
-      childrenWrap.className = "tree-children";
-      const inner = document.createElement("div");
-      inner.className = "tree-children-inner";
+    const matchingProjects = store.projects.filter(
+      (p) => !q || `${p.name} ${p.channel} ${p.visibility}`.toLowerCase().includes(q)
+    );
 
-      (branch.children || []).forEach((leaf) => {
-        const badgeHtml = leaf.badge ? `<span class="drawer-badge">${leaf.badge}</span>` : "";
-        if (leaf.tab && typeof onSwitchTab === "function") {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "tree-leaf";
-          btn.innerHTML = `<span>${leaf.label}</span>${badgeHtml}`;
-          btn.addEventListener("click", () => {
-            onSwitchTab(leaf.tab);
-            setDrawer(false);
-          });
-          inner.appendChild(btn);
-        } else if (leaf.href) {
-          const a = document.createElement("a");
-          a.href = leaf.href;
-          a.className = "tree-leaf";
-          a.innerHTML = `<span>${leaf.label}</span>${badgeHtml}`;
-          inner.appendChild(a);
-        }
-      });
+    const projectLeaves = matchingProjects.length
+      ? matchingProjects.map((proj) =>
+          createLeafButton(
+            proj.name,
+            () => {
+              if (options.onSwitchTab) options.onSwitchTab("projectsView");
+              if (options.onSelectProject) options.onSelectProject(proj);
+              setDrawerOpen(false);
+            },
+            proj.visibility
+          )
+        )
+      : [createLeafButton("No matching projects", () => {}, "0")];
 
-      childrenWrap.appendChild(inner);
-      nodeEl.appendChild(row);
-      nodeEl.appendChild(childrenWrap);
-      treeRoot.appendChild(nodeEl);
+    const pageLeaves = [
+      createLeafLink("Home Overview", "../../index.html"),
+      createLeafLink("Explore Public Projects", "./explore.html"),
+      createLeafLink("Developer Profile", "./profile.html"),
+      createLeafLink("Billing & Quotas", "../Subscription/billing_subscription.html"),
+      createLeafLink("Sign Up / Sign In", "../../HOW-TO-REGISTER/auth.html")
+    ];
+
+    const partnerLeaves = [
+      createLeafLink("Gomution", "https://gomution.pages.dev", true),
+      createLeafLink("G-Tech AnthoFlock", "https://g-tech-antho-flock.netlify.app", true)
+    ];
+
+    treeRoot.append(
+      createTreeNode("AI Lab Views", workspaceLeaves, { expanded: true }),
+      createTreeNode("Connected Projects", projectLeaves, {
+        expanded: true,
+        badge: String(matchingProjects.length)
+      }),
+      createTreeNode("Workspace Pages", pageLeaves, { expanded: false }),
+      createTreeNode("Ecosystem Partners", partnerLeaves, { expanded: false })
+    );
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value;
+      renderTree(q);
+      if (options.onSearch) options.onSearch(q.trim().toLowerCase());
     });
   }
 
-  if (searchInput && typeof onSearch === "function") {
-    searchInput.addEventListener("input", (e) => onSearch(e.target.value.trim().toLowerCase()));
-  }
-
-  return { setDrawer };
+  store.subscribe(() => renderTree(searchInput ? searchInput.value : ""));
+  renderTree("");
 }
