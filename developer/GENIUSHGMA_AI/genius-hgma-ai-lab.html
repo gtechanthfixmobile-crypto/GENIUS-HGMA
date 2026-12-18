@@ -28,8 +28,9 @@
         --border-strong: rgba(248, 250, 252, 0.22);
         --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
-        --transition: all 0.28s var(--ease-smooth);
+        --transition: all 0.25s var(--ease-smooth);
       }
     }
 
@@ -44,6 +45,7 @@
       }
       h1, h2, h3, h4, .brand-title { font-family: var(--font-display); letter-spacing: -0.02em; }
       a { color: inherit; text-decoration: none; transition: var(--transition); }
+      code { font-family: var(--font-mono); font-size: 0.85em; color: var(--accent-teal); }
     }
 
     @layer layout {
@@ -52,51 +54,51 @@
         background: rgba(11, 15, 25, 0.92);
         backdrop-filter: blur(14px);
         border-bottom: 1px solid var(--border-hairline);
-        padding: 0.9rem 1.35rem;
+        padding: 0.85rem 1.35rem;
         display: flex; align-items: center; justify-content: space-between; gap: 1rem;
       }
-      .topbar-left, .topbar-right { display: flex; align-items: center; gap: 0.85rem; }
+      .topbar-left, .topbar-right { display: flex; align-items: center; gap: 0.75rem; }
       .shell {
-        max-width: 1200px; margin: 0 auto; padding: 1.85rem 1.25rem 4rem;
-        display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
-        gap: 1.75rem; align-items: start;
+        max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem;
+        display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+        gap: 1.65rem; align-items: start;
       }
       @media (max-width: 900px) { .shell { grid-template-columns: 1fr; } }
     }
 
     @layer components {
-      .brand-title { font-size: 1.08rem; font-weight: 800; color: var(--accent-teal); }
-      .brand-sub { font-size: 0.78rem; color: var(--fg-muted); }
+      .brand-title { font-size: 1.06rem; font-weight: 800; color: var(--accent-teal); }
+      .brand-sub { font-size: 0.76rem; color: var(--fg-muted); }
 
       .menu-trigger {
-        width: 42px; height: 42px; border-radius: 10px;
+        width: 40px; height: 40px; border-radius: 10px;
         background: var(--bg-surface); border: 1px solid var(--border-hairline);
         display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
         gap: 5px; cursor: pointer; transition: border-color 0.25s ease, background 0.25s ease;
       }
       .menu-trigger:hover { border-color: var(--accent-teal); background: var(--bg-elevated); }
       .menu-trigger .dot {
-        display: block; width: 18px; height: 2.5px; border-radius: 99px;
+        display: block; width: 18px; height: 2.4px; border-radius: 99px;
         background: var(--accent-teal); transform-origin: center;
-        transition: transform 0.35s var(--ease-smooth), opacity 0.22s ease;
+        transition: transform 0.32s var(--ease-smooth), opacity 0.2s ease;
       }
 
       .nav-pill {
-        padding: 0.48rem 0.95rem; border-radius: 9px;
+        padding: 0.45rem 0.9rem; border-radius: 9px;
         border: 1px solid var(--border-hairline); background: var(--bg-surface);
-        font-size: 0.85rem; font-weight: 600;
+        font-size: 0.84rem; font-weight: 600;
       }
       .nav-pill:hover { border-color: var(--accent-teal); color: var(--accent-teal); }
 
       .avatar-chip {
-        width: 42px; height: 42px; border-radius: 50%;
+        width: 40px; height: 40px; border-radius: 50%;
         border: 2px solid var(--accent-teal); background: var(--bg-elevated);
         overflow: hidden; display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
         transition: var(--transition);
       }
-      .avatar-chip:hover { transform: scale(1.06); }
+      .avatar-chip:hover { transform: scale(1.05); }
       .avatar-chip img { width: 100%; height: 100%; object-fit: cover; display: none; }
-      .avatar-chip span { font-family: var(--font-display); font-weight: 800; font-size: 0.92rem; color: var(--accent-teal); }
+      .avatar-chip span { font-family: var(--font-display); font-weight: 800; font-size: 0.9rem; color: var(--accent-teal); }
 
       .drawer-backdrop {
         position: fixed; inset: 0; background: rgba(5, 8, 16, 0.72);
@@ -121,9 +123,9 @@
       .tree-node { display: flex; flex-direction: column; }
       .tree-row {
         display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-        width: 100%; padding: 0.68rem 0.85rem; border-radius: 9px;
+        width: 100%; padding: 0.65rem 0.82rem; border-radius: 9px;
         background: var(--bg-elevated); border: 1px solid transparent;
-        font-size: 0.89rem; font-weight: 600; color: var(--fg-primary);
+        font-size: 0.88rem; font-weight: 600; color: var(--fg-primary);
         cursor: pointer; text-align: left; transition: var(--transition);
       }
       .tree-row:hover { border-color: rgba(0, 245, 212, 0.45); color: var(--accent-teal); }
@@ -135,97 +137,105 @@
       .tree-children-inner { overflow: hidden; display: flex; flex-direction: column; gap: 0.25rem; padding-top: 0; transition: padding-top 0.25s ease; }
       .tree-leaf {
         display: flex; align-items: center; justify-content: space-between;
-        padding: 0.52rem 0.75rem; border-radius: 8px; font-size: 0.83rem;
+        padding: 0.5rem 0.72rem; border-radius: 8px; font-size: 0.83rem;
         color: var(--fg-muted); background: transparent; border: 1px solid transparent;
         cursor: pointer; text-align: left; width: 100%; transition: var(--transition);
       }
       .tree-leaf:hover { color: var(--accent-teal); background: rgba(0, 245, 212, 0.08); }
       .drawer-badge { font-size: 0.69rem; padding: 0.12rem 0.48rem; border-radius: 999px; background: rgba(0, 245, 212, 0.12); color: var(--accent-teal); }
 
-      .card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 1.45rem; margin-bottom: 1.4rem; }
-      .card-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; padding-bottom: 0.8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border-hairline); }
+      .card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 1.4rem; margin-bottom: 1.35rem; }
+      .card-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; padding-bottom: 0.78rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--border-hairline); }
       .card-header h2 { font-size: 1.05rem; font-weight: 700; }
 
-      .pill { font-size: 0.76rem; font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 999px; background: rgba(0, 245, 212, 0.1); border: 1px solid rgba(0, 245, 212, 0.25); color: var(--accent-teal); }
+      .pill { font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.62rem; border-radius: 999px; background: rgba(0, 245, 212, 0.1); border: 1px solid rgba(0, 245, 212, 0.25); color: var(--accent-teal); }
       .pill.ochre { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3); color: var(--accent-ochre); }
 
       .btn-primary {
         background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky));
-        color: #051020; font-weight: 700; font-size: 0.88rem; padding: 0.64rem 1.15rem;
+        color: #051020; font-weight: 700; font-size: 0.88rem; padding: 0.62rem 1.1rem;
         border-radius: 9px; border: none; cursor: pointer; transition: var(--transition);
         display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
       }
       .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
       .btn-secondary {
         background: var(--bg-elevated); color: var(--fg-primary); font-weight: 600; font-size: 0.84rem;
-        padding: 0.54rem 0.95rem; border-radius: 9px; border: 1px solid var(--border-hairline); cursor: pointer; transition: var(--transition);
+        padding: 0.52rem 0.9rem; border-radius: 9px; border: 1px solid var(--border-hairline); cursor: pointer; transition: var(--transition);
       }
       .btn-secondary:hover { border-color: var(--accent-teal); color: var(--accent-teal); }
 
       .sync-banner, .alert-banner {
-        display: flex; border-radius: 12px; padding: 0.82rem 1.1rem; margin-bottom: 1.25rem;
+        display: flex; border-radius: 12px; padding: 0.8rem 1.05rem; margin-bottom: 1.15rem;
         font-size: 0.86rem; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap;
         background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--fg-primary);
       }
       .alert-banner { display: none; background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.45); }
 
-      .view-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.35rem; }
+      .view-tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
       .view-tab {
         background: var(--bg-surface); color: var(--fg-muted); border: 1px solid var(--border-hairline);
-        border-radius: 9px; padding: 0.58rem 1rem; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+        border-radius: 9px; padding: 0.54rem 0.95rem; font-size: 0.87rem; font-weight: 600; cursor: pointer; transition: var(--transition);
       }
       .view-tab:hover { color: var(--fg-primary); border-color: var(--accent-teal); }
-      .view-section { display: none; animation: fadeSlideUp 0.36s ease-out; }
+      .view-section { display: none; animation: fadeSlideUp 0.28s ease-out; }
 
-      .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+      .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.95rem; }
       .item-card {
         background: var(--bg-elevated); border: 1px solid rgba(248, 250, 252, 0.08);
-        border-radius: 12px; padding: 1.15rem; display: flex; flex-direction: column;
-        justify-content: space-between; gap: 0.9rem; transition: var(--transition);
+        border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column;
+        justify-content: space-between; gap: 0.85rem; transition: var(--transition);
       }
-      .item-card:hover { border-color: rgba(0, 245, 212, 0.38); transform: translateY(-3px); }
-      .item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.45rem; }
-      .item-title { font-weight: 700; font-size: 1rem; color: var(--fg-primary); }
-      .item-desc { font-size: 0.88rem; color: var(--fg-muted); line-height: 1.55; }
-      .item-meta { font-size: 0.78rem; color: var(--fg-subtle); margin-top: 0.55rem; }
+      .item-card:hover { border-color: rgba(0, 245, 212, 0.38); transform: translateY(-2px); }
+      .item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.4rem; }
+      .item-title { font-weight: 700; font-size: 0.98rem; color: var(--fg-primary); }
+      .item-desc { font-size: 0.87rem; color: var(--fg-muted); line-height: 1.55; }
+      .item-meta { font-size: 0.78rem; color: var(--fg-subtle); margin-top: 0.5rem; }
       .item-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
-      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
       @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
-      .field { display: flex; flex-direction: column; gap: 0.38rem; }
+      .field { display: flex; flex-direction: column; gap: 0.35rem; }
       .field.full { grid-column: 1 / -1; }
       .field label { font-size: 0.83rem; font-weight: 600; color: var(--fg-muted); }
       .field input, .field textarea, .field select {
         background: var(--bg-obsidian); color: var(--fg-primary); border: 1px solid var(--border-hairline);
-        border-radius: 9px; padding: 0.66rem 0.9rem; font-size: 0.92rem; font-family: inherit;
+        border-radius: 9px; padding: 0.64rem 0.85rem; font-size: 0.9rem; font-family: inherit;
       }
       .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent-teal); }
 
+      .setting-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        padding: 0.85rem 0; border-bottom: 1px solid rgba(248, 250, 252, 0.07);
+      }
+      .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+      .setting-title { font-size: 0.92rem; font-weight: 600; color: var(--fg-primary); }
+      .setting-sub { font-size: 0.8rem; color: var(--fg-muted); }
+
       .chat-box {
         background: var(--bg-obsidian); border: 1px solid var(--border-hairline); border-radius: 12px;
-        padding: 1rem; min-height: 220px; max-height: 320px; overflow-y: auto;
-        display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 0.9rem;
+        padding: 1rem; min-height: 220px; max-height: 340px; overflow-y: auto;
+        display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 0.85rem;
       }
-      .bubble { padding: 0.75rem 0.95rem; border-radius: 11px; font-size: 0.91rem; max-width: 88%; line-height: 1.55; }
+      .bubble { padding: 0.72rem 0.92rem; border-radius: 11px; font-size: 0.9rem; max-width: 88%; line-height: 1.55; }
       .bubble.user { align-self: flex-end; background: rgba(0, 245, 212, 0.12); border: 1px solid rgba(0, 245, 212, 0.28); }
       .bubble.bot { align-self: flex-start; background: var(--bg-elevated); border: 1px solid var(--border-hairline); }
-      .chat-compose { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+      .chat-compose { display: flex; gap: 0.55rem; flex-wrap: wrap; }
       .chat-compose input {
         flex: 1 1 220px; background: var(--bg-obsidian); color: var(--fg-primary);
-        border: 1px solid var(--border-hairline); border-radius: 9px; padding: 0.66rem 0.9rem; font-size: 0.92rem;
+        border: 1px solid var(--border-hairline); border-radius: 9px; padding: 0.64rem 0.85rem; font-size: 0.9rem;
       }
 
       .rings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-bottom: 1rem; }
-      .ring-card { background: var(--bg-elevated); border: 1px solid rgba(248, 250, 252, 0.06); border-radius: 12px; padding: 0.95rem 0.7rem; text-align: center; }
-      .ring-svg { width: 74px; height: 74px; transform: rotate(-90deg); margin-bottom: 0.4rem; }
+      .ring-card { background: var(--bg-elevated); border: 1px solid rgba(248, 250, 252, 0.06); border-radius: 12px; padding: 0.9rem 0.65rem; text-align: center; }
+      .ring-svg { width: 72px; height: 72px; transform: rotate(-90deg); margin-bottom: 0.35rem; }
       .ring-bg { fill: none; stroke: rgba(248, 250, 252, 0.08); stroke-width: 7; }
       .ring-fill { fill: none; stroke: var(--accent-teal); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 201; stroke-dashoffset: 180; transition: stroke-dashoffset 0.7s ease; }
       .ring-fill.ochre { stroke: var(--accent-ochre); }
-      .ring-value { font-family: var(--font-display); font-weight: 800; font-size: 0.9rem; }
-      .ring-label { font-size: 0.76rem; color: var(--fg-muted); }
+      .ring-value { font-family: var(--font-display); font-weight: 800; font-size: 0.88rem; }
+      .ring-label { font-size: 0.75rem; color: var(--fg-muted); }
 
-      .info-list { list-style: none; font-size: 0.87rem; }
-      .info-list li { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.52rem 0; border-bottom: 1px solid rgba(248, 250, 252, 0.06); color: var(--fg-muted); }
+      .info-list { list-style: none; font-size: 0.86rem; }
+      .info-list li { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(248, 250, 252, 0.06); color: var(--fg-muted); }
       .info-list li:last-child { border-bottom: none; padding-bottom: 0; }
       .info-list strong { color: var(--fg-primary); }
 
@@ -233,9 +243,9 @@
     }
 
     @layer state {
-      .menu-trigger.is-open .dot:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+      .menu-trigger.is-open .dot:nth-child(1) { transform: translateY(7.4px) rotate(45deg); }
       .menu-trigger.is-open .dot:nth-child(2) { opacity: 0; transform: scaleX(0); }
-      .menu-trigger.is-open .dot:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+      .menu-trigger.is-open .dot:nth-child(3) { transform: translateY(-7.4px) rotate(-45deg); }
       .drawer-backdrop.open { opacity: 1; pointer-events: all; }
       .menu-drawer.open { transform: translateX(0); }
       .tree-node.is-expanded > .tree-children { grid-template-rows: 1fr; }
@@ -248,7 +258,7 @@
       .sync-banner.ok { background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.35); color: #a7f3d0; }
     }
 
-    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.65; } }
   </style>
 </head>
@@ -275,7 +285,7 @@
       </button>
       <div>
         <div class="brand-title">GENIUS HGMA</div>
-        <div class="brand-sub">AI Workspace, Connected Projects &amp; Live Cloud Sync</div>
+        <div class="brand-sub">AI Workspace, Connected Projects &amp; Settings</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -301,8 +311,9 @@
 
       <div class="view-tabs" role="tablist">
         <button type="button" class="view-tab active" data-tab="projectsView">My Projects</button>
-        <button type="button" class="view-tab" data-tab="createView">Create New Project</button>
-        <button type="button" class="view-tab" data-tab="assistantView">Live Text + Voice</button>
+        <button type="button" class="view-tab" data-tab="createView">Create Project</button>
+        <button type="button" class="view-tab" data-tab="assistantView">AI Prompt &amp; Voice</button>
+        <button type="button" class="view-tab" data-tab="settingsView">Workspace Settings</button>
       </div>
 
       <section class="view-section active" id="projectsView">
@@ -325,7 +336,7 @@
             <div class="form-grid">
               <div class="field">
                 <label for="projNameInput">Project Name</label>
-                <input type="text" id="projNameInput" placeholder="e.g., Customer Support Assistant" required />
+                <input type="text" id="projNameInput" placeholder="e.g., Website Knowledge Assistant" required />
               </div>
               <div class="field">
                 <label for="projChannelSelect">Where Will You Connect It?</label>
@@ -349,10 +360,10 @@
               </div>
               <div class="field full">
                 <label for="projDescInput">What Should This Project Do?</label>
-                <textarea id="projDescInput" rows="3" placeholder="Describe how this project greets visitors and answers their questions..."></textarea>
+                <textarea id="projDescInput" rows="3" placeholder="Describe what your project does, its services, FAQs, and how it should reply..."></textarea>
               </div>
             </div>
-            <div style="margin-top:1.15rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <div style="margin-top:1.1rem;display:flex;gap:0.7rem;flex-wrap:wrap;">
               <button type="submit" class="btn-primary">Create Project &amp; Issue License</button>
               <button type="button" class="btn-secondary" id="regenLicenseBtn">New License Code</button>
             </div>
@@ -363,17 +374,63 @@
       <section class="view-section" id="assistantView">
         <div class="card">
           <div class="card-header">
-            <h2>Live Text + Voice Preview</h2>
+            <h2>Live Text + Voice Workspace</h2>
             <span class="pill"><span class="live-dot"></span><span id="syncPillLabel">Local Mode</span></span>
           </div>
           <div class="chat-box" id="assistantChatBox" role="log" aria-live="polite">
-            <div class="bubble bot">Your workspace is ready. Type a message below to test instant text and spoken responses.</div>
+            <div class="bubble bot">Your workspace is ready. Ask a question to test text and spoken responses for your project.</div>
           </div>
           <form class="chat-compose" id="assistantForm">
-            <input type="text" id="assistantInput" placeholder="Ask a question to test your project..." autocomplete="off" />
+            <input type="text" id="assistantInput" placeholder="Ask a question to test your project brain..." autocomplete="off" />
             <button type="submit" class="btn-primary">Send</button>
             <button type="button" class="btn-secondary" id="speakReplyBtn">Speak Reply</button>
+            <button type="button" class="btn-secondary" id="clearChatBtn">Clear</button>
           </form>
+        </div>
+      </section>
+
+      <section class="view-section" id="settingsView">
+        <div class="card">
+          <div class="card-header">
+            <h2>Workspace &amp; Voice Preferences</h2>
+            <span class="pill" id="settingsSavedPill">Synced</span>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Automatic Spoken Reply</div>
+              <div class="setting-sub">Read new workspace responses aloud using speech synthesis.</div>
+            </div>
+            <input type="checkbox" id="voiceReplyToggle" style="width:18px;height:18px;accent-color:var(--accent-teal);" />
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Default New Project Visibility</div>
+              <div class="setting-sub">Choose whether new projects default to Public or Private.</div>
+            </div>
+            <select id="defaultVisibilitySetting" style="background:var(--bg-obsidian);color:var(--fg-primary);border:1px solid var(--border-hairline);border-radius:8px;padding:0.45rem 0.7rem;">
+              <option value="Public">Public</option>
+              <option value="Private">Private</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Speech Playback Rate</div>
+              <div class="setting-sub">Adjust how fast spoken replies are read aloud.</div>
+            </div>
+            <select id="speechRateSetting" style="background:var(--bg-obsidian);color:var(--fg-primary);border:1px solid var(--border-hairline);border-radius:8px;padding:0.45rem 0.7rem;">
+              <option value="0.85">Slow (0.85x)</option>
+              <option value="1" selected>Normal (1.0x)</option>
+              <option value="1.15">Fast (1.15x)</option>
+            </select>
+          </div>
+
+          <div style="margin-top:1.1rem;display:flex;gap:0.7rem;flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="saveSettingsBtn">Save Preferences</button>
+            <a href="../Subscription/billing_subscription.html" class="btn-secondary">Manage Quota &amp; Billing</a>
+          </div>
         </div>
       </section>
     </div>
@@ -436,6 +493,16 @@
     document.querySelectorAll(".view-tab").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.tab)));
     $("jumpCreateBtn").addEventListener("click", () => switchView("createView"));
 
+    function syncSettingsControls() {
+      const settings = store.profile.settings || {};
+      $("voiceReplyToggle").checked = Boolean(settings.voiceReply);
+      $("speechRateSetting").value = String(settings.speechRate || 1);
+      if (settings.defaultVisibility) {
+        $("defaultVisibilitySetting").value = settings.defaultVisibility;
+        $("projVisibilitySelect").value = settings.defaultVisibility;
+      }
+    }
+
     function renderSidebar() {
       const p = store.profile;
       const u = store.usage;
@@ -468,6 +535,8 @@
       $("firebaseSyncText").textContent = store.syncState.message;
       $("cloudStatusPill").textContent = store.syncState.ok ? "Connected" : "Local";
       $("syncPillLabel").textContent = store.syncState.ok ? "Cloud Ready" : "Local Mode";
+
+      syncSettingsControls();
     }
 
     function renderProjects(filter = "") {
@@ -553,7 +622,9 @@
     const speakText = (t) => {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+      const utterance = new SpeechSynthesisUtterance(t);
+      utterance.rate = Number(store.profile.settings?.speechRate || 1);
+      window.speechSynthesis.speak(utterance);
     };
 
     $("assistantForm").addEventListener("submit", async (e) => {
@@ -574,6 +645,22 @@
     });
 
     $("speakReplyBtn").addEventListener("click", () => speakText(lastReply));
+    $("clearChatBtn").addEventListener("click", () => {
+      $("assistantChatBox").innerHTML = `<div class="bubble bot">Chat cleared. Ask a question to test your workspace.</div>`;
+    });
+
+    $("saveSettingsBtn").addEventListener("click", async () => {
+      store.profile.settings = {
+        ...(store.profile.settings || {}),
+        voiceReply: $("voiceReplyToggle").checked,
+        defaultVisibility: $("defaultVisibilitySetting").value,
+        speechRate: Number($("speechRateSetting").value)
+      };
+      $("projVisibilitySelect").value = store.profile.settings.defaultVisibility;
+      await store.saveAll();
+      $("settingsSavedPill").textContent = "Saved";
+      setTimeout(() => { $("settingsSavedPill").textContent = "Synced"; }, 1400);
+    });
 
     store.subscribe(() => {
       renderSidebar();
