@@ -1,1 +1,523 @@
-hello 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070B14" />
+  <meta name="description" content="GENIUS HGMA Developer Sign Up — Register your developer account and link your website brain." />
+  <title>GENIUS HGMA — Developer Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #070b14;
+      --bg-1: #0e1422;
+      --bg-2: #161f33;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --teal: #00f5d4;
+      --gold: #f59e0b;
+      --ok: #10b981;
+      --err: #f87171;
+      --line: rgba(248, 250, 252, 0.11);
+      --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg-0);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 245, 212, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.05), transparent 36%);
+      color: var(--fg);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      color: var(--teal);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.5rem;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+
+    .brand-name {
+      font-size: 1.1rem;
+      color: var(--fg);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-link {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg-1);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.75rem 1.4rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--subtle);
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg-0);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      padding: 0.72rem 0.85rem;
+      border-radius: 9px;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .btn-primary {
+      margin-top: 0.35rem;
+      width: 100%;
+      background: var(--teal);
+      color: #041016;
+      border: none;
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .status-box {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+    }
+
+    .status-box.ok {
+      display: block;
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+    }
+
+    .status-box.err {
+      display: block;
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    .side-title {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+      color: var(--fg);
+    }
+
+    .side-copy {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .quota-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .quota-list li {
+      background: var(--bg-0);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .quota-list strong {
+      color: var(--teal);
+    }
+
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .quick-links a {
+      font-size: 0.88rem;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .quick-links a:hover {
+      color: var(--teal);
+    }
+
+    .footer-note {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.25rem 1.4rem 2.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--subtle);
+    }
+
+    @media (max-width: 820px) {
+      .wrap {
+        grid-template-columns: 1fr;
+        padding: 2rem 1rem 2.5rem;
+      }
+
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="../../index.html" class="brand">
+      <img
+        src="../../assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg"
+        alt="GENIUS HGMA"
+        class="brand-logo"
+      />
+      <div>
+        <div class="brand-name">GENIUS HGMA</div>
+        <div class="brand-sub">Developer Registration</div>
+      </div>
+    </a>
+
+    <a href="./developer_signin.html" class="nav-link">Already registered? Sign In</a>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <span class="kicker">Developer Account &amp; Website Brain</span>
+      <h1>Create Developer Account</h1>
+      <p class="lead">
+        Register your builder account, attach your website URL so <strong>GENMA</strong> can learn your site context,
+        and set your initial project visibility.
+      </p>
+
+      <form class="form-grid" id="devSignupForm" novalidate>
+        <div class="row-2">
+          <div class="field">
+            <label for="devName">Developer / Builder Name</label>
+            <input type="text" id="devName" name="devName" placeholder="e.g. Precious Godfrey" required />
+          </div>
+
+          <div class="field">
+            <label for="brandName">Brand or Studio Name</label>
+            <input type="text" id="brandName" name="brandName" placeholder="e.g. Gomution / G-Tech" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="devEmail">Developer Email</label>
+          <input type="email" id="devEmail" name="devEmail" placeholder="developer@example.com" required />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="devPassword">Password</label>
+            <input type="password" id="devPassword" name="devPassword" minlength="6" placeholder="Minimum 6 characters" required />
+          </div>
+
+          <div class="field">
+            <label for="projectVisibility">Linked Project Visibility</label>
+            <select id="projectVisibility" name="projectVisibility">
+              <option value="public">Public (Discoverable Brain)</option>
+              <option value="private">Private (Restricted Access)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="websiteUrl">Website / Project URL (Link Your Website Brain)</label>
+          <input type="url" id="websiteUrl" name="websiteUrl" placeholder="https://gomution.pages.dev" required />
+          <span class="hint">GENIUS HGMA uses this URL and project profile to answer questions about your site.</span>
+        </div>
+
+        <button type="submit" class="btn-primary">Create Developer Account</button>
+
+        <div class="status-box" id="signupStatus" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <aside class="card">
+      <h2 class="side-title">Starter Quota &amp; Scaling</h2>
+      <p class="side-copy">
+        Accounts start on the free tier with clear capacity rules and upgrade options when you need more storage or
+        real-time database sync.
+      </p>
+
+      <ul class="quota-list">
+        <li><strong>Free Starter:</strong> 100 MB daily storage, 10,000 monthly credits, and 500 MB total capacity.</li>
+        <li><strong>Pro Trial (7 Days):</strong> &#8358;700 for 1 GB evaluation capacity.</li>
+        <li><strong>Standard Pro:</strong> &#8358;1,000 for 1 GB real-time database storage after trial.</li>
+      </ul>
+
+      <div class="quick-links">
+        <a href="./developer_signin.html">&rarr; Go to Developer Sign In</a>
+        <a href="../API-KEYS/api-keys.html">&rarr; Manage API Keys &amp; Domains</a>
+        <a href="../Subscription/billing_subscription.html">&rarr; Billing &amp; Subscription</a>
+        <a href="../../index.html">&rarr; Back to GENIUS HGMA Home</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer-note">
+    <div>2026 &copy; Genius HGMA &bull; G-Tech AnthoFlock Web Developer Community</div>
+    <div><a href="https://gomution.pages.dev" target="_blank" rel="noopener">gomution.pages.dev</a></div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "hgma_developer_accounts_v1";
+      const SESSION_KEY = "hgma_active_developer_v1";
+      const form = document.getElementById("devSignupForm");
+      const statusBox = document.getElementById("signupStatus");
+
+      function showStatus(type, message) {
+        statusBox.className = "status-box " + type;
+        statusBox.textContent = message;
+      }
+
+      function readAccounts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_err) {
+          return [];
+        }
+      }
+
+      function writeAccounts(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+
+      // Hook placeholder for your firebase.js database writer when ready
+      async function syncDeveloperToDatabase(record) {
+        return { synced: true, record };
+      }
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("devName").value.trim();
+        const brand = document.getElementById("brandName").value.trim();
+        const email = document.getElementById("devEmail").value.trim().toLowerCase();
+        const password = document.getElementById("devPassword").value;
+        const visibility = document.getElementById("projectVisibility").value;
+        const websiteUrl = document.getElementById("websiteUrl").value.trim();
+
+        if (!name || !brand || !email || password.length < 6 || !websiteUrl) {
+          showStatus("err", "Please complete all fields and use a password of at least 6 characters.");
+          return;
+        }
+
+        let normalizedUrl = websiteUrl;
+        if (!/^https?:\/\//i.test(normalizedUrl)) {
+          normalizedUrl = "https://" + normalizedUrl;
+        }
+
+        const accounts = readAccounts();
+        const exists = accounts.some((acc) => acc.email === email);
+        if (exists) {
+          showStatus("err", "An account with this email already exists. Use Developer Sign In instead.");
+          return;
+        }
+
+        const newAccount = {
+          id: "dev_" + Date.now().toString(36),
+          name,
+          brand,
+          email,
+          password,
+          visibility,
+          websiteUrl: normalizedUrl,
+          createdAt: new Date().toISOString()
+        };
+
+        accounts.push(newAccount);
+        writeAccounts(accounts);
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+          id: newAccount.id,
+          name: newAccount.name,
+          brand: newAccount.brand,
+          email: newAccount.email,
+          websiteUrl: newAccount.websiteUrl,
+          visibility: newAccount.visibility
+        }));
+
+        await syncDeveloperToDatabase(newAccount);
+
+        showStatus(
+          "ok",
+          "Account created for " + name + " (" + brand + "). Linked website: " + normalizedUrl + ". You can now sign in or open your API keys."
+        );
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
+ 
