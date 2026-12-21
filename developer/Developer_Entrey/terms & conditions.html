@@ -4,591 +4,483 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F19" />
-  <meta name="description" content="GENIUS HGMA — Modular Terms and Conditions for Developer Accounts, Linked Website Brains, and AI Lab Services." />
-  <title>GENIUS HGMA — Terms &amp; Conditions</title>
+  <meta name="description" content="GENIUS HGMA — Plain-language Terms, Privacy, Security, Encryption, and Platform Rules." />
+  <title>GENIUS HGMA — Terms &amp; Policies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-0: #0b0f19;
-      --bg-1: #111827;
-      --bg-2: #161f33;
+      --bg: #0b0f19;
+      --surface: #111827;
       --fg: #f8fafc;
       --muted: #94a3b8;
       --subtle: #64748b;
       --teal: #00f5d4;
-      --gold: #f59e0b;
+      --sky: #38bdf8;
       --ok: #10b981;
-      --line: rgba(248, 250, 252, 0.11);
+      --err: #f87171;
+      --line: rgba(248, 250, 252, 0.12);
       --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      min-height: 100vh;
-      background-color: var(--bg-0);
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(0, 245, 212, 0.05), transparent 34%),
-        radial-gradient(circle at 88% 15%, rgba(245, 158, 11, 0.04), transparent 34%);
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
       color: var(--fg);
       font-family: var(--font-body);
-      line-height: 1.65;
-      overflow-x: hidden;
+      line-height: 1.7;
+      min-height: 100vh;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    a { color: inherit; text-decoration: none; }
+
+    /* Reading Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 100;
+      background: transparent;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--sky));
+      transition: width 0.1s linear;
     }
 
-    code {
-      font-family: var(--font-mono);
-      font-size: 0.85em;
-      color: var(--teal);
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--teal);
-      outline-offset: 2px;
-      border-radius: 6px;
-    }
-
+    /* Minimal Top Bar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
       padding: 0.9rem 1.5rem;
       background: rgba(11, 15, 25, 0.92);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
-
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      object-fit: cover;
-      border: 1px solid var(--line);
-    }
-
-    .brand-name {
       font-family: var(--font-display);
-      font-size: 1.08rem;
       font-weight: 800;
+      font-size: 1.05rem;
       color: var(--teal);
     }
 
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--gold);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .nav-links {
+    .top-links {
       display: flex;
-      gap: 0.55rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
-    .nav-pill {
+    .top-link {
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--muted);
-      padding: 0.44rem 0.82rem;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--bg-1);
-      transition: border-color 0.2s ease, color 0.2s ease;
+      padding: 0.35rem 0.7rem;
+      border-radius: 7px;
     }
+    .top-link:hover { color: var(--teal); }
 
-    .nav-pill:hover {
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-
-    .shell {
-      max-width: 860px;
+    /* Clean Document Layout (No heavy containers) */
+    .doc-shell {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 2.75rem 1.35rem 4rem;
+      padding: 2.5rem 1.4rem 4.5rem;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
     }
 
-    .hero {
-      margin-bottom: 2rem;
+    @media (max-width: 780px) {
+      .doc-shell {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .toc {
+        position: static !important;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 1rem;
+      }
+    }
+
+    .toc {
+      position: sticky;
+      top: 4.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .toc-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      margin-bottom: 0.3rem;
+    }
+
+    .toc a {
+      font-size: 0.86rem;
+      color: var(--muted);
+      padding: 0.28rem 0 0.28rem 0.75rem;
+      border-left: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .toc a:hover,
+    .toc a.active {
+      color: var(--teal);
+      border-left-color: var(--teal);
+    }
+
+    .doc-head {
       padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
       border-bottom: 1px solid var(--line);
     }
 
     .kicker {
       font-family: var(--font-mono);
       font-size: 0.74rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
       color: var(--teal);
-      display: block;
       margin-bottom: 0.45rem;
+      display: block;
     }
 
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
       line-height: 1.15;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.55rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
     }
 
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.84rem;
+    .meta-line {
+      font-size: 0.86rem;
       color: var(--muted);
-    }
-
-    .terms-controls {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 1.4rem;
-    }
-
-    .search-box {
-      flex: 1 1 240px;
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      color: var(--fg);
-      border-radius: 9px;
-      padding: 0.58rem 0.85rem;
-      font-family: inherit;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .search-box:focus {
-      border-color: var(--teal);
-    }
-
-    .count-badge {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--teal);
-      background: rgba(0, 245, 212, 0.09);
-      border: 1px solid rgba(0, 245, 212, 0.25);
-      padding: 0.3rem 0.68rem;
-      border-radius: 999px;
-    }
-
-    /* Dynamic Accordion / Clause List */
-    .clause-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      margin-bottom: 2rem;
-    }
-
-    .clause-item {
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-
-    .clause-item:hover {
-      border-color: rgba(0, 245, 212, 0.38);
-    }
-
-    .clause-trigger {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--fg);
-      padding: 1.1rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 1rem;
-      text-align: left;
-      cursor: pointer;
     }
 
-    .clause-title {
+    .policy-section {
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 5rem;
+    }
+
+    .policy-section h2 {
       font-family: var(--font-display);
-      font-size: 1.06rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--fg);
+      margin-bottom: 0.65rem;
     }
 
-    .clause-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-shrink: 0;
-    }
-
-    .clause-tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--gold);
-      background: rgba(245, 158, 11, 0.12);
-      padding: 0.14rem 0.5rem;
-      border-radius: 999px;
-    }
-
-    .clause-caret {
-      font-size: 0.85rem;
+    .policy-section p {
       color: var(--muted);
-      transition: transform 0.25s var(--ease);
+      font-size: 0.96rem;
+      margin-bottom: 0.85rem;
     }
 
-    .clause-item.open .clause-caret {
-      transform: rotate(90deg);
-      color: var(--teal);
-    }
-
-    .clause-body {
-      display: none;
-      padding: 0 1.25rem 1.2rem;
-      border-top: 1px solid var(--line);
+    .policy-section ul {
+      padding-left: 1.25rem;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
 
-    .clause-item.open .clause-body {
-      display: block;
-      padding-top: 0.95rem;
-    }
-
-    .clause-body p {
-      margin-bottom: 0.72rem;
-    }
-
-    .clause-body p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Electronic Consent Card */
-    .consent-card {
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 1.35rem;
-    }
-
-    .consent-card h2 {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      color: var(--teal);
+    .policy-section li {
       margin-bottom: 0.45rem;
     }
 
-    .consent-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 0.95rem;
+    /* Simple Consent Line */
+    .consent-area {
+      padding-top: 2rem;
     }
 
-    .consent-row {
+    .consent-area h2 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--teal);
+      margin-bottom: 0.5rem;
+    }
+
+    .consent-area p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .consent-check {
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--fg);
+      margin-bottom: 1rem;
       cursor: pointer;
     }
 
-    .consent-row input[type="checkbox"] {
+    .consent-check input {
       width: 18px;
       height: 18px;
       accent-color: var(--teal);
       cursor: pointer;
     }
 
-    .btn-primary {
+    .btn-agree {
       background: var(--teal);
       color: #041016;
       border: none;
-      border-radius: 9px;
-      padding: 0.68rem 1.15rem;
+      border-radius: 999px;
+      padding: 0.65rem 1.3rem;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .btn-primary:hover {
-      opacity: 0.94;
-      transform: translateY(-1px);
-    }
+    .btn-agree:hover { opacity: 0.92; }
 
-    .consent-status {
-      margin-top: 0.8rem;
-      font-size: 0.85rem;
-      color: var(--ok);
+    .consent-msg {
+      margin-top: 0.75rem;
       font-family: var(--font-mono);
+      font-size: 0.82rem;
     }
 
-    .footer-note {
-      max-width: 860px;
+    footer {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 1.25rem 1.35rem 2.75rem;
+      padding: 1.5rem 1.4rem 3rem;
       border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--subtle);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.75rem;
-      font-size: 0.8rem;
-      color: var(--subtle);
     }
   </style>
 </head>
 <body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
   <header class="topbar">
-    <a href="./index.html" class="brand">
-      <img
-        src="./assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg"
-        alt="GENIUS HGMA"
-        class="brand-logo"
-      />
-      <div>
-        <div class="brand-name">GENIUS HGMA</div>
-        <div class="brand-sub">Legal &amp; Platform Terms</div>
-      </div>
-    </a>
-
-    <nav class="nav-links" aria-label="Legal Page Navigation">
-      <a href="./developer/Developer_Entrey/developer_signup.html" class="nav-pill">Developer Sign Up</a>
-      <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="nav-pill">AI Lab</a>
-      <a href="./index.html" class="nav-pill">Home</a>
+    <a href="./index.html" class="brand">GENIUS HGMA</a>
+    <nav class="top-links" aria-label="Navigation">
+      <a href="./developer/Developer_Entrey/developer_signup.html" class="top-link">Sign Up</a>
+      <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="top-link">AI Lab</a>
+      <a href="./index.html" class="top-link">Home</a>
     </nav>
   </header>
 
-  <main class="shell">
-    <section class="hero">
-      <span class="kicker">Electronic Agreement &bull; Modular Policy</span>
-      <h1>Terms and Conditions</h1>
-      <div class="meta-row">
-        <span>Version: <code id="termsVersion">v1.0</code></span>
-        <span>Effective Date: <code id="termsEffective">December 2026</code></span>
-        <span>Platform: <strong>GENIUS HGMA</strong></span>
+  <main class="doc-shell">
+    <aside class="toc" aria-label="Contents">
+      <span class="toc-label">On this page</span>
+      <div id="tocLinks" style="display:flex;flex-direction:column;gap:0.4rem;"></div>
+    </aside>
+
+    <article>
+      <div class="doc-head">
+        <span class="kicker">Plain-Language User Agreement</span>
+        <h1>Terms, Privacy &amp; Security</h1>
+        <div class="meta-line">
+          <span>Version: <strong id="metaVersion">v1.1</strong></span>
+          <span>Updated: <strong id="metaDate">December 2026</strong></span>
+          <span>Platform: <strong>GENIUS HGMA</strong></span>
+        </div>
       </div>
-    </section>
 
-    <div class="terms-controls">
-      <input
-        type="search"
-        id="clauseSearch"
-        class="search-box"
-        placeholder="Search terms (e.g. license, AI, ownership)..."
-        aria-label="Search terms and conditions"
-      />
-      <span class="count-badge" id="clauseCount">0 Clauses</span>
-    </div>
+      <div id="policyContainer"></div>
 
-    <section class="clause-list" id="clauseList" aria-label="Terms Clauses"></section>
-
-    <section class="consent-card">
-      <h2>Electronic Acceptance &amp; Timestamp</h2>
-      <p>
-        Checking the box below records your electronic agreement locally with a timestamp and policy version
-        (<code>hgma_terms_consent_v1</code>) so your signup and workspace flows can verify consent.
-      </p>
-
-      <label class="consent-row" for="acceptTermsBox">
-        <input type="checkbox" id="acceptTermsBox" />
-        <span>I have read and agree to the current GENIUS HGMA Terms &amp; Conditions.</span>
-      </label>
-
-      <button type="button" class="btn-primary" id="saveConsentBtn">Record Electronic Agreement</button>
-      <div class="consent-status" id="consentStatus" role="status" aria-live="polite"></div>
-    </section>
+      <section class="consent-area" id="electronic-consent">
+        <h2>Your Agreement</h2>
+        <p>
+          By creating an account or using GENIUS HGMA tools, you agree to these terms. You can record your electronic acceptance below with a timestamp.
+        </p>
+        <label class="consent-check" for="agreeCheckbox">
+          <input type="checkbox" id="agreeCheckbox" />
+          <span>I have read and agree to the GENIUS HGMA Terms, Privacy, Security, and Governing Rules.</span>
+        </label>
+        <button type="button" class="btn-agree" id="agreeBtn">Accept &amp; Save Timestamp</button>
+        <div class="consent-msg" id="consentMsg" role="status" aria-live="polite"></div>
+      </section>
+    </article>
   </main>
 
-  <footer class="footer-note">
-    <div>2026 &copy; Genius HGMA &bull; G-Tech AnthoFlock Web Developer Community</div>
-    <div><a href="https://gomution.pages.dev" target="_blank" rel="noopener">gomution.pages.dev</a></div>
+  <footer>
+    <span>2026 &copy; GENIUS HGMA &bull; G-Tech AnthoFlock Web Developer Community</span>
+    <a href="https://gomution.pages.dev" target="_blank" rel="noopener">gomution.pages.dev</a>
   </footer>
 
   <script>
     (function () {
       "use strict";
 
-      const POLICY_META = {
-        version: "v1.0",
-        effectiveDate: "December 2026"
+      const META = {
+        version: "v1.1",
+        updated: "December 2026"
       };
 
       const CONSENT_KEY = "hgma_terms_consent_v1";
 
       /**
-       * MODULAR TERMS DATA:
-       * Add any new terms & conditions directly to this array in the future.
-       * The page automatically renders, numbers, and filters them.
+       * MODULAR SECTIONS:
+       * Add future policies or terms right here as new objects.
+       * The page builds the table of contents and layout automatically.
        */
-      const TERMS_DATA = [
+      const POLICY_SECTIONS = [
         {
-          id: "acceptable-use",
-          tag: "Core",
-          title: "1. Acceptable Use & Account Rules",
-          openByDefault: true,
+          id: "terms-and-conditions",
+          title: "1. Terms & Conditions",
           paragraphs: [
-            "Users must maintain security over their developer accounts, linked website URLs, and generated project licenses. You agree not to use GENIUS HGMA, its AI Lab features, or connected project brains for automated abuse, malicious injection, or any activity that violates applicable laws.",
-            "Project licenses issued inside your workspace are intended for their assigned deployment channels (such as Website Assistant, WhatsApp Messaging, Store & Payments Helper, or Custom App). Unauthorized sharing or resale of license keys is prohibited."
+            "Welcome to GENIUS HGMA. When you sign up, link a website, or use our AI Lab workspace, you agree to use the platform honestly and safely.",
+            "You own the projects, prompts, and website content you bring to GENIUS HGMA. We only process your content so the workspace can answer your questions and run your tools."
+          ],
+          points: [
+            "Keep your account login and project license keys safe.",
+            "Do not use GENIUS HGMA to send spam, harm others, or break the law.",
+            "AI replies are helpers—always double-check important answers before publishing them."
           ]
         },
         {
-          id: "ai-limitations",
-          tag: "AI Policy",
-          title: "2. AI Output & Service Limitations",
-          openByDefault: false,
+          id: "privacy",
+          title: "2. Privacy",
           paragraphs: [
-            "AI Lab responses, voice synthesis, and connected website brain outputs are provided on an \"as-is\" basis. While the platform analyzes prompts against your saved project data, it does not guarantee absolute accuracy or completeness for critical decisions.",
-            "Developers and users remain responsible for reviewing AI-generated outputs before publishing or relying on them in production workflows. GENIUS HGMA is not liable for indirect damages arising from configuration errors, third-party outages, or reliance on generated responses."
+            "We respect your privacy and only keep what your workspace needs to function—such as your developer name, handle, email, linked website URL, and the projects you choose to create.",
+            "Public projects can be viewed and copied by others in Explore. Private projects stay limited to your own workspace."
+          ],
+          points: [
+            "We do not sell your personal details.",
+            "You can update or clear your workspace data from your browser or profile settings at any time."
           ]
         },
         {
-          id: "ownership-data",
-          tag: "Ownership",
-          title: "3. User Content & Intellectual Property",
-          openByDefault: false,
+          id: "security",
+          title: "3. Security",
           paragraphs: [
-            "You retain full ownership of your input prompts, workspace projects, documentation, and linked website data. By using local or cloud sync and response analysis features, you grant GENIUS HGMA a limited, non-exclusive license to store, process, and route that content strictly to deliver your requested services.",
-            "When you mark a project as Public, you allow other developers in the Explore view to inspect and copy the template structure. Private projects remain restricted to your authorized workspace scope."
+            "We design GENIUS HGMA to keep your workspace clean and protected against accidental leaks or unauthorized changes.",
+            "Local workspace data stays inside your browser until you intentionally connect a cloud sync key."
+          ],
+          points: [
+            "Never share your private Firebase sync key in public messages or screenshots.",
+            "Report any suspicious activity or bugs so we can fix them quickly."
+          ]
+        },
+        {
+          id: "encryption",
+          title: "4. Encryption",
+          paragraphs: [
+            "Whenever your browser communicates with hosted pages, APIs, or cloud services, connections use standard HTTPS/TLS encryption to protect data while it travels across the internet.",
+            "Sensitive keys should always be kept private on your device or inside your own authorized cloud setup."
+          ]
+        },
+        {
+          id: "governing-laws",
+          title: "5. Default Laws & Updates",
+          paragraphs: [
+            "These rules apply by default to every user of GENIUS HGMA and follow applicable digital, privacy, and consumer laws where you use the platform.",
+            "As GENIUS HGMA grows, we may add new plain-language sections here. Updating this file updates the version date so you always know what changed."
           ]
         }
-        // Add future clauses below this line as new { id, tag, title, openByDefault, paragraphs } objects.
+        // Add new sections below in the future.
       ];
 
-      document.getElementById("termsVersion").textContent = POLICY_META.version;
-      document.getElementById("termsEffective").textContent = POLICY_META.effectiveDate;
+      document.getElementById("metaVersion").textContent = META.version;
+      document.getElementById("metaDate").textContent = META.updated;
 
-      const clauseListEl = document.getElementById("clauseList");
-      const clauseCountEl = document.getElementById("clauseCount");
-      const clauseSearchEl = document.getElementById("clauseSearch");
-      const acceptBox = document.getElementById("acceptTermsBox");
-      const saveConsentBtn = document.getElementById("saveConsentBtn");
-      const consentStatusEl = document.getElementById("consentStatus");
+      const tocEl = document.getElementById("tocLinks");
+      const containerEl = document.getElementById("policyContainer");
 
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
+      POLICY_SECTIONS.forEach((sec) => {
+        const link = document.createElement("a");
+        link.href = "#" + sec.id;
+        link.textContent = sec.title;
+        tocEl.appendChild(link);
 
-      function renderClauses(filter = "") {
-        const q = filter.trim().toLowerCase();
-        const filtered = TERMS_DATA.filter((item) => {
-          if (!q) return true;
-          const hay = (item.title + " " + item.tag + " " + item.paragraphs.join(" ")).toLowerCase();
-          return hay.includes(q);
+        const section = document.createElement("section");
+        section.className = "policy-section";
+        section.id = sec.id;
+
+        const h2 = document.createElement("h2");
+        h2.textContent = sec.title;
+        section.appendChild(h2);
+
+        (sec.paragraphs || []).forEach((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          section.appendChild(p);
         });
 
-        clauseCountEl.textContent = filtered.length + " Clause" + (filtered.length === 1 ? "" : "s");
-
-        if (!filtered.length) {
-          clauseListEl.innerHTML =
-            "<div class='clause-item open'><div class='clause-body'>No terms matched your search. Clear the filter to view all clauses.</div></div>";
-          return;
-        }
-
-        clauseListEl.innerHTML = filtered
-          .map((item) => {
-            const isOpen = item.openByDefault || Boolean(q);
-            return (
-              "<article class='clause-item" + (isOpen ? " open" : "") + "' data-clause-id='" + escapeHtml(item.id) + "'>" +
-              "  <button type='button' class='clause-trigger' aria-expanded='" + String(isOpen) + "'>" +
-              "    <span class='clause-title'>" + escapeHtml(item.title) + "</span>" +
-              "    <span class='clause-meta'>" +
-              "      <span class='clause-tag'>" + escapeHtml(item.tag) + "</span>" +
-              "      <span class='clause-caret'>&#9658;</span>" +
-              "    </span>" +
-              "  </button>" +
-              "  <div class='clause-body'>" +
-              item.paragraphs.map((p) => "<p>" + escapeHtml(p) + "</p>").join("") +
-              "  </div>" +
-              "</article>"
-            );
-          })
-          .join("");
-
-        clauseListEl.querySelectorAll(".clause-trigger").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const item = btn.closest(".clause-item");
-            const opened = item.classList.toggle("open");
-            btn.setAttribute("aria-expanded", String(opened));
+        if (sec.points && sec.points.length) {
+          const ul = document.createElement("ul");
+          sec.points.forEach((pt) => {
+            const li = document.createElement("li");
+            li.textContent = pt;
+            ul.appendChild(li);
           });
-        });
-      }
-
-      function loadConsent() {
-        try {
-          const raw = localStorage.getItem(CONSENT_KEY);
-          if (!raw) return;
-          const record = JSON.parse(raw);
-          if (record && record.accepted) {
-            acceptBox.checked = true;
-            consentStatusEl.textContent =
-              "Agreed (" + record.version + ") on " + new Date(record.acceptedAt).toLocaleString();
-          }
-        } catch (_err) {}
-      }
-
-      saveConsentBtn.addEventListener("click", () => {
-        if (!acceptBox.checked) {
-          consentStatusEl.style.color = "#f87171";
-          consentStatusEl.textContent = "Please check the box first to record your agreement.";
-          return;
+          section.appendChild(ul);
         }
 
+        containerEl.appendChild(section);
+      });
+
+      // Reading progress bar
+      const progressFill = document.getElementById("progressFill");
+      window.addEventListener("scroll", () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        progressFill.style.width = pct + "%";
+      });
+
+      // Electronic consent
+      const agreeBox = document.getElementById("agreeCheckbox");
+      const agreeBtn = document.getElementById("agreeBtn");
+      const consentMsg = document.getElementById("consentMsg");
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONSENT_KEY) || "null");
+        if (saved && saved.accepted) {
+          agreeBox.checked = true;
+          consentMsg.style.color = "#10b981";
+          consentMsg.textContent = "Accepted (" + saved.version + ") on " + new Date(saved.acceptedAt).toLocaleString();
+        }
+      } catch (_err) {}
+
+      agreeBtn.addEventListener("click", () => {
+        if (!agreeBox.checked) {
+          consentMsg.style.color = "#f87171";
+          consentMsg.textContent = "Please check the box first to agree.";
+          return;
+        }
         const record = {
           accepted: true,
-          version: POLICY_META.version,
-          clauseCount: TERMS_DATA.length,
+          version: META.version,
           acceptedAt: new Date().toISOString()
         };
-
         try {
           localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
         } catch (_err) {}
-
-        consentStatusEl.style.color = "#10b981";
-        consentStatusEl.textContent =
-          "Agreement recorded (" + record.version + ") at " + new Date(record.acceptedAt).toLocaleString();
+        consentMsg.style.color = "#10b981";
+        consentMsg.textContent = "Saved (" + record.version + ") at " + new Date(record.acceptedAt).toLocaleString();
       });
-
-      clauseSearchEl.addEventListener("input", () => {
-        renderClauses(clauseSearchEl.value);
-      });
-
-      renderClauses("");
-      loadConsent();
     })();
   </script>
 </body>
