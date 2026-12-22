@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070b14" />
   <title>GENIUS HGMA — Sign In &amp; Registration</title>
-  <link rel="icon" type="image/jpeg" href="../assets/1797005668426.jpg" />
+  <link rel="icon" type="image/jpeg" href="../assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg" />
   <style>
     :root {
       --bg: #070b14;
@@ -464,6 +464,24 @@
 
     .session-row strong { color: var(--text); }
 
+    .dev-shortcuts {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .dev-shortcuts a {
+      color: #93c5fd;
+      text-decoration: none;
+      margin: 0 6px;
+    }
+
+    .dev-shortcuts a:hover {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+
     .google-icon {
       width: 18px;
       height: 18px;
@@ -475,23 +493,23 @@
   <main id="authShell" class="shell">
     <div class="top-nav">
       <a id="navHome" href="../index.html">&larr; Home</a>
-      <a id="navWorkspace" href="../developer/ai-workspace.html" class="locked-route" data-requires-auth="true">AI Workspace</a>
-      <a id="navProfile" href="../developer/profile.html" class="locked-route" data-requires-auth="true">Profile</a>
+      <a id="navWorkspace" href="../developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="locked-route" data-requires-auth="true">AI Lab</a>
+      <a id="navProfile" href="../developer/GENIUSHGMA_AI/profile.html" class="locked-route" data-requires-auth="true">Profile</a>
     </div>
 
     <header class="brand-header">
       <img
         id="brandLogo"
         class="brand-logo"
-        src="../assets/1797005668426.jpg"
+        src="../assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg"
         alt="GENIUS HGMA Logo"
       />
       <h1 class="brand-title">GENIUS HGMA</h1>
-      <p class="brand-sub">Sign In or Register to Access Your Account</p>
+      <p class="brand-sub">Session Gate &amp; Account Verification</p>
     </header>
 
     <div id="gateNotice" class="gate-notice" role="status">
-      Please sign in or create an account first to view your data and open other pages. You can still return to Home anytime.
+      Protected route blocked: sign in or register first to access workspace files and account data. You can return to Home anytime.
     </div>
 
     <div id="authTabs" class="tabs" role="tablist">
@@ -532,6 +550,12 @@
         </svg>
         Continue with Google
       </button>
+
+      <div class="dev-shortcuts">
+        Developer entry:
+        <a href="../developer/Developer_Entrey/developer_siginin.html">Sign In Portal</a>
+        <a href="../developer/Developer_Entrey/developer_siginup.html">Register Portal</a>
+      </div>
     </section>
 
     <!-- Create Account Panel -->
@@ -630,9 +654,9 @@
       <div class="session-row"><strong>Last Sign-In:</strong> <span id="sessionTime">-</span></div>
 
       <button id="btnContinueWorkspace" class="btn btn-primary" type="button" style="margin-top: 14px;">
-        Continue to AI Workspace
+        Continue to AI Lab Workspace
       </button>
-      <a href="../developer/profile.html" class="btn btn-secondary">
+      <a href="../developer/GENIUSHGMA_AI/profile.html" class="btn btn-secondary">
         View &amp; Manage Account Profile
       </a>
       <button id="btnSignOut" class="btn btn-danger" type="button">
@@ -668,13 +692,13 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const LOGO_CANDIDATES = [
+      "../assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg",
       "../assets/1797005668426.jpg",
-      "./assets/1797005668426.jpg",
-      "../1797005668426.jpg",
-      "./1797005668426.jpg"
+      "./assets/1797005668426.jpg"
     ];
 
     const EDGE_CONFIG_ENDPOINTS = [
+      "/api/firebase-synch",
       "/firebase-synch",
       "/functions/firebase-synch",
       "/functions/firebase_synch",
@@ -685,7 +709,7 @@
     const FIREBASE_SYNC_TOKEN = "3245PRcbde@";
 
     const CACHED_CONFIG_KEY = "hgma_cached_fb_cfg_v1";
-    const WORKSPACE_REDIRECT_URL = "../developer/ai-workspace.html";
+    const WORKSPACE_REDIRECT_URL = "../developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html";
     const CHANNEL_NAME = "hgme_auth_sync_v1";
     const ENCRYPTED_SESSION_KEY = "hgme_enc_session_v1";
     const CRYPTO_SALT_KEY = "hgme_crypto_salt_v1";
@@ -749,13 +773,37 @@
       statusToast: document.getElementById("statusToast")
     };
 
+    function sanitizeReturnTarget(raw) {
+      if (!raw || typeof raw !== "string") return null;
+      const trimmed = raw.trim();
+      if (!trimmed || trimmed.startsWith("//") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+        return null;
+      }
+      if (trimmed.startsWith("/") || trimmed.startsWith("./") || trimmed.startsWith("../")) {
+        return trimmed;
+      }
+      return null;
+    }
+
+    function consumeRequestedReturnTarget() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const rawTarget = params.get("next") || params.get("redirect");
+        const safeTarget = sanitizeReturnTarget(rawTarget);
+        if (safeTarget) {
+          el.gateNotice.classList.add("visible");
+          return safeTarget;
+        }
+      } catch {}
+      return null;
+    }
+
     let logoIndex = 0;
     function applyNextLogo() {
       if (!el.brandLogo || logoIndex >= LOGO_CANDIDATES.length) return;
       el.brandLogo.src = LOGO_CANDIDATES[logoIndex++];
     }
     el.brandLogo.addEventListener("error", applyNextLogo);
-    applyNextLogo();
 
     let app = null;
     let auth = null;
@@ -768,7 +816,7 @@
     const state = {
       isAuthenticated: false,
       isBusy: false,
-      pendingTargetUrl: null,
+      pendingTargetUrl: consumeRequestedReturnTarget(),
       channel: typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null,
       cryptoKey: null,
       geoData: {
@@ -777,6 +825,22 @@
         lat: null,
         lon: null,
         timestamp: null
+      }
+    };
+
+    window.HGMA_AUTH_GATE = {
+      authPage: "./HOW-TO-REGISTER/auth.html",
+      hasSession() {
+        return Boolean(sessionStorage.getItem(ENCRYPTED_SESSION_KEY));
+      },
+      requireAuth(targetHref) {
+        if (this.hasSession()) return true;
+        const safeTarget = sanitizeReturnTarget(targetHref) || "";
+        const gateUrl = safeTarget
+          ? `./HOW-TO-REGISTER/auth.html?next=${encodeURIComponent(safeTarget)}`
+          : "./HOW-TO-REGISTER/auth.html";
+        window.location.replace(gateUrl);
+        return false;
       }
     };
 
@@ -802,13 +866,13 @@
     }
 
     function triggerAuthGateBlock(targetHref = "") {
-      state.pendingTargetUrl = targetHref || WORKSPACE_REDIRECT_URL;
+      state.pendingTargetUrl = sanitizeReturnTarget(targetHref) || WORKSPACE_REDIRECT_URL;
       el.gateNotice.classList.add("visible");
       el.authShell.classList.remove("gate-alert");
       void el.authShell.offsetWidth;
       el.authShell.classList.add("gate-alert");
       switchTab("signin");
-      showToast("Sign in or create an account first to view your data and open other pages.", "info");
+      showToast("Sign in or create an account first to open protected pages.", "info");
       setTimeout(() => el.loginEmail.focus(), 80);
     }
 
@@ -1555,7 +1619,7 @@
         triggerAuthGateBlock(WORKSPACE_REDIRECT_URL);
         return;
       }
-      window.location.href = WORKSPACE_REDIRECT_URL;
+      window.location.href = state.pendingTargetUrl || WORKSPACE_REDIRECT_URL;
     });
 
     el.btnSignOut.addEventListener("click", () => purgeSessionAndSignOut(true));
