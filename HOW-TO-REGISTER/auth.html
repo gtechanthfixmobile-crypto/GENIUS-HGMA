@@ -505,61 +505,20 @@
         alt="GENIUS HGMA Logo"
       />
       <h1 class="brand-title">GENIUS HGMA</h1>
-      <p class="brand-sub">Session Gate &amp; Account Verification</p>
+      <p class="brand-sub">Registration Gate &amp; Profile Verification</p>
     </header>
 
     <div id="gateNotice" class="gate-notice" role="status">
-      Protected route blocked: sign in or register first to access workspace files and account data. You can return to Home anytime.
+      Registration required: complete account sign-up and profile details first to unlock protected pages. You can return to Home anytime.
     </div>
 
     <div id="authTabs" class="tabs" role="tablist">
-      <button id="tabSignIn" class="tab-btn active" type="button" role="tab">Sign In</button>
-      <button id="tabCreate" class="tab-btn" type="button" role="tab">Create Account</button>
+      <button id="tabCreate" class="tab-btn active" type="button" role="tab">Create Account</button>
+      <button id="tabSignIn" class="tab-btn" type="button" role="tab">Sign In</button>
     </div>
 
-    <!-- Sign In Panel -->
-    <section id="panelSignIn" class="panel active">
-      <form id="signInForm" novalidate>
-        <div class="field">
-          <label for="loginEmail">Email Address</label>
-          <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
-        </div>
-        <div class="field">
-          <div class="label-row">
-            <label for="loginPassword">Password</label>
-            <button id="btnForgotPassword" class="text-link-btn" type="button">Forgot password?</button>
-          </div>
-          <div class="input-wrap">
-            <input id="loginPassword" class="has-toggle" type="password" autocomplete="current-password" placeholder="Enter your password" required />
-            <button type="button" class="toggle-pass-btn" data-target="loginPassword">Show</button>
-          </div>
-        </div>
-        <button id="btnEmailSignIn" class="btn btn-primary" type="submit">
-          Sign In
-        </button>
-      </form>
-
-      <div class="divider">or continue with</div>
-
-      <button id="btnGoogleSignIn" class="btn btn-secondary" type="button">
-        <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-        </svg>
-        Continue with Google
-      </button>
-
-      <div class="dev-shortcuts">
-        Developer entry:
-        <a href="../developer/Developer_Entrey/developer_siginin.html">Sign In Portal</a>
-        <a href="../developer/Developer_Entrey/developer_siginup.html">Register Portal</a>
-      </div>
-    </section>
-
-    <!-- Create Account Panel -->
-    <section id="panelCreate" class="panel">
+    <!-- Create Account Panel (Default Gate Mode) -->
+    <section id="panelCreate" class="panel active">
       <form id="createForm" novalidate>
         <div class="field">
           <label for="regName">Full Name</label>
@@ -643,9 +602,50 @@
       </form>
     </section>
 
+    <!-- Sign In Panel -->
+    <section id="panelSignIn" class="panel">
+      <form id="signInForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="loginPassword">Password</label>
+            <button id="btnForgotPassword" class="text-link-btn" type="button">Forgot password?</button>
+          </div>
+          <div class="input-wrap">
+            <input id="loginPassword" class="has-toggle" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pass-btn" data-target="loginPassword">Show</button>
+          </div>
+        </div>
+        <button id="btnEmailSignIn" class="btn btn-primary" type="submit">
+          Sign In
+        </button>
+      </form>
+
+      <div class="divider">or continue with</div>
+
+      <button id="btnGoogleSignIn" class="btn btn-secondary" type="button">
+        <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="dev-shortcuts">
+        Developer entry:
+        <a href="../developer/Developer_Entrey/developer_siginin.html">Sign In Portal</a>
+        <a href="../developer/Developer_Entrey/developer_siginup.html">Register Portal</a>
+      </div>
+    </section>
+
     <!-- Authenticated Account View -->
     <section id="sessionCard" class="session-card" aria-live="polite">
-      <div class="session-row"><strong>Account Status:</strong> <span>Verified &amp; Signed In</span></div>
+      <div class="session-row"><strong>Account Status:</strong> <span>Verified &amp; Registered</span></div>
       <div class="session-row"><strong>Name:</strong> <span id="sessionUser">-</span></div>
       <div class="session-row"><strong>Business:</strong> <span id="sessionBusiness">-</span></div>
       <div class="session-row"><strong>Email:</strong> <span id="sessionEmail">-</span></div>
@@ -715,6 +715,7 @@
     const CRYPTO_SALT_KEY = "hgme_crypto_salt_v1";
     const PROFILE_STORAGE_KEY = "hgma_creator_profile_v1";
     const USAGE_STORAGE_KEY = "hgma_creator_usage_v1";
+    const REG_COOKIE_NAME = "hgma_reg_ok";
 
     const REGION_TO_DIAL = {
       NG: "+234",
@@ -785,17 +786,49 @@
       return null;
     }
 
-    function consumeRequestedReturnTarget() {
+    function getQueryParams() {
       try {
-        const params = new URLSearchParams(window.location.search);
-        const rawTarget = params.get("next") || params.get("redirect");
-        const safeTarget = sanitizeReturnTarget(rawTarget);
-        if (safeTarget) {
-          el.gateNotice.classList.add("visible");
-          return safeTarget;
+        return new URLSearchParams(window.location.search);
+      } catch {
+        return new URLSearchParams();
+      }
+    }
+
+    function consumeRequestedReturnTarget() {
+      const params = getQueryParams();
+      const rawTarget = params.get("next") || params.get("redirect");
+      const safeTarget = sanitizeReturnTarget(rawTarget);
+      if (safeTarget || params.get("gate") === "signup_required") {
+        el.gateNotice.classList.add("visible");
+      }
+      return safeTarget;
+    }
+
+    function setRegistrationCookie(active) {
+      try {
+        const secure = window.location.protocol === "https:" ? "; Secure" : "";
+        if (active) {
+          document.cookie = `${REG_COOKIE_NAME}=1; Path=/; Max-Age=2592000; SameSite=Lax${secure}`;
+        } else {
+          document.cookie = `${REG_COOKIE_NAME}=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
         }
       } catch {}
-      return null;
+    }
+
+    function hasCompletedRegistrationProfile(profileData) {
+      if (!profileData || typeof profileData !== "object") return false;
+      const hasIdentity = Boolean(profileData.uid || profileData.userId) && Boolean(profileData.email);
+      const hasName = Boolean(String(profileData.displayName || profileData.developerName || "").trim());
+      const hasBusiness = Boolean(String(profileData.businessName || "").trim());
+      return hasIdentity && hasName && hasBusiness;
+    }
+
+    function readStoredProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY)) || null;
+      } catch {
+        return null;
+      }
     }
 
     let logoIndex = 0;
@@ -815,6 +848,7 @@
 
     const state = {
       isAuthenticated: false,
+      isRegistered: false,
       isBusy: false,
       pendingTargetUrl: consumeRequestedReturnTarget(),
       channel: typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null,
@@ -829,17 +863,22 @@
     };
 
     window.HGMA_AUTH_GATE = {
-      authPage: "./HOW-TO-REGISTER/auth.html",
+      authPage: "/HOW-TO-REGISTER/auth.html",
       hasSession() {
         return Boolean(sessionStorage.getItem(ENCRYPTED_SESSION_KEY));
       },
-      requireAuth(targetHref) {
-        if (this.hasSession()) return true;
-        const safeTarget = sanitizeReturnTarget(targetHref) || "";
-        const gateUrl = safeTarget
-          ? `./HOW-TO-REGISTER/auth.html?next=${encodeURIComponent(safeTarget)}`
-          : "./HOW-TO-REGISTER/auth.html";
-        window.location.replace(gateUrl);
+      hasRegistration() {
+        return this.hasSession() && hasCompletedRegistrationProfile(readStoredProfile());
+      },
+      requireRegistration(targetHref) {
+        if (this.hasRegistration()) return true;
+        const safeTarget = sanitizeReturnTarget(targetHref) || window.location.pathname + window.location.search;
+        const params = new URLSearchParams({
+          next: safeTarget,
+          tab: "create",
+          gate: "signup_required"
+        });
+        window.location.replace(`${this.authPage}?${params.toString()}`);
         return false;
       }
     };
@@ -858,30 +897,33 @@
     }
 
     function updateNavigationLocks() {
+      const unlocked = state.isAuthenticated && state.isRegistered;
       const protectedLinks = document.querySelectorAll('a[data-requires-auth="true"]');
       protectedLinks.forEach((link) => {
-        link.classList.toggle("locked-route", !state.isAuthenticated);
-        link.setAttribute("aria-disabled", String(!state.isAuthenticated));
+        link.classList.toggle("locked-route", !unlocked);
+        link.setAttribute("aria-disabled", String(!unlocked));
       });
     }
 
-    function triggerAuthGateBlock(targetHref = "") {
+    function triggerAuthGateBlock(targetHref = "", preferredTab = "create") {
       state.pendingTargetUrl = sanitizeReturnTarget(targetHref) || WORKSPACE_REDIRECT_URL;
       el.gateNotice.classList.add("visible");
       el.authShell.classList.remove("gate-alert");
       void el.authShell.offsetWidth;
       el.authShell.classList.add("gate-alert");
-      switchTab("signin");
-      showToast("Sign in or create an account first to open protected pages.", "info");
-      setTimeout(() => el.loginEmail.focus(), 80);
+      switchTab(preferredTab);
+      showToast("Complete account registration first so your profile is ready for protected pages.", "info");
+      setTimeout(() => {
+        (preferredTab === "create" ? el.regName : el.loginEmail).focus();
+      }, 80);
     }
 
     document.querySelectorAll('a[data-requires-auth="true"]').forEach((link) => {
       link.addEventListener("click", (e) => {
-        const hasActiveUser = Boolean(state.isAuthenticated || auth?.currentUser);
-        if (!hasActiveUser) {
+        const unlocked = state.isAuthenticated && state.isRegistered && Boolean(auth?.currentUser || sessionStorage.getItem(ENCRYPTED_SESSION_KEY));
+        if (!unlocked) {
           e.preventDefault();
-          triggerAuthGateBlock(link.getAttribute("href"));
+          triggerAuthGateBlock(link.getAttribute("href"), "create");
         }
       });
     });
@@ -996,9 +1038,7 @@
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const headers = {
-          Accept: "application/json"
-        };
+        const headers = { Accept: "application/json" };
         if (FIREBASE_SYNC_TOKEN) {
           headers.Authorization = `Bearer ${FIREBASE_SYNC_TOKEN}`;
           headers["X-Firebase-Sync-Key"] = FIREBASE_SYNC_TOKEN;
@@ -1257,7 +1297,7 @@
 
         const mergedProfile = {
           userId: profileData.uid || existingRaw.userId || "HGMA-" + Math.floor(100000 + Math.random() * 900000),
-          developerName: profileData.displayName || existingRaw.developerName || "Account User",
+          developerName: profileData.displayName || existingRaw.developerName || "",
           businessName: profileData.businessName || existingRaw.businessName || "",
           businessId: profileData.businessId ?? existingRaw.businessId ?? "",
           originDate: existingRaw.originDate || originFormatted,
@@ -1267,6 +1307,7 @@
           websiteUrl: existingRaw.websiteUrl || "",
           webhookUrl: existingRaw.webhookUrl || "",
           avatarDataUrl: profileData.photoURL || existingRaw.avatarDataUrl || "",
+          registrationCompleted: hasCompletedRegistrationProfile(profileData),
           settings: {
             publicShare: true,
             autoLicense: true,
@@ -1288,7 +1329,10 @@
             })
           );
         }
-      } catch {}
+        return mergedProfile;
+      } catch {
+        return null;
+      }
     }
 
     async function syncUserProfileAndRoute(user, extraData = {}) {
@@ -1326,15 +1370,16 @@
 
       const dialCode = extraData.countryCode || existing.countryCode || el.regCountryCode?.value || "+234";
       const rawPhone = String(extraData.phone || existing.phoneNumber || "").trim();
+      const displayName = String(extraData.name || existing.displayName || user.displayName || "").trim();
+      const businessName = String(extraData.businessName || existing.businessName || "").trim();
 
       const profileData = {
         uid: user.uid,
         email: user.email || extraData.email || existing.email || "",
-        displayName:
-          String(extraData.name || existing.displayName || user.displayName || "").trim() || "Account User",
+        displayName,
         photoURL: user.photoURL || existing.photoURL || "",
         region: extraData.region || existing.region || state.geoData.regionCode || "NG",
-        businessName: String(extraData.businessName || existing.businessName || "").trim(),
+        businessName,
         businessId: extraData.businessId !== undefined ? (extraData.businessId || null) : (existing.businessId ?? null),
         countryCode: dialCode,
         phoneNumber: rawPhone,
@@ -1345,6 +1390,9 @@
         updatedAt: nowMs,
         createdAt: existing.createdAt || nowMs
       };
+
+      const registered = hasCompletedRegistrationProfile(profileData);
+      profileData.registrationCompleted = registered;
 
       if (firebaseReady && db && user.uid) {
         try {
@@ -1362,11 +1410,27 @@
       } catch {}
 
       state.isAuthenticated = true;
-      el.gateNotice.classList.remove("visible");
+      state.isRegistered = registered;
+      setRegistrationCookie(registered);
       updateNavigationLocks();
-      state.channel?.postMessage({ type: "SESSION_ACTIVE", uid: user.uid });
+      state.channel?.postMessage({ type: "SESSION_ACTIVE", uid: user.uid, registered });
+
+      if (!registered) {
+        el.gateNotice.textContent =
+          "Complete your Full Name and Business / Brand Name below to finish registration and unlock protected pages.";
+        el.gateNotice.classList.add("visible");
+        el.authTabs.style.display = "grid";
+        el.sessionCard.classList.remove("active");
+        switchTab("create");
+        if (displayName) el.regName.value = displayName;
+        if (profileData.email) el.regEmail.value = profileData.email;
+        showToast("Finish your registration profile to unlock workspace pages.", "info");
+        return;
+      }
+
+      el.gateNotice.classList.remove("visible");
       renderAuthenticatedUI(profileData);
-      showToast(`Signed in as ${profileData.displayName}.`, "success");
+      showToast(`Registered & signed in as ${profileData.displayName}.`, "success");
     }
 
     function renderAuthenticatedUI(profile) {
@@ -1383,12 +1447,14 @@
       el.sessionTime.textContent = new Date(profile.lastAuthTimestamp || Date.now()).toLocaleString();
     }
 
-    function renderSignedOutUI() {
+    function renderSignedOutUI(preferCreate = true) {
       state.isAuthenticated = false;
+      state.isRegistered = false;
+      setRegistrationCookie(false);
       updateNavigationLocks();
       el.sessionCard.classList.remove("active");
       el.authTabs.style.display = "grid";
-      switchTab("signin");
+      switchTab(preferCreate ? "create" : "signin");
     }
 
     async function purgeSessionAndSignOut(broadcast = true) {
@@ -1396,6 +1462,7 @@
       try {
         sessionStorage.removeItem(ENCRYPTED_SESSION_KEY);
         sessionStorage.removeItem(CRYPTO_SALT_KEY);
+        setRegistrationCookie(false);
         state.cryptoKey = null;
         state.pendingTargetUrl = null;
 
@@ -1407,8 +1474,8 @@
           state.channel?.postMessage({ type: "SESSION_CLEARED" });
         }
 
-        renderSignedOutUI();
-        showToast("Signed out. Please sign in again to view your data.", "info");
+        renderSignedOutUI(true);
+        showToast("Signed out. Complete registration again before opening protected pages.", "info");
       } finally {
         setBusy(false);
       }
@@ -1418,7 +1485,7 @@
       state.channel.onmessage = async (event) => {
         if (event.data?.type === "SESSION_CLEARED") {
           sessionStorage.removeItem(ENCRYPTED_SESSION_KEY);
-          renderSignedOutUI();
+          renderSignedOutUI(true);
           showToast("Session ended in another tab.", "info");
         } else if (event.data?.type === "SESSION_ACTIVE" && auth?.currentUser) {
           await syncUserProfileAndRoute(auth.currentUser);
@@ -1455,44 +1522,48 @@
       const countryCode = el.regCountryCode.value;
       const phone = el.regPhone.value.trim();
 
-      if (!name || !region || !email || !password || !businessName || !phone) {
-        showToast("Please complete all required fields.", "error");
+      if (!name || !region || !email || !businessName || !phone) {
+        showToast("Please complete all required registration fields.", "error");
         return;
       }
       if (!isValidEmail(email)) {
         showToast("Please enter a valid email address.", "error");
         return;
       }
-      if (password.length < 8) {
-        showToast("Password must be at least 8 characters.", "error");
-        return;
-      }
-      if (password !== confirmPassword) {
-        showToast("Passwords do not match.", "error");
-        return;
-      }
 
       setBusy(true);
-      showToast("Creating your account...", "info");
+      showToast("Completing registration...", "info");
 
       try {
         const activeAuth = await ensureAuthReady();
+        let activeUser = activeAuth.currentUser;
 
-        try {
-          const methods = await fetchSignInMethodsForEmail(activeAuth, email);
-          if (Array.isArray(methods) && methods.length > 0) {
-            throw { code: "auth/email-already-in-use" };
+        if (!activeUser) {
+          if (!password || password.length < 8) {
+            throw { code: "auth/weak-password" };
           }
-        } catch (lookupErr) {
-          if (lookupErr?.code === "auth/email-already-in-use") throw lookupErr;
+          if (password !== confirmPassword) {
+            throw new Error("Passwords do not match.");
+          }
+
+          try {
+            const methods = await fetchSignInMethodsForEmail(activeAuth, email);
+            if (Array.isArray(methods) && methods.length > 0) {
+              throw { code: "auth/email-already-in-use" };
+            }
+          } catch (lookupErr) {
+            if (lookupErr?.code === "auth/email-already-in-use") throw lookupErr;
+          }
+
+          const cred = await createUserWithEmailAndPassword(activeAuth, email, password);
+          activeUser = cred.user;
         }
 
-        const cred = await createUserWithEmailAndPassword(activeAuth, email, password);
         try {
-          await updateProfile(cred.user, { displayName: name });
+          await updateProfile(activeUser, { displayName: name });
         } catch {}
 
-        await syncUserProfileAndRoute(cred.user, {
+        await syncUserProfileAndRoute(activeUser, {
           name,
           region,
           email,
@@ -1547,11 +1618,13 @@
 
         await syncUserProfileAndRoute(cred.user, existing);
 
-        const destination = state.pendingTargetUrl || WORKSPACE_REDIRECT_URL;
-        state.pendingTargetUrl = null;
-        setTimeout(() => {
-          window.location.href = destination;
-        }, 450);
+        if (state.isRegistered) {
+          const destination = state.pendingTargetUrl || WORKSPACE_REDIRECT_URL;
+          state.pendingTargetUrl = null;
+          setTimeout(() => {
+            window.location.href = destination;
+          }, 450);
+        }
       } catch (err) {
         showToast(mapAuthError(err), "error");
       } finally {
@@ -1594,11 +1667,13 @@
         const cred = await signInWithPopup(activeAuth, googleProvider);
         await syncUserProfileAndRoute(cred.user);
 
-        const destination = state.pendingTargetUrl || WORKSPACE_REDIRECT_URL;
-        state.pendingTargetUrl = null;
-        setTimeout(() => {
-          window.location.href = destination;
-        }, 450);
+        if (state.isRegistered) {
+          const destination = state.pendingTargetUrl || WORKSPACE_REDIRECT_URL;
+          state.pendingTargetUrl = null;
+          setTimeout(() => {
+            window.location.href = destination;
+          }, 450);
+        }
       } catch (err) {
         if (
           err?.code === "auth/popup-blocked" ||
@@ -1615,8 +1690,8 @@
     });
 
     el.btnContinueWorkspace.addEventListener("click", () => {
-      if (!state.isAuthenticated && !auth?.currentUser) {
-        triggerAuthGateBlock(WORKSPACE_REDIRECT_URL);
+      if (!state.isAuthenticated || !state.isRegistered || !auth?.currentUser) {
+        triggerAuthGateBlock(WORKSPACE_REDIRECT_URL, "create");
         return;
       }
       window.location.href = state.pendingTargetUrl || WORKSPACE_REDIRECT_URL;
@@ -1625,13 +1700,15 @@
     el.btnSignOut.addEventListener("click", () => purgeSessionAndSignOut(true));
 
     async function bootAuth() {
+      const requestedTab = getQueryParams().get("tab");
+      switchTab(requestedTab === "signin" ? "signin" : "create");
       updateNavigationLocks();
       initGeolocation();
       await getOrCreateAesKey();
 
       const ready = await initFirebase(false);
       if (!ready || !auth) {
-        renderSignedOutUI();
+        renderSignedOutUI(requestedTab !== "signin");
         return;
       }
 
@@ -1655,7 +1732,7 @@
           }
           await syncUserProfileAndRoute(user, existing);
         } else {
-          renderSignedOutUI();
+          renderSignedOutUI(requestedTab !== "signin");
         }
       });
     }
