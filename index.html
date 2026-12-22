@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070B14" />
-  <meta name="description" content="GENIUS HGMA — Ask Once. Get The Perfect Answer. Link your website brain, manage scopes, and run offline subject packs." />
+  <meta name="description" content="GENIUS HGMA — Ask Once. Get The Perfect Answer. Link your website brain, manage API scopes, run offline subject packs, and use natural voice delivery." />
   <title>GENIUS HGMA — Developer Architecture &amp; AI Brain</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -184,6 +184,74 @@
       margin-bottom: 1rem;
     }
 
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.6rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 1.35rem;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #041016;
+      border: 1px solid var(--teal);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: var(--bg-1);
+      color: var(--fg);
+      border: 1px solid var(--line);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--bg-2);
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1.85rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .status-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ok);
+    }
+
     /* Deep Narrative Sections */
     .doc-section {
       margin-bottom: 3.75rem;
@@ -209,17 +277,44 @@
       margin-bottom: 1.2rem;
     }
 
+    .code-wrap {
+      position: relative;
+      margin: 1.25rem 0 1.4rem;
+    }
+
     .code-panel {
       background: #060911;
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 1.2rem 1.35rem;
+      padding-right: 4.8rem;
       font-family: var(--font-mono);
       font-size: 0.85rem;
       color: #cbd5e1;
       overflow-x: auto;
       white-space: pre;
-      margin: 1.25rem 0 1.4rem;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      background: var(--bg-1);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.3rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .copy-btn:hover,
+    .copy-btn.copied {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--bg-2);
     }
 
     /* Swiping Auto-Scaling Market / Quota Price Bubble */
@@ -594,6 +689,18 @@
         <strong>Public</strong> projects so other builders and visitors can explore, ask about them, and integrate
         through controlled API permissions.
       </p>
+
+      <div class="hero-actions">
+        <a href="./HOW-TO-REGISTER/auth.html" class="btn-primary">Get Started Free</a>
+        <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="btn-secondary">Open AI Lab</a>
+        <a href="./webpage_asset/documentation.html" class="btn-secondary">Read Docs</a>
+      </div>
+
+      <div class="status-strip" aria-label="Platform Highlights">
+        <span class="status-item"><span class="status-dot"></span>Offline Packs Ready</span>
+        <span class="status-item"><span class="status-dot"></span>Client-Side AES-GCM &amp; SHA-256</span>
+        <span class="status-item"><span class="status-dot"></span>Voice &amp; Math Engines Linked</span>
+      </div>
     </section>
 
     <section class="doc-section" id="website-brain">
@@ -618,7 +725,9 @@
         Requests are checked against authorized domains, active permission switches (<code>read</code>,
         <code>write</code>, <code>approve</code>), and subject/voice boundaries before execution completes.
       </p>
-      <div class="code-panel">// Sample API Configuration (Placeholder Values Only)
+      <div class="code-wrap">
+        <button type="button" class="copy-btn" id="copyConfigBtn" aria-label="Copy sample configuration">Copy</button>
+        <div class="code-panel" id="sampleConfig">// Sample API Configuration (Placeholder Values Only)
 {
   "project": "linked-site-brain",
   "visibility": "public",
@@ -626,9 +735,11 @@
   "permissions": ["read", "write", "approve"],
   "allowedDomains": ["genius-hgma.pages.dev", "gomution.pages.dev"]
 }</div>
+      </div>
       <p>
-        This layered check keeps requests predictable across your web properties while working cleanly alongside
-        <strong>Gomution</strong> (<code>gomution.pages.dev</code>) and your workspace modules.
+        Manage active credentials in your <a href="./developer/API-KEYS/api-keys.html"><code>API Keys</code></a>
+        workspace. This layered check keeps requests predictable across your web properties while working cleanly
+        alongside <strong>Gomution</strong> (<code>gomution.pages.dev</code>) and your workspace modules.
       </p>
     </section>
 
@@ -683,13 +794,15 @@
     <section class="doc-section" id="offline-packs">
       <h2>4. Offline Subject Packs &amp; Voice Delivery</h2>
       <p>
-        Through <code>download.js</code>, users and developers can package discrete subject material for offline use so
-        answers remain accessible even when network connectivity drops or bandwidth is tight. Once stored locally,
-        selected subjects can run without waiting on a roundtrip for every lookup.
+        Through <code>./data/downloader_file.js</code>, users and developers can package discrete subject material
+        (<code>branch_01</code> through <code>branch_13</code>) for offline use so answers remain accessible even when
+        network connectivity drops or bandwidth is tight. Once stored locally, selected subjects can run without waiting
+        on a roundtrip for every lookup.
       </p>
       <p>
-        Answers can also pair text responses with spoken voice playback and multi-language/explanation modes, giving
-        developers and learners flexible ways to read, listen, and test workflows across devices.
+        Answers also pair text responses with spoken voice playback via <code>webpage_asset/vioce/</code> and
+        <code>Memory/English/language_transcription.js</code>, giving developers and learners flexible ways to read,
+        listen, and test workflows across devices.
       </p>
     </section>
   </main>
@@ -729,6 +842,7 @@
         <ul>
           <li><a href="./HOW-TO-REGISTER/auth.html">Sign Up / Sign In</a></li>
           <li><a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">GENIUS HGMA AI Lab</a></li>
+          <li><a href="./developer/API-KEYS/api-keys.html">API Keys &amp; Scopes</a></li>
           <li><a href="./developer/Subscription/billing_subscription.html">Billing &amp; Subscription</a></li>
         </ul>
       </div>
@@ -738,7 +852,8 @@
         <ul>
           <li><a href="#website-brain">Link Your Website Brain</a></li>
           <li><a href="#quotas">Quotas &amp; Pricing Bubbles</a></li>
-          <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="./webpage_asset/documentation.html">Full Documentation</a></li>
+          <li><a href="./developer/Developer_Entrey/terms &amp; conditions.html">Terms &amp; Conditions</a></li>
         </ul>
       </div>
     </div>
@@ -769,7 +884,7 @@
             <li><a href="#website-brain">Public / Private Visibility</a></li>
             <li><a href="#access-routing">API Keys &amp; Allowed Domains</a></li>
             <li><a href="#quotas">Quota &amp; Billing Bubbles</a></li>
-            <li><a href="#offline-packs">Offline Packs (download.js)</a></li>
+            <li><a href="#offline-packs">Offline Packs (data/downloader_file.js)</a></li>
           </ul>
         </li>
 
@@ -781,6 +896,8 @@
           <ul class="branch-items">
             <li><a href="./HOW-TO-REGISTER/auth.html">Developer Sign Up / Sign In</a></li>
             <li><a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">AI Lab Workspace</a></li>
+            <li><a href="./developer/GENIUSHGMA_AI/explore.html">Explore Public Projects</a></li>
+            <li><a href="./developer/API-KEYS/api-keys.html">Manage API Keys</a></li>
             <li><a href="./developer/Subscription/billing_subscription.html">Subscription &amp; Billing</a></li>
           </ul>
         </li>
@@ -793,7 +910,8 @@
           <ul class="branch-items">
             <li><a href="https://gomution.pages.dev" target="_blank" rel="noopener">Gomution Portal</a></li>
             <li><a href="https://g-tech-antho-flock.netlify.app" target="_blank" rel="noopener">G-Tech AnthoFlock Community</a></li>
-            <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="./webpage_asset/documentation.html">Platform Documentation</a></li>
+            <li><a href="./developer/Developer_Entrey/terms &amp; conditions.html">Terms &amp; Conditions</a></li>
           </ul>
         </li>
       </ul>
@@ -809,13 +927,46 @@
     (function () {
       "use strict";
 
-      // Brightness toggle
+      // Brightness toggle with localStorage persistence
       const brightnessBtn = document.getElementById("brightnessBtn");
-      brightnessBtn.addEventListener("click", () => {
-        const isBright = document.documentElement.classList.toggle("bright-mode");
+      const BRIGHT_KEY = "hgma_bright_mode_v1";
+
+      function applyBrightness(isBright) {
+        document.documentElement.classList.toggle("bright-mode", isBright);
         brightnessBtn.classList.toggle("active", isBright);
         brightnessBtn.setAttribute("aria-pressed", String(isBright));
+      }
+
+      try {
+        applyBrightness(localStorage.getItem(BRIGHT_KEY) === "true");
+      } catch (_) {}
+
+      brightnessBtn.addEventListener("click", () => {
+        const isBright = !document.documentElement.classList.contains("bright-mode");
+        applyBrightness(isBright);
+        try {
+          localStorage.setItem(BRIGHT_KEY, String(isBright));
+        } catch (_) {}
       });
+
+      // One-click copy for sample API configuration
+      const copyConfigBtn = document.getElementById("copyConfigBtn");
+      const sampleConfig = document.getElementById("sampleConfig");
+      if (copyConfigBtn && sampleConfig) {
+        copyConfigBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(sampleConfig.textContent);
+            copyConfigBtn.textContent = "Copied";
+            copyConfigBtn.classList.add("copied");
+            setTimeout(() => {
+              copyConfigBtn.textContent = "Copy";
+              copyConfigBtn.classList.remove("copied");
+            }, 1800);
+          } catch (_) {
+            copyConfigBtn.textContent = "Failed";
+          }
+        });
+      }
 
       // Tree drawer controls
       const drawer = document.getElementById("treeDrawer");
