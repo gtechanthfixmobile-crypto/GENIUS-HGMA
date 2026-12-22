@@ -219,9 +219,15 @@
       transition: transform 0.2s var(--ease), opacity 0.2s ease;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       transform: translateY(-1px);
       opacity: 0.95;
+    }
+
+    .btn-primary:disabled,
+    .btn-secondary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -237,7 +243,7 @@
       transition: border-color 0.2s ease, color 0.2s ease;
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       border-color: var(--gold);
       color: var(--gold);
     }
@@ -337,7 +343,7 @@
       </div>
     </a>
 
-    <a href="./developer_signup.html" class="nav-link">Need an account? Sign Up</a>
+    <a href="./developer_siginup.html" class="nav-link">Need an account? Sign Up</a>
   </header>
 
   <main class="wrap">
@@ -345,8 +351,8 @@
       <span class="kicker">Workspace Authentication</span>
       <h1>Sign In to Developer Floor</h1>
       <p class="lead">
-        Sign in with your registered developer email and password to manage linked website brains, API keys, and
-        quota tiers.
+        Sign in with your registered developer email and password to sync with Firebase, manage linked website brains,
+        API keys, and quota tiers.
       </p>
 
       <form class="form-grid" id="devSigninForm" novalidate>
@@ -361,7 +367,7 @@
         </div>
 
         <div class="btn-row">
-          <button type="submit" class="btn-primary">Sign In</button>
+          <button type="submit" class="btn-primary" id="signInBtn">Sign In</button>
           <button type="button" class="btn-secondary" id="signOutBtn">Sign Out</button>
         </div>
 
@@ -372,11 +378,11 @@
     <aside class="card">
       <h2 class="side-title">Active Session Status</h2>
       <div class="session-panel" id="sessionPanel">
-        No active developer session found. Register via <code>developer_signup.html</code> or sign in on the left.
+        No active developer session found. Register via <code>developer_siginup.html</code> or sign in on the left.
       </div>
 
       <div class="quick-links">
-        <a href="./developer_signup.html">&rarr; Create New Developer Account</a>
+        <a href="./developer_siginup.html">&rarr; Create New Developer Account</a>
         <a href="../API-KEYS/api-keys.html">&rarr; Open API Keys &amp; Domain Config</a>
         <a href="../GENIUSHGMA_AI/genius-hgma-ai-lab.html">&rarr; Open GENIUS HGMA AI Lab</a>
         <a href="../Subscription/billing_subscription.html">&rarr; View Billing &amp; Subscription</a>
@@ -390,74 +396,252 @@
     <div><a href="https://gomution.pages.dev" target="_blank" rel="noopener">gomution.pages.dev</a></div>
   </footer>
 
-  <script>
-    (function () {
-      "use strict";
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      get,
+      update
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-      const ACCOUNTS_KEY = "hgma_developer_accounts_v1";
-      const SESSION_KEY = "hgma_active_developer_v1";
+    const ACCOUNTS_KEY = "hgma_developer_accounts_v1";
+    const SESSION_KEY = "hgma_active_developer_v1";
+    const PROFILE_STORAGE_KEY = "hgma_creator_profile_v1";
+    const ENCRYPTED_SESSION_KEY = "hgme_enc_session_v1";
+    const CACHED_CONFIG_KEY = "hgma_cached_fb_cfg_v1";
+    const CHANNEL_NAME = "hgme_auth_sync_v1";
+    const REG_COOKIE_NAME = "hgma_reg_ok";
+    const FIREBASE_SYNC_TOKEN = "3245PRcbde@";
 
-      const form = document.getElementById("devSigninForm");
-      const statusBox = document.getElementById("signinStatus");
-      const sessionPanel = document.getElementById("sessionPanel");
-      const signOutBtn = document.getElementById("signOutBtn");
+    const EDGE_CONFIG_ENDPOINTS = [
+      "/api/firebase-synch",
+      "/firebase-synch",
+      "/functions/firebase-synch",
+      "/functions/firebase_synch",
+      "../../firebase-synch"
+    ];
 
-      function showStatus(type, msg) {
-        statusBox.className = "status-box " + type;
-        statusBox.textContent = msg;
+    const form = document.getElementById("devSigninForm");
+    const signInBtn = document.getElementById("signInBtn");
+    const signOutBtn = document.getElementById("signOutBtn");
+    const statusBox = document.getElementById("signinStatus");
+    const sessionPanel = document.getElementById("sessionPanel");
+
+    const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    let auth = null;
+    let db = null;
+    let firebaseReady = false;
+
+    function sanitizeReturnTarget(raw) {
+      if (!raw || typeof raw !== "string") return null;
+      const trimmed = raw.trim();
+      if (!trimmed || trimmed.startsWith("//") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+        return null;
       }
-
-      function readAccounts() {
-        try {
-          const raw = localStorage.getItem(ACCOUNTS_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (_err) {
-          return [];
-        }
+      if (trimmed.startsWith("/") || trimmed.startsWith("./") || trimmed.startsWith("../")) {
+        return trimmed;
       }
+      return null;
+    }
 
-      function readSession() {
-        try {
-          const raw = localStorage.getItem(SESSION_KEY);
-          return raw ? JSON.parse(raw) : null;
-        } catch (_err) {
-          return null;
-        }
+    const nextTarget = sanitizeReturnTarget(new URLSearchParams(window.location.search).get("next"));
+
+    function setRegistrationCookie(active) {
+      try {
+        const secure = window.location.protocol === "https:" ? "; Secure" : "";
+        document.cookie = active
+          ? `${REG_COOKIE_NAME}=1; Path=/; Max-Age=2592000; SameSite=Lax${secure}`
+          : `${REG_COOKIE_NAME}=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
+      } catch {}
+    }
+
+    function showStatus(type, msg) {
+      statusBox.className = "status-box " + type;
+      statusBox.textContent = msg;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function readAccounts() {
+      try {
+        const raw = localStorage.getItem(ACCOUNTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
       }
+    }
 
-      function renderSession() {
-        const session = readSession();
-        if (!session) {
-          sessionPanel.innerHTML =
-            "No active developer session found. Sign in with an account created on <code>developer_signup.html</code>.";
-          return;
-        }
+    function readSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
 
+    function syncSessionArtifacts(sessionData) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+
+      try {
+        const existingProfile = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY)) || {};
+        const mergedProfile = {
+          ...existingProfile,
+          userId: sessionData.id || existingProfile.userId || "",
+          developerName: sessionData.name || existingProfile.developerName || "",
+          businessName: sessionData.brand || existingProfile.businessName || "",
+          email: sessionData.email || existingProfile.email || "",
+          websiteUrl: sessionData.websiteUrl || existingProfile.websiteUrl || "",
+          registrationCompleted: Boolean(sessionData.name && sessionData.brand && sessionData.email)
+        };
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(mergedProfile));
+      } catch {}
+
+      try {
+        const payload = btoa(unescape(encodeURIComponent(JSON.stringify(sessionData))));
+        sessionStorage.setItem(ENCRYPTED_SESSION_KEY, JSON.stringify({ fallback: true, data: payload }));
+      } catch {}
+
+      setRegistrationCookie(Boolean(sessionData.name && sessionData.brand && sessionData.email));
+      channel?.postMessage({ type: "SESSION_ACTIVE", uid: sessionData.id, registered: true });
+    }
+
+    function renderSession() {
+      const session = readSession();
+      if (!session) {
         sessionPanel.innerHTML =
-          "<div><strong>Signed in as:</strong> " + escapeHtml(session.name || "Developer") + "</div>" +
-          "<div><strong>Brand:</strong> " + escapeHtml(session.brand || "Unset") + "</div>" +
-          "<div><strong>Email:</strong> " + escapeHtml(session.email || "") + "</div>" +
-          "<div><strong>Linked Site:</strong> <code>" + escapeHtml(session.websiteUrl || "None") + "</code></div>" +
-          "<div><strong>Visibility:</strong> " + escapeHtml(session.visibility || "public") + "</div>";
+          "No active developer session found. Register via <code>developer_siginup.html</code> or sign in on the left.";
+        return;
       }
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+      sessionPanel.innerHTML =
+        "<div><strong>Signed in as:</strong> " + escapeHtml(session.name || "Developer") + "</div>" +
+        "<div><strong>Brand:</strong> " + escapeHtml(session.brand || "Unset") + "</div>" +
+        "<div><strong>Email:</strong> " + escapeHtml(session.email || "") + "</div>" +
+        "<div><strong>Linked Site:</strong> <code>" + escapeHtml(session.websiteUrl || "None") + "</code></div>" +
+        "<div><strong>Visibility:</strong> " + escapeHtml(session.visibility || "public") + "</div>";
+    }
+
+    function normalizeConfig(rawPayload) {
+      if (!rawPayload || typeof rawPayload !== "object") return null;
+      const src = rawPayload.config || rawPayload.firebaseConfig || rawPayload;
+      const apiKey = String(src.apiKey || "").trim();
+      if (!apiKey || apiKey.length < 20 || apiKey.startsWith("YOUR_")) return null;
+      return {
+        apiKey,
+        authDomain: String(src.authDomain || "geniushgma.firebaseapp.com").trim(),
+        databaseURL: String(src.databaseURL || "https://geniushgma-default-rtdb.firebaseio.com").trim(),
+        projectId: String(src.projectId || "geniushgma").trim(),
+        storageBucket: String(src.storageBucket || "geniushgma.appspot.com").trim(),
+        messagingSenderId: String(src.messagingSenderId || "").trim(),
+        appId: String(src.appId || "").trim()
+      };
+    }
+
+    async function initFirebase() {
+      let cfg = normalizeConfig(window.__HGMA_FIREBASE_CONFIG__);
+      if (!cfg) {
+        for (const url of EDGE_CONFIG_ENDPOINTS) {
+          try {
+            const headers = { Accept: "application/json" };
+            if (FIREBASE_SYNC_TOKEN) {
+              headers.Authorization = `Bearer ${FIREBASE_SYNC_TOKEN}`;
+              headers["X-Firebase-Sync-Key"] = FIREBASE_SYNC_TOKEN;
+            }
+            const res = await fetch(url, { headers, cache: "no-store" });
+            if (!res.ok) continue;
+            const parsed = await res.json();
+            cfg = normalizeConfig(parsed);
+            if (cfg) {
+              window.__HGMA_FIREBASE_CONFIG__ = cfg;
+              try { localStorage.setItem(CACHED_CONFIG_KEY, JSON.stringify(cfg)); } catch {}
+              break;
+            }
+          } catch {}
+        }
+      }
+      if (!cfg) {
+        try {
+          cfg = normalizeConfig(JSON.parse(localStorage.getItem(CACHED_CONFIG_KEY) || "null"));
+        } catch {}
+      }
+      if (!cfg) return false;
+
+      const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+      auth = getAuth(app);
+      db = getDatabase(app);
+      firebaseReady = true;
+      return true;
+    }
+
+    function setBusy(busy) {
+      signInBtn.disabled = busy;
+      signOutBtn.disabled = busy;
+      signInBtn.textContent = busy ? "Signing In..." : "Sign In";
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const email = document.getElementById("signinEmail").value.trim().toLowerCase();
+      const password = document.getElementById("signinPassword").value;
+
+      if (!email || !password) {
+        showStatus("err", "Enter both your email address and password.");
+        return;
       }
 
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
+      setBusy(true);
+      try {
+        await initFirebase();
 
-        const email = document.getElementById("signinEmail").value.trim().toLowerCase();
-        const password = document.getElementById("signinPassword").value;
+        if (firebaseReady && auth) {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          let dbRecord = {};
+          if (db) {
+            try {
+              const snap = await get(ref(db, `developers/${cred.user.uid}`));
+              if (snap.exists()) dbRecord = snap.val() || {};
+            } catch {}
+          }
 
-        if (!email || !password) {
-          showStatus("err", "Enter both your email address and password.");
+          const activeSession = {
+            id: cred.user.uid,
+            name: dbRecord.name || cred.user.displayName || "Developer",
+            brand: dbRecord.brand || dbRecord.businessName || "Unset",
+            email: cred.user.email || email,
+            websiteUrl: dbRecord.websiteUrl || "",
+            visibility: dbRecord.visibility || "public",
+            signedInAt: new Date().toISOString()
+          };
+
+          if (db) {
+            try {
+              await update(ref(db, `developers/${cred.user.uid}`), { lastSignInAt: activeSession.signedInAt });
+            } catch {}
+          }
+
+          syncSessionArtifacts(activeSession);
+          renderSession();
+          showStatus("ok", "Signed in via Firebase as " + activeSession.name + ".");
+          if (nextTarget) {
+            setTimeout(() => { window.location.href = nextTarget; }, 450);
+          }
           return;
         }
 
@@ -481,18 +665,57 @@
           signedInAt: new Date().toISOString()
         };
 
-        localStorage.setItem(SESSION_KEY, JSON.stringify(activeSession));
+        syncSessionArtifacts(activeSession);
         renderSession();
         showStatus("ok", "Signed in as " + match.name + ". Linked website brain: " + match.websiteUrl + ".");
-      });
+        if (nextTarget) {
+          setTimeout(() => { window.location.href = nextTarget; }, 450);
+        }
+      } catch (err) {
+        showStatus("err", err?.message || "Authentication failed.");
+      } finally {
+        setBusy(false);
+      }
+    });
 
-      signOutBtn.addEventListener("click", function () {
-        localStorage.removeItem(SESSION_KEY);
-        renderSession();
-        showStatus("ok", "Signed out of active developer session.");
-      });
-
+    signOutBtn.addEventListener("click", async function () {
+      setBusy(true);
+      try {
+        if (firebaseReady && auth?.currentUser) {
+          await signOut(auth);
+        }
+      } catch {}
+      localStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(ENCRYPTED_SESSION_KEY);
+      setRegistrationCookie(false);
+      channel?.postMessage({ type: "SESSION_CLEARED" });
       renderSession();
+      showStatus("ok", "Signed out of active developer session.");
+      setBusy(false);
+    });
+
+    (async () => {
+      renderSession();
+      const ok = await initFirebase();
+      if (ok && auth) {
+        onAuthStateChanged(auth, (user) => {
+          if (!user) return;
+          const current = readSession();
+          if (!current || current.id !== user.uid) {
+            const hydrated = {
+              id: user.uid,
+              name: user.displayName || "Developer",
+              brand: current?.brand || "Unset",
+              email: user.email || "",
+              websiteUrl: current?.websiteUrl || "",
+              visibility: current?.visibility || "public",
+              signedInAt: new Date().toISOString()
+            };
+            syncSessionArtifacts(hydrated);
+            renderSession();
+          }
+        });
+      }
     })();
   </script>
 </body>
