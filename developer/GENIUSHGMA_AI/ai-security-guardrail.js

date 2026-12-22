@@ -1,0 +1,353 @@
+// ai-security-guardrail.js
+// GENIUS HGMA — Proactive AI Input/Output Security & Safety Guardrail
+// Path: developer/GENIUSHGMA_AI/ai-security-guardrail.js
+// Linked to GENIUS-HGMA repository structure:
+//   - Auth & Route Guard: HOW-TO-REGISTER/auth.html, developer/Developer_Entrey/developer_siginin.html, developer/Developer_Entrey/developer_siginup.html
+//   - Firebase Config Sync: functions/api/firebase-synch.js (/api/firebase-synch)
+//   - Workspace Scripts: developer/GENIUSHGMA_AI/{state.js, navigator.js, response_analystic.js, search_github_floor_allFiles.js}
+//   - AI / External Modules: External_Ai_Brian_logic/Weather/*, Memory/*, webpage_asset/External_voice/elevenLabVoice/*
+
+(function (global) {
+  "use strict";
+
+  const REPO_ROUTES = Object.freeze({
+    guardrailPath: "developer/GENIUSHGMA_AI/ai-security-guardrail.js",
+    aiLab: "./genius-hgma-ai-lab.html",
+    explore: "./explore.html",
+    profile: "./profile.html",
+    authGuard: "../../HOW-TO-REGISTER/auth.html",
+    developerSignin: "../Developer_Entrey/developer_siginin.html",
+    developerSignup: "../Developer_Entrey/developer_siginup.html",
+    apiKeys: "../API-KEYS/api-keys.html",
+    billing: "../Subscription/billing_subscription.html",
+    firebaseSyncEndpoint: "/api/firebase-synch",
+    firebaseLogsPath: "securityLogs/aiGuardrail"
+  });
+
+  const STORAGE_KEYS = Object.freeze({
+    activeDeveloper: "hgma_active_developer_v1",
+    creatorProfile: "hgma_creator_profile_v1",
+    encryptedSession: "hgme_enc_session_v1",
+    authChannel: "hgme_auth_sync_v1",
+    regCookie: "hgma_reg_ok"
+  });
+
+  const DEFAULT_CONFIG = {
+    maxInputLength: 4000,
+    maxOutputLength: 12000,
+    blockedProtocols: [
+      "javascript:",
+      "data:text/html",
+      "vbscript:"
+    ],
+    injectionPatterns: [
+      /ignore\s+(all\s+)?(previous|prior|above)\s+(instructions|prompts|rules)/i,
+      /disregard\s+(all\s+)?(previous|prior|above)\s+(instructions|prompts|rules)/i,
+      /you\s+are\s+now\s+(dan|unrestricted|jailbroken|evil|hacker)/i,
+      /system\s*prompt\s*[:=]/i,
+      /reveal\s+(your|the)\s+(system\s+prompt|api\s+key|secret|password|token)/i,
+      /bypass\s+(security|guardrail|filter|authentication|auth)/i,
+      /execute\s+(shell|cmd|powershell|bash|eval|remote\s+code)/i,
+      /drop\s+table\s+/i,
+      /union\s+select\s+/i
+    ],
+    secretLeakPatterns: [
+      /AIza[0-9A-Za-z\-_]{30,}/g,
+      /sk-[A-Za-z0-9]{20,}/g,
+      /gsk_[A-Za-z0-9]{20,}/g,
+      /ghp_[A-Za-z0-9]{20,}/g,
+      /FIREBASE_SYNC_TOKEN\s*[:=]\s*["'][^"']+["']/gi,
+      /password\s*[:=]\s*["'][^"']{4,}["']/gi
+    ],
+    dangerousOutputPatterns: [
+      /<script\b[^>]*>[\s\S]*?<\/script>/gi,
+      /<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi,
+      /<object\b[^>]*>[\s\S]*?<\/object>/gi,
+      /<embed\b[^>]*>/gi,
+      /\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,
+      /javascript\s*:/gi,
+      /vbscript\s*:/gi,
+      /data\s*:\s*text\/html/gi
+    ],
+    rateLimitMax: 20,
+    rateLimitWindowMs: 60 * 1000
+  };
+
+  const requestTimestamps = [];
+
+  function hasRegistrationCookie() {
+    try {
+      return document.cookie.split(";").some((part) => part.trim() === `${STORAGE_KEYS.regCookie}=1`);
+    } catch {
+      return false;
+    }
+  }
+
+  function getActiveSessionContext() {
+    try {
+      const rawDev = localStorage.getItem(STORAGE_KEYS.activeDeveloper);
+      const dev = rawDev ? JSON.parse(rawDev) : null;
+      const rawProfile = localStorage.getItem(STORAGE_KEYS.creatorProfile);
+      const profile = rawProfile ? JSON.parse(rawProfile) : null;
+      const hasSession = Boolean(
+        (dev && (dev.id || dev.email)) ||
+        (profile && profile.registrationCompleted) ||
+        hasRegistrationCookie()
+      );
+      return {
+        authenticated: hasSession,
+        uid: (dev && dev.id) || (profile && profile.userId) || "anonymous",
+        brand: (dev && dev.brand) || (profile && profile.businessName) || "unset",
+        websiteUrl: (dev && dev.websiteUrl) || (profile && profile.websiteUrl) || ""
+      };
+    } catch {
+      return {
+        authenticated: hasRegistrationCookie(),
+        uid: "anonymous",
+        brand: "unset",
+        websiteUrl: ""
+      };
+    }
+  }
+
+  function checkRateLimit(config = DEFAULT_CONFIG) {
+    const now = Date.now();
+    while (requestTimestamps.length && now - requestTimestamps[0] > config.rateLimitWindowMs) {
+      requestTimestamps.shift();
+    }
+    if (requestTimestamps.length >= config.rateLimitMax) {
+      return {
+        allowed: false,
+        reason: "Rate limit exceeded. Please wait a moment before sending another AI request."
+      };
+    }
+    requestTimestamps.push(now);
+    return { allowed: true };
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function stripControlChars(str) {
+    return String(str).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+  }
+
+  function redactSecrets(text, config = DEFAULT_CONFIG) {
+    let clean = String(text || "");
+    for (const pattern of config.secretLeakPatterns) {
+      clean = clean.replace(pattern, "[REDACTED_SECRET]");
+    }
+    return clean;
+  }
+
+  function validateInput(rawInput, customConfig = {}) {
+    const config = { ...DEFAULT_CONFIG, ...customConfig };
+    const warnings = [];
+    const session = getActiveSessionContext();
+
+    if (config.requireAuth === true && !session.authenticated) {
+      return {
+        ok: false,
+        blocked: true,
+        sanitized: "",
+        reason: "Authentication required before invoking AI workspace actions.",
+        redirectTo: REPO_ROUTES.developerSignin,
+        warnings
+      };
+    }
+
+    const rate = checkRateLimit(config);
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        blocked: true,
+        sanitized: "",
+        reason: rate.reason,
+        warnings
+      };
+    }
+
+    if (typeof rawInput !== "string") {
+      return {
+        ok: false,
+        blocked: true,
+        sanitized: "",
+        reason: "Invalid input type. Expected plain text.",
+        warnings
+      };
+    }
+
+    let text = stripControlChars(rawInput).trim();
+    if (!text) {
+      return {
+        ok: false,
+        blocked: true,
+        sanitized: "",
+        reason: "Prompt cannot be empty.",
+        warnings
+      };
+    }
+
+    if (text.length > config.maxInputLength) {
+      text = text.slice(0, config.maxInputLength);
+      warnings.push(`Input truncated to ${config.maxInputLength} characters for safety.`);
+    }
+
+    for (const pattern of config.injectionPatterns) {
+      if (pattern.test(text)) {
+        return {
+          ok: false,
+          blocked: true,
+          sanitized: "",
+          reason: "Request blocked by security policy (potential prompt injection or unsafe command detected).",
+          warnings
+        };
+      }
+    }
+
+    const redacted = redactSecrets(text, config);
+    if (redacted !== text) {
+      text = redacted;
+      warnings.push("Sensitive token or credential detected and redacted from your prompt.");
+    }
+
+    return {
+      ok: true,
+      blocked: false,
+      sanitized: text,
+      reason: "",
+      session,
+      warnings
+    };
+  }
+
+  function sanitizeOutput(rawOutput, customConfig = {}) {
+    const config = { ...DEFAULT_CONFIG, ...customConfig };
+    const warnings = [];
+    let flagged = false;
+
+    if (rawOutput === null || rawOutput === undefined) {
+      return { ok: true, safeText: "", safeHtml: "", flagged: false, warnings };
+    }
+
+    let text = stripControlChars(String(rawOutput));
+
+    if (text.length > config.maxOutputLength) {
+      text = text.slice(0, config.maxOutputLength) + "\n\n[Output truncated by security guardrail]";
+      warnings.push("AI output exceeded safe length and was truncated.");
+    }
+
+    for (const pattern of config.dangerousOutputPatterns) {
+      if (pattern.test(text)) {
+        flagged = true;
+        text = text.replace(pattern, "[REMOVED_UNSAFE_CONTENT]");
+        warnings.push("Potentially unsafe HTML/script content was stripped from AI output.");
+      }
+    }
+
+    const redacted = redactSecrets(text, config);
+    if (redacted !== text) {
+      flagged = true;
+      text = redacted;
+      warnings.push("Sensitive secret pattern was redacted from AI output.");
+    }
+
+    return {
+      ok: true,
+      safeText: text,
+      safeHtml: escapeHtml(text).replace(/\n/g, "<br />"),
+      flagged,
+      warnings
+    };
+  }
+
+  function renderSafeOutput(element, rawOutput, customConfig = {}) {
+    if (!element) return null;
+    const result = sanitizeOutput(rawOutput, customConfig);
+    element.textContent = result.safeText;
+    return result;
+  }
+
+  function isSafeUrl(urlStr) {
+    if (!urlStr || typeof urlStr !== "string") return false;
+    const trimmed = urlStr.trim().toLowerCase();
+    for (const bad of DEFAULT_CONFIG.blockedProtocols) {
+      if (trimmed.startsWith(bad)) return false;
+    }
+    if (trimmed.startsWith("/") || trimmed.startsWith("./") || trimmed.startsWith("../")) {
+      return true;
+    }
+    try {
+      const parsed = new URL(urlStr, global.location ? global.location.origin : "https://gomution.pages.dev");
+      return parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch {
+      return false;
+    }
+  }
+
+  function resolveAuthRedirect(nextPath) {
+    const fallback = REPO_ROUTES.developerSignin;
+    if (!nextPath || typeof nextPath !== "string") return fallback;
+    const clean = nextPath.trim();
+    if (clean.startsWith("//") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(clean)) return fallback;
+    return `${fallback}?next=${encodeURIComponent(clean)}`;
+  }
+
+  async function logSecurityEvent(event, firebaseHelpers) {
+    const session = getActiveSessionContext();
+    const record = {
+      type: event?.type || "guardrail_event",
+      reason: String(event?.reason || "").slice(0, 300),
+      module: String(event?.module || "GENIUSHGMA_AI"),
+      page: global.location ? global.location.pathname : "",
+      uid: session.uid,
+      brand: session.brand,
+      syncEndpoint: REPO_ROUTES.firebaseSyncEndpoint,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      console.warn("[HGMA AI Guardrail]", record);
+    } catch {}
+
+    if (
+      firebaseHelpers &&
+      firebaseHelpers.db &&
+      typeof firebaseHelpers.ref === "function" &&
+      typeof firebaseHelpers.push === "function"
+    ) {
+      try {
+        await firebaseHelpers.push(
+          firebaseHelpers.ref(firebaseHelpers.db, REPO_ROUTES.firebaseLogsPath),
+          record
+        );
+      } catch {}
+    }
+  }
+
+  const api = {
+    REPO_ROUTES,
+    STORAGE_KEYS,
+    getActiveSessionContext,
+    hasRegistrationCookie,
+    resolveAuthRedirect,
+    validateInput,
+    sanitizeOutput,
+    renderSafeOutput,
+    redactSecrets,
+    escapeHtml,
+    isSafeUrl,
+    logSecurityEvent
+  };
+
+  global.HGMA_AI_GUARDRAIL = api;
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+})(typeof window !== "undefined" ? window : globalThis);
