@@ -249,6 +249,25 @@
       padding: 1.75rem 1.2rem 5rem;
     }
 
+    .guard-banner {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.78rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      background: rgba(248, 113, 113, 0.12);
+      color: #fecaca;
+      font-size: 0.85rem;
+    }
+
+    .guard-banner.open {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
     .mode-bar {
       display: flex;
       gap: 0.45rem;
@@ -308,6 +327,11 @@
 
     .turn-item.ai-turn {
       border-left: 3px solid var(--teal);
+    }
+
+    .turn-item.alert-turn {
+      border-left: 3px solid var(--gold);
+      color: #fde68a;
     }
 
     .turn-head {
@@ -524,6 +548,7 @@
       border-bottom: 1px solid var(--line);
     }
   </style>
+  <script src="./ai-security-guardrail.js"></script>
 </head>
 <body>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -558,6 +583,14 @@
   </header>
 
   <main class="lab-shell">
+    <div class="guard-banner" id="guardBanner" role="alert">
+      <span id="guardBannerText">Session verification required for protected AI actions.</span>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <a href="../Developer_Entrey/developer_siginin.html?next=./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="nav-pill">Sign In</a>
+        <a href="../../HOW-TO-REGISTER/auth.html" class="nav-pill">Auth Guard</a>
+      </div>
+    </div>
+
     <div class="status-strip">
       <span id="liveSyncNote">Sync: Local</span>
       <span id="liveQuotaNote">Credits: 10,000 &bull; Storage: 4.2 / 100 MB</span>
@@ -581,7 +614,7 @@
           </div>
           <div>Ask about your linked website brain, project visibility, licenses, or storage quotas. Tap <strong>Open Details</strong> on any reply to inspect what matched inside.</div>
           <div class="unbox-inside">
-            Analyzes prompts against saved workspace projects, linked site URL, and quota state via <code>response_analytic.js</code>.
+            Analyzes prompts against saved workspace projects, linked site URL, and quota state via <code>response_analytic.js</code> with <code>ai-security-guardrail.js</code> active.
           </div>
         </div>
       </div>
@@ -680,6 +713,7 @@
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const guardrail = window.HGMA_AI_GUARDRAIL || null;
 
     const tabMap = {
       projectsView: "projectsPanel",
@@ -691,6 +725,27 @@
     function openPanel(panelId) {
       document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.panel === panelId));
       document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === panelId));
+    }
+
+    function enforceRouteGuard() {
+      const sessionCtx = guardrail?.getActiveSessionContext ? guardrail.getActiveSessionContext() : null;
+      const isAuthed = Boolean(sessionCtx?.authenticated);
+      const banner = $("guardBanner");
+      if (!isAuthed) {
+        banner.classList.add("open");
+        $("guardBannerText").textContent =
+          "Guest mode detected. Sign in via developer_siginin.html or complete auth.html to sync protected AI actions.";
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("strict") === "1") {
+          const target = guardrail?.resolveAuthRedirect
+            ? guardrail.resolveAuthRedirect("./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html")
+            : "../Developer_Entrey/developer_siginin.html";
+          window.location.replace(target);
+        }
+      } else {
+        banner.classList.remove("open");
+      }
+      return isAuthed;
     }
 
     initNavigator({
@@ -712,6 +767,33 @@
       btn.textContent = isOpen ? "Hide Details" : "Open Details";
     });
 
+    function appendStreamAlert(role, message, detailText) {
+      const el = document.createElement("div");
+      el.className = "turn-item alert-turn";
+      const head = document.createElement("div");
+      head.className = "turn-head";
+      const roleSpan = document.createElement("span");
+      roleSpan.className = "turn-role";
+      roleSpan.textContent = role;
+      head.appendChild(roleSpan);
+
+      const body = document.createElement("div");
+      body.textContent = message;
+
+      el.appendChild(head);
+      el.appendChild(body);
+
+      if (detailText) {
+        const inside = document.createElement("div");
+        inside.className = "unbox-inside open";
+        inside.textContent = detailText;
+        el.appendChild(inside);
+      }
+
+      $("streamList").appendChild(el);
+      el.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
+
     function renderStatus() {
       $("liveSyncNote").textContent = `Sync: ${store.syncState.ok ? "Ready" : "Local"}`;
       $("liveQuotaNote").textContent =
@@ -724,6 +806,7 @@
         $("optVisibility").value = prefs.defaultVisibility;
         $("newProjVisibility").value = prefs.defaultVisibility;
       }
+      enforceRouteGuard();
     }
 
     function renderProjects(filter = "") {
@@ -783,21 +866,42 @@
 
     function speak(text) {
       if (!("speechSynthesis" in window)) return;
+      const safeText = guardrail?.sanitizeOutput ? guardrail.sanitizeOutput(text).safeText : String(text || "");
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
+      const utter = new SpeechSynthesisUtterance(safeText);
       utter.rate = Number(store.profile.settings?.speechRate || 1);
       window.speechSynthesis.speak(utter);
     }
 
     $("promptForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const q = $("promptInput").value.trim();
-      if (!q) return;
+      const rawQ = $("promptInput").value.trim();
+      if (!rawQ) return;
+
+      let cleanPrompt = rawQ;
+      if (guardrail?.validateInput) {
+        const check = guardrail.validateInput(rawQ, { requireAuth: false });
+        if (!check.ok || check.blocked) {
+          appendStreamAlert("AI Guardrail", check.reason || "Prompt blocked.", "Blocked before analysis.");
+          await guardrail.logSecurityEvent?.({
+            type: "prompt_blocked",
+            reason: check.reason,
+            module: "genius-hgma-ai-lab.html"
+          });
+          return;
+        }
+        cleanPrompt = check.sanitized;
+        if (check.warnings?.length) {
+          appendStreamAlert("Guardrail Notice", check.warnings.join(" "));
+        }
+      }
+
       $("promptInput").value = "";
 
       const userEl = document.createElement("div");
       userEl.className = "turn-item user-turn";
-      userEl.innerHTML = `<div class="turn-head"><span class="turn-role">You</span></div><div>${esc(q)}</div>`;
+      userEl.innerHTML = `<div class="turn-head"><span class="turn-role">You</span></div><div></div>`;
+      userEl.lastElementChild.textContent = cleanPrompt;
       $("streamList").appendChild(userEl);
 
       if (store.usage.creditsRemaining > 0) {
@@ -805,8 +909,20 @@
         await store.saveAll();
       }
 
-      const result = analyzePlatformResponse(q);
-      latestReply = result.text;
+      const result = analyzePlatformResponse(cleanPrompt);
+      const sanitizedOutput = guardrail?.sanitizeOutput
+        ? guardrail.sanitizeOutput(result.text)
+        : { safeText: String(result.text || ""), flagged: false, warnings: [] };
+
+      latestReply = sanitizedOutput.safeText;
+
+      if (sanitizedOutput.flagged) {
+        await guardrail?.logSecurityEvent?.({
+          type: "output_sanitized",
+          reason: sanitizedOutput.warnings.join("; "),
+          module: "genius-hgma-ai-lab.html"
+        });
+      }
 
       const matchedNames = result.matchedProjects.length
         ? result.matchedProjects.map((m) => m.name).join(", ")
@@ -819,11 +935,12 @@
           <span class="turn-role">GENIUS HGMA</span>
           <button type="button" class="unbox-toggle" data-toggle-detail>Open Details</button>
         </div>
-        <div>${esc(result.text)}</div>
+        <div class="reply-body"></div>
         <div class="unbox-inside">
-          Confidence: <code>${Math.round(result.confidence * 100)}%</code> &bull; Matched: <code>${esc(matchedNames)}</code> &bull; Site: <code>${esc(store.profile.websiteUrl)}</code>
+          Confidence: <code>${Math.round(result.confidence * 100)}%</code> &bull; Matched: <code>${esc(matchedNames)}</code> &bull; Site: <code>${esc(store.profile.websiteUrl)}</code> &bull; Guardrail: <code>${sanitizedOutput.flagged ? "Sanitized" : "Clean"}</code>
         </div>
       `;
+      aiEl.querySelector(".reply-body").textContent = latestReply;
       $("streamList").appendChild(aiEl);
       aiEl.scrollIntoView({ behavior: "smooth", block: "end" });
 
@@ -841,16 +958,20 @@
 
     $("createForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = $("newProjName").value.trim();
-      if (!name) return;
+      const rawName = $("newProjName").value.trim();
+      if (!rawName) return;
+
+      const safeName = guardrail?.sanitizeOutput ? guardrail.sanitizeOutput(rawName).safeText : rawName;
+      const rawDesc = $("newProjDesc").value.trim() || "Connected project brain ready for workspace queries.";
+      const safeDesc = guardrail?.sanitizeOutput ? guardrail.sanitizeOutput(rawDesc).safeText : rawDesc;
 
       store.projects.unshift({
         id: "proj-" + Date.now(),
-        name,
+        name: safeName,
         channel: $("newProjChannel").value,
         visibility: $("newProjVisibility").value,
         license: $("newProjLicense").value,
-        description: $("newProjDesc").value.trim() || "Connected project brain ready for workspace queries.",
+        description: safeDesc,
         storageMb: 2.5
       });
       store.usage.storageUsedMb = Number((store.usage.storageUsedMb + 2.5).toFixed(1));
@@ -883,11 +1004,19 @@
       await store.connectFirebase();
     });
 
+    const authChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("hgme_auth_sync_v1") : null;
+    authChannel?.addEventListener("message", (event) => {
+      if (event.data?.type === "SESSION_ACTIVE" || event.data?.type === "SESSION_CLEARED") {
+        enforceRouteGuard();
+      }
+    });
+
     store.subscribe(() => {
       renderStatus();
       renderProjects();
     });
 
+    enforceRouteGuard();
     renderStatus();
     renderProjects();
     store.connectFirebase();
