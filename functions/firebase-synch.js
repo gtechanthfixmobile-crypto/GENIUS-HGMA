@@ -175,6 +175,74 @@ export function getFirebaseKey(env, keyName = "apiKey") {
   return config[keyName] ?? "";
 }
 
+/**
+ * Reads Paystack configuration from Cloudflare environment variables.
+ * Primary key: env.Paystack_secretkey (string)
+ */
+export function getPaystackConfig(env) {
+  const hasEnvObj = Boolean(env && typeof env === "object");
+  const candidates = hasEnvObj
+    ? [env.Paystack_secretkey, env.PAYSTACK_SECRET_KEY]
+    : [];
+
+  let secretKey = "";
+  for (const candidate of candidates) {
+    if (typeof candidate === "string" && candidate.trim() !== "") {
+      secretKey = candidate.trim();
+      break;
+    }
+  }
+
+  return {
+    secretKey,
+    hasSecretKey: Boolean(secretKey),
+    isTestKey: secretKey.startsWith("sk_test_") || secretKey.startsWith("rk_test_"),
+    baseUrl: "https://api.paystack.co",
+    currency: "NGN"
+  };
+}
+
+/**
+ * Server-only helper to initialize a Paystack transaction using Paystack_secretkey.
+ */
+export async function initializePaystackTransaction(env, payload) {
+  const { secretKey, baseUrl, currency } = getPaystackConfig(env);
+  if (!secretKey) {
+    throw new Error("Paystack_secretkey is missing or empty in Cloudflare environment variables.");
+  }
+
+  const email = String(payload?.email || "").trim();
+  const amountNaira = Number(payload?.amountNaira ?? payload?.amount ?? 0);
+  if (!email) {
+    throw new Error("Customer email is required for Paystack checkout.");
+  }
+  if (!Number.isFinite(amountNaira) || amountNaira <= 0) {
+    throw new Error("Valid payment amount is required for Paystack checkout.");
+  }
+
+  const response = await fetch(`${baseUrl}/transaction/initialize`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${secretKey}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      email,
+      amount: Math.round(amountNaira * 100),
+      currency: payload?.currency || currency,
+      callback_url: payload?.callbackUrl,
+      metadata: payload?.metadata || {}
+    })
+  });
+
+  const data = await response.json();
+  if (!response.ok || !data?.status) {
+    throw new Error(data?.message || `Paystack initialize failed (${response.status}).`);
+  }
+
+  return data.data;
+}
+
 function getExpectedSecret(env) {
   if (!env || typeof env !== "object") return "";
   const candidates = [
@@ -279,13 +347,16 @@ export async function onRequest(context) {
   }
 
   const parsed = parseFirebaseConfig(env);
+  const paystack = getPaystackConfig(env);
 
   if (parsed.parseError) {
     return jsonResponse(
       {
         ok: false,
         error: parsed.parseError,
-        rawLength: parsed.raw.length
+        rawLength: parsed.raw.length,
+        paystackConfigured: paystack.hasSecretKey,
+        paystackMode: paystack.hasSecretKey ? (paystack.isTestKey ? "test" : "live") : "missing"
       },
       500
     );
@@ -297,7 +368,9 @@ export async function onRequest(context) {
       databaseURL: parsed.databaseURL,
       hasApiKey: Boolean(parsed.apiKey),
       config: parsed.config,
-      keysLoaded: Object.keys(parsed.config)
+      keysLoaded: Object.keys(parsed.config),
+      paystackConfigured: paystack.hasSecretKey,
+      paystackMode: paystack.hasSecretKey ? (paystack.isTestKey ? "test" : "live") : "missing"
     },
     200
   );
