@@ -1,1 +1,230 @@
-hello 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GENIUS HGMA — User Registration</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a30;
+      --accent: #38bdf8;
+      --ok: #10b981;
+      --err: #ef4444;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #23304f;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    p.sub { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+    label { display: block; font-size: 0.85rem; margin: 12px 0 6px; color: var(--muted); }
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0d1426;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .terms-box {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 16px 0;
+      padding: 10px;
+      border-radius: 8px;
+      background: #0d1426;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #061224;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    #status { margin-top: 12px; font-size: 0.85rem; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>GENIUS HGMA</h1>
+    <p class="sub">Create your secure account with local password hashing and consent logging.</p>
+
+    <form id="hgmaRegisterForm" novalidate>
+      <label for="fullName">Full Name</label>
+      <input id="fullName" type="text" placeholder="Enter your full name" required />
+
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="Choose a username" required />
+
+      <label for="email">Email Address</label>
+      <input id="email" type="email" placeholder="you@example.com" required />
+
+      <label for="password">Password (min 6 chars)</label>
+      <input id="password" type="password" placeholder="••••••••" minlength="6" required />
+
+      <div class="terms-box">
+        <input id="termsCheck" type="checkbox" />
+        <label for="termsCheck" style="margin:0;color:var(--text);">
+          I electronically agree to the <strong>GENIUS HGMA Terms &amp; Conditions (v1.0)</strong> and consent to local session encryption.
+        </label>
+      </div>
+
+      <button id="submitBtn" type="submit" disabled>Create Account</button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    const FIREBASE_DB_URL = "https://geniushgma-default-rtdb.firebaseio.com";
+    const HGMA_TERMS_KEY = "hgma_terms_consent_v1";
+    const HGMA_STATE_KEY = "genius_hgma_ai_lab_state_v1";
+
+    const form = document.getElementById("hgmaRegisterForm");
+    const termsCheck = document.getElementById("termsCheck");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusEl = document.getElementById("status");
+
+    function sanitize(input) {
+      return String(input || "")
+        .replace(/[<>]/g, "")
+        .replace(/javascript:/gi, "")
+        .trim();
+    }
+
+    function setStatus(message, type = "info") {
+      statusEl.textContent = message;
+      statusEl.style.color =
+        type === "ok" ? "var(--ok)" : type === "err" ? "var(--err)" : "var(--muted)";
+    }
+
+    async function hashPasswordSHA256(password, salt) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(`${salt}:${password}`);
+      const digest = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function generateSalt(bytes = 16) {
+      const arr = new Uint8Array(bytes);
+      crypto.getRandomValues(arr);
+      return Array.from(arr).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    termsCheck.addEventListener("change", () => {
+      submitBtn.disabled = !termsCheck.checked;
+      if (termsCheck.checked) {
+        localStorage.setItem(
+          HGMA_TERMS_KEY,
+          JSON.stringify({ accepted: true, version: "v1.0", timestamp: new Date().toISOString() })
+        );
+      } else {
+        localStorage.removeItem(HGMA_TERMS_KEY);
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const fullName = sanitize(document.getElementById("fullName").value);
+      const username = sanitize(document.getElementById("username").value).toLowerCase().replace(/[^a-z0-9_]/g, "");
+      const email = sanitize(document.getElementById("email").value).toLowerCase();
+      const password = String(document.getElementById("password").value || "");
+
+      if (!fullName || !username || !email || password.length < 6) {
+        setStatus("Please fill all fields. Password must be at least 6 characters.", "err");
+        return;
+      }
+
+      if (!termsCheck.checked) {
+        setStatus("You must accept the Terms & Conditions before continuing.", "err");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      setStatus("Securing credentials and creating account...");
+
+      try {
+        const endpoint = `${FIREBASE_DB_URL}/users/${encodeURIComponent(username)}.json`;
+        const checkRes = await fetch(endpoint);
+        if (checkRes.ok) {
+          const existing = await checkRes.json();
+          if (existing && existing.userId) {
+            setStatus(`Username "${username}" is already taken.`, "err");
+            submitBtn.disabled = false;
+            return;
+          }
+        }
+
+        const salt = generateSalt(16);
+        const passwordHash = await hashPasswordSHA256(password, salt);
+        const nowIso = new Date().toISOString();
+        const userId = `HGMA-USR-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+
+        const userProfile = {
+          userId,
+          fullName,
+          username,
+          email,
+          auth: { algorithm: "SHA-256", salt, hash: passwordHash },
+          termsConsent: { accepted: true, version: "v1.0", acceptedAt: nowIso },
+          createdAt: nowIso,
+          status: "active"
+        };
+
+        const saveRes = await fetch(endpoint, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(userProfile)
+        });
+
+        if (!saveRes.ok) {
+          throw new Error(`Registration failed (${saveRes.status}).`);
+        }
+
+        const stateRaw = localStorage.getItem(HGMA_STATE_KEY);
+        const state = stateRaw ? JSON.parse(stateRaw) : {};
+        state.user = { userId, fullName, username, email, createdAt: nowIso };
+        localStorage.setItem(HGMA_STATE_KEY, JSON.stringify(state));
+
+        setStatus(`Account created! Welcome, ${fullName}.`, "ok");
+        form.reset();
+        submitBtn.disabled = true;
+      } catch (err) {
+        setStatus(err?.message || "Network error while creating account.", "err");
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+ 
