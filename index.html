@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070B14" />
-  <meta name="description" content="GENIUS HGMA — Ask Once. Get The Perfect Answer. Link your website brain, manage API scopes, run offline subject packs, and use natural voice delivery." />
-  <title>GENIUS HGMA — Developer Architecture &amp; AI Brain</title>
+  <meta name="description" content="GENIUS HGMA — Registration Gateway & Developer Architecture." />
+  <title>GENIUS HGMA — Registration Gateway</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -77,7 +77,6 @@
       border-radius: 6px;
     }
 
-    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -147,7 +146,6 @@
       background: var(--bg-2);
     }
 
-    /* Main Container */
     .shell {
       max-width: 920px;
       margin: 0 auto;
@@ -201,6 +199,7 @@
       font-family: var(--font-display);
       font-size: 0.92rem;
       font-weight: 700;
+      cursor: pointer;
       transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
@@ -252,7 +251,6 @@
       background: var(--ok);
     }
 
-    /* Deep Narrative Sections */
     .doc-section {
       margin-bottom: 3.75rem;
       padding-left: 1.4rem;
@@ -307,7 +305,6 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
     .copy-btn:hover,
@@ -317,7 +314,6 @@
       background: var(--bg-2);
     }
 
-    /* Swiping Auto-Scaling Market / Quota Price Bubble */
     .price-bubble-stage {
       background: var(--bg-1);
       border: 1px solid var(--line);
@@ -337,13 +333,7 @@
       cursor: grab;
     }
 
-    .bubble-track:active {
-      cursor: grabbing;
-    }
-
-    .bubble-track::-webkit-scrollbar {
-      display: none;
-    }
+    .bubble-track::-webkit-scrollbar { display: none; }
 
     .market-bubble {
       flex: 0 0 min(82%, 340px);
@@ -363,9 +353,7 @@
       border-color: var(--teal);
     }
 
-    .market-bubble.is-focused.pro-accent {
-      border-color: var(--gold);
-    }
+    .market-bubble.is-focused.pro-accent { border-color: var(--gold); }
 
     .bubble-tier {
       font-family: var(--font-mono);
@@ -384,9 +372,7 @@
       margin-bottom: 0.55rem;
     }
 
-    .market-bubble.pro-accent .bubble-price {
-      color: var(--gold);
-    }
+    .market-bubble.pro-accent .bubble-price { color: var(--gold); }
 
     .bubble-copy {
       font-size: 0.92rem;
@@ -404,10 +390,7 @@
       color: var(--subtle);
     }
 
-    .bubble-dots {
-      display: flex;
-      gap: 0.45rem;
-    }
+    .bubble-dots { display: flex; gap: 0.45rem; }
 
     .bubble-dot {
       width: 8px;
@@ -417,16 +400,11 @@
       border: none;
       cursor: pointer;
       padding: 0;
-      transition: width 0.25s ease, background 0.25s ease;
     }
 
-    .bubble-dot.active {
-      width: 20px;
-      background: var(--teal);
-    }
+    .bubble-dot.active { width: 20px; background: var(--teal); }
 
-    /* Natural Hierarchical Tree Drawer */
-    .backdrop {
+    .gateway-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(2, 6, 15, 0.65);
@@ -436,7 +414,7 @@
       transition: opacity 0.25s ease;
     }
 
-    .backdrop.open {
+    .gateway-backdrop.open {
       opacity: 1;
       pointer-events: auto;
     }
@@ -456,9 +434,7 @@
       flex-direction: column;
     }
 
-    .tree-drawer.open {
-      right: 0;
-    }
+    .tree-drawer.open { right: 0; }
 
     .drawer-top {
       padding: 1.2rem 1.35rem;
@@ -468,10 +444,7 @@
       justify-content: space-between;
     }
 
-    .drawer-title {
-      font-size: 1rem;
-      color: var(--fg);
-    }
+    .drawer-title { font-size: 1rem; color: var(--fg); }
 
     .drawer-scroll {
       flex: 1;
@@ -479,13 +452,8 @@
       padding: 1.2rem 1.35rem;
     }
 
-    .tree-group {
-      list-style: none;
-    }
-
-    .tree-branch {
-      margin-bottom: 0.9rem;
-    }
+    .tree-group { list-style: none; }
+    .tree-branch { margin-bottom: 0.9rem; }
 
     .branch-head {
       width: 100%;
@@ -504,20 +472,9 @@
       text-align: left;
     }
 
-    .branch-head:hover {
-      color: var(--teal);
-    }
-
-    .branch-caret {
-      font-size: 0.78rem;
-      color: var(--muted);
-      transition: transform 0.22s ease;
-    }
-
-    .tree-branch.open .branch-caret {
-      transform: rotate(90deg);
-      color: var(--teal);
-    }
+    .branch-head:hover { color: var(--teal); }
+    .branch-caret { font-size: 0.78rem; color: var(--muted); transition: transform 0.22s ease; }
+    .tree-branch.open .branch-caret { transform: rotate(90deg); color: var(--teal); }
 
     .branch-items {
       list-style: none;
@@ -529,25 +486,18 @@
       transition: max-height 0.3s ease, margin-top 0.3s ease;
     }
 
-    .tree-branch.open .branch-items {
-      max-height: 600px;
-      margin-top: 0.45rem;
-    }
-
-    .branch-items li {
-      margin: 0.42rem 0;
-    }
-
-    .branch-items a {
+    .tree-branch.open .branch-items { max-height: 600px; margin-top: 0.45rem; }
+    .branch-items li { margin: 0.42rem 0; }
+    .branch-items a, .branch-items button {
+      background: none;
+      border: none;
       color: var(--muted);
       font-size: 0.88rem;
-      display: inline-block;
-      transition: color 0.15s ease;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
     }
-
-    .branch-items a:hover {
-      color: var(--teal);
-    }
+    .branch-items a:hover, .branch-items button:hover { color: var(--teal); }
 
     .drawer-foot {
       padding: 0.95rem 1.35rem;
@@ -559,7 +509,18 @@
       align-items: center;
     }
 
-    /* Footer */
+    .terms-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-1);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .terms-box.open { display: block; }
+
     .footer {
       max-width: 920px;
       margin: 0 auto;
@@ -592,26 +553,17 @@
       gap: 0.65rem;
     }
 
-    .footer-col a {
+    .footer-col a, .footer-col button {
+      background: none;
+      border: none;
       color: var(--muted);
       font-size: 0.92rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
     }
 
-    .footer-col a:hover {
-      color: var(--teal);
-    }
-
-    .partner-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 1px solid var(--line);
-      flex-shrink: 0;
-    }
+    .footer-col a:hover, .footer-col button:hover { color: var(--teal); }
 
     .footer-base {
       padding-top: 1.5rem;
@@ -625,20 +577,17 @@
     }
 
     @media (max-width: 768px) {
-      .shell {
-        padding: 2.5rem 1.15rem 2rem;
-      }
-
-      .doc-section {
-        padding-left: 1rem;
-      }
+      .shell { padding: 2.5rem 1.15rem 2rem; }
+      .doc-section { padding-left: 1rem; }
     }
   </style>
+  <script src="./developer/GENIUSHGMA_AI/ai-security-guardrail.js"></script>
+  <script type="module" src="./HOW-TO-REGISTER/auth.js"></script>
 </head>
 <body>
 
   <header class="topbar">
-    <a href="./index.html" class="brand">
+    <a href="./HOW-TO-REGISTER/auth.html?tab=create&gate=signup_required" class="brand" id="brandGateLink">
       <img
         src="./assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg"
         alt="GENIUS HGMA"
@@ -646,7 +595,7 @@
       />
       <div>
         <div class="brand-name">GENIUS HGMA</div>
-        <div class="brand-tag">Ask Once. Get The Perfect Answer.</div>
+        <div class="brand-tag">Registration Gate Active</div>
       </div>
     </a>
 
@@ -665,9 +614,9 @@
       <button
         type="button"
         class="icon-btn"
-        id="drawerOpenBtn"
-        title="Open Systems Tree Menu"
-        aria-label="Open Systems Tree Menu"
+        id="gatewayDrawerOpenBtn"
+        title="Open Gateway Tree Menu"
+        aria-label="Open Gateway Tree Menu"
         aria-expanded="false"
       >
         &#8942;
@@ -677,383 +626,332 @@
 
   <main class="shell">
     <section class="hero">
-      <span class="kicker">Developer Architecture &amp; Site Intelligence</span>
-      <h1>Ask Once. Get The Perfect Answer.</h1>
+      <span class="kicker">Background Auth Gate &bull; Firebase Sync Ready</span>
+      <h1>Register or Sign In to Unlock GENIUS HGMA.</h1>
       <p>
-        <strong>GENIUS HGMA</strong> turns AI from a general reference box into a dedicated intelligence layer for your
-        own website and developer workspace. By connecting your project URL, services, FAQs, and rulesets, the system
-        answers questions grounded in your actual project context rather than generic guesses.
+        <strong>GENIUS HGMA</strong> enforces registration and session verification through <code>HOW-TO-REGISTER/auth.js</code>
+        before granting access to protected workspace routes. Direct bypass links are disabled on this gateway.
       </p>
-      <p>
-        Developers can keep projects <strong>Private</strong> for internal workflows or publish them as
-        <strong>Public</strong> projects so other builders and visitors can explore, ask about them, and integrate
-        through controlled API permissions.
+      <p id="gatewayStatusLine" aria-live="polite">
+        Checking device registration signature and Firebase sync state...
       </p>
 
       <div class="hero-actions">
-        <a href="./developer/Developer_Entrey/developer_siginin.html" class="btn-primary">Developer Sign In</a>
-        <a href="./developer/Developer_Entrey/developer_siginup.html" class="btn-secondary">Developer Sign Up</a>
-        <a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="btn-secondary">Open AI Lab</a>
-        <a href="./webpage_asset/documentation.html" class="btn-secondary">Read Docs</a>
+        <button type="button" class="btn-primary" id="continueSignupBtn">Continue to Developer Sign Up</button>
+        <button type="button" class="btn-secondary" id="continueSigninBtn">Developer Sign In</button>
+        <button type="button" class="btn-secondary" id="openAuthGateBtn">Open Auth Gate</button>
       </div>
 
-      <div class="status-strip" aria-label="Platform Highlights">
-        <span class="status-item"><span class="status-dot"></span>Offline Packs Ready</span>
-        <span class="status-item"><span class="status-dot"></span>Client-Side AES-GCM &amp; SHA-256</span>
-        <span class="status-item"><span class="status-dot"></span>Voice &amp; Math Engines Linked</span>
+      <div class="status-strip" aria-label="Gateway Capabilities">
+        <span class="status-item"><span class="status-dot"></span>auth.js Guard Active</span>
+        <span class="status-item"><span class="status-dot"></span>/api/firebase-synch Linked</span>
+        <span class="status-item"><span class="status-dot"></span>AI Guardrail Loaded</span>
       </div>
     </section>
 
     <section class="doc-section" id="website-brain">
-      <h2>1. Link Your Website Brain &amp; Visibility Control</h2>
+      <h2>1. Registration-First Architecture</h2>
       <p>
-        Linking a project to <strong>GENIUS HGMA</strong> binds your site identity, pages, pricing, and frequently asked
-        questions to an active reasoning context. When users ask what a project does, how to reach out, or what
-        services are available, responses draw directly from the linked project's knowledge rather than detached
-        general answers.
-      </p>
-      <p>
-        Every project carries an explicit <strong>Public / Private</strong> visibility switch. Private projects stay
-        isolated to authorized workspace keys and internal testing, while Public projects appear in discovery flows so
-        other developers and users can inspect them and ask targeted questions.
+        Every incoming visitor first passes through <code>HOW-TO-REGISTER/auth.js</code>. If no valid registration
+        signature or session cookie (<code>hgma_reg_ok</code>) is present, protected pages such as
+        <code>developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html</code> remain locked until sign-up or sign-in completes.
       </p>
     </section>
 
     <section class="doc-section" id="access-routing">
-      <h2>2. API Keys, Domain Whitelists &amp; Scope Rules</h2>
+      <h2>2. Guardrail &amp; Scope Verification</h2>
       <p>
-        Every integration uses scoped access controls so a compromised or misconfigured client cannot abuse your quota.
-        Requests are checked against authorized domains, active permission switches (<code>read</code>,
-        <code>write</code>, <code>approve</code>), and subject/voice boundaries before execution completes.
+        Client-side validation is paired with <code>developer/GENIUSHGMA_AI/ai-security-guardrail.js</code> to redact
+        credential leaks, block prompt injections, and log security events to <code>securityLogs/aiGuardrail</code>.
       </p>
       <div class="code-wrap">
         <button type="button" class="copy-btn" id="copyConfigBtn" aria-label="Copy sample configuration">Copy</button>
-        <div class="code-panel" id="sampleConfig">// Sample API Configuration (Placeholder Values Only)
+        <div class="code-panel" id="sampleConfig">// Scoped Gateway Contract (Non-Secret Example)
 {
-  "project": "linked-site-brain",
-  "visibility": "public",
-  "apiKey": "hgma_demo_key_000000000000",
-  "permissions": ["read", "write", "approve"],
-  "allowedDomains": ["genius-hgma.pages.dev", "gomution.pages.dev"]
+  "gateModule": "HOW-TO-REGISTER/auth.js",
+  "guardrailModule": "developer/GENIUSHGMA_AI/ai-security-guardrail.js",
+  "firebaseSyncEndpoint": "/api/firebase-synch",
+  "redirectTarget": "/developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html"
 }</div>
       </div>
-      <p>
-        Manage active credentials in your <a href="./developer/API-KEYS/api-keys.html"><code>API Keys</code></a>
-        workspace. This layered check keeps requests predictable across your web properties while working cleanly
-        alongside <strong>Gomution</strong> (<code>gomution.pages.dev</code>) and your workspace modules.
-      </p>
     </section>
 
     <section class="doc-section" id="quotas">
-      <h2>3. Storage Quotas, Pro Trial &amp; Scaling Tiers</h2>
-      <p>
-        Resource usage is structured around clear free-tier limits, a 7-day Pro evaluation option, and real-time
-        database storage scaling. Swipe or tap the bubbles below to step through the current capacity tiers.
-      </p>
-
+      <h2>3. Quota &amp; Storage Tiers</h2>
       <div class="price-bubble-stage">
-        <div class="bubble-track" id="bubbleTrack" role="region" aria-label="Market and Quota Tiers">
+        <div class="bubble-track" id="bubbleTrack" role="region" aria-label="Quota Tiers">
           <article class="market-bubble is-focused" data-index="0">
             <div class="bubble-tier">Starter Free Tier</div>
             <div class="bubble-price">&#8358;0</div>
-            <p class="bubble-copy">
-              <strong>100 MB</strong> daily storage limit, <strong>10,000</strong> monthly credits, and
-              <strong>500 MB</strong> total project capacity to build and test.
-            </p>
+            <p class="bubble-copy">100 MB daily storage, 10,000 monthly credits, and 500 MB project capacity.</p>
           </article>
-
           <article class="market-bubble pro-accent" data-index="1">
             <div class="bubble-tier">Pro Trial (7 Days)</div>
             <div class="bubble-price">&#8358;700</div>
-            <p class="bubble-copy">
-              <strong>1 GB</strong> capacity package for new developers evaluating expanded workspace throughput over a
-              7-day trial window.
-            </p>
+            <p class="bubble-copy">1 GB capacity package for evaluating expanded workspace throughput.</p>
           </article>
-
           <article class="market-bubble pro-accent" data-index="2">
             <div class="bubble-tier">Standard Pro Storage</div>
             <div class="bubble-price">&#8358;1,000</div>
-            <p class="bubble-copy">
-              <strong>1 GB</strong> real-time database storage tier after trial for ongoing project state, logs, and
-              connected site brains.
-            </p>
+            <p class="bubble-copy">1 GB real-time database storage tier after trial.</p>
           </article>
         </div>
-
         <div class="bubble-footer">
-          <span>Swipe or tap bubble to scale &amp; focus</span>
+          <span>Swipe or tap bubble</span>
           <div class="bubble-dots" id="bubbleDots">
-            <button type="button" class="bubble-dot active" data-target="0" aria-label="Show Free Tier"></button>
-            <button type="button" class="bubble-dot" data-target="1" aria-label="Show Pro Trial Tier"></button>
-            <button type="button" class="bubble-dot" data-target="2" aria-label="Show Standard Pro Tier"></button>
+            <button type="button" class="bubble-dot active" data-target="0" aria-label="Free Tier"></button>
+            <button type="button" class="bubble-dot" data-target="1" aria-label="Trial Tier"></button>
+            <button type="button" class="bubble-dot" data-target="2" aria-label="Pro Tier"></button>
           </div>
         </div>
       </div>
     </section>
 
     <section class="doc-section" id="offline-packs">
-      <h2>4. Offline Subject Packs &amp; Voice Delivery</h2>
+      <h2>4. Repository Modules &amp; Policy</h2>
       <p>
-        Through <code>./data/downloader_file.js</code>, users and developers can package discrete subject material
-        (<code>branch_01</code> through <code>branch_13</code>) for offline use so answers remain accessible even when
-        network connectivity drops or bandwidth is tight. Once stored locally, selected subjects can run without waiting
-        on a roundtrip for every lookup.
+        Offline subject packs (<code>data/downloader_file.js</code>), voice engines (<code>webpage_asset/vioce/</code>),
+        and memory modules (<code>Memory/</code>) unlock after registration verification succeeds.
       </p>
-      <p>
-        Answers also pair text responses with spoken voice playback via <code>webpage_asset/vioce/</code> and
-        <code>Memory/English/language_transcription.js</code>, giving developers and learners flexible ways to read,
-        listen, and test workflows across devices.
-      </p>
+      <button type="button" class="btn-secondary" id="toggleTermsBtn">View Terms Summary</button>
+      <div class="terms-box" id="termsBox">
+        By registering a developer account, you agree to keep API keys scoped, avoid injecting unsafe scripts, and
+        follow storage quota limits under <code>developer/Developer_Entrey/terms &amp; conditions.html</code>.
+      </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-grid">
       <div class="footer-col">
-        <h4>Ecosystem &amp; Partners</h4>
+        <h4>Registration Gate</h4>
         <ul>
-          <li>
-            <a href="https://gomution.pages.dev" target="_blank" rel="noopener">
-              <img
-                src="https://gomution.pages.dev/favicon.ico"
-                alt="Gomution"
-                class="partner-icon"
-                onerror="this.src='./assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg'"
-              />
-              <span>Gomution (gomution.pages.dev)</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://g-tech-antho-flock.netlify.app" target="_blank" rel="noopener">
-              <img
-                src="https://g-tech-antho-flock.netlify.app/favicon.ico"
-                alt="G-Tech AnthoFlock"
-                class="partner-icon"
-                onerror="this.src='./assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg'"
-              />
-              <span>G-Tech AnthoFlock</span>
-            </a>
-          </li>
+          <li><button type="button" data-auth-mode="signup">Developer Sign Up</button></li>
+          <li><button type="button" data-auth-mode="signin">Developer Sign In</button></li>
+          <li><button type="button" data-auth-mode="gate">Registration Auth Page</button></li>
         </ul>
       </div>
-
       <div class="footer-col">
-        <h4>Workspace &amp; Account</h4>
+        <h4>Sections</h4>
         <ul>
-          <li><a href="./developer/Developer_Entrey/developer_siginin.html">Developer Sign In</a></li>
-          <li><a href="./developer/Developer_Entrey/developer_siginup.html">Developer Sign Up</a></li>
-          <li><a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">GENIUS HGMA AI Lab</a></li>
-          <li><a href="./developer/GENIUSHGMA_AI/profile.html">Developer Profile</a></li>
-          <li><a href="./developer/API-KEYS/api-keys.html">API Keys &amp; Scopes</a></li>
-          <li><a href="./developer/Subscription/billing_subscription.html">Billing &amp; Subscription</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Documentation &amp; Policy</h4>
-        <ul>
-          <li><a href="#website-brain">Link Your Website Brain</a></li>
-          <li><a href="#quotas">Quotas &amp; Pricing Bubbles</a></li>
-          <li><a href="./webpage_asset/documentation.html">Full Documentation</a></li>
-          <li><a href="./developer/Developer_Entrey/terms &amp; conditions.html">Terms &amp; Conditions</a></li>
+          <li><a href="#website-brain">Registration Architecture</a></li>
+          <li><a href="#access-routing">Guardrail &amp; Scope</a></li>
+          <li><a href="#quotas">Quota Tiers</a></li>
+          <li><a href="#offline-packs">Repository Modules</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-base">
       <div>2026 &copy; Genius HGMA. Developed by G-Tech AnthoFlock Web Developer Community.</div>
-      <div><a href="https://g-tech-antho-flock.netlify.app" target="_blank" rel="noopener">Visit G-Tech AnthoFlock</a></div>
+      <div id="envCheckBadge">Device Check: Ready</div>
     </div>
   </footer>
 
-  <div class="backdrop" id="drawerBackdrop"></div>
+  <div class="gateway-backdrop" id="gatewayBackdrop"></div>
 
-  <aside class="tree-drawer" id="treeDrawer" aria-label="Systems Tree Navigation" aria-hidden="true">
+  <aside class="tree-drawer" id="gatewayTreeDrawer" aria-label="Gateway Navigation" aria-hidden="true">
     <div class="drawer-top">
-      <span class="drawer-title">GENIUS HGMA Command Tree</span>
-      <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="Close Systems Tree Menu">&times;</button>
+      <span class="drawer-title">GENIUS HGMA Gate Tree</span>
+      <button type="button" class="icon-btn" id="gatewayDrawerCloseBtn" aria-label="Close Gate Tree">&times;</button>
     </div>
 
     <div class="drawer-scroll">
       <ul class="tree-group">
         <li class="tree-branch open">
           <button type="button" class="branch-head">
-            <span>Architecture &amp; Brain</span>
+            <span>Authentication Flow</span>
             <span class="branch-caret">&#9656;</span>
           </button>
           <ul class="branch-items">
-            <li><a href="#website-brain">Link Your Website Brain</a></li>
-            <li><a href="#website-brain">Public / Private Visibility</a></li>
-            <li><a href="#access-routing">API Keys &amp; Allowed Domains</a></li>
-            <li><a href="#quotas">Quota &amp; Billing Bubbles</a></li>
-            <li><a href="#offline-packs">Offline Packs (data/downloader_file.js)</a></li>
+            <li><button type="button" data-auth-mode="signup">Create Developer Account</button></li>
+            <li><button type="button" data-auth-mode="signin">Sign In Existing Account</button></li>
+            <li><button type="button" data-auth-mode="gate">Auth Verification Gate</button></li>
           </ul>
         </li>
-
         <li class="tree-branch open">
           <button type="button" class="branch-head">
-            <span>Developer Entry &amp; Tools</span>
+            <span>Gateway Sections</span>
             <span class="branch-caret">&#9656;</span>
           </button>
           <ul class="branch-items">
-            <li><a href="./developer/Developer_Entrey/developer_siginin.html">Developer Sign In</a></li>
-            <li><a href="./developer/Developer_Entrey/developer_siginup.html">Developer Sign Up</a></li>
-            <li><a href="./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html">AI Lab Workspace</a></li>
-            <li><a href="./developer/GENIUSHGMA_AI/explore.html">Explore Public Projects</a></li>
-            <li><a href="./developer/GENIUSHGMA_AI/profile.html">Developer Profile</a></li>
-            <li><a href="./developer/API-KEYS/api-keys.html">Manage API Keys</a></li>
-            <li><a href="./developer/Subscription/billing_subscription.html">Subscription &amp; Billing</a></li>
-          </ul>
-        </li>
-
-        <li class="tree-branch">
-          <button type="button" class="branch-head">
-            <span>Connected Ecosystem</span>
-            <span class="branch-caret">&#9656;</span>
-          </button>
-          <ul class="branch-items">
-            <li><a href="https://gomution.pages.dev" target="_blank" rel="noopener">Gomution Portal</a></li>
-            <li><a href="https://g-tech-antho-flock.netlify.app" target="_blank" rel="noopener">G-Tech AnthoFlock Community</a></li>
-            <li><a href="./webpage_asset/documentation.html">Platform Documentation</a></li>
-            <li><a href="./developer/Developer_Entrey/terms &amp; conditions.html">Terms &amp; Conditions</a></li>
+            <li><a href="#website-brain">1. Registration-First Architecture</a></li>
+            <li><a href="#access-routing">2. Guardrail &amp; Scope Verification</a></li>
+            <li><a href="#quotas">3. Quota &amp; Storage Tiers</a></li>
+            <li><a href="#offline-packs">4. Repository Modules &amp; Policy</a></li>
           </ul>
         </li>
       </ul>
     </div>
 
     <div class="drawer-foot">
-      <span>GENIUS HGMA</span>
-      <span>Tree Menu Ready</span>
+      <span>Gateway Mode</span>
+      <span>auth.js Enforced</span>
     </div>
   </aside>
+
+  <script type="module">
+    import {
+      buildAuthRedirectUrl,
+      enforceRouteGuard,
+      getAuthSnapshot
+    } from "./HOW-TO-REGISTER/auth.js";
+
+    const statusLine = document.getElementById("gatewayStatusLine");
+    const envBadge = document.getElementById("envCheckBadge");
+
+    function goAuth(mode = "signup") {
+      const savedNext =
+        sessionStorage.getItem("hgma_pending_next") ||
+        "/developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html";
+      const target = buildAuthRedirectUrl(savedNext, mode);
+      if (window.HGMA_AI_GUARDRAIL?.isSafeUrl && !window.HGMA_AI_GUARDRAIL.isSafeUrl(target)) {
+        return;
+      }
+      window.location.assign(target);
+    }
+
+    function refreshGatewayState() {
+      const snap = getAuthSnapshot();
+      if (snap.authenticated) {
+        statusLine.textContent = `Verified session detected for ${snap.brand}. You can proceed to the protected AI Lab.`;
+      } else {
+        statusLine.textContent = "No verified registration signature found yet. Sign up or sign in to continue.";
+      }
+
+      const speechOk = "speechSynthesis" in window;
+      const storageOk = (() => {
+        try {
+          localStorage.setItem("__hgma_probe", "1");
+          localStorage.removeItem("__hgma_probe");
+          return true;
+        } catch {
+          return false;
+        }
+      })();
+      envBadge.textContent = `Storage: ${storageOk ? "OK" : "Limited"} • TTS: ${speechOk ? "OK" : "N/A"}`;
+    }
+
+    document.getElementById("continueSignupBtn")?.addEventListener("click", () => goAuth("signup"));
+    document.getElementById("continueSigninBtn")?.addEventListener("click", () => goAuth("signin"));
+    document.getElementById("openAuthGateBtn")?.addEventListener("click", () => goAuth("gate"));
+
+    document.querySelectorAll("[data-auth-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => goAuth(btn.dataset.authMode || "signup"));
+    });
+
+    const channel =
+      typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("hgme_auth_sync_v1") : null;
+    channel?.addEventListener("message", (event) => {
+      if (event.data?.type === "SESSION_CLEARED") {
+        refreshGatewayState();
+      } else if (event.data?.type === "SESSION_ACTIVE") {
+        enforceRouteGuard({ requireRegistration: true, mode: "signin" });
+        refreshGatewayState();
+      }
+    });
+
+    refreshGatewayState();
+  </script>
 
   <script>
     (function () {
       "use strict";
 
-      // Brightness toggle with localStorage persistence
       const brightnessBtn = document.getElementById("brightnessBtn");
       const BRIGHT_KEY = "hgma_bright_mode_v1";
 
       function applyBrightness(isBright) {
         document.documentElement.classList.toggle("bright-mode", isBright);
-        brightnessBtn.classList.toggle("active", isBright);
-        brightnessBtn.setAttribute("aria-pressed", String(isBright));
+        brightnessBtn?.classList.toggle("active", isBright);
+        brightnessBtn?.setAttribute("aria-pressed", String(isBright));
       }
 
       try {
-        applyBrightness(localStorage.getItem(BRIGHT_KEY) === "true");
+        const prefersLight = window.matchMedia?.("(prefers-color-scheme: light)").matches;
+        const stored = localStorage.getItem(BRIGHT_KEY);
+        applyBrightness(stored !== null ? stored === "true" : Boolean(prefersLight));
       } catch (_) {}
 
-      brightnessBtn.addEventListener("click", () => {
-        const isBright = !document.documentElement.classList.contains("bright-mode");
-        applyBrightness(isBright);
-        try {
-          localStorage.setItem(BRIGHT_KEY, String(isBright));
-        } catch (_) {}
+      brightnessBtn?.addEventListener("click", () => {
+        const next = !document.documentElement.classList.contains("bright-mode");
+        applyBrightness(next);
+        try { localStorage.setItem(BRIGHT_KEY, String(next)); } catch (_) {}
       });
 
-      // One-click copy for sample API configuration
       const copyConfigBtn = document.getElementById("copyConfigBtn");
       const sampleConfig = document.getElementById("sampleConfig");
-      if (copyConfigBtn && sampleConfig) {
-        copyConfigBtn.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(sampleConfig.textContent);
-            copyConfigBtn.textContent = "Copied";
-            copyConfigBtn.classList.add("copied");
-            setTimeout(() => {
-              copyConfigBtn.textContent = "Copy";
-              copyConfigBtn.classList.remove("copied");
-            }, 1800);
-          } catch (_) {
-            copyConfigBtn.textContent = "Failed";
-          }
-        });
-      }
+      copyConfigBtn?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(sampleConfig.textContent);
+          copyConfigBtn.textContent = "Copied";
+          copyConfigBtn.classList.add("copied");
+          setTimeout(() => {
+            copyConfigBtn.textContent = "Copy";
+            copyConfigBtn.classList.remove("copied");
+          }, 1800);
+        } catch (_) {
+          copyConfigBtn.textContent = "Manual Copy";
+        }
+      });
 
-      // Tree drawer controls
-      const drawer = document.getElementById("treeDrawer");
-      const backdrop = document.getElementById("drawerBackdrop");
-      const openBtn = document.getElementById("drawerOpenBtn");
-      const closeBtn = document.getElementById("drawerCloseBtn");
+      const drawer = document.getElementById("gatewayTreeDrawer");
+      const backdrop = document.getElementById("gatewayBackdrop");
+      const openBtn = document.getElementById("gatewayDrawerOpenBtn");
+      const closeBtn = document.getElementById("gatewayDrawerCloseBtn");
 
       function setDrawerState(open) {
-        drawer.classList.toggle("open", open);
-        backdrop.classList.toggle("open", open);
-        drawer.setAttribute("aria-hidden", String(!open));
-        openBtn.setAttribute("aria-expanded", String(open));
+        drawer?.classList.toggle("open", open);
+        backdrop?.classList.toggle("open", open);
+        drawer?.setAttribute("aria-hidden", String(!open));
+        openBtn?.setAttribute("aria-expanded", String(open));
       }
 
-      openBtn.addEventListener("click", () => setDrawerState(true));
-      closeBtn.addEventListener("click", () => setDrawerState(false));
-      backdrop.addEventListener("click", () => setDrawerState(false));
+      openBtn?.addEventListener("click", () => setDrawerState(true));
+      closeBtn?.addEventListener("click", () => setDrawerState(false));
+      backdrop?.addEventListener("click", () => setDrawerState(false));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawerState(false); });
 
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") setDrawerState(false);
-      });
-
-      // Expandable tree branches
       document.querySelectorAll(".branch-head").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          btn.parentElement.classList.toggle("open");
-        });
+        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+      });
+      drawer?.querySelectorAll(".branch-items a[href^='#']").forEach((a) => {
+        a.addEventListener("click", () => setDrawerState(false));
       });
 
-      drawer.querySelectorAll(".branch-items a[href^='#']").forEach((link) => {
-        link.addEventListener("click", () => setDrawerState(false));
+      const termsBtn = document.getElementById("toggleTermsBtn");
+      const termsBox = document.getElementById("termsBox");
+      termsBtn?.addEventListener("click", () => {
+        const open = termsBox?.classList.toggle("open");
+        termsBtn.textContent = open ? "Hide Terms Summary" : "View Terms Summary";
       });
 
-      // Swiping & auto-scaling market bubbles
       const track = document.getElementById("bubbleTrack");
-      const bubbles = Array.from(track.querySelectorAll(".market-bubble"));
+      const bubbles = Array.from(track?.querySelectorAll(".market-bubble") || []);
       const dots = Array.from(document.querySelectorAll(".bubble-dot"));
 
       function updateFocusedBubble() {
-        const trackRect = track.getBoundingClientRect();
-        const trackCenter = trackRect.left + trackRect.width / 2;
-
+        if (!track || !bubbles.length) return;
+        const rect = track.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
         let closestIdx = 0;
         let closestDist = Infinity;
-
-        bubbles.forEach((bubble, idx) => {
-          const rect = bubble.getBoundingClientRect();
-          const center = rect.left + rect.width / 2;
-          const dist = Math.abs(trackCenter - center);
-          if (dist < closestDist) {
-            closestDist = dist;
-            closestIdx = idx;
-          }
+        bubbles.forEach((b, i) => {
+          const br = b.getBoundingClientRect();
+          const dist = Math.abs(center - (br.left + br.width / 2));
+          if (dist < closestDist) { closestDist = dist; closestIdx = i; }
         });
-
-        bubbles.forEach((bubble, idx) => {
-          bubble.classList.toggle("is-focused", idx === closestIdx);
-        });
-
-        dots.forEach((dot, idx) => {
-          dot.classList.toggle("active", idx === closestIdx);
-        });
+        bubbles.forEach((b, i) => b.classList.toggle("is-focused", i === closestIdx));
+        dots.forEach((d, i) => d.classList.toggle("active", i === closestIdx));
       }
 
-      track.addEventListener("scroll", updateFocusedBubble, { passive: true });
+      track?.addEventListener("scroll", updateFocusedBubble, { passive: true });
       window.addEventListener("resize", updateFocusedBubble);
-
-      bubbles.forEach((bubble) => {
-        bubble.addEventListener("click", () => {
-          bubble.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        });
-      });
-
-      dots.forEach((dot) => {
-        dot.addEventListener("click", () => {
-          const idx = Number(dot.dataset.target);
-          if (bubbles[idx]) {
-            bubbles[idx].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-          }
-        });
-      });
-
+      bubbles.forEach((b) => b.addEventListener("click", () => b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })));
+      dots.forEach((d) => d.addEventListener("click", () => {
+        const target = bubbles[Number(d.dataset.target)];
+        target?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }));
       updateFocusedBubble();
     })();
   </script>
