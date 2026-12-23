@@ -2,30 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0B0F19" />
-  <title>GENIUS HGMA — Interactive AI Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070B14" />
+  <title>GENIUS HGMA — Live AI Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-0: #0b0f19;
-      --bg-1: #111827;
-      --bg-2: #182236;
+      --bg-0: #070b14;
+      --bg-1: #0e1422;
+      --bg-2: #161f33;
       --fg: #f8fafc;
       --muted: #94a3b8;
       --subtle: #64748b;
       --teal: #00f5d4;
       --sky: #38bdf8;
+      --violet: #a855f7;
       --gold: #f59e0b;
-      --ok: #34d399;
       --err: #f87171;
       --line: rgba(248, 250, 252, 0.11);
       --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --pulse-scale: 1;
     }
 
     * {
@@ -34,62 +35,92 @@
       padding: 0;
     }
 
+    /* Viewport-Locked App-Native Shell (Zero Outer Scroll) */
     html, body {
-      min-height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      width: 100%;
+      overflow: hidden;
       background-color: var(--bg-0);
       color: var(--fg);
       font-family: var(--font-body);
-      line-height: 1.65;
-      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle Branded Ambient Background Logo Layer */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(0, 245, 212, 0.11), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.10), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.08), transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("../../assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: min(46vmin, 340px);
+      opacity: 0.055;
+      filter: saturate(1.15) blur(0.4px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-frame {
+      position: relative;
+      z-index: 1;
+      height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
     h1, h2, h3, .brand-name {
       font-family: var(--font-display);
       letter-spacing: -0.025em;
-      font-weight: 700;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    code {
-      font-family: var(--font-mono);
-      font-size: 0.84em;
-      color: var(--teal);
-    }
+    a { color: inherit; text-decoration: none; }
+    code { font-family: var(--font-mono); font-size: 0.84em; color: var(--teal); }
 
     :focus-visible {
       outline: 2px solid var(--teal);
       outline-offset: 2px;
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
     /* Top Bar */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(11, 15, 25, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-      padding: 0.85rem 1.25rem;
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.65rem;
+      padding: 0.7rem 1rem;
+      background: rgba(7, 11, 20, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
 
     .topbar-left, .topbar-right {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .menu-trigger {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: var(--bg-1);
       border: 1px solid var(--line);
@@ -97,928 +128,1085 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4.5px;
       cursor: pointer;
     }
 
-    .menu-trigger:hover {
-      border-color: var(--teal);
-    }
-
+    .menu-trigger:hover { border-color: var(--teal); }
     .menu-trigger .dot {
       display: block;
-      width: 18px;
-      height: 2.3px;
+      width: 17px;
+      height: 2px;
       border-radius: 99px;
       background: var(--teal);
-      transition: transform 0.28s var(--ease), opacity 0.2s ease;
+      transition: transform 0.26s var(--ease), opacity 0.2s ease;
     }
 
-    .menu-trigger.is-open .dot:nth-child(1) { transform: translateY(7.3px) rotate(45deg); }
+    .menu-trigger.is-open .dot:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
     .menu-trigger.is-open .dot:nth-child(2) { opacity: 0; }
-    .menu-trigger.is-open .dot:nth-child(3) { transform: translateY(-7.3px) rotate(-45deg); }
+    .menu-trigger.is-open .dot:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
     .brand-name {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 800;
-      color: var(--teal);
+      background: linear-gradient(90deg, var(--teal), var(--sky));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
     }
 
     .brand-sub {
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 170px;
     }
 
-    .nav-pill {
-      padding: 0.42rem 0.82rem;
-      border-radius: 9px;
+    .quota-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: rgba(14, 20, 34, 0.85);
       border: 1px solid var(--line);
-      background: var(--bg-1);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--fg);
+      border-radius: 999px;
+      padding: 0.28rem 0.65rem;
+      white-space: nowrap;
     }
 
-    .nav-pill:hover {
-      border-color: var(--teal);
+    .quota-chip strong { color: var(--teal); }
+    .quota-chip.warn strong { color: var(--gold); }
+    .quota-chip.full strong { color: var(--err); }
+
+    .live-pill {
+      padding: 0.36rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      background: rgba(0, 245, 212, 0.12);
       color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
     }
 
-    /* Drawer */
+    .live-pill.is-live {
+      background: linear-gradient(90deg, rgba(0, 245, 212, 0.25), rgba(56, 189, 248, 0.25));
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.32);
+    }
+
+    /* Circular Profile Avatar Button */
+    .avatar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--teal);
+      background: linear-gradient(135deg, var(--teal), var(--sky));
+      color: #041016;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Past Chat Sessions Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 16, 0.72);
+      background: rgba(4, 7, 14, 0.74);
       backdrop-filter: blur(4px);
       z-index: 90;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.22s ease;
     }
 
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .menu-drawer {
       position: fixed;
       top: 0;
       left: 0;
       bottom: 0;
-      width: 315px;
-      max-width: 88vw;
+      width: 310px;
+      max-width: 86vw;
       background: var(--bg-1);
       border-right: 1px solid var(--line);
       z-index: 100;
-      padding: 1.2rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
-      overflow-y: auto;
+      gap: 0.85rem;
       transform: translateX(-102%);
-      transition: transform 0.3s var(--ease);
+      transition: transform 0.28s var(--ease);
     }
 
-    .menu-drawer.open {
-      transform: translateX(0);
-    }
+    .menu-drawer.open { transform: translateX(0); }
 
     .drawer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
       border-bottom: 1px solid var(--line);
     }
 
-    .drawer-search {
+    .btn-new-chat {
+      width: 100%;
+      background: linear-gradient(90deg, rgba(0, 245, 212, 0.16), rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      color: var(--teal);
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .drawer-sessions {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .session-item {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      background: var(--bg-0);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 0.5rem 0.75rem;
-    }
-
-    .drawer-search input {
-      background: transparent;
-      border: none;
-      color: var(--fg);
-      font-size: 0.88rem;
+      justify-content: space-between;
+      gap: 0.45rem;
       width: 100%;
-      outline: none;
+      text-align: left;
+      padding: 0.58rem 0.72rem;
+      border-radius: 9px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 0.83rem;
+      cursor: pointer;
     }
 
-    .tree-root { display: flex; flex-direction: column; gap: 0.35rem; }
-    .tree-node { display: flex; flex-direction: column; }
-    .tree-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-      width: 100%; padding: 0.62rem 0.8rem; border-radius: 9px;
-      background: var(--bg-2); border: 1px solid transparent;
-      font-size: 0.86rem; font-weight: 600; color: var(--fg);
-      cursor: pointer; text-align: left;
-    }
-    .tree-row:hover { border-color: rgba(0, 245, 212, 0.45); color: var(--teal); }
-    .tree-chevron { font-size: 0.72rem; color: var(--muted); transition: transform 0.25s var(--ease); }
-    .tree-children {
-      display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s var(--ease);
-      padding-left: 0.8rem; border-left: 1px solid var(--line); margin-left: 0.6rem;
-    }
-    .tree-children-inner { overflow: hidden; display: flex; flex-direction: column; gap: 0.22rem; }
-    .tree-node.is-expanded > .tree-children { grid-template-rows: 1fr; }
-    .tree-node.is-expanded > .tree-children > .tree-children-inner { padding-top: 0.3rem; }
-    .tree-node.is-expanded > .tree-row .tree-chevron { transform: rotate(90deg); color: var(--teal); }
-    .tree-leaf {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.48rem 0.7rem; border-radius: 8px; font-size: 0.82rem;
-      color: var(--muted); background: transparent; border: 1px solid transparent;
-      cursor: pointer; text-align: left; width: 100%;
-    }
-    .tree-leaf:hover { color: var(--teal); background: rgba(0, 245, 212, 0.08); }
-    .drawer-badge {
-      font-size: 0.68rem; padding: 0.1rem 0.45rem; border-radius: 999px;
-      background: rgba(0, 245, 212, 0.12); color: var(--teal);
+    .session-item:hover { background: var(--bg-2); color: var(--fg); }
+    .session-item.active {
+      background: rgba(0, 245, 212, 0.12);
+      border-color: rgba(0, 245, 212, 0.35);
+      color: var(--teal);
     }
 
-    /* Main Flow */
-    .lab-shell {
-      max-width: 860px;
+    .session-title {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .drawer-links {
+      border-top: 1px solid var(--line);
+      padding-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .drawer-links a {
+      padding: 0.35rem 0.5rem;
+      border-radius: 7px;
+    }
+    .drawer-links a:hover { background: var(--bg-2); color: var(--teal); }
+
+    /* Center Workspace (Only Chat Stream Scrolls) */
+    .workspace {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 1.75rem 1.2rem 5rem;
+      padding: 0 0.9rem;
+      overflow: hidden;
     }
 
     .guard-banner {
       display: none;
-      margin-bottom: 1rem;
-      padding: 0.78rem 1rem;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.9rem;
       border-radius: 10px;
       border: 1px solid rgba(248, 113, 113, 0.45);
       background: rgba(248, 113, 113, 0.12);
       color: #fecaca;
-      font-size: 0.85rem;
-    }
-
-    .guard-banner.open {
-      display: flex;
+      font-size: 0.82rem;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
+    .guard-banner.open { display: flex; }
 
-    .mode-bar {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.35rem;
-    }
-
-    .mode-btn {
-      background: var(--bg-1);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 0.45rem 0.95rem;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-    }
-
-    .mode-btn:hover {
-      color: var(--fg);
-      border-color: var(--teal);
-    }
-
-    .mode-btn.active {
-      background: rgba(0, 245, 212, 0.12);
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    /* Interactive Stream & Unboxable Details */
-    .stream-list {
+    /* Chat Message Stream — ONLY Scrolling Region */
+    .stream-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 1rem 0.25rem 0.75rem;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
-      margin-bottom: 1.25rem;
+      gap: 0.85rem;
+      scroll-behavior: smooth;
     }
 
-    .turn-item {
-      padding: 0.95rem 1.1rem;
-      border-radius: 12px;
+    .stream-scroll::-webkit-scrollbar { width: 5px; }
+    .stream-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 84%;
+      padding: 0.82rem 1rem;
+      border-radius: 16px;
       border: 1px solid var(--line);
-      background: var(--bg-1);
+      background: rgba(14, 20, 34, 0.88);
+      backdrop-filter: blur(8px);
+      font-size: 0.93rem;
+      user-select: text;
     }
 
-    .turn-item.user-turn {
-      border-left: 3px solid var(--sky);
+    .msg-row.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(14, 20, 34, 0.94));
+      border-color: rgba(56, 189, 248, 0.35);
+      border-bottom-right-radius: 4px;
     }
 
-    .turn-item.ai-turn {
+    .msg-row.ai {
+      align-self: flex-start;
       border-left: 3px solid var(--teal);
+      border-bottom-left-radius: 4px;
     }
 
-    .turn-item.alert-turn {
-      border-left: 3px solid var(--gold);
+    .msg-row.limit {
+      align-self: center;
+      max-width: 94%;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
       color: #fde68a;
+      text-align: center;
     }
 
-    .turn-head {
+    .msg-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-      font-size: 0.78rem;
+      gap: 0.6rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
-    .turn-role {
-      font-weight: 700;
-      color: var(--fg);
+    .msg-role { font-weight: 700; color: var(--fg); }
+
+    .msg-body {
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
-    .unbox-toggle {
-      background: transparent;
+    .msg-actions {
+      margin-top: 0.45rem;
+      display: none;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .msg-row.show-actions .msg-actions {
+      display: flex;
+    }
+
+    .mini-chip {
+      background: var(--bg-2);
       border: 1px solid var(--line);
       color: var(--teal);
       border-radius: 999px;
-      padding: 0.22rem 0.65rem;
-      font-size: 0.75rem;
+      padding: 0.18rem 0.58rem;
+      font-size: 0.71rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .unbox-toggle:hover {
-      background: rgba(0, 245, 212, 0.09);
+    .cursor-blink::after {
+      content: "▍";
+      color: var(--teal);
+      animation: blink 0.7s steps(2, start) infinite;
+      margin-left: 2px;
     }
 
-    .unbox-inside {
-      display: none;
-      margin-top: 0.7rem;
-      padding-top: 0.7rem;
-      border-top: 1px dashed var(--line);
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    @keyframes blink { to { opacity: 0; } }
 
-    .unbox-inside.open {
-      display: block;
+    /* Fixed Bottom Smart Prompt Dock */
+    .dock-wrap {
+      flex: 0 0 auto;
+      padding: 0.65rem 0 0.85rem;
     }
 
     .prompt-dock {
-      position: sticky;
-      bottom: 1rem;
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 0.65rem 0.8rem;
       display: flex;
-      gap: 0.55rem;
       align-items: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      gap: 0.5rem;
+      background: rgba(14, 20, 34, 0.94);
+      border: 1px solid rgba(0, 245, 212, 0.28);
+      border-radius: 999px;
+      padding: 0.42rem 0.52rem 0.42rem 1rem;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
 
     .prompt-dock input {
       flex: 1;
-      min-width: 140px;
+      min-width: 120px;
       background: transparent;
       border: none;
       color: var(--fg);
+      font-family: inherit;
       font-size: 0.94rem;
-      padding: 0.35rem 0.4rem;
+      padding: 0.45rem 0.25rem;
       outline: none;
     }
 
-    .btn-send {
-      background: var(--teal);
-      color: #041016;
-      border: none;
+    .smart-btn {
+      height: 40px;
+      min-width: 40px;
+      padding: 0 0.9rem;
       border-radius: 999px;
-      padding: 0.55rem 1.05rem;
+      border: none;
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .btn-soft {
-      background: var(--bg-2);
-      color: var(--fg);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 0.52rem 0.85rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-soft:hover {
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-
-    /* Compact Unboxable Project Rows */
-    .project-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .project-row {
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 0.95rem 1.1rem;
-    }
-
-    .project-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .project-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 0.14rem 0.55rem;
-      border-radius: 999px;
-      background: rgba(0, 245, 212, 0.1);
-      color: var(--teal);
-    }
-
-    .tag.private {
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--gold);
-    }
-
-    .inside-grid {
-      display: none;
-      margin-top: 0.8rem;
-      padding-top: 0.8rem;
-      border-top: 1px solid var(--line);
-      gap: 0.65rem;
-    }
-
-    .inside-grid.open {
-      display: grid;
-    }
-
-    .inside-meta {
       font-size: 0.84rem;
-      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.16s var(--ease), background 0.2s ease;
     }
 
-    .inside-actions {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+    .smart-btn.mode-voice {
+      background: linear-gradient(135deg, var(--teal), var(--sky));
+      color: #041016;
     }
 
-    /* Clean Form & Settings Rows */
-    .form-lines {
-      display: grid;
-      gap: 0.85rem;
+    .smart-btn.mode-send {
+      background: var(--teal);
+      color: #041016;
     }
 
-    .line-field {
-      display: flex;
+    .smart-btn:active { transform: scale(0.95); }
+
+    /* Live Gemini-Neon Overlay with Audio-Scaling Central Logo */
+    .live-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
       flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .line-field label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .line-field input,
-    .line-field select,
-    .line-field textarea {
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      color: var(--fg);
-      border-radius: 10px;
-      padding: 0.65rem 0.8rem;
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
-    .setting-line {
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--line);
+      padding: 2rem 1.4rem 2.6rem;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(0, 245, 212, 0.2), rgba(56, 189, 248, 0.08) 38%, rgba(7, 11, 20, 0.97) 75%),
+        var(--bg-0);
+      backdrop-filter: blur(22px);
     }
 
-    .setting-line:last-child {
-      border-bottom: none;
+    .live-overlay.open { display: flex; }
+
+    .live-status-text {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
-    .status-strip {
+    .live-logo-stage {
+      position: relative;
+      width: 220px;
+      height: 220px;
       display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-      padding-bottom: 0.7rem;
-      border-bottom: 1px solid var(--line);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .live-logo-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 245, 212, 0.45);
+      box-shadow: 0 0 42px rgba(0, 245, 212, 0.32), inset 0 0 32px rgba(56, 189, 248, 0.25);
+      transform: scale(var(--pulse-scale));
+      transition: transform 0.09s linear;
+    }
+
+    .live-logo-img {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--teal);
+      box-shadow: 0 0 36px rgba(0, 245, 212, 0.45);
+      transform: scale(var(--pulse-scale));
+      transition: transform 0.09s linear;
+    }
+
+    .live-transcript {
+      max-width: 600px;
+      text-align: center;
+      font-size: 1rem;
+      color: var(--fg);
+      min-height: 2.8rem;
+    }
+
+    .live-controls {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .live-end-btn {
+      background: var(--err);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.72rem 1.45rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .quota-chip { display: none; }
+      .msg-row { max-width: 92%; }
     }
   </style>
   <script src="./ai-security-guardrail.js"></script>
 </head>
 <body>
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="menu-drawer" id="menuDrawer" aria-label="Workspace Navigation">
-    <div class="drawer-head">
-      <strong class="brand-name">GENIUS HGMA</strong>
-      <span class="tag">Tree</span>
-    </div>
-    <div class="drawer-search">
-      <span aria-hidden="true">&#128269;</span>
-      <input type="search" id="drawerSearchInput" placeholder="Filter projects..." aria-label="Filter projects" />
-    </div>
-    <nav class="tree-root" id="drawerTreeRoot"></nav>
-  </aside>
-
-  <header class="topbar">
-    <div class="topbar-left">
-      <button type="button" class="menu-trigger" id="menuTriggerBtn" aria-label="Toggle Navigation" aria-expanded="false">
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-      </button>
-      <div>
-        <div class="brand-name">GENIUS HGMA</div>
-        <div class="brand-sub">Interactive AI Lab</div>
+  <div class="app-frame">
+    <!-- Past Chat Environments Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="menu-drawer" id="menuDrawer" aria-label="Chat Environments">
+      <div class="drawer-head">
+        <strong class="brand-name">Chat Environments</strong>
+        <button type="button" class="mini-chip" id="clearStorageBtn">Clear Data</button>
       </div>
-    </div>
-    <div class="topbar-right">
-      <a href="./explore.html" class="nav-pill">Explore</a>
-      <a href="./profile.html" class="nav-pill">Profile</a>
-    </div>
-  </header>
-
-  <main class="lab-shell">
-    <div class="guard-banner" id="guardBanner" role="alert">
-      <span id="guardBannerText">Session verification required for protected AI actions.</span>
-      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-        <a href="../Developer_Entrey/developer_siginin.html?next=./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="nav-pill">Sign In</a>
-        <a href="../../HOW-TO-REGISTER/auth.html" class="nav-pill">Auth Guard</a>
+      <button type="button" class="btn-new-chat" id="newChatBtn">+ New Chat Session</button>
+      <div class="drawer-sessions" id="sessionList"></div>
+      <div class="drawer-links">
+        <a href="./explore.html">&rarr; Explore</a>
+        <a href="./profile.html">&rarr; Profile</a>
+        <a href="../API-KEYS/api-keys.html">&rarr; API Keys</a>
+        <a href="../Subscription/billing_subscription.html">&rarr; Upgrade Storage &amp; Credits</a>
+        <a href="../Developer_Entrey/developer_siginin.html">&rarr; Developer Sign In</a>
       </div>
-    </div>
+    </aside>
 
-    <div class="status-strip">
-      <span id="liveSyncNote">Sync: Local</span>
-      <span id="liveQuotaNote">Credits: 10,000 &bull; Storage: 4.2 / 100 MB</span>
-      <button type="button" class="unbox-toggle" id="openSyncKeyBtn">Sync Key</button>
-    </div>
-
-    <div class="mode-bar" role="tablist">
-      <button type="button" class="mode-btn active" data-panel="chatPanel">Prompt &amp; Response</button>
-      <button type="button" class="mode-btn" data-panel="projectsPanel">Projects (Unbox)</button>
-      <button type="button" class="mode-btn" data-panel="createPanel">New Project</button>
-      <button type="button" class="mode-btn" data-panel="settingsPanel">Settings</button>
-    </div>
-
-    <!-- Prompt & Dynamic Response Panel -->
-    <section class="panel active" id="chatPanel">
-      <div class="stream-list" id="streamList">
-        <div class="turn-item ai-turn">
-          <div class="turn-head">
-            <span class="turn-role">GENIUS HGMA</span>
-            <button type="button" class="unbox-toggle" data-toggle-detail>Open Details</button>
-          </div>
-          <div>Ask about your linked website brain, project visibility, licenses, or storage quotas. Tap <strong>Open Details</strong> on any reply to inspect what matched inside.</div>
-          <div class="unbox-inside">
-            Analyzes prompts against saved workspace projects, linked site URL, and quota state via <code>response_analytic.js</code> with <code>ai-security-guardrail.js</code> active.
-          </div>
-        </div>
-      </div>
-
-      <form class="prompt-dock" id="promptForm">
-        <input type="text" id="promptInput" placeholder="Ask about a project, website brain, or quota..." autocomplete="off" />
-        <button type="button" class="btn-soft" id="speakBtn">Voice</button>
-        <button type="submit" class="btn-send">Ask</button>
-      </form>
-    </section>
-
-    <!-- Projects Panel (Hidden layers revealed only when opened) -->
-    <section class="panel" id="projectsPanel">
-      <div class="project-stack" id="projectStack"></div>
-    </section>
-
-    <!-- Create Project Panel -->
-    <section class="panel" id="createPanel">
-      <form class="form-lines" id="createForm">
-        <div class="line-field">
-          <label for="newProjName">Project Name</label>
-          <input type="text" id="newProjName" placeholder="e.g. Gomution Support Brain" required />
-        </div>
-        <div class="line-field">
-          <label for="newProjChannel">Connection Channel</label>
-          <select id="newProjChannel">
-            <option value="Website Assistant">Website Assistant</option>
-            <option value="WhatsApp Messaging">WhatsApp Messaging</option>
-            <option value="Store & Payments Helper">Store &amp; Payments Helper</option>
-            <option value="Custom App">Custom App</option>
-          </select>
-        </div>
-        <div class="line-field">
-          <label for="newProjVisibility">Visibility</label>
-          <select id="newProjVisibility">
-            <option value="Public">Public</option>
-            <option value="Private">Private</option>
-          </select>
-        </div>
-        <div class="line-field">
-          <label for="newProjLicense">Generated License</label>
-          <input type="text" id="newProjLicense" readonly />
-        </div>
-        <div class="line-field">
-          <label for="newProjDesc">Project Context (What Should It Answer?)</label>
-          <textarea id="newProjDesc" rows="3" placeholder="Describe features, services, links, or rules..."></textarea>
-        </div>
-        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-          <button type="submit" class="btn-send">Create Project</button>
-          <button type="button" class="btn-soft" id="regenLicBtn">New License</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- Settings Panel -->
-    <section class="panel" id="settingsPanel">
-      <div class="setting-line">
+    <!-- Fixed Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="menu-trigger" id="menuTriggerBtn" aria-label="Open Chat Drawer">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </button>
         <div>
-          <div style="font-weight:600;font-size:0.92rem;">Auto Spoken Reply</div>
-          <div style="font-size:0.8rem;color:var(--muted);">Speak responses automatically after each prompt.</div>
+          <div class="brand-name">GENIUS HGMA</div>
+          <div class="brand-sub" id="activeChatTitle">New Session</div>
         </div>
-        <input type="checkbox" id="optVoiceReply" style="width:18px;height:18px;accent-color:var(--teal);" />
       </div>
-      <div class="setting-line">
-        <div>
-          <div style="font-weight:600;font-size:0.92rem;">Speech Speed</div>
-          <div style="font-size:0.8rem;color:var(--muted);">Playback rate for spoken replies.</div>
+
+      <div class="topbar-right">
+        <div class="quota-chip" id="quotaChip">
+          Credits: <strong id="creditsVal">10000</strong> &bull; <strong id="storageVal">0.0</strong>/100 MB
         </div>
-        <select id="optSpeechRate" style="background:var(--bg-1);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:0.4rem 0.65rem;">
-          <option value="0.85">0.85x</option>
-          <option value="1" selected>1.0x</option>
-          <option value="1.15">1.15x</option>
-        </select>
+        <button type="button" class="live-pill" id="openLiveBtn">&#9679; Live</button>
+        <button type="button" class="avatar-btn" id="profileAvatarBtn" title="Verified Developer Profile">G</button>
       </div>
-      <div class="setting-line">
-        <div>
-          <div style="font-weight:600;font-size:0.92rem;">Default Project Visibility</div>
-          <div style="font-size:0.8rem;color:var(--muted);">Default sharing mode when creating a project.</div>
+    </header>
+
+    <!-- Fixed Main Area (Only .stream-scroll scrolls) -->
+    <main class="workspace">
+      <div class="guard-banner" id="guardBanner" role="alert">
+        <span id="guardBannerText">Device registration signature missing. Please sign in to continue.</span>
+        <div style="display:flex;gap:0.45rem;">
+          <a href="../Developer_Entrey/developer_siginin.html?next=./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html" class="mini-chip">Sign In</a>
+          <a href="../../HOW-TO-REGISTER/auth.html" class="mini-chip">Auth Guard</a>
         </div>
-        <select id="optVisibility" style="background:var(--bg-1);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:0.4rem 0.65rem;">
-          <option value="Public">Public</option>
-          <option value="Private">Private</option>
-        </select>
       </div>
-      <div style="margin-top:1rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
-        <button type="button" class="btn-send" id="savePrefsBtn">Save Settings</button>
-        <a href="../Subscription/billing_subscription.html" class="btn-soft">Billing &amp; Quotas</a>
+
+      <section class="stream-scroll" id="streamScroll" aria-live="polite"></section>
+
+      <div class="dock-wrap">
+        <form class="prompt-dock" id="promptForm">
+          <input
+            type="text"
+            id="promptInput"
+            placeholder="Ask GENIUS HGMA anything..."
+            autocomplete="off"
+          />
+          <button type="button" class="smart-btn mode-voice" id="smartActionBtn" aria-label="Voice input">
+            Voice
+          </button>
+        </form>
       </div>
-    </section>
-  </main>
+    </main>
+  </div>
+
+  <!-- Live Gemini Neon Overlay with Pulsing Center Logo -->
+  <div class="live-overlay" id="liveOverlay" role="dialog" aria-modal="true" aria-label="GENIUS HGMA Live Mode">
+    <div class="live-status-text" id="liveStatusText">Listening...</div>
+
+    <div class="live-logo-stage">
+      <div class="live-logo-ring"></div>
+      <img
+        src="../../assets/GENIUS-HGMA-preAssest/gallery/1797005668426.jpg"
+        alt="GENIUS HGMA Live"
+        class="live-logo-img"
+        id="liveLogoImg"
+      />
+    </div>
+
+    <div class="live-transcript" id="liveTranscript">Speak naturally — GENIUS HGMA is listening live.</div>
+
+    <div class="live-controls">
+      <button type="button" class="mini-chip" id="liveMuteBtn">Pause Mic</button>
+      <button type="button" class="live-end-btn" id="closeLiveBtn">End Live</button>
+    </div>
+  </div>
 
   <script type="module">
     import { store } from "./state.js";
-    import { initNavigator } from "./navigator.js";
     import { analyzePlatformResponse } from "./response_analytic.js";
 
     const $ = (id) => document.getElementById(id);
-    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const guardrail = window.HGMA_AI_GUARDRAIL || null;
 
-    const tabMap = {
-      projectsView: "projectsPanel",
-      createView: "createPanel",
-      assistantView: "chatPanel",
-      settingsView: "settingsPanel"
-    };
+    const SESSIONS_KEY = "hgma_ai_lab_sessions_v2";
+    const ACTIVE_SESSION_ID_KEY = "hgma_ai_lab_active_id_v2";
 
-    function openPanel(panelId) {
-      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.panel === panelId));
-      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === panelId));
-    }
+    let sessions = [];
+    let activeSessionId = null;
+    let isLiveOpen = false;
+    let isStreaming = false;
+    let recognition = null;
+    let micPaused = false;
+    let pulseRaf = null;
+    let pulsePhase = 0;
 
-    function enforceRouteGuard() {
-      const sessionCtx = guardrail?.getActiveSessionContext ? guardrail.getActiveSessionContext() : null;
-      const isAuthed = Boolean(sessionCtx?.authenticated);
+    // 1. Auth & Device Signature Guard
+    function checkAuthLock() {
+      const ctx = guardrail?.getActiveSessionContext ? guardrail.getActiveSessionContext() : null;
+      const isAuthed = Boolean(ctx?.authenticated);
       const banner = $("guardBanner");
-      if (!isAuthed) {
-        banner.classList.add("open");
-        $("guardBannerText").textContent =
-          "Guest mode detected. Sign in via developer_siginin.html or complete auth.html to sync protected AI actions.";
-        const params = new URLSearchParams(window.location.search);
-        if (params.get("strict") === "1") {
-          const target = guardrail?.resolveAuthRedirect
-            ? guardrail.resolveAuthRedirect("./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html")
-            : "../Developer_Entrey/developer_siginin.html";
-          window.location.replace(target);
-        }
-      } else {
+      const avatar = $("profileAvatarBtn");
+
+      if (isAuthed) {
         banner.classList.remove("open");
+        const initial = (ctx.brand && ctx.brand !== "unset" ? ctx.brand : ctx.uid || "G").charAt(0).toUpperCase();
+        avatar.textContent = initial;
+        avatar.title = `Signed in (${ctx.brand || "Developer"})`;
+      } else {
+        banner.classList.add("open");
+        avatar.textContent = "?";
+        avatar.title = "Sign in required";
       }
       return isAuthed;
     }
 
-    initNavigator({
-      onSwitchTab: (viewName) => openPanel(tabMap[viewName] || "chatPanel"),
-      onSearch: (q) => renderProjects(q)
+    $("profileAvatarBtn").addEventListener("click", () => {
+      if (!checkAuthLock()) {
+        const redirect = guardrail?.resolveAuthRedirect
+          ? guardrail.resolveAuthRedirect("./developer/GENIUSHGMA_AI/genius-hgma-ai-lab.html")
+          : "../Developer_Entrey/developer_siginin.html";
+        window.location.href = redirect;
+      } else {
+        window.location.href = "./profile.html";
+      }
     });
 
-    document.querySelectorAll(".mode-btn").forEach((btn) => {
-      btn.addEventListener("click", () => openPanel(btn.dataset.panel));
+    // 2. Sessions Storage + Auto Naming + Firebase Sync Hook
+    function loadSessions() {
+      try {
+        const raw = localStorage.getItem(SESSIONS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        sessions = Array.isArray(parsed) ? parsed : [];
+      } catch {
+        sessions = [];
+      }
+
+      const savedId = localStorage.getItem(ACTIVE_SESSION_ID_KEY);
+      if (sessions.length === 0) {
+        createNewSession(false);
+      } else if (savedId && sessions.some((s) => s.id === savedId)) {
+        activeSessionId = savedId;
+      } else {
+        activeSessionId = sessions[0].id;
+      }
+    }
+
+    function saveSessions() {
+      try {
+        localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+        localStorage.setItem(ACTIVE_SESSION_ID_KEY, activeSessionId || "");
+      } catch {}
+      updateQuotaUI();
+    }
+
+    function getActiveSession() {
+      return sessions.find((s) => s.id === activeSessionId) || sessions[0];
+    }
+
+    function createNewSession(render = true) {
+      const id = "chat-" + Date.now();
+      const session = {
+        id,
+        title: "New Chat Session",
+        named: false,
+        createdAt: new Date().toISOString(),
+        messages: [
+          {
+            role: "ai",
+            text: "Welcome to GENIUS HGMA Live AI Lab. Ask about your repository, projects, linked website brain, or go Live to talk directly."
+          }
+        ]
+      };
+      sessions.unshift(session);
+      activeSessionId = id;
+      saveSessions();
+      if (render) {
+        renderSessionList();
+        renderMessages();
+        closeDrawer();
+      }
+    }
+
+    function autoNameSession(session, firstPrompt) {
+      if (session.named) return;
+      const clean = firstPrompt.replace(/\s+/g, " ").trim().slice(0, 34);
+      session.title = clean || "Workspace Chat";
+      session.named = true;
+    }
+
+    function getStorageUsedMb() {
+      const base = Number(store.usage?.storageUsedMb || 0);
+      const localBytes = new Blob([JSON.stringify(sessions)]).size;
+      return Number((base + localBytes / (1024 * 1024)).toFixed(2));
+    }
+
+    function getStorageMaxMb() {
+      return Number(store.usage?.storageMaxMb || 100);
+    }
+
+    function updateQuotaUI() {
+      const credits = Number(store.usage?.creditsRemaining ?? 10000);
+      const used = getStorageUsedMb();
+      const max = getStorageMaxMb();
+
+      $("creditsVal").textContent = credits.toLocaleString();
+      $("storageVal").textContent = used.toFixed(1);
+
+      const chip = $("quotaChip");
+      chip.classList.remove("warn", "full");
+      if (used >= max || credits <= 0) chip.classList.add("full");
+      else if (used >= max * 0.8 || credits <= 200) chip.classList.add("warn");
+    }
+
+    // 3. Drawer UI
+    function openDrawer() {
+      $("menuDrawer").classList.add("open");
+      $("drawerBackdrop").classList.add("open");
+      $("menuTriggerBtn").classList.add("is-open");
+    }
+    function closeDrawer() {
+      $("menuDrawer").classList.remove("open");
+      $("drawerBackdrop").classList.remove("open");
+      $("menuTriggerBtn").classList.remove("is-open");
+    }
+
+    $("menuTriggerBtn").addEventListener("click", () => {
+      $("menuDrawer").classList.contains("open") ? closeDrawer() : openDrawer();
+    });
+    $("drawerBackdrop").addEventListener("click", closeDrawer);
+    $("newChatBtn").addEventListener("click", () => createNewSession(true));
+
+    $("clearStorageBtn").addEventListener("click", async () => {
+      if (!confirm("Clear all saved chat environments and free local storage?")) return;
+      sessions = [];
+      store.usage.storageUsedMb = 0;
+      await store.saveAll();
+      createNewSession(true);
     });
 
-    // Delegate "Open Details" unbox toggles in response stream
-    $("streamList").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-toggle-detail]");
-      if (!btn) return;
-      const box = btn.closest(".turn-item").querySelector(".unbox-inside");
-      if (!box) return;
-      const isOpen = box.classList.toggle("open");
-      btn.textContent = isOpen ? "Hide Details" : "Open Details";
-    });
+    function renderSessionList() {
+      const wrap = $("sessionList");
+      wrap.innerHTML = "";
+      for (const s of sessions) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "session-item" + (s.id === activeSessionId ? " active" : "");
+        const span = document.createElement("span");
+        span.className = "session-title";
+        span.textContent = s.title;
+        btn.appendChild(span);
+        btn.addEventListener("click", () => {
+          activeSessionId = s.id;
+          saveSessions();
+          renderSessionList();
+          renderMessages();
+          closeDrawer();
+        });
+        wrap.appendChild(btn);
+      }
+      const active = getActiveSession();
+      $("activeChatTitle").textContent = active ? active.title : "New Session";
+    }
 
-    function appendStreamAlert(role, message, detailText) {
-      const el = document.createElement("div");
-      el.className = "turn-item alert-turn";
+    // 4. Messages + Long-Press Action Reveal + Character-by-Character Streaming
+    function createMessageEl(msg) {
+      const row = document.createElement("article");
+      row.className = "msg-row " + (msg.role === "user" ? "user" : msg.role === "limit" ? "limit" : "ai");
+
       const head = document.createElement("div");
-      head.className = "turn-head";
+      head.className = "msg-head";
       const roleSpan = document.createElement("span");
-      roleSpan.className = "turn-role";
-      roleSpan.textContent = role;
+      roleSpan.className = "msg-role";
+      roleSpan.textContent = msg.role === "user" ? "You" : msg.role === "limit" ? "Storage & Limit Notice" : "GENIUS HGMA";
       head.appendChild(roleSpan);
 
       const body = document.createElement("div");
-      body.textContent = message;
+      body.className = "msg-body";
+      body.textContent = msg.text;
 
-      el.appendChild(head);
-      el.appendChild(body);
+      const actions = document.createElement("div");
+      actions.className = "msg-actions";
 
-      if (detailText) {
-        const inside = document.createElement("div");
-        inside.className = "unbox-inside open";
-        inside.textContent = detailText;
-        el.appendChild(inside);
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "mini-chip";
+      copyBtn.textContent = "Copy";
+      copyBtn.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(body.textContent); } catch {}
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1000);
+      });
+
+      const speakBtn = document.createElement("button");
+      speakBtn.type = "button";
+      speakBtn.className = "mini-chip";
+      speakBtn.textContent = "Speak";
+      speakBtn.addEventListener("click", () => speakText(body.textContent));
+
+      actions.appendChild(copyBtn);
+      actions.appendChild(speakBtn);
+
+      row.appendChild(head);
+      row.appendChild(body);
+      if (msg.role !== "limit") row.appendChild(actions);
+
+      // Hold steady to reveal message actions
+      let pressTimer = null;
+      row.addEventListener("pointerdown", () => {
+        pressTimer = setTimeout(() => row.classList.toggle("show-actions"), 450);
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => {
+        row.addEventListener(ev, () => clearTimeout(pressTimer));
+      });
+
+      return { row, body };
+    }
+
+    function renderMessages() {
+      const container = $("streamScroll");
+      container.innerHTML = "";
+      const active = getActiveSession();
+      if (!active) return;
+      for (const m of active.messages) {
+        container.appendChild(createMessageEl(m).row);
       }
-
-      $("streamList").appendChild(el);
-      el.scrollIntoView({ behavior: "smooth", block: "end" });
+      container.scrollTop = container.scrollHeight;
     }
 
-    function renderStatus() {
-      $("liveSyncNote").textContent = `Sync: ${store.syncState.ok ? "Ready" : "Local"}`;
-      $("liveQuotaNote").textContent =
-        `Credits: ${store.usage.creditsRemaining.toLocaleString()} • Storage: ${store.usage.storageUsedMb.toFixed(1)} / ${store.usage.storageMaxMb} MB`;
-
-      const prefs = store.profile.settings || {};
-      $("optVoiceReply").checked = Boolean(prefs.voiceReply);
-      $("optSpeechRate").value = String(prefs.speechRate || 1);
-      if (prefs.defaultVisibility) {
-        $("optVisibility").value = prefs.defaultVisibility;
-        $("newProjVisibility").value = prefs.defaultVisibility;
+    async function streamReplyIntoBubble(bodyEl, fullText) {
+      isStreaming = true;
+      bodyEl.textContent = "";
+      bodyEl.classList.add("cursor-blink");
+      const container = $("streamScroll");
+      for (let i = 0; i < fullText.length; i++) {
+        bodyEl.textContent += fullText[i];
+        if (i % 6 === 0) container.scrollTop = container.scrollHeight;
+        await new Promise((r) => setTimeout(r, 11));
       }
-      enforceRouteGuard();
+      bodyEl.classList.remove("cursor-blink");
+      container.scrollTop = container.scrollHeight;
+      isStreaming = false;
     }
 
-    function renderProjects(filter = "") {
-      const list = store.projects.filter(
-        (p) => !filter || `${p.name} ${p.channel} ${p.visibility} ${p.description}`.toLowerCase().includes(filter)
-      );
+    // 5. Smart Input Button (Typing -> Send, Empty -> Voice)
+    const promptInput = $("promptInput");
+    const smartBtn = $("smartActionBtn");
 
-      $("projectStack").innerHTML = list.map((proj) => `
-        <article class="project-row" data-proj-id="${esc(proj.id)}">
-          <div class="project-top">
-            <div>
-              <span class="project-title">${esc(proj.name)}</span>
-              <span class="tag ${proj.visibility === "Private" ? "private" : ""}" style="margin-left:0.4rem;">${esc(proj.visibility)}</span>
-            </div>
-            <button type="button" class="unbox-toggle" data-unbox-proj>Unbox</button>
-          </div>
-
-          <div class="inside-grid">
-            <div class="inside-meta">${esc(proj.description)}</div>
-            <div class="inside-meta">Channel: <code>${esc(proj.channel)}</code> &bull; License: <code>${esc(proj.license)}</code> &bull; Footprint: <code>${Number(proj.storageMb || 2).toFixed(1)} MB</code></div>
-            <div class="inside-actions">
-              <button type="button" class="btn-soft" data-flip-vis="${esc(proj.id)}">Switch to ${proj.visibility === "Public" ? "Private" : "Public"}</button>
-              <button type="button" class="btn-soft" data-copy-code="${esc(proj.license)}">Copy License</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
-
-      $("projectStack").querySelectorAll("[data-unbox-proj]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const inside = btn.closest(".project-row").querySelector(".inside-grid");
-          const opened = inside.classList.toggle("open");
-          btn.textContent = opened ? "Close" : "Unbox";
-        });
-      });
-
-      $("projectStack").querySelectorAll("[data-flip-vis]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const item = store.projects.find((p) => p.id === btn.dataset.flipVis);
-          if (!item) return;
-          item.visibility = item.visibility === "Public" ? "Private" : "Public";
-          await store.saveAll();
-          renderProjects(filter);
-        });
-      });
-
-      $("projectStack").querySelectorAll("[data-copy-code]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          try { await navigator.clipboard.writeText(btn.dataset.copyCode); } catch {}
-          btn.textContent = "Copied";
-          setTimeout(() => { btn.textContent = "Copy License"; }, 1200);
-        });
-      });
+    function updateSmartButton() {
+      const hasText = promptInput.value.trim().length > 0;
+      if (hasText) {
+        smartBtn.className = "smart-btn mode-send";
+        smartBtn.textContent = "Ask";
+        smartBtn.setAttribute("aria-label", "Send prompt");
+      } else {
+        smartBtn.className = "smart-btn mode-voice";
+        smartBtn.textContent = "Voice";
+        smartBtn.setAttribute("aria-label", "Start voice mode");
+      }
     }
 
-    let latestReply = "Ask about your linked website brain, project visibility, licenses, or storage quotas.";
+    promptInput.addEventListener("input", updateSmartButton);
+    smartBtn.addEventListener("click", () => {
+      if (promptInput.value.trim().length > 0) {
+        handlePromptSubmit(promptInput.value.trim());
+      } else {
+        openLiveMode();
+      }
+    });
 
-    function speak(text) {
-      if (!("speechSynthesis" in window)) return;
-      const safeText = guardrail?.sanitizeOutput ? guardrail.sanitizeOutput(text).safeText : String(text || "");
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(safeText);
-      utter.rate = Number(store.profile.settings?.speechRate || 1);
-      window.speechSynthesis.speak(utter);
-    }
-
-    $("promptForm").addEventListener("submit", async (e) => {
+    $("promptForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const rawQ = $("promptInput").value.trim();
-      if (!rawQ) return;
+      const val = promptInput.value.trim();
+      if (val) handlePromptSubmit(val);
+    });
 
-      let cleanPrompt = rawQ;
+    // 6. Core Prompt Execution with Guardrail + Hard Storage Gate + Repo Querying
+    async function handlePromptSubmit(rawInput, fromLive = false) {
+      if (isStreaming) return;
+
+      const session = getActiveSession();
+      if (!session) return;
+
+      // Hard storage / credit gatekeeping
+      const used = getStorageUsedMb();
+      const max = getStorageMaxMb();
+      if (used >= max || Number(store.usage?.creditsRemaining ?? 10000) <= 0) {
+        const limitMsg = {
+          role: "limit",
+          text: "I cannot respond right now because your storage or credit limit has been reached. Please upgrade your plan or clear saved chat data from the drawer."
+        };
+        session.messages.push(limitMsg);
+        saveSessions();
+        $("streamScroll").appendChild(createMessageEl(limitMsg).row);
+        $("streamScroll").scrollTop = $("streamScroll").scrollHeight;
+        if (fromLive) {
+          $("liveTranscript").textContent = limitMsg.text;
+          speakText(limitMsg.text);
+        }
+        return;
+      }
+
+      // Security guardrail input validation
+      let cleanPrompt = rawInput;
       if (guardrail?.validateInput) {
-        const check = guardrail.validateInput(rawQ, { requireAuth: false });
+        const check = guardrail.validateInput(rawInput, { requireAuth: false });
         if (!check.ok || check.blocked) {
-          appendStreamAlert("AI Guardrail", check.reason || "Prompt blocked.", "Blocked before analysis.");
-          await guardrail.logSecurityEvent?.({
-            type: "prompt_blocked",
-            reason: check.reason,
-            module: "genius-hgma-ai-lab.html"
-          });
+          const blockMsg = { role: "limit", text: check.reason || "Prompt blocked by security guardrail." };
+          session.messages.push(blockMsg);
+          saveSessions();
+          $("streamScroll").appendChild(createMessageEl(blockMsg).row);
+          $("streamScroll").scrollTop = $("streamScroll").scrollHeight;
+          guardrail.logSecurityEvent?.({ type: "prompt_blocked", reason: check.reason, module: "genius-hgma-ai-lab.html" });
           return;
         }
         cleanPrompt = check.sanitized;
-        if (check.warnings?.length) {
-          appendStreamAlert("Guardrail Notice", check.warnings.join(" "));
-        }
       }
 
-      $("promptInput").value = "";
+      promptInput.value = "";
+      updateSmartButton();
 
-      const userEl = document.createElement("div");
-      userEl.className = "turn-item user-turn";
-      userEl.innerHTML = `<div class="turn-head"><span class="turn-role">You</span></div><div></div>`;
-      userEl.lastElementChild.textContent = cleanPrompt;
-      $("streamList").appendChild(userEl);
+      autoNameSession(session, cleanPrompt);
+      const userMsg = { role: "user", text: cleanPrompt };
+      session.messages.push(userMsg);
+      $("streamScroll").appendChild(createMessageEl(userMsg).row);
+      renderSessionList();
 
+      // Deduct credit & sync to Firebase state
       if (store.usage.creditsRemaining > 0) {
         store.usage.creditsRemaining -= 1;
         await store.saveAll();
       }
 
-      const result = analyzePlatformResponse(cleanPrompt);
-      const sanitizedOutput = guardrail?.sanitizeOutput
-        ? guardrail.sanitizeOutput(result.text)
-        : { safeText: String(result.text || ""), flagged: false, warnings: [] };
-
-      latestReply = sanitizedOutput.safeText;
-
-      if (sanitizedOutput.flagged) {
-        await guardrail?.logSecurityEvent?.({
-          type: "output_sanitized",
-          reason: sanitizedOutput.warnings.join("; "),
-          module: "genius-hgma-ai-lab.html"
-        });
+      // Query repository context via response_analytic.js
+      let replyText = "";
+      try {
+        const result = analyzePlatformResponse(cleanPrompt);
+        if (result && result.text && result.confidence >= 0.15) {
+          replyText = result.text;
+        } else {
+          replyText = "That is the limit of my stored knowledge for now until more repository data is connected and improved.";
+        }
+      } catch {
+        replyText = "That is the limit of my stored knowledge for now until more repository data is connected and improved.";
       }
 
-      const matchedNames = result.matchedProjects.length
-        ? result.matchedProjects.map((m) => m.name).join(", ")
-        : "General workspace context";
+      const safeOut = guardrail?.sanitizeOutput ? guardrail.sanitizeOutput(replyText) : { safeText: replyText, flagged: false };
+      const finalReply = safeOut.safeText;
 
-      const aiEl = document.createElement("div");
-      aiEl.className = "turn-item ai-turn";
-      aiEl.innerHTML = `
-        <div class="turn-head">
-          <span class="turn-role">GENIUS HGMA</span>
-          <button type="button" class="unbox-toggle" data-toggle-detail>Open Details</button>
-        </div>
-        <div class="reply-body"></div>
-        <div class="unbox-inside">
-          Confidence: <code>${Math.round(result.confidence * 100)}%</code> &bull; Matched: <code>${esc(matchedNames)}</code> &bull; Site: <code>${esc(store.profile.websiteUrl)}</code> &bull; Guardrail: <code>${sanitizedOutput.flagged ? "Sanitized" : "Clean"}</code>
-        </div>
-      `;
-      aiEl.querySelector(".reply-body").textContent = latestReply;
-      $("streamList").appendChild(aiEl);
-      aiEl.scrollIntoView({ behavior: "smooth", block: "end" });
+      const aiMsg = { role: "ai", text: finalReply };
+      session.messages.push(aiMsg);
+      saveSessions();
 
-      if (store.profile.settings?.voiceReply) {
-        speak(latestReply);
+      const { row, body } = createMessageEl({ role: "ai", text: "" });
+      $("streamScroll").appendChild(row);
+      await streamReplyIntoBubble(body, finalReply);
+
+      if (fromLive || store.profile?.settings?.voiceReply) {
+        if (fromLive) $("liveTranscript").textContent = finalReply;
+        speakText(finalReply);
       }
-    });
+    }
 
-    $("speakBtn").addEventListener("click", () => speak(latestReply));
+    // 7. Web Speech API Synthesis & Live Audio Logo Pulse
+    function setLogoScale(scale) {
+      document.documentElement.style.setProperty("--pulse-scale", String(scale.toFixed(3)));
+    }
 
-    $("newProjLicense").value = store.generateLicense();
-    $("regenLicBtn").addEventListener("click", () => {
-      $("newProjLicense").value = store.generateLicense();
-    });
-
-    $("createForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const rawName = $("newProjName").value.trim();
-      if (!rawName) return;
-
-      const safeName = guardrail?.sanitizeOutput ? guardrail.sanitizeOutput(rawName).safeText : rawName;
-      const rawDesc = $("newProjDesc").value.trim() || "Connected project brain ready for workspace queries.";
-      const safeDesc = guardrail?.sanitizeOutput ? guardrail.sanitizeOutput(rawDesc).safeText : rawDesc;
-
-      store.projects.unshift({
-        id: "proj-" + Date.now(),
-        name: safeName,
-        channel: $("newProjChannel").value,
-        visibility: $("newProjVisibility").value,
-        license: $("newProjLicense").value,
-        description: safeDesc,
-        storageMb: 2.5
-      });
-      store.usage.storageUsedMb = Number((store.usage.storageUsedMb + 2.5).toFixed(1));
-      await store.saveAll();
-
-      $("newProjName").value = "";
-      $("newProjDesc").value = "";
-      $("newProjLicense").value = store.generateLicense();
-      renderProjects();
-      openPanel("projectsPanel");
-    });
-
-    $("savePrefsBtn").addEventListener("click", async () => {
-      store.profile.settings = {
-        ...(store.profile.settings || {}),
-        voiceReply: $("optVoiceReply").checked,
-        speechRate: Number($("optSpeechRate").value),
-        defaultVisibility: $("optVisibility").value
+    function startLogoPulse(active) {
+      cancelAnimationFrame(pulseRaf);
+      if (!active) {
+        setLogoScale(1);
+        return;
+      }
+      const tick = () => {
+        pulsePhase += 0.14;
+        const s = 1 + Math.abs(Math.sin(pulsePhase)) * 0.14;
+        setLogoScale(s);
+        pulseRaf = requestAnimationFrame(tick);
       };
-      $("newProjVisibility").value = store.profile.settings.defaultVisibility;
-      await store.saveAll();
-      $("savePrefsBtn").textContent = "Saved";
-      setTimeout(() => { $("savePrefsBtn").textContent = "Save Settings"; }, 1200);
-    });
+      tick();
+    }
 
-    $("openSyncKeyBtn").addEventListener("click", async () => {
-      const key = window.prompt("Enter your Firebase Sync Secret Key:");
-      if (!key || !key.trim()) return;
-      store.setSyncKey(key);
-      await store.connectFirebase();
-    });
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      const safe = guardrail?.sanitizeOutput ? guardrail.sanitizeOutput(text).safeText : String(text || "");
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(safe);
+      utter.rate = Number(store.profile?.settings?.speechRate || 1);
+      utter.onstart = () => {
+        if (isLiveOpen) $("liveStatusText").textContent = "Speaking...";
+        startLogoPulse(true);
+      };
+      utter.onend = () => {
+        startLogoPulse(false);
+        if (isLiveOpen && !micPaused) {
+          $("liveStatusText").textContent = "Listening...";
+          startRecognition();
+        }
+      };
+      window.speechSynthesis.speak(utter);
+    }
 
-    const authChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("hgme_auth_sync_v1") : null;
-    authChannel?.addEventListener("message", (event) => {
-      if (event.data?.type === "SESSION_ACTIVE" || event.data?.type === "SESSION_CLEARED") {
-        enforceRouteGuard();
+    function startRecognition() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        $("liveStatusText").textContent = "Speech API unavailable in this browser";
+        return;
+      }
+      if (recognition) {
+        try { recognition.stop(); } catch {}
+      }
+      recognition = new SR();
+      recognition.lang = "en-US";
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      recognition.onstart = () => {
+        $("liveStatusText").textContent = "Listening...";
+        startLogoPulse(true);
+      };
+      recognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        $("liveTranscript").textContent = transcript;
+        if (event.results[event.results.length - 1].isFinal && transcript.trim()) {
+          handlePromptSubmit(transcript.trim(), true);
+        }
+      };
+      recognition.onerror = () => {
+        startLogoPulse(false);
+      };
+      recognition.onend = () => {
+        startLogoPulse(false);
+      };
+
+      try { recognition.start(); } catch {}
+    }
+
+    function openLiveMode() {
+      isLiveOpen = true;
+      micPaused = false;
+      $("liveOverlay").classList.add("open");
+      $("openLiveBtn").classList.add("is-live");
+      $("liveMuteBtn").textContent = "Pause Mic";
+      startRecognition();
+    }
+
+    function closeLiveMode() {
+      isLiveOpen = false;
+      $("liveOverlay").classList.remove("open");
+      $("openLiveBtn").classList.remove("is-live");
+      try { recognition?.stop(); } catch {}
+      try { window.speechSynthesis?.cancel(); } catch {}
+      startLogoPulse(false);
+    }
+
+    $("openLiveBtn").addEventListener("click", openLiveMode);
+    $("closeLiveBtn").addEventListener("click", closeLiveMode);
+    $("liveMuteBtn").addEventListener("click", () => {
+      micPaused = !micPaused;
+      if (micPaused) {
+        try { recognition?.stop(); } catch {}
+        startLogoPulse(false);
+        $("liveStatusText").textContent = "Mic Paused";
+        $("liveMuteBtn").textContent = "Resume Mic";
+      } else {
+        $("liveMuteBtn").textContent = "Pause Mic";
+        startRecognition();
       }
     });
+
+    // Multi-tab Auth Sync Listener
+    const authChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("hgme_auth_sync_v1") : null;
+    authChannel?.addEventListener("message", () => checkAuthLock());
+
+    // Boot
+    checkAuthLock();
+    loadSessions();
+    renderSessionList();
+    renderMessages();
+    updateQuotaUI();
+    updateSmartButton();
 
     store.subscribe(() => {
-      renderStatus();
-      renderProjects();
+      updateQuotaUI();
+      checkAuthLock();
     });
-
-    enforceRouteGuard();
-    renderStatus();
-    renderProjects();
     store.connectFirebase();
   </script>
 </body>
